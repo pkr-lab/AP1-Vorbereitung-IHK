@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AP1 · 4.03 Softwareauswahl + 4.04 Urheberrecht und Lizenzen</title>
+<style>
+:root{--bg:#f4f6f9;--card:#fff;--ink:#1d2430;--mut:#5b6575;--line:#dde2ea;--acc:#1f5fbf;--acc2:#e8f0fc;--ok:#1d8a4e;--okb:#e5f5ec;--bad:#c0392b;--badb:#fbeaea;--warn:#a86400;--warnb:#fff4e0}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;font-size:16px}
+header{background:#14213d;color:#fff;padding:14px 16px 0}
+header h1{margin:0;font-size:1.15rem;font-weight:650}
+header p{margin:2px 0 10px;color:#c8d1e0;font-size:.85rem}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav button{flex:1 1 0;white-space:nowrap;background:transparent;border:0;color:#c8d1e0;padding:10px 14px;font-size:.95rem;border-bottom:3px solid transparent;cursor:pointer;font-weight:600}
+nav button.on{color:#fff;border-bottom-color:#7fb0ff}
+main{max-width:920px;margin:0 auto;padding:16px}
+section.tab{display:none}
+section.tab.on{display:block}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+h2{font-size:1.15rem;margin:0 0 10px}
+h3{font-size:1rem;margin:16px 0 6px}
+table{border-collapse:collapse;width:100%;font-size:.9rem;margin:8px 0}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#eef2f7}
+.tw{overflow-x:auto}
+.merk{background:var(--acc2);border-left:4px solid var(--acc);padding:8px 12px;border-radius:6px;margin:8px 0}
+.err{background:var(--badb);border-left:4px solid var(--bad);padding:8px 12px;border-radius:6px;margin:8px 0}
+.bsp{background:#f7f9fc;border:1px dashed #b9c4d6;padding:8px 12px;border-radius:6px;margin:8px 0;font-size:.93rem}
+code,.mono{font-family:ui-monospace,Consolas,monospace;font-size:.9em}
+.toc{display:flex;flex-wrap:wrap;gap:6px}
+.toc a{background:var(--acc2);color:var(--acc);text-decoration:none;padding:4px 10px;border-radius:14px;font-size:.85rem}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:9px 14px;font-size:.92rem;cursor:pointer;font-weight:600}
+.btn.sec{background:#e4e9f1;color:var(--ink)}
+.btn.ok{background:var(--ok)}
+.btn.bad{background:var(--bad)}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.stat{font-size:.88rem;color:var(--mut)}
+.bar{height:8px;background:#e4e9f1;border-radius:4px;overflow:hidden;margin:8px 0}
+.bar>i{display:block;height:100%;background:var(--ok);width:0}
+.flip{perspective:1200px;margin:12px 0;cursor:pointer;user-select:none}
+.flip .in{position:relative;min-height:210px;transition:transform .45s;transform-style:preserve-3d}
+.flip.turn .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px;padding:20px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:1.05rem;border:1px solid var(--line)}
+.flip .f{background:#fff;font-weight:650}
+.flip .b{background:#fffdf3;transform:rotateY(180deg)}
+.hint{font-size:.8rem;color:var(--mut);text-align:center}
+.q{font-weight:650;margin-bottom:10px}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:6px 0;font-size:.95rem;cursor:pointer;color:var(--ink)}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt.r{background:var(--okb);border-color:var(--ok)}
+.opt.w{background:var(--badb);border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.fb{margin-top:10px;padding:10px 12px;border-radius:8px;font-size:.93rem}
+.fb.r{background:var(--okb)}
+.fb.w{background:var(--badb)}
+.task{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+.task h3{margin-top:0;display:flex;justify-content:space-between;gap:10px}
+.task h3 span{white-space:nowrap;color:var(--mut);font-weight:600}
+.given{background:#f7f9fc;border-radius:8px;padding:8px 12px;margin:8px 0;font-size:.93rem}
+.sub{margin:10px 0}
+.sub .pt{float:right;color:var(--mut);font-size:.85rem;margin-left:8px}
+textarea{width:100%;min-height:80px;border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit;font-size:.93rem;resize:vertical}
+.ans{display:grid;grid-template-columns:1fr 190px 40px;gap:6px;align-items:center;margin:4px 0;font-size:.92rem}
+.ans input,.ans select{padding:7px 8px;border:1px solid var(--line);border-radius:6px;font:inherit;width:100%}
+.ans input.r,.ans select.r{border-color:var(--ok);background:var(--okb)}
+.ans input.w,.ans select.w{border-color:var(--bad);background:var(--badb)}
+.ans .u{color:var(--mut);font-size:.85rem}
+.ans.wide{grid-template-columns:1fr 2fr 40px}
+.con{background:#0f172a;color:#e2e8f0;font-family:ui-monospace,Consolas,monospace;font-size:.72rem;white-space:pre-wrap;overflow-wrap:anywhere;padding:10px;border-radius:6px;margin:4px 0;line-height:1.4}
+.mono{font-family:ui-monospace,Consolas,monospace;word-break:break-all}
+details{margin-top:10px;border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:#fcfcfd}
+details summary{cursor:pointer;font-weight:650;color:var(--acc)}
+.steps{margin:8px 0;padding-left:20px;overflow-wrap:anywhere}
+.task details p{overflow-wrap:anywhere}
+.steps li{margin:4px 0}
+.self{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:.9rem}
+.self select{padding:6px;border-radius:6px;border:1px solid var(--line);font:inherit}
+.sumbox{position:sticky;bottom:0;background:#14213d;color:#fff;border-radius:10px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:10px}
+.pill{display:inline-block;padding:2px 8px;border-radius:10px;font-size:.78rem;font-weight:650;background:var(--warnb);color:var(--warn)}
+@media (max-width:560px){nav button{padding:10px 6px;font-size:.86rem}.sumbox{padding:8px 12px;font-size:.85rem}main{padding:10px}.box,.task{padding:12px}.ans{grid-template-columns:1fr 1fr;}.ans .u{grid-column:2}.ans.wide{grid-template-columns:1fr}.ans.wide .u{display:none}th,td{padding:5px}}
+</style>
+</head>
+<body>
+<header>
+<h1>AP1 · Kategorien 4.03 und 4.04 – Softwareauswahl, Urheberrecht und Lizenzmodelle</h1>
+<p>Fragenkomplex 04 · 4.03 in 1 von 7 Prüfungen (2 P) · 4.04 bisher nicht gefragt · Betriebssysteme, Dateisysteme, Freigaben, IDE, Standard/Individual, Open Source, KI, Urheberrecht, EULA, OEM, GPL, Pay-per-Use</p>
+<nav id="nav">
+<button data-t="zettel" class="on">Lernzettel</button>
+<button data-t="karten">Lernkarten</button>
+<button data-t="quiz">Quiz</button>
+<button data-t="pruef">Prüfungsaufgaben</button>
+</nav>
+</header>
+<main>
+
+<section class="tab on" id="zettel">
+<div class="box">
+<h2>Worum geht es?</h2>
+<p><b>Katalog 4.03:</b> Bedarfsgerechte Auswahl von Software vornehmen und begründen: Anwendungssoftware, Betriebssysteme (Einsatzzweck, Filemanagement, Freigaben managen), integrierte Entwicklungsumgebung (IDE), Standard- oder Individualsoftware, Open Source, proprietäre Software, Beurteilungskriterien (Anpassbarkeit, Wartbarkeit, Schnittstellen), KI-Software.<br><b>Katalog 4.04:</b> Urheberrechtsgesetz kennen und Lizenzmodelle unterscheiden: Grundlagen des Schutzes der Urheber, Lizenzarten (z. B. EULA, OEM, GNU), Pay-per-Use.</p>
+<div class="tw"><table>
+<tr><th>Prüfung</th><th>Was gefragt wurde</th><th>Punkte</th></tr>
+<tr><td>Frühjahr 2024</td><td>Kundendaten im PLY-Format im CAD-System nutzen, das OBJ oder STL braucht (4.03, Schnittstellen)</td><td>2</td></tr>
+</table></div>
+<div class="merk">4.04 wurde bisher nicht gefragt. Im Katalog ist „Grundlagen Urheberrecht“ als neu markiert, ebenso KI-Software. Lizenzkosten tauchten im Make-or-Buy-Vergleich auf (F 2022, siehe Seite 3.04).</div>
+<div class="toc">
+<a href="#z-bs">Betriebssysteme und Anwendungen</a><a href="#z-fm">Filemanagement</a><a href="#z-fr">Freigaben</a><a href="#z-ide">IDE</a><a href="#z-std">Standard oder Individual</a><a href="#z-oss">Open Source und proprietär</a><a href="#z-krit">Beurteilungskriterien</a><a href="#z-ki">KI-Software</a><a href="#z-urh">Urheberrecht</a><a href="#z-liz">Lizenzarten</a><a href="#z-ppu">Pay-per-Use und Kostenvergleich</a><a href="#z-fehler">Typische Fehler</a>
+</div>
+</div>
+
+<div class="box" id="z-bs">
+<h2>1. Betriebssysteme und Anwendungssoftware</h2>
+<p><b>Betriebssystem</b> = Systemsoftware, die Hardware verwaltet (Prozessor, Speicher, Geräte, Dateien, Benutzer) und Anwendungen eine Plattform bietet. <b>Anwendungssoftware</b> löst eine fachliche Aufgabe des Benutzers, z. B. Office, CAD, ERP, Buchhaltung, Browser.</p>
+<div class="tw"><table>
+<tr><th>Einsatzzweck</th><th>Beispiele</th><th>Merkmale</th></tr>
+<tr><td>Server</td><td>Windows Server, Linux (z. B. Debian, Ubuntu Server, RHEL)</td><td>Dienste für viele Clients (Datei, Druck, Verzeichnis, Web), Dauerbetrieb, oft ohne grafische Oberfläche, Rollen und Fernverwaltung</td></tr>
+<tr><td>Client / Desktop</td><td>Windows 11, macOS, Linux-Desktop</td><td>grafische Oberfläche, Bürosoftware, ein Benutzer gleichzeitig</td></tr>
+<tr><td>Mobil</td><td>Android, iOS / iPadOS</td><td>Touch-Bedienung, App-Store, Energiesparen, Sensoren</td></tr>
+<tr><td>Embedded / Echtzeit</td><td>Firmware in Router, Drucker, Maschinensteuerung, Echtzeitbetriebssysteme (RTOS)</td><td>auf ein Gerät zugeschnitten, wenig Ressourcen, garantierte Reaktionszeit</td></tr>
+</table></div>
+<p>Bei der Auswahl zählen: Einsatzzweck, Hardwareanforderungen, Kompatibilität mit vorhandener Software, Lizenzkosten, Support- und Update-Zeitraum, Sicherheit, Verwaltbarkeit im Netzwerk.</p>
+</div>
+
+<div class="box" id="z-fm">
+<h2>2. Filemanagement</h2>
+<p>Das Betriebssystem verwaltet Dateien in einer <b>Ordnerhierarchie</b>. Ein <b>absoluter Pfad</b> beginnt an der Wurzel (z. B. <span class="mono">C:\Projekte\2026\plan.docx</span> oder <span class="mono">/home/anna/plan.odt</span>), ein <b>relativer Pfad</b> geht vom aktuellen Ordner aus. Netzwerkpfade unter Windows sind <b>UNC-Pfade</b>: <span class="mono">\\server\freigabe\ordner</span>.</p>
+<div class="tw"><table>
+<tr><th>Dateisystem</th><th>Typischer Einsatz</th><th>Merkmale</th></tr>
+<tr><td>NTFS</td><td>Windows-System- und Datenlaufwerke</td><td>Berechtigungen (ACL), Journaling, Verschlüsselung, Komprimierung, Kontingente</td></tr>
+<tr><td>FAT32</td><td>ältere Geräte, EFI-Systempartition</td><td>sehr kompatibel, einzelne Datei höchstens 4 GiB, keine Berechtigungen</td></tr>
+<tr><td>exFAT</td><td>USB-Sticks, SD-Karten für Windows und macOS</td><td>große Dateien, keine Berechtigungen, kein Journaling</td></tr>
+<tr><td>ext4</td><td>Linux</td><td>Journaling, Unix-Rechte (siehe chmod auf Seite 4.05)</td></tr>
+<tr><td>APFS</td><td>macOS, iOS</td><td>für SSDs optimiert, Snapshots, Verschlüsselung</td></tr>
+</table></div>
+<div class="bsp">Eine 6-GB-Videodatei passt nicht auf einen FAT32-Stick. Lösung: Stick mit exFAT formatieren (Windows und Mac) oder NTFS (nur Windows mit vollem Schreibzugriff).</div>
+</div>
+
+<div class="box" id="z-fr">
+<h2>3. Freigaben managen</h2>
+<p>Eine <b>Freigabe</b> macht einen Ordner im Netzwerk erreichbar (UNC-Pfad). Unter Windows wirken zwei Ebenen:</p>
+<div class="tw"><table>
+<tr><th>Ebene</th><th>Stufen</th><th>Wirkt bei</th></tr>
+<tr><td>Freigabeberechtigung</td><td>Lesen, Ändern, Vollzugriff</td><td>nur Zugriff über das Netzwerk</td></tr>
+<tr><td>NTFS-Berechtigung</td><td>u. a. Lesen, Lesen und Ausführen, Schreiben, Ändern, Vollzugriff</td><td>Netzwerk und lokale Anmeldung</td></tr>
+</table></div>
+<ol><li>Innerhalb einer Ebene addieren sich die Rechte aller Gruppen, in denen der Benutzer Mitglied ist: Es gilt das <b>höchste</b> Recht.</li><li>Ein ausdrückliches <b>Verweigern</b> geht vor jedem Zulassen.</li><li>Über das Netzwerk gilt das <b>restriktivere</b> der beiden Ebenen.</li><li>Lokal am Server gilt nur NTFS.</li></ol>
+<div class="bsp">Anna ist in „Vertrieb“ und „Azubis“. Freigabe: Vertrieb Ändern, Azubis Lesen → <b>Ändern</b>. NTFS: Vertrieb Lesen, Azubis Vollzugriff → <b>Vollzugriff</b>. Über das Netzwerk gilt das Kleinere: <b>Ändern</b>. Lokal am Server: <b>Vollzugriff</b>.</div>
+<p><b>Praxis:</b> Rechte an Gruppen statt an einzelne Benutzer vergeben, nur so viel wie nötig (Minimalprinzip), Unterordner erben die NTFS-Rechte (Vererbung). Ein <span class="mono">$</span> am Ende des Freigabenamens versteckt die Freigabe in der Netzwerkumgebung. Unter Linux stellt Samba (SMB) Freigaben für Windows-Clients bereit, NFS für Unix-Clients.</p>
+</div>
+
+<div class="box" id="z-ide">
+<h2>4. Integrierte Entwicklungsumgebung (IDE)</h2>
+<p>Eine <b>IDE</b> vereint die Werkzeuge der Softwareentwicklung in einem Programm: Editor mit Syntaxhervorhebung und Autovervollständigung, Compiler oder Interpreter, Debugger (Haltepunkte, Variablen beobachten), Build-Werkzeuge, Anbindung an die Versionsverwaltung (z. B. Git), oft Testwerkzeuge. Beispiele: Visual Studio, Eclipse, IntelliJ IDEA; Visual Studio Code wird mit Erweiterungen wie eine IDE genutzt.</p>
+<p><b>Vorteil:</b> alles an einem Ort, Fehler früh sichtbar, schnelleres Arbeiten. Auswahl nach Programmiersprache, Betriebssystem, Lizenz und Kosten, Erweiterbarkeit.</p>
+</div>
+
+<div class="box" id="z-std">
+<h2>5. Standard- oder Individualsoftware</h2>
+<div class="tw"><table>
+<tr><th></th><th>Standardsoftware</th><th>Individualsoftware</th></tr>
+<tr><td>Was</td><td>für viele Kunden entwickelt, „von der Stange“ (z. B. Office, ERP-Standardpaket)</td><td>für einen Auftraggeber entwickelt, genau nach seinen Anforderungen</td></tr>
+<tr><td>Vorteile</td><td>günstiger, sofort verfügbar, erprobt, Updates und Dokumentation, viele Schulungsangebote</td><td>passt genau zu den Abläufen, keine unnötigen Funktionen, Wettbewerbsvorteil möglich</td></tr>
+<tr><td>Nachteile</td><td>Abläufe müssen oft angepasst werden, ungenutzte Funktionen, abhängig vom Hersteller</td><td>teuer, lange Entwicklungszeit, Fehlerrisiko, Wartung hängt am Entwickler</td></tr>
+</table></div>
+<p>Dazwischen liegt <b>Branchensoftware</b> (Standard für eine Branche) und angepasste Standardsoftware (<b>Customizing</b>). Ob selbst entwickelt oder gekauft wird, kann ein Make-or-Buy-Vergleich zeigen (Seite 3.04).</p>
+</div>
+
+<div class="box" id="z-oss">
+<h2>6. Open Source und proprietäre Software</h2>
+<div class="tw"><table>
+<tr><th></th><th>Open Source</th><th>Proprietär</th></tr>
+<tr><td>Quellcode</td><td>offen, darf eingesehen, verändert und weitergegeben werden (nach Lizenz)</td><td>geschlossen, Rechte beim Hersteller</td></tr>
+<tr><td>Beispiele</td><td>Linux, LibreOffice, Firefox, GIMP</td><td>Windows, Microsoft 365, Adobe Photoshop</td></tr>
+<tr><td>Vorteile</td><td>keine Lizenzgebühren, anpassbar, Code kann geprüft werden, weniger Herstellerabhängigkeit</td><td>Support und Gewährleistung vom Hersteller, abgestimmte Produkte, oft verbreitete Formate</td></tr>
+<tr><td>Nachteile</td><td>Support nicht garantiert (kostenpflichtig zukaufbar), Know-how nötig, Lizenzpflichten (Copyleft)</td><td>Lizenzkosten, Abhängigkeit (Lock-in), Code nicht prüfbar</td></tr>
+</table></div>
+<div class="merk">Open Source heißt nicht „ohne Lizenz“: Die Lizenz (z. B. GPL, MIT) legt fest, was erlaubt ist. Freeware ist kostenlos, aber meist ohne offenen Quellcode.</div>
+</div>
+
+<div class="box" id="z-krit">
+<h2>7. Beurteilungskriterien</h2>
+<div class="tw"><table>
+<tr><th>Kriterium</th><th>Frage</th><th>Beispiele</th></tr>
+<tr><td>Anpassbarkeit</td><td>Lässt sich die Software an unsere Abläufe anpassen?</td><td>eigene Felder und Masken, Konfiguration, Vorlagen, Plug-ins, Sprachen</td></tr>
+<tr><td>Wartbarkeit</td><td>Lassen sich Fehler beheben und Updates einspielen?</td><td>regelmäßige Sicherheitsupdates, Support-Zeitraum, Dokumentation, modularer Aufbau, zentrale Verteilung</td></tr>
+<tr><td>Schnittstellen</td><td>Arbeitet sie mit unseren Systemen und Daten zusammen?</td><td>Import/Export (CSV, XML, STL), API, Anbindung an ERP oder Active Directory</td></tr>
+</table></div>
+<p>Weitere übliche Kriterien: Kosten, Benutzerfreundlichkeit, Hardwareanforderungen, Datenschutz, Herstellerunterstützung. Vergleich mehrerer Produkte z. B. mit einer Nutzwertanalyse.</p>
+<div class="bsp"><b>F 2024 3b (2 P):</b> Ein Kunde liefert Bauteildaten im PLY-Format, das eigene CAD-System braucht OBJ oder STL. Eine Möglichkeit genügt: <b>Konverter</b> nutzen, der PLY in OBJ/STL umwandelt; <b>Import-Plug-in</b> für das CAD-System installieren; den <b>Kunden bitten</b>, die Daten als OBJ oder STL zu senden. (Kein offizieller Lösungshinweis vorhanden.)</div>
+</div>
+
+<div class="box" id="z-ki">
+<h2>8. KI-Software</h2>
+<p>KI-Software erkennt Muster in Daten und erzeugt Ergebnisse, z. B. Chatbots und Textassistenten, Code-Assistenten in der IDE, Übersetzung, Spracherkennung, Bilderkennung, Erkennung von Spam oder Angriffen.</p>
+<div class="tw"><table>
+<tr><th>Chancen</th><th>Risiken und Prüfpunkte</th></tr>
+<tr><td>Zeitersparnis bei Routinearbeit, Unterstützung im Support (Chatbot rund um die Uhr), schnelle Entwürfe, Auswertung großer Datenmengen</td><td>falsche, erfundene Antworten (Halluzinationen) → Ergebnisse prüfen; Datenschutz (DSGVO): keine personenbezogenen oder vertraulichen Daten in Cloud-Dienste ohne Vertrag; Urheberrecht der Trainingsdaten und Ergebnisse; Kosten oft nutzungsabhängig; Abhängigkeit vom Anbieter</td></tr>
+</table></div>
+<p>Die EU-KI-Verordnung (AI Act) teilt KI-Systeme nach Risiko ein und fordert z. B. Transparenz: Nutzer sollen erkennen, dass sie mit einer KI sprechen.</p>
+</div>
+
+<div class="box" id="z-urh">
+<h2>9. Grundlagen des Urheberrechts (UrhG)</h2>
+<ul>
+<li>Geschützt sind <b>Werke</b> als persönliche geistige Schöpfungen: Texte, Musik, Bilder, Fotos, Filme, Zeichnungen und <b>Computerprogramme</b> (§ 69a UrhG).</li>
+<li>Der Schutz entsteht <b>automatisch</b> mit der Schöpfung, ohne Anmeldung und ohne ©-Zeichen.</li>
+<li>Er endet <b>70 Jahre nach dem Tod</b> des Urhebers. Danach ist das Werk gemeinfrei.</li>
+<li>Das Urheberrecht selbst ist <b>nicht übertragbar</b> (nur vererbbar). Der Urheber räumt <b>Nutzungsrechte</b> ein: einfach (auch andere dürfen nutzen) oder ausschließlich (exklusiv). Genau das regelt eine Lizenz.</li>
+<li>Schreibt ein <b>Arbeitnehmer</b> Software in Erfüllung seiner Aufgaben, stehen die wirtschaftlichen Nutzungsrechte dem <b>Arbeitgeber</b> zu (§ 69b UrhG).</li>
+<li>Rein von KI erzeugte Inhalte gelten nach herrschender Meinung nicht als Werk, weil die menschliche Schöpfung fehlt.</li>
+</ul>
+<div class="tw"><table>
+<tr><th>Erlaubt (Schranken)</th><th>Nicht erlaubt</th></tr>
+<tr><td>Sicherungskopie von Software, wenn für die Nutzung nötig (§ 69d); Zitat mit Quellenangabe (§ 51); Privatkopie von Musik oder Filmen ohne Kopierschutz (§ 53, gilt nicht für Software); Nutzung nach Lizenz, z. B. Creative Commons mit Namensnennung</td><td>Kopierschutz umgehen (§ 95a); Software auf mehr Geräten installieren als lizenziert; Bilder aus dem Internet ohne Lizenz auf die Website stellen; Raubkopien verbreiten</td></tr>
+</table></div>
+<p>Folgen bei Verstößen: Abmahnung, Unterlassung, Schadensersatz, bei Vorsatz auch Strafe (§ 106 UrhG).</p>
+</div>
+
+<div class="box" id="z-liz">
+<h2>10. Lizenzarten</h2>
+<div class="tw"><table>
+<tr><th>Lizenz</th><th>Bedeutung</th></tr>
+<tr><td>EULA</td><td>End User License Agreement, Endbenutzer-Lizenzvertrag: regelt, was der Käufer mit der Software darf (Anzahl Geräte, Weitergabe, Haftung). Wird bei der Installation bestätigt.</td></tr>
+<tr><td>OEM-Lizenz</td><td>Original Equipment Manufacturer: wird mit neuer Hardware ausgeliefert, günstiger, an das Gerät gebunden, Support über den Hardwarehersteller.</td></tr>
+<tr><td>GNU GPL</td><td>Open-Source-Lizenz mit <b>Copyleft</b>: nutzen, verändern und weitergeben erlaubt; wer ein verändertes Programm weitergibt, muss es wieder unter der GPL mit Quellcode weitergeben.</td></tr>
+<tr><td>LGPL, MIT, BSD, Apache</td><td>schwächeres oder kein Copyleft: Einbindung in eigene, auch geschlossene Software erlaubt; MIT und BSD verlangen vor allem den Lizenzhinweis.</td></tr>
+<tr><td>Freeware / Shareware</td><td>Freeware kostenlos nutzbar, Quellcode meist geschlossen. Shareware kostenlos testen, danach bezahlen.</td></tr>
+<tr><td>Einzelplatz / Volumen</td><td>Einzelplatz für ein Gerät oder einen Benutzer. Volumenlizenz: viele Lizenzen mit Rabatt und zentralem Schlüssel für Firmen.</td></tr>
+<tr><td>Named User / Concurrent</td><td>Named User: fest einer Person zugeordnet. Concurrent (Floating): begrenzte Zahl gleichzeitiger Nutzer.</td></tr>
+<tr><td>Abonnement</td><td>Nutzungsrecht nur für die Laufzeit gegen monatliche oder jährliche Gebühr, Updates inklusive.</td></tr>
+<tr><td>Creative Commons</td><td>für Inhalte (Bilder, Texte): BY = Namensnennung, SA = Weitergabe unter gleichen Bedingungen, NC = nicht kommerziell, ND = keine Bearbeitung.</td></tr>
+</table></div>
+</div>
+
+<div class="box" id="z-ppu">
+<h2>11. Pay-per-Use und Kostenvergleich</h2>
+<p><b>Pay-per-Use</b>: Bezahlt wird nur die tatsächliche Nutzung, z. B. je gedruckter Seite, je Stunde Cloud-Rechenzeit, je API-Aufruf oder Token bei KI-Diensten. <b>Vorteile:</b> keine hohe Anschaffung, Kosten passen sich der Nutzung an, gut bei schwankendem oder geringem Bedarf. <b>Nachteile:</b> Kosten schwer planbar, bei hoher Nutzung oft teurer, Abhängigkeit vom Anbieter.</p>
+<ol><li>Kauf: Lizenzen · Preis + jährliche Wartung (Prozent vom Kaufpreis) · Jahre</li><li>Abo: Lizenzen · Monatspreis · 12 · Jahre</li><li>Pay-per-Use: Lizenzen · Stunden pro Monat · Preis je Stunde · 12 · Jahre</li><li>Ab wann lohnt der Kauf gegenüber dem Abo? Kaufpreis ÷ (Abo pro Jahr − Wartung pro Jahr), dann auf das nächste volle Jahr</li></ol>
+<div class="bsp">10 Nutzer, 4 Jahre. Kauf 600 € je Lizenz, Wartung 20 % = 120 € pro Jahr: 10 · 600 + 10 · 120 · 4 = <b>10.800,00 €</b>. Abo 25 € pro Monat: 10 · 25 · 12 · 4 = <b>12.000,00 €</b>. Pay-per-Use 1,20 € je Stunde bei 30 Stunden pro Monat: 10 · 30 · 1,20 · 12 · 4 = <b>17.280,00 €</b>. Kauf ist am günstigsten. Je Lizenz 600 ÷ (300 − 120) = 3,33 → der Kauf ist <b>ab dem 4. Jahr</b> günstiger.</div>
+</div>
+
+<div class="box" id="z-fehler">
+<h2>12. Typische Fehler und Prüfungstipps</h2>
+<div class="err">Open Source mit „kostenlos und ohne Regeln“ gleichsetzen. Die Lizenz gilt, bei der GPL muss der Quellcode mitgeliefert werden.</div>
+<div class="err">Freigabe- und NTFS-Rechte addieren. Richtig: innerhalb einer Ebene das höchste Recht, zwischen beiden Ebenen das restriktivere.</div>
+<div class="err">Lokalen Zugriff mit Freigaberechten beantworten: Lokal gilt nur NTFS.</div>
+<div class="err">Behaupten, das Urheberrecht müsse angemeldet werden oder ende mit dem Tod.</div>
+<div class="err">Beim Lizenzvergleich die jährliche Wartung nur einmal oder ohne Jahreszahl rechnen.</div>
+<div class="merk">Bei „Nennen Sie eine Möglichkeit“ (F 2024 3b) reicht ein konkreter Lösungsweg, z. B. ein Konverter von PLY nach STL.</div>
+</div>
+</section>
+
+
+<section class="tab" id="karten">
+<div class="box">
+<div class="row" style="justify-content:space-between">
+<div class="stat" id="kStat"></div>
+<div class="row">
+<button class="btn sec" id="kMix">Mischen</button>
+<button class="btn sec" id="kWrong">Nur „nicht gewusst“</button>
+<button class="btn sec" id="kAll">Alle Karten</button>
+<button class="btn sec" id="kReset">Zurücksetzen</button>
+</div>
+</div>
+<div class="bar"><i id="kBar"></i></div>
+<div class="flip" id="kCard"><div class="in"><div class="f" id="kF"></div><div class="b" id="kB"></div></div></div>
+<p class="hint">Karte antippen zum Umdrehen</p>
+<div class="row" style="justify-content:center">
+<button class="btn sec" id="kPrev">◀</button>
+<button class="btn bad" id="kNo">Nicht gewusst</button>
+<button class="btn ok" id="kYes">Gewusst</button>
+<button class="btn sec" id="kNext">▶</button>
+</div>
+</div>
+</section>
+
+<section class="tab" id="quiz">
+<div class="box">
+<div class="row" style="justify-content:space-between">
+<div class="stat" id="qStat"></div>
+<div class="row">
+<button class="btn sec" id="qWrong">Falsche wiederholen</button>
+<button class="btn sec" id="qNew">Neu starten (gemischt)</button>
+</div>
+</div>
+<div class="bar"><i id="qBar"></i></div>
+<div id="qBox"></div>
+<div class="row" style="justify-content:flex-end;margin-top:10px"><button class="btn" id="qNext">Weiter</button></div>
+</div>
+</section>
+
+<section class="tab" id="pruef">
+<div class="box">
+<h2>Prüfungsaufgaben im IHK-Stil</h2>
+<p class="stat">Die Aufgaben 1 bis 9 bekommen bei jedem Klick auf „Neue Variante“ andere Daten und Fälle. Trage deine Ergebnisse ein, prüfe sie, klappe dann die Musterlösung auf und bewerte dich selbst. Alles wird im Browser gespeichert.</p>
+<div class="row"><button class="btn sec" id="pAllNew">Alle Aufgaben 1 bis 9 neu</button><button class="btn sec" id="pReset">Eingaben und Bewertung löschen</button></div>
+</div>
+<div id="pList"></div>
+<div class="sumbox"><div id="pSum"></div><div id="pNote"></div></div>
+</section>
+</main>
+
+<script>
+(function(){
+var store={get:function(k,d){try{var v=localStorage.getItem("ap1_403_"+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set:function(k,v){try{localStorage.setItem("ap1_403_"+k,JSON.stringify(v))}catch(e){}},del:function(k){try{localStorage.removeItem("ap1_403_"+k)}catch(e){}}};
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function rnd(x,d){var f=Math.pow(10,d);return Math.round((x+(x>=0?1:-1)*1e-9)*f)/f}
+function fmt(x,d){if(d===undefined)d=2;return Number(x).toLocaleString("de-DE",{minimumFractionDigits:0,maximumFractionDigits:d})}
+function fmtF(x,d){return Number(x).toLocaleString("de-DE",{minimumFractionDigits:d,maximumFractionDigits:d})}
+function parseNum(s){s=String(s).trim().replace(/\s/g,"").replace(/[^\d,.\-]/g,"");if(!s)return NaN;if(s.indexOf(",")>=0){s=s.replace(/\./g,"").replace(",",".")}else if(/^-?\d{1,3}(\.\d{3})+$/.test(s)){s=s.replace(/\./g,"")}return parseFloat(s)}
+
+var tabs=document.querySelectorAll("#nav button");
+function showTab(t){tabs.forEach(function(b){b.classList.toggle("on",b.dataset.t===t)});document.querySelectorAll("section.tab").forEach(function(s){s.classList.toggle("on",s.id===t)});store.set("tab",t);window.scrollTo(0,0)}
+tabs.forEach(function(b){b.addEventListener("click",function(){showTab(b.dataset.t)})});
+
+var CARDS=[
+["Anwendungssoftware","Programm für eine fachliche Aufgabe des Benutzers, z. B. Office, CAD, ERP, Browser"],
+["Betriebssystem","Systemsoftware, die Hardware, Speicher, Dateien und Benutzer verwaltet und Anwendungen eine Plattform bietet"],
+["Server-Betriebssystem","Dienste für viele Clients, Dauerbetrieb, oft ohne GUI, z. B. Windows Server, Linux"],
+["Desktop-Betriebssystem","Grafische Oberfläche für einen Benutzer am Arbeitsplatz, z. B. Windows 11, macOS"],
+["Mobiles Betriebssystem","Touch, App-Store, Energiesparen, z. B. Android, iOS"],
+["Embedded- / Echtzeitbetriebssystem","Auf ein Gerät zugeschnitten, wenig Ressourcen, garantierte Reaktionszeit, z. B. Maschinensteuerung"],
+["Kriterien bei der BS-Auswahl","Einsatzzweck, Hardwareanforderungen, Kompatibilität, Lizenzkosten, Supportdauer, Sicherheit, Verwaltbarkeit"],
+["Absoluter Pfad","Beginnt an der Wurzel, z. B. C:\\Daten\\plan.docx oder /home/anna/plan.odt"],
+["Relativer Pfad","Geht vom aktuellen Ordner aus, z. B. ..\\Bilder\\logo.png"],
+["UNC-Pfad","Netzwerkpfad unter Windows: \\\\server\\freigabe\\ordner"],
+["NTFS","Windows-Dateisystem mit Berechtigungen (ACL), Journaling, Verschlüsselung, Kontingenten"],
+["FAT32","Sehr kompatibel, keine Berechtigungen, Datei höchstens 4 GiB; nötig für die EFI-Systempartition"],
+["exFAT","Für USB-Sticks und SD-Karten: große Dateien, Windows und macOS, keine Berechtigungen"],
+["ext4","Linux-Dateisystem mit Journaling und Unix-Rechten"],
+["APFS","Dateisystem von macOS und iOS, für SSDs optimiert"],
+["5-GB-Datei passt nicht auf den Stick, obwohl Platz frei ist","Stick ist FAT32 (max. 4 GiB je Datei) → mit exFAT formatieren"],
+["Freigabe","Ordner, der im Netzwerk über einen UNC-Pfad erreichbar gemacht wird"],
+["Stufen der Freigabeberechtigung","Lesen, Ändern, Vollzugriff"],
+["Wo wirken Freigabeberechtigungen?","Nur beim Zugriff über das Netzwerk"],
+["Wo wirken NTFS-Berechtigungen?","Über das Netzwerk und bei lokaler Anmeldung"],
+["Mehrere Gruppen auf einer Ebene","Rechte addieren sich, es gilt das höchste Recht"],
+["Verweigern","Ein ausdrückliches Verweigern geht vor jedem Zulassen"],
+["Effektiver Zugriff über das Netzwerk","Das restriktivere aus Freigabe- und NTFS-Berechtigung"],
+["Freigabe Ändern, NTFS Vollzugriff → Netzwerk?","Ändern"],
+["Freigabe Vollzugriff, NTFS Lesen → lokal am Server?","Lesen (lokal gilt nur NTFS)"],
+["Rechte an Gruppen oder Benutzer?","An Gruppen, nach dem Minimalprinzip (nur so viel wie nötig)"],
+["Vererbung","Unterordner übernehmen die NTFS-Rechte des übergeordneten Ordners"],
+["Freigabename mit $ am Ende","Versteckte Freigabe, nicht in der Netzwerkumgebung sichtbar"],
+["Samba","Stellt unter Linux SMB-Freigaben für Windows-Clients bereit"],
+["IDE","Integrierte Entwicklungsumgebung: Editor, Compiler/Interpreter, Debugger, Build, Versionsverwaltung in einem Programm"],
+["Debugger","Werkzeug, um Programme schrittweise auszuführen, Haltepunkte zu setzen und Variablen zu beobachten"],
+["Beispiele für IDEs","Visual Studio, Eclipse, IntelliJ IDEA; VS Code mit Erweiterungen"],
+["Standardsoftware","Für viele Kunden entwickelt: günstig, sofort verfügbar, erprobt, passt aber nicht genau"],
+["Individualsoftware","Für einen Auftraggeber entwickelt: passt genau, aber teuer, lange Entwicklung, Fehlerrisiko"],
+["Branchensoftware","Standardsoftware für eine bestimmte Branche, z. B. für Handwerk oder Arztpraxen"],
+["Customizing","Anpassen von Standardsoftware an die eigenen Abläufe durch Konfiguration"],
+["Open Source","Quellcode offen; einsehen, verändern und weitergeben nach Lizenz erlaubt"],
+["Proprietäre Software","Quellcode geschlossen, Rechte beim Hersteller, Nutzung nur nach Lizenz"],
+["Vorteile Open Source","Keine Lizenzgebühren, anpassbar, Code prüfbar, weniger Herstellerabhängigkeit"],
+["Nachteile Open Source","Kein garantierter Support, Know-how nötig, Kompatibilität, Lizenzpflichten"],
+["Vendor-Lock-in","Abhängigkeit von einem Hersteller, weil ein Wechsel teuer oder schwierig ist"],
+["Anpassbarkeit","Software lässt sich an Abläufe anpassen: Felder, Masken, Vorlagen, Plug-ins"],
+["Wartbarkeit","Fehler beheben und Updates einspielen: Sicherheitsupdates, Dokumentation, modularer Aufbau"],
+["Schnittstellen","Datenaustausch mit anderen Systemen: Import/Export, API, Anbindung an ERP oder AD"],
+["F 2024 3b: PLY-Daten, CAD braucht OBJ/STL","Konverter nutzen, Import-Plug-in installieren oder Kunden um OBJ/STL bitten"],
+["KI-Software: Beispiele","Chatbot, Code-Assistent, Übersetzung, Spracherkennung, Bilderkennung, Spamfilter"],
+["Halluzination","KI erzeugt falsche oder erfundene Aussagen, die plausibel klingen → Ergebnisse prüfen"],
+["KI und Datenschutz","Keine personenbezogenen oder vertraulichen Daten ohne Vertrag in Cloud-KI eingeben (DSGVO)"],
+["EU-KI-Verordnung (AI Act)","Teilt KI-Systeme nach Risiko ein und fordert u. a. Transparenz"],
+["Was schützt das Urheberrecht?","Werke als persönliche geistige Schöpfungen: Texte, Bilder, Musik, Filme, Computerprogramme"],
+["Wann entsteht der Urheberschutz?","Automatisch mit der Schöpfung, ohne Anmeldung und ohne ©"],
+["Schutzdauer Urheberrecht","70 Jahre nach dem Tod des Urhebers, danach gemeinfrei"],
+["§ 69a UrhG","Computerprogramme sind urheberrechtlich geschützt"],
+["§ 69b UrhG","Software von Arbeitnehmern: wirtschaftliche Nutzungsrechte liegen beim Arbeitgeber"],
+["§ 69d UrhG","Erlaubt dem berechtigten Nutzer eine Sicherungskopie, wenn sie für die Nutzung nötig ist"],
+["Ist das Urheberrecht übertragbar?","Nein, nur vererbbar; übertragen werden Nutzungsrechte"],
+["Einfaches und ausschließliches Nutzungsrecht","Einfach: auch andere dürfen nutzen. Ausschließlich: nur der Berechtigte"],
+["Zitatrecht","Kurze Ausschnitte mit Quellenangabe dürfen zitiert werden (§ 51 UrhG)"],
+["Kopierschutz umgehen","Verboten (§ 95a UrhG)"],
+["Folgen von Urheberrechtsverstößen","Abmahnung, Unterlassung, Schadensersatz, bei Vorsatz Strafe"],
+["EULA","End User License Agreement: Endbenutzer-Lizenzvertrag, regelt Installationen, Weitergabe, Haftung"],
+["OEM-Lizenz","Mit neuer Hardware ausgeliefert, günstiger, an das Gerät gebunden, Support über Hardwarehersteller"],
+["GNU GPL","Open-Source-Lizenz mit Copyleft: Veränderte Versionen nur unter GPL und mit Quellcode weitergeben"],
+["Copyleft","Abgeleitete Werke müssen unter derselben freien Lizenz weitergegeben werden"],
+["MIT- / BSD-Lizenz","Freizügig, kein Copyleft: Einbau in geschlossene Software erlaubt, Lizenzhinweis behalten"],
+["LGPL","Schwaches Copyleft: Bibliothek darf in proprietäre Software eingebunden werden"],
+["Freeware","Kostenlos nutzbar, Quellcode meist geschlossen"],
+["Shareware","Kostenlos testen, bei weiterer Nutzung bezahlen"],
+["Volumenlizenz","Viele Lizenzen für eine Firma mit Mengenrabatt und zentraler Verwaltung"],
+["Named User und Concurrent User","Named: fest einer Person zugeordnet. Concurrent: begrenzte Zahl gleichzeitiger Nutzer"],
+["Abonnement","Nutzungsrecht nur für die Laufzeit gegen laufende Gebühr, Updates inklusive"],
+["Creative Commons BY / SA / NC / ND","Namensnennung / gleiche Bedingungen / nicht kommerziell / keine Bearbeitung"],
+["Pay-per-Use","Bezahlt wird nur die tatsächliche Nutzung, z. B. je Seite, Stunde oder API-Aufruf"],
+["Vor- und Nachteil Pay-per-Use","Vorteil: keine Anschaffung, Kosten nach Nutzung. Nachteil: schwer planbar, bei viel Nutzung teuer"],
+["Gesamtkosten Kauf mit Wartung","Lizenzen · Preis + Lizenzen · Wartung pro Jahr · Jahre"],
+["Ab wann lohnt Kauf statt Abo?","Kaufpreis ÷ (Abo pro Jahr − Wartung pro Jahr), dann nächstes volles Jahr"]
+];
+var kDone=store.get("kDone",{});
+var kOrder=store.get("kOrder",null);
+var kPos=store.get("kPos",0);
+var kMode=store.get("kMode","all");
+function kInit(){var ids=CARDS.map(function(c,i){return i});if(kMode==="wrong"){ids=ids.filter(function(i){return kDone[i]==="n"})}if(!kOrder||kOrder.length!==ids.length||kOrder.some(function(i){return ids.indexOf(i)<0})){kOrder=ids}if(kPos>=kOrder.length)kPos=0}
+function kSave(){store.set("kDone",kDone);store.set("kOrder",kOrder);store.set("kPos",kPos);store.set("kMode",kMode)}
+function kRender(){kInit();var y=0,n=0;CARDS.forEach(function(c,i){if(kDone[i]==="y")y++;else if(kDone[i]==="n")n++});$("kStat").innerHTML=(kMode==="wrong"?"Modus: nur nicht gewusste · ":"")+"Karte "+(kOrder.length?kPos+1:0)+" von "+kOrder.length+" · gewusst "+y+" · nicht gewusst "+n+" · offen "+(CARDS.length-y-n);$("kBar").style.width=(y/CARDS.length*100)+"%";$("kCard").classList.remove("turn");if(!kOrder.length){$("kF").innerHTML="Keine Karten in diesem Modus. Super!";$("kB").innerHTML="Wechsle zu „Alle Karten“.";return}var c=CARDS[kOrder[kPos]];var st=kDone[kOrder[kPos]];setTimeout(function(){$("kF").innerHTML="<div>"+c[0]+(st?'<br><span class="pill" style="margin-top:8px">'+(st==="y"?"gewusst":"nicht gewusst")+"</span>":"")+"</div>";$("kB").innerHTML="<div>"+c[1]+"</div>"},kAnimating?200:0);kAnimating=false;kSave()}
+var kAnimating=false;
+$("kCard").addEventListener("click",function(){$("kCard").classList.toggle("turn")});
+function kMark(v){if(!kOrder.length)return;kDone[kOrder[kPos]]=v;if(kMode==="wrong"&&v==="y"){kOrder.splice(kPos,1);if(kPos>=kOrder.length)kPos=0}else{kPos=(kPos+1)%kOrder.length}kAnimating=$("kCard").classList.contains("turn");kRender()}
+$("kYes").addEventListener("click",function(){kMark("y")});
+$("kNo").addEventListener("click",function(){kMark("n")});
+$("kNext").addEventListener("click",function(){if(kOrder.length){kPos=(kPos+1)%kOrder.length;kAnimating=$("kCard").classList.contains("turn");kRender()}});
+$("kPrev").addEventListener("click",function(){if(kOrder.length){kPos=(kPos-1+kOrder.length)%kOrder.length;kAnimating=$("kCard").classList.contains("turn");kRender()}});
+$("kMix").addEventListener("click",function(){kInit();kOrder=shuffle(kOrder);kPos=0;kRender()});
+$("kWrong").addEventListener("click",function(){kMode="wrong";kOrder=null;kPos=0;kInit();kOrder=shuffle(kOrder);kRender()});
+$("kAll").addEventListener("click",function(){kMode="all";kOrder=null;kPos=0;kRender()});
+$("kReset").addEventListener("click",function(){kDone={};kMode="all";kOrder=null;kPos=0;kRender()});
+
+var QZ=[
+["F 2024 3b: Kundendaten liegen als PLY vor, das CAD-System braucht STL. Was ist eine passende Lösung?",["Mit einem Konverter in STL umwandeln","Datei in .stl umbenennen","PLY-Datei als ZIP packen","CAD-System neu installieren"],0,"Umbenennen ändert das Format nicht. Konverter, Import-Plug-in oder Daten neu anfordern."],
+["Welches Kriterium beschreibt die Fähigkeit, Daten mit anderen Systemen auszutauschen?",["Schnittstellen","Wartbarkeit","Anpassbarkeit","Ergonomie"],0,"z. B. Import/Export, API."],
+["„Die Software kann um eigene Felder und Masken erweitert werden.“ Welches Kriterium?",["Anpassbarkeit","Wartbarkeit","Schnittstellen","Skalierbarkeit"],0,"Anpassen an die eigenen Abläufe."],
+["„Der Hersteller liefert fünf Jahre Sicherheitsupdates.“ Welches Kriterium?",["Wartbarkeit","Anpassbarkeit","Schnittstellen","Portabilität"],0,"Fehler beheben und aktualisieren."],
+["Was ist Anwendungssoftware?",["Software für eine fachliche Aufgabe des Benutzers","Software, die die Hardware verwaltet","Firmware im BIOS","Gerätetreiber"],0,"z. B. Office, CAD, ERP."],
+["Welche Aufgabe gehört zum Betriebssystem?",["Speicher und Prozesse verwalten","Rechnungen schreiben","Bauteile konstruieren","Tabellen formatieren"],0,"Das BS verwaltet Hardware, Prozesse, Dateien und Benutzer."],
+["Welches Betriebssystem passt zu einem Dateiserver für 200 Clients?",["Server-Betriebssystem","mobiles Betriebssystem","Echtzeitbetriebssystem","Desktop-Betriebssystem ohne Netzwerk"],0,"Dienste für viele Clients, Dauerbetrieb."],
+["Was zeichnet ein Echtzeitbetriebssystem aus?",["Garantierte Reaktionszeit","Besonders schöne Oberfläche","App-Store","Viele Benutzer gleichzeitig am Bildschirm"],0,"Wichtig z. B. bei Maschinensteuerungen."],
+["Welches ist ein mobiles Betriebssystem?",["Android","Windows Server","Debian","FreeRTOS"],0,"Android und iOS."],
+["Welches Dateisystem unterstützt Berechtigungen unter Windows?",["NTFS","FAT32","exFAT","ISO 9660"],0,"NTFS-ACLs."],
+["Wie groß darf eine einzelne Datei auf FAT32 höchstens sein?",["4 GiB","2 GiB","16 GiB","unbegrenzt"],0,"Genau 4 GiB minus 1 Byte."],
+["Welches Dateisystem eignet sich für einen USB-Stick mit großen Dateien für Windows und macOS?",["exFAT","FAT32","ext4","APFS"],0,"Große Dateien, beide Systeme."],
+["Welches Dateisystem verlangt die EFI-Systempartition?",["FAT32","NTFS","ext4","exFAT"],0,"UEFI startet von FAT."],
+["Welches Dateisystem ist typisch für Linux?",["ext4","NTFS","APFS","FAT16"],0,"ext4 mit Journaling."],
+["Was ist ein UNC-Pfad?",["\\\\server\\freigabe\\ordner","C:\\Daten\\ordner","/home/user/ordner","https://server/ordner"],0,"Netzwerkpfad unter Windows."],
+["Was ist ein relativer Pfad?",["Ein Pfad ab dem aktuellen Ordner","Ein Pfad ab der Wurzel","Ein Netzwerkpfad","Ein Pfad mit Laufwerksbuchstaben"],0,"z. B. ..\\Bilder\\logo.png"],
+["Welche Stufen hat die Windows-Freigabeberechtigung?",["Lesen, Ändern, Vollzugriff","Lesen, Schreiben, Ausführen","r, w, x","Besitzer, Gruppe, Andere"],0,"r, w, x sind Unix-Rechte."],
+["Wo wirkt die Freigabeberechtigung?",["Nur beim Zugriff über das Netzwerk","Nur lokal","Überall","Nur für Administratoren"],0,"Lokal gilt nur NTFS."],
+["Freigabe: Vollzugriff, NTFS: Lesen. Was gilt über das Netzwerk?",["Lesen","Vollzugriff","Ändern","Keine"],0,"Das restriktivere gilt."],
+["Freigabe: Lesen, NTFS: Vollzugriff. Was gilt lokal am Server?",["Vollzugriff","Lesen","Ändern","Keine"],0,"Lokal gilt nur NTFS."],
+["Gruppe A hat NTFS Lesen, Gruppe B NTFS Ändern. Der Benutzer ist in beiden. Was gilt auf NTFS-Ebene?",["Ändern","Lesen","Keine","Vollzugriff"],0,"Innerhalb einer Ebene gilt das höchste Recht."],
+["Gruppe A: NTFS Vollzugriff, Gruppe B: NTFS Verweigern (Vollzugriff). Benutzer in beiden. Ergebnis?",["Kein Zugriff","Vollzugriff","Lesen","Ändern"],0,"Verweigern geht vor."],
+["Wie vergibt man Berechtigungen nach Best Practice?",["An Gruppen nach dem Minimalprinzip","An jeden Benutzer einzeln mit Vollzugriff","An die Gruppe Jeder","Gar nicht, sondern per Passwort"],0,"Gruppen erleichtern die Verwaltung."],
+["Was bewirkt ein $ am Ende eines Freigabenamens?",["Die Freigabe wird versteckt","Die Freigabe wird verschlüsselt","Nur Admins dürfen lesen","Die Freigabe wird schreibgeschützt"],0,"Sie erscheint nicht in der Netzwerkumgebung."],
+["Womit stellt ein Linux-Server Freigaben für Windows-Clients bereit?",["Samba","Apache","Bind","Postfix"],0,"Samba spricht SMB."],
+["Was gehört nicht zu einer typischen IDE?",["Tabellenkalkulation","Debugger","Compiler","Editor mit Syntaxhervorhebung"],0,"IDE = Entwicklungswerkzeuge."],
+["Wozu dient ein Debugger?",["Programm schrittweise ausführen und Fehler finden","Quellcode übersetzen","Programm verschlüsseln","Dateien komprimieren"],0,"Haltepunkte, Variablen beobachten."],
+["Was ist ein Vorteil von Standardsoftware?",["Günstig und sofort verfügbar","Passt immer genau zu den Abläufen","Keine Updates nötig","Quellcode gehört dem Kunden"],0,"Für viele Kunden entwickelt."],
+["Was ist ein Nachteil von Individualsoftware?",["Hohe Kosten und lange Entwicklungszeit","Passt nicht zu den Abläufen","Viele ungenutzte Funktionen","Bei vielen Kunden erprobt"],0,"Dafür passt sie genau."],
+["Ein Systemhaus entwickelt eine Lagerverwaltung nur für einen Kunden. Das ist …",["Individualsoftware","Standardsoftware","Freeware","OEM-Software"],0,"Für einen Auftraggeber."],
+["Was ist Customizing?",["Standardsoftware durch Konfiguration anpassen","Software neu programmieren","Lizenz kündigen","Hardware austauschen"],0,"z. B. Felder, Masken, Workflows."],
+["Was kennzeichnet Open-Source-Software?",["Offener Quellcode, Nutzung nach Lizenz","Immer ohne Lizenz","Nur für private Zwecke","Kein Urheberrecht"],0,"Open Source hat eine Lizenz."],
+["Was ist proprietäre Software?",["Quellcode geschlossen, Rechte beim Hersteller","Immer kostenlos","Offener Quellcode","Gemeinfreie Software"],0,"z. B. Windows."],
+["Was ist ein Vorteil von Open Source?",["Code kann geprüft und angepasst werden","Garantierter Herstellersupport","Immer bessere Kompatibilität","Keine Lizenzpflichten"],0,"Transparenz und Anpassbarkeit."],
+["Was ist ein Nachteil von Open Source?",["Support ist nicht garantiert","Hohe Lizenzgebühren","Code ist geheim","Starke Herstellerbindung"],0,"Support kann zugekauft werden."],
+["Was ist ein Vendor-Lock-in?",["Abhängigkeit von einem Hersteller","Ein Schloss am Server","Eine Lizenzart","Ein Kopierschutz"],0,"Wechsel teuer oder schwierig."],
+["Was bedeutet Halluzination bei KI-Software?",["Plausibel klingende, aber falsche Antwort","Absturz des Programms","Zu langsame Antwort","Verschlüsselte Ausgabe"],0,"Ergebnisse immer prüfen."],
+["Was ist beim Einsatz von Cloud-KI im Unternehmen besonders zu prüfen?",["Datenschutz der eingegebenen Daten","Die Farbe der Oberfläche","Die Bildschirmauflösung","Der Druckertreiber"],0,"DSGVO, Auftragsverarbeitung."],
+["Was fordert die EU-KI-Verordnung u. a. für Chatbots?",["Transparenz, dass eine KI antwortet","Verbot aller Chatbots","Kostenlose Nutzung","Open-Source-Pflicht"],0,"Nutzer sollen es erkennen."],
+["Wann entsteht der urheberrechtliche Schutz?",["Automatisch mit der Schöpfung","Mit Anmeldung beim Patentamt","Mit dem ©-Zeichen","Mit dem Verkauf"],0,"Keine Anmeldung nötig."],
+["Wie lange gilt das Urheberrecht?",["70 Jahre nach dem Tod des Urhebers","20 Jahre ab Anmeldung","Bis zum Tod","50 Jahre nach Veröffentlichung"],0,"Danach gemeinfrei."],
+["Sind Computerprogramme urheberrechtlich geschützt?",["Ja, nach § 69a UrhG","Nein, nur durch Patente","Nur mit ©","Nur Open Source"],0,"Software ist ein Werk."],
+["Wem stehen die Nutzungsrechte an Software zu, die ein Angestellter im Job schreibt?",["Dem Arbeitgeber","Dem Angestellten allein","Dem Kunden","Niemandem"],0,"§ 69b UrhG."],
+["Was ist an Software nach § 69d UrhG erlaubt?",["Sicherungskopie, wenn für die Nutzung nötig","Beliebig viele Kopien weitergeben","Kopierschutz entfernen","Weiterverkauf als Raubkopie"],0,"Für den berechtigten Nutzer."],
+["Kann das Urheberrecht verkauft werden?",["Nein, nur Nutzungsrechte werden eingeräumt","Ja, jederzeit","Nur an Firmen","Nur nach 70 Jahren"],0,"Es ist nur vererbbar."],
+["Was ist erlaubt?",["Kurzes Zitat mit Quellenangabe","Fremdes Foto ohne Lizenz auf der Website","Kopierschutz einer DVD umgehen","Einzelplatzlizenz auf fünf PCs"],0,"Zitatrecht § 51 UrhG."],
+["Was droht bei einer Urheberrechtsverletzung zuerst?",["Abmahnung mit Unterlassungsforderung","Gefängnis ohne Verfahren","Nichts","Automatische Lizenz"],0,"Dazu Schadensersatz, bei Vorsatz Strafe."],
+["Wofür steht EULA?",["End User License Agreement","European Unified License Act","Extended Use License Addition","Electronic User Lock Access"],0,"Endbenutzer-Lizenzvertrag."],
+["Was regelt eine EULA?",["Nutzungsumfang, Weitergabe, Haftung","Die Hardwaregarantie","Den Arbeitsvertrag","Die Stromversorgung"],0,"Lizenzbedingungen für Endbenutzer."],
+["Was kennzeichnet eine OEM-Lizenz?",["Mit Hardware ausgeliefert und an das Gerät gebunden","Immer Open Source","Nur für Server","Abrechnung je Nutzung"],0,"Günstiger, Support über Hardwarehersteller."],
+["Was bedeutet Copyleft bei der GNU GPL?",["Veränderte Versionen müssen wieder unter GPL mit Quellcode weitergegeben werden","Kopieren ist verboten","Nur Linksausrichtung","Der Code darf geschlossen werden"],0,"Freiheit bleibt erhalten."],
+["Darf GPL-Software verkauft werden?",["Ja, mit Quellcode und unter GPL","Nein, nie","Nur ohne Quellcode","Nur an Behörden"],0,"Frei heißt nicht kostenlos."],
+["Welche Lizenz erlaubt den Einbau in geschlossene Software, wenn der Lizenzhinweis bleibt?",["MIT","GNU GPL","EULA","OEM"],0,"Freizügig, kein Copyleft."],
+["Was ist Freeware?",["Kostenlos nutzbar, Quellcode meist geschlossen","Immer Open Source","Nur 30 Tage nutzbar","Nur mit Hardware erhältlich"],0,"Nicht mit Open Source verwechseln."],
+["Was ist Shareware?",["Kostenlos testen, danach bezahlen","Software mit offenem Quellcode","Nur im Netzwerk nutzbar","Software für Behörden"],0,"Testversion."],
+["Was bietet eine Volumenlizenz?",["Viele Lizenzen mit Rabatt und zentraler Verwaltung","Eine Lizenz je Gerät ohne Rabatt","Abrechnung je Stunde","Offenen Quellcode"],0,"Für Unternehmen."],
+["Was bedeutet Concurrent-User-Lizenz?",["Begrenzte Zahl gleichzeitiger Nutzer","Lizenz fest an eine Person","Lizenz an ein Gerät","Unbegrenzte Nutzung"],0,"Auch Floating-Lizenz."],
+["Was ist Pay-per-Use?",["Bezahlung nach tatsächlicher Nutzung","Einmaliger Kauf","Feste Monatsgebühr","Kostenlose Nutzung"],0,"z. B. je Seite oder Stunde."],
+["Was ist ein Nachteil von Pay-per-Use?",["Kosten sind schwer planbar","Hohe Anschaffungskosten","Keine Nutzung möglich","Lizenz verfällt nie"],0,"Bei viel Nutzung teuer."],
+["Was bedeutet CC BY bei einem Bild?",["Nutzung erlaubt mit Namensnennung","Nutzung verboten","Nur nicht kommerziell","Keine Bearbeitung erlaubt"],0,"BY = Namensnennung."],
+["Kauf 600 € je Lizenz, Wartung 120 € pro Jahr, Abo 25 € pro Monat. Ab welchem Jahr ist der Kauf günstiger?",["Ab dem 4. Jahr","Ab dem 2. Jahr","Ab dem 3. Jahr","Ab dem 5. Jahr"],0,"600 ÷ (300 − 120) = 3,33 → 4. Jahr."]
+];
+var qState=store.get("qState",null);
+function qFresh(ids){return{order:shuffle(ids),pos:0,ans:{},opt:{}}}
+if(!qState||!qState.order||qState.order.some(function(i){return i>=QZ.length}))qState=qFresh(QZ.map(function(q,i){return i}));
+function qSave(){store.set("qState",qState)}
+function qRender(){var tot=qState.order.length,done=0,right=0;qState.order.forEach(function(i){if(qState.ans[i]!==undefined){done++;if(qState.ans[i]===QZ[i][2])right++}});$("qStat").textContent="Frage "+Math.min(qState.pos+1,tot)+" von "+tot+" · beantwortet "+done+" · richtig "+right+(done?" ("+Math.round(right/done*100)+" %)":"");$("qBar").style.width=(done/tot*100)+"%";var box=$("qBox");if(qState.pos>=tot){var wrong=qState.order.filter(function(i){return qState.ans[i]!==QZ[i][2]}).length;box.innerHTML='<h2>Auswertung</h2><p>Du hast <b>'+right+' von '+tot+'</b> Fragen richtig beantwortet ('+Math.round(right/tot*100)+' %).</p><p>'+(wrong?'Mit „Falsche wiederholen“ übst du die '+wrong+' falsch beantworteten Fragen noch einmal.':'Alles richtig. Sehr gut!')+'</p>';$("qNext").style.display="none";var best=store.get("qBest",0);if(tot===QZ.length&&right>best)store.set("qBest",right);qSave();return}$("qNext").style.display="";var i=qState.order[qState.pos],q=QZ[i];if(!qState.opt[i])qState.opt[i]=shuffle([0,1,2,3]);var h='<div class="q">'+esc(q[0])+'</div>';qState.opt[i].forEach(function(o){h+='<button class="opt" data-o="'+o+'">'+esc(q[1][o])+'</button>'});h+='<div id="qFb"></div>';box.innerHTML=h;box.querySelectorAll(".opt").forEach(function(b){b.addEventListener("click",function(){qAnswer(i,+b.dataset.o)})});if(qState.ans[i]!==undefined)qShow(i);$("qNext").disabled=qState.ans[i]===undefined;qSave()}
+function qShow(i){var a=qState.ans[i],q=QZ[i];$("qBox").querySelectorAll(".opt").forEach(function(b){var o=+b.dataset.o;b.disabled=true;if(o===q[2])b.classList.add("r");else if(o===a)b.classList.add("w")});var ok=a===q[2];$("qFb").innerHTML='<div class="fb '+(ok?"r":"w")+'"><b>'+(ok?"Richtig.":"Leider falsch. Richtig ist: "+esc(q[1][q[2]]))+'</b><br>'+esc(q[3])+'</div>'}
+function qAnswer(i,o){if(qState.ans[i]!==undefined)return;qState.ans[i]=o;qShow(i);$("qNext").disabled=false;qSave();var tot=qState.order.length,done=0,right=0;qState.order.forEach(function(k){if(qState.ans[k]!==undefined){done++;if(qState.ans[k]===QZ[k][2])right++}});$("qStat").textContent="Frage "+(qState.pos+1)+" von "+tot+" · beantwortet "+done+" · richtig "+right+" ("+Math.round(right/done*100)+" %)";$("qBar").style.width=(done/tot*100)+"%"}
+$("qNext").addEventListener("click",function(){qState.pos++;qRender()});
+$("qNew").addEventListener("click",function(){qState=qFresh(QZ.map(function(q,i){return i}));qRender()});
+$("qWrong").addEventListener("click",function(){var w=qState.order.filter(function(i){return qState.ans[i]!==undefined&&qState.ans[i]!==QZ[i][2]});if(!w.length){$("qBox").insertAdjacentHTML("afterbegin",'<div class="fb r" style="margin-bottom:10px">Keine falsch beantworteten Fragen vorhanden.</div>');return}qState=qFresh(w);qRender()});
+
+function tbl(head,rows){return'<div class="tw"><table><tr>'+head.map(function(h){return"<th>"+h+"</th>"}).join("")+"</tr>"+rows.map(function(r){return"<tr>"+r.map(function(c){return"<td>"+c+"</td>"}).join("")+"</tr>"}).join("")+"</table></div>"}
+function ri(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function eur(x){return fmtF(x,2)+" €"}
+function zuord(o){return{title:o.title,points:o.n,make:function(){return{i:shuffle(o.pool.map(function(x,k){return k})).slice(0,o.n)}},render:function(p){return{intro:o.intro,given:o.head+"<br>"+p.i.map(function(k,j){return(j+1)+". "+esc(o.pool[k][0])}).join("<br>"),subs:[{t:o.task,pt:o.n}]}},solve:function(p){return{ans:p.i.map(function(k,j){return{l:(j+1)+". "+o.pool[k][0],u:"",sel:o.opts,v:o.pool[k][1]}}),steps:p.i.map(function(k){return esc(o.pool[k][0])+" → <b>"+esc(o.pool[k][1])+"</b>"+(o.pool[k][2]?": "+esc(o.pool[k][2]):"")}),note:o.note}}}}
+var LV=["Keine","Lesen","Ändern","Vollzugriff"];
+var GR=["Vertrieb","Buchhaltung","Projekte","Azubis","Marketing","Einkauf"];
+var NM=["Anna","Ben","Clara","Deniz","Emil","Fatma"];
+function frCell(x){return x===-1?"Verweigern (Vollzugriff)":x===0?"–":LV[x]}
+function frEff(p){var sh=0,nt=0,dn=false;p.g.forEach(function(g,i){if(!p.m[i])return;if(p.sh[i]>sh)sh=p.sh[i];if(p.nt[i]===-1)dn=true;else if(p.nt[i]>nt)nt=p.nt[i]});if(dn)nt=0;return{sh:sh,nt:nt,dn:dn,net:Math.min(sh,nt)}}
+var LIZ=[["Lizenzvertrag, den der Benutzer bei der Installation bestätigt und der Nutzungsumfang und Haftung regelt","EULA"],["„Mit der Installation stimmen Sie den Lizenzbedingungen für Endbenutzer zu.“","EULA"],["Windows ist auf einem neuen Notebook vorinstalliert und an dieses Gerät gebunden.","OEM-Lizenz"],["Günstige Lizenz, die nur zusammen mit neuer Hardware verkauft wird; Support über den Hardwarehersteller","OEM-Lizenz"],["Wer das veränderte Programm weitergibt, muss den Quellcode unter derselben Lizenz mitliefern.","GNU GPL"],["Freie Lizenz mit Copyleft, unter der z. B. der Linux-Kernel steht","GNU GPL"],["Ein Cloud-Dienst rechnet 0,90 € je Stunde Rechenzeit ab.","Pay-per-Use"],["Der Multifunktionsdrucker wird je gedruckter Seite abgerechnet.","Pay-per-Use"],["Ein Unternehmen kauft 250 Lizenzen mit Mengenrabatt und einem zentralen Schlüssel.","Volumenlizenz"],["Rahmenvertrag für viele Arbeitsplätze einer Firma mit zentraler Verwaltung der Lizenzen","Volumenlizenz"],["Ein Packprogramm darf kostenlos genutzt werden, der Quellcode bleibt geschlossen.","Freeware"],["Kostenloser PDF-Betrachter des Herstellers ohne offenen Quellcode","Freeware"]];
+var STD=[["Ein Office-Paket wird an 40 Arbeitsplätzen eingesetzt.","Standardsoftware"],["Die Software ist sofort verfügbar und bei vielen Kunden erprobt.","Standardsoftware"],["Die Abläufe im Betrieb müssen teilweise an das Programm angepasst werden.","Standardsoftware"],["Viele Funktionen werden nie genutzt, der Preis ist aber niedrig.","Standardsoftware"],["Es gibt zahlreiche Schulungen und Fachbücher dazu.","Standardsoftware"],["Ein Systemhaus programmiert eine Lagerverwaltung genau nach den Wünschen eines Kunden.","Individualsoftware"],["Die Entwicklung dauert ein Jahr und kostet 120.000 €.","Individualsoftware"],["Die Wartung ist nur durch den Entwickler möglich, der das Programm geschrieben hat.","Individualsoftware"],["Die Software bildet ein einzigartiges Verfahren ab und verschafft einen Wettbewerbsvorteil.","Individualsoftware"],["Nach der Einführung treten Fehler auf, die vorher kein anderer Kunde gefunden hat.","Individualsoftware"]];
+var OSS=[["Der Quellcode darf eingesehen und verändert werden.","Open Source"],["Für LibreOffice fallen keine Lizenzgebühren an.","Open Source"],["Eine Community entwickelt das Programm gemeinsam weiter.","Open Source"],["Sicherheitsexperten können den Code selbst auf Hintertüren prüfen.","Open Source"],["Professioneller Support muss bei einem Dienstleister zugekauft werden.","Open Source"],["Der Quellcode ist Betriebsgeheimnis des Herstellers.","proprietär"],["Nur der Hersteller darf Fehler im Code beheben.","proprietär"],["Für jede weitere Installation wird eine kostenpflichtige Lizenz benötigt.","proprietär"],["Der Wechsel zu einem anderen Produkt ist schwierig, weil Formate an den Hersteller gebunden sind.","proprietär"],["Microsoft 365 wird im Abonnement genutzt.","proprietär"]];
+var URH=[["Sie legen von gekaufter Software eine Sicherungskopie an, weil sie für die weitere Nutzung nötig ist.","erlaubt","§ 69d UrhG"],["Sie zitieren in einer Präsentation einen kurzen Absatz aus einem Fachbuch mit Quellenangabe.","erlaubt","Zitatrecht § 51 UrhG"],["Sie nutzen ein Foto unter CC BY auf der Firmenwebsite und nennen Urheber und Lizenz.","erlaubt","Die Lizenzbedingung Namensnennung ist erfüllt"],["Sie verändern ein GPL-Programm und nutzen es nur intern, ohne es weiterzugeben.","erlaubt","Die Pflicht zur Quellcode-Weitergabe gilt erst bei Weitergabe"],["Sie binden eine MIT-lizenzierte Bibliothek in Ihre kommerzielle Software ein und behalten den Lizenzhinweis bei.","erlaubt","MIT verlangt vor allem den Lizenzhinweis"],["Sie veröffentlichen ein Gedicht eines Autors, der vor mehr als 70 Jahren gestorben ist.","erlaubt","Das Werk ist gemeinfrei"],["Sie umgehen den Kopierschutz einer Film-DVD, um eine Kopie zu brennen.","nicht erlaubt","§ 95a UrhG"],["Sie installieren eine Einzelplatzlizenz auf fünf Rechnern.","nicht erlaubt","Die Lizenz gilt nur für ein Gerät"],["Sie stellen ein Bild aus der Bildersuche ohne Lizenz auf die Firmenwebsite.","nicht erlaubt","Ohne Nutzungsrecht droht eine Abmahnung"],["Sie verändern ein GPL-Programm und verkaufen es, ohne den Quellcode bereitzustellen.","nicht erlaubt","Copyleft der GPL"],["Ein angestellter Entwickler verkauft die im Job geschriebene Software auf eigene Rechnung an einen anderen Kunden.","nicht erlaubt","Die Nutzungsrechte liegen beim Arbeitgeber, § 69b UrhG"],["Sie bieten eine Kopie eines gekauften Spiels zum Download im Internet an.","nicht erlaubt","Verbreitung und öffentliche Zugänglichmachung ohne Recht"]];
+var KRT=[["Die Software kann um eigene Felder und Eingabemasken erweitert werden.","Anpassbarkeit"],["Menüs und Berichte lassen sich ohne Programmierung an die Abläufe anpassen.","Anpassbarkeit"],["Über Plug-ins können Zusatzfunktionen nachgerüstet werden.","Anpassbarkeit"],["Eigene Vorlagen und mehrere Sprachen der Oberfläche sind möglich.","Anpassbarkeit"],["Der Hersteller liefert fünf Jahre lang Sicherheitsupdates.","Wartbarkeit"],["Der Quellcode ist dokumentiert und modular aufgebaut.","Wartbarkeit"],["Updates können zentral verteilt werden, ohne die Konfiguration zu verlieren.","Wartbarkeit"],["Fehler werden vom Hersteller schnell mit Patches behoben.","Wartbarkeit"],["Daten können als CSV oder XML importiert und exportiert werden.","Schnittstellen"],["Eine REST-API erlaubt die Anbindung an das ERP-System.","Schnittstellen"],["Das CAD-Programm kann STL- und OBJ-Dateien einlesen.","Schnittstellen"],["Benutzer melden sich über das vorhandene Active Directory an.","Schnittstellen"]];
+var BSE=[["Stellt Datei-, Druck- und Verzeichnisdienste für 200 Clients bereit","Server-BS"],["Läuft rund um die Uhr ohne grafische Oberfläche als Webserver im Rechenzentrum","Server-BS"],["Verwaltet die Domäne mit Active Directory","Server-BS"],["Büroarbeitsplatz mit Office-Paket und grafischer Oberfläche","Desktop-BS"],["CAD-Arbeitsplatz eines Konstrukteurs","Desktop-BS"],["Notebook einer Außendienstmitarbeiterin für E-Mail und Präsentationen","Desktop-BS"],["Smartphone mit App-Store und Touch-Bedienung","mobiles BS"],["Tablet für die Inventur im Lager per App","mobiles BS"],["Steuerung einer Fertigungsmaschine, die garantiert in Millisekunden reagieren muss","Embedded-/Echtzeit-BS"],["Firmware eines WLAN-Routers","Embedded-/Echtzeit-BS"],["Steuergerät für den Airbag im Auto","Embedded-/Echtzeit-BS"]];
+var DSY=[["USB-Stick für Windows und macOS, auf den eine 6-GB-Videodatei soll","exFAT","große Dateien, beide Systeme"],["SD-Karte einer aktuellen Kamera für 4K-Videos","exFAT","große Dateien, weit verbreitet"],["Systemlaufwerk eines Windows-11-PCs","NTFS","Berechtigungen und Journaling"],["Datenlaufwerk eines Windows-Dateiservers mit Freigaben und Benutzerrechten","NTFS","Berechtigungen (ACL), Kontingente"],["EFI-Systempartition für den UEFI-Start","FAT32","UEFI verlangt FAT"],["Alter Autoradio-Stick, der nur ein sehr altes Dateisystem lesen kann, Dateien unter 4 GB","FAT32","höchste Kompatibilität"],["Systempartition eines Linux-Servers","ext4","Standard vieler Linux-Distributionen"],["Datenpartition einer Ubuntu-Workstation mit Unix-Rechten","ext4","Unix-Rechte, Journaling"],["Interne SSD eines aktuellen MacBooks","APFS","Standard von macOS"],["Speicher eines iPhones","APFS","Standard von iOS"]];
+var GEN={
+freigabe:{title:"Effektive Berechtigungen auf eine Freigabe",points:6,make:function(){var o,e;do{var g=shuffle(GR.slice()).slice(0,3),m=shuffle([true,true,false]),dn=Math.random()<0.2,di=-1;o={u:pick(NM),g:g,m:m,f:"\\\\fs01\\"+pick(["Projekte","Daten","Vertrieb","Austausch","Abteilung"]),sh:[ri(0,3),ri(0,3),ri(0,3)],nt:[ri(0,3),ri(0,3),ri(0,3)]};if(dn){di=m.indexOf(true);o.nt[di]=-1}e=frEff(o)}while(e.sh<1||(!e.dn&&e.nt<1)||(!e.dn&&e.sh===e.nt&&Math.random()<0.7));return o},
+render:function(p){var mem=p.g.filter(function(g,i){return p.m[i]});return{intro:"Auf dem Dateiserver ist der Ordner <span class=\"mono\">"+esc(p.f)+"</span> freigegeben. <b>"+p.u+"</b> ist Mitglied der Gruppen <b>"+mem.join("</b> und <b>")+"</b>, nicht aber der dritten Gruppe. „–“ bedeutet: kein Eintrag.",given:tbl(["Gruppe","Freigabe","NTFS"],p.g.map(function(g,i){return[g,frCell(p.sh[i]),frCell(p.nt[i])]})),subs:[{t:"a) Ermitteln Sie die effektive Freigabeberechtigung von "+p.u+".",pt:1},{t:"b) Ermitteln Sie die effektive NTFS-Berechtigung von "+p.u+".",pt:2},{t:"c) Welche Berechtigung hat "+p.u+" beim Zugriff über das Netzwerk?",pt:2},{t:"d) Welche Berechtigung hat "+p.u+" bei lokaler Anmeldung am Server?",pt:1}]}},
+solve:function(p){var e=frEff(p),mi=[];p.g.forEach(function(g,i){if(p.m[i])mi.push(i)});var nm=p.g.filter(function(g,i){return!p.m[i]})[0];return{ans:[{l:"a) Freigabe",u:"",sel:LV,v:LV[e.sh]},{l:"b) NTFS",u:"",sel:LV,v:LV[e.nt]},{l:"c) über das Netzwerk",u:"",sel:LV,v:LV[e.net]},{l:"d) lokal am Server",u:"",sel:LV,v:LV[e.nt]}],steps:["Nur die Gruppen von "+p.u+" zählen: "+mi.map(function(i){return p.g[i]}).join(" und ")+". Die Gruppe "+nm+" bleibt unberücksichtigt.","Freigabe: "+mi.map(function(i){return p.g[i]+" "+frCell(p.sh[i])}).join(", ")+" → höchstes Recht: <b>"+LV[e.sh]+"</b>",e.dn?"NTFS: Für "+p.g[mi.filter(function(i){return p.nt[i]===-1})[0]]+" ist Vollzugriff verweigert. Verweigern geht vor jedem Zulassen → <b>Keine</b>":"NTFS: "+mi.map(function(i){return p.g[i]+" "+frCell(p.nt[i])}).join(", ")+" → höchstes Recht: <b>"+LV[e.nt]+"</b>","Netzwerk: das restriktivere von Freigabe ("+LV[e.sh]+") und NTFS ("+LV[e.nt]+") → <b>"+LV[e.net]+"</b>","Lokal am Server gilt nur NTFS → <b>"+LV[e.nt]+"</b>"],note:"Rangfolge: Keine < Lesen < Ändern < Vollzugriff. Innerhalb einer Ebene addieren sich die Gruppenrechte, zwischen den Ebenen gilt das Kleinere."}}},
+lizkosten:{title:"Kauf, Abo oder Pay-per-Use?",points:8,make:function(){var o,t;do{t=null;o={n:ri(5,30),k:ri(6,18)*50,w:pick([15,18,20,22,25]),a:ri(12,45),j:ri(3,6),h:ri(10,60),pp:ri(4,25)};var den=1200*o.a-o.k*o.w;if(den<=0)continue;o.be=Math.floor(100*o.k/den)+1;t=[o.n*o.k+o.n*o.k*o.w/100*o.j,o.n*o.a*12*o.j,o.n*o.h*o.pp*12*o.j/10];t.sort(function(x,y){return x-y})}while(!t||o.be<2||o.be>8||t[1]-t[0]<50||t[2]-t[1]<50);return o},
+render:function(p){return{intro:"Ein Ingenieurbüro braucht für <b>"+p.n+" Arbeitsplätze</b> eine Konstruktionssoftware für <b>"+p.j+" Jahre</b>. Der Hersteller bietet drei Lizenzmodelle an. Im Durchschnitt wird die Software <b>"+p.h+" Stunden pro Monat</b> und Arbeitsplatz genutzt.",given:tbl(["Modell","Konditionen je Arbeitsplatz"],[["Kauf","einmalig "+eur(p.k)+", Wartung jährlich "+p.w+" % vom Kaufpreis"],["Abonnement",eur(p.a)+" pro Monat"],["Pay-per-Use",eur(p.pp/10)+" je Nutzungsstunde"]]),subs:[{t:"a) Berechnen Sie die Gesamtkosten aller Arbeitsplätze über die Laufzeit für jedes Modell.",pt:5},{t:"b) Nennen Sie das günstigste Modell.",pt:1},{t:"c) Ab dem wievielten Jahr ist der Kauf insgesamt günstiger als das Abonnement?",pt:2}]}},
+solve:function(p){var wj=p.k*p.w/100,kf=p.n*p.k+p.n*wj*p.j,ab=p.n*p.a*12*p.j,pu=p.n*p.h*p.pp*12*p.j/10,M=["Kauf mit Wartung","Abonnement","Pay-per-Use"],t=[kf,ab,pu],m=t.indexOf(Math.min(kf,ab,pu)),x=p.k/(12*p.a-wj);return{ans:[{l:"a) Kauf",u:"€",v:kf,tol:0.01},{l:"a) Abonnement",u:"€",v:ab,tol:0.01},{l:"a) Pay-per-Use",u:"€",v:pu,tol:0.01},{l:"b) günstigstes Modell",u:"",sel:M,v:M[m]},{l:"c) ab dem Jahr",u:"",v:p.be,tol:0}],steps:["Wartung je Arbeitsplatz und Jahr: "+eur(p.k)+" · "+p.w+" % = "+eur(wj),"Kauf: "+p.n+" · "+eur(p.k)+" + "+p.n+" · "+eur(wj)+" · "+p.j+" = <b>"+eur(kf)+"</b>","Abo: "+p.n+" · "+eur(p.a)+" · 12 · "+p.j+" = <b>"+eur(ab)+"</b>","Pay-per-Use: "+p.n+" · "+p.h+" h · "+eur(p.pp/10)+" · 12 · "+p.j+" = <b>"+eur(pu)+"</b>","Günstigstes Modell: <b>"+M[m]+"</b>","Je Arbeitsplatz spart der Kauf jedes Jahr "+eur(12*p.a)+" − "+eur(wj)+" = "+eur(12*p.a-wj)+" gegenüber dem Abo. "+eur(p.k)+" ÷ "+eur(12*p.a-wj)+" = "+fmtF(x,2)+" Jahre","Nach "+(p.be-1)+" Jahren: Kauf "+eur(p.k+wj*(p.be-1))+", Abo "+eur(12*p.a*(p.be-1))+". Nach "+p.be+" Jahren: Kauf "+eur(p.k+wj*p.be)+", Abo "+eur(12*p.a*p.be)+" → ab dem <b>"+p.be+". Jahr</b>"],note:"Wartung fällt jedes Jahr an. Ist das Ergebnis eine ganze Zahl, sind die Kosten in diesem Jahr gleich, günstiger wird der Kauf erst im Jahr danach."}}},
+lizenz:zuord({title:"Lizenzarten erkennen",n:6,pool:LIZ,opts:["EULA","OEM-Lizenz","GNU GPL","Pay-per-Use","Volumenlizenz","Freeware"],intro:"Bei der Softwareausstattung neuer Arbeitsplätze begegnen Ihnen verschiedene Lizenzmodelle (Katalog 4.04).",head:"Beschreibungen:",task:"Ordnen Sie jeder Beschreibung die Lizenzart zu.",note:"OEM ist an die Hardware gebunden, die GPL hat Copyleft, Freeware ist kostenlos, aber nicht unbedingt Open Source."}),
+standard:zuord({title:"Standard- oder Individualsoftware?",n:6,pool:STD,opts:["Standardsoftware","Individualsoftware"],intro:"Ein Unternehmen überlegt, welche Software es für seine Abteilungen beschafft (Katalog 4.03).",head:"Aussagen:",task:"Ordnen Sie jede Aussage zu.",note:"Standardsoftware ist günstig und erprobt, passt aber nicht genau. Individualsoftware passt genau, ist aber teuer und riskanter."}),
+oss:zuord({title:"Open Source oder proprietär?",n:6,pool:OSS,opts:["Open Source","proprietär"],intro:"Für die Büroarbeitsplätze wird zwischen Open-Source- und proprietärer Software entschieden (Katalog 4.03).",head:"Merkmale:",task:"Ordnen Sie jedes Merkmal zu.",note:"Open Source: Quellcode offen, Nutzung nach Lizenz. Proprietär: Rechte und Code beim Hersteller."}),
+urheber:zuord({title:"Erlaubt nach Urheberrecht?",n:6,pool:URH,opts:["erlaubt","nicht erlaubt"],intro:"Im Betrieb tauchen Fragen zum Urheberrecht und zu Lizenzen auf (Katalog 4.04).",head:"Situationen:",task:"Beurteilen Sie, ob die Handlung erlaubt ist.",note:"Software ist als Werk geschützt (§ 69a UrhG). Erlaubt ist, was eine Schranke des UrhG oder die Lizenz ausdrücklich zulässt."}),
+krit:zuord({title:"Beurteilungskriterien zuordnen",n:6,pool:KRT,opts:["Anpassbarkeit","Wartbarkeit","Schnittstellen"],intro:"Für eine neue Software werden Angebote nach den Kriterien des Katalogs bewertet (Katalog 4.03).",head:"Eigenschaften:",task:"Ordnen Sie jede Eigenschaft dem passenden Kriterium zu.",note:"Anpassbarkeit = an Abläufe anpassen, Wartbarkeit = Fehler beheben und aktualisieren, Schnittstellen = Austausch mit anderen Systemen und Formaten (vgl. F 2024 3b)."}),
+bs:zuord({title:"Betriebssystem nach Einsatzzweck",n:5,pool:BSE,opts:["Server-BS","Desktop-BS","mobiles BS","Embedded-/Echtzeit-BS"],intro:"Für verschiedene Geräte im Unternehmen soll die passende Art von Betriebssystem bestimmt werden (Katalog 4.03).",head:"Einsatz:",task:"Ordnen Sie jedem Einsatz die Art des Betriebssystems zu.",note:"BS = Betriebssystem. Server-BS stellen Dienste für viele Clients bereit, Embedded-BS steuern ein einzelnes Gerät, oft in Echtzeit."}),
+dateisys:zuord({title:"Passendes Dateisystem wählen",n:5,pool:DSY,opts:["NTFS","FAT32","exFAT","ext4","APFS"],intro:"Zum Filemanagement gehört die Wahl des Dateisystems (Katalog 4.03).",head:"Datenträger:",task:"Ordnen Sie jedem Datenträger das passende Dateisystem zu.",note:"FAT32 erlaubt höchstens 4 GiB je Datei, exFAT große Dateien ohne Berechtigungen, NTFS Berechtigungen unter Windows."})
+};
+var TXT=[
+{id:"t_ply",title:"Fremdes Dateiformat nutzen",points:2,intro:"Ein Kunde sendet die Daten eines Bauteils im Polygon File Format (PLY). Ihr betriebseigenes CAD-System benötigt die Daten aber im OBJ- oder STL-Format.",subs:[{t:"Nennen Sie eine Möglichkeit, wie Sie die Kundendaten in Ihrem CAD-System dennoch verwenden können.",pt:2}],sol:"Eine Möglichkeit (2 P), z. B.: ein Konvertierungsprogramm nutzen, das PLY in OBJ oder STL umwandelt; ein Import-Plug-in für das CAD-System installieren; den Kunden bitten, die Daten im OBJ- oder STL-Format zu senden (vgl. IHK F 2024 3b, ohne offiziellen Lösungshinweis)."},
+{id:"t_oss",title:"Open Source einsetzen",points:4,intro:"Die Geschäftsleitung überlegt, an allen Büroarbeitsplätzen LibreOffice statt eines proprietären Office-Pakets einzusetzen.",subs:[{t:"Nennen Sie je zwei Vorteile und zwei Nachteile von Open-Source-Software.",pt:4}],sol:"je 1 P: <b>Vorteile:</b> keine Lizenzgebühren; Quellcode kann geprüft und angepasst werden; keine Abhängigkeit von einem Hersteller; aktive Community. <b>Nachteile:</b> kein garantierter Herstellersupport (muss zugekauft werden); Formate und Funktionen evtl. nicht voll kompatibel mit Kunden und Partnern; Schulungs- und Umstellungsaufwand; Lizenzpflichten wie Copyleft beachten."},
+{id:"t_prop",title:"Proprietäre Software",points:3,intro:"Ein Kunde fragt, was „proprietäre Software“ bedeutet.",subs:[{t:"a) Erläutern Sie den Begriff.",pt:2},{t:"b) Nennen Sie ein Beispiel.",pt:1}],sol:"<b>a)</b> Der Hersteller behält alle Rechte und hält den Quellcode geheim. Der Kunde erhält nur ein Nutzungsrecht nach den Lizenzbedingungen und darf die Software nicht verändern oder frei weitergeben (2 P). <b>b)</b> z. B. Windows, Microsoft 365, Adobe Photoshop (1 P)."},
+{id:"t_std",title:"Standard- oder Individualsoftware",points:4,intro:"Eine Spedition sucht eine Software zur Tourenplanung. Es gibt ein fertiges Produkt am Markt, alternativ könnte ein Systemhaus eine eigene Lösung entwickeln.",subs:[{t:"Nennen Sie je zwei Vorteile von Standard- und von Individualsoftware.",pt:4}],sol:"je 1 P: <b>Standardsoftware:</b> günstiger; sofort verfügbar; erprobt und weitgehend fehlerfrei; regelmäßige Updates, Dokumentation und Schulungen. <b>Individualsoftware:</b> passt genau zu den Abläufen; keine unnötigen Funktionen; Wettbewerbsvorteil durch eigene Verfahren; Rechte und Weiterentwicklung nach eigenen Wünschen."},
+{id:"t_eula",title:"EULA",points:2,intro:"Bei der Installation einer Software erscheint ein Fenster mit einer EULA.",subs:[{t:"Erläutern Sie, was eine EULA ist und was sie regelt.",pt:2}],sol:"EULA = End User License Agreement, Endbenutzer-Lizenzvertrag zwischen Hersteller und Nutzer (1 P). Sie regelt z. B. Anzahl erlaubter Installationen, Weitergabe, Nutzungszweck, Haftungs- und Gewährleistungsausschlüsse (1 P)."},
+{id:"t_oem",title:"OEM-Lizenz",points:3,intro:"Ein Kunde kauft neue PCs mit vorinstalliertem Windows und fragt nach der Lizenz.",subs:[{t:"Beschreiben Sie drei Merkmale einer OEM-Lizenz.",pt:3}],sol:"je 1 P: wird zusammen mit neuer Hardware ausgeliefert; günstiger als eine Einzelhandelslizenz; an das Gerät gebunden; Support leistet der Hardwarehersteller, nicht der Softwarehersteller; oft vorinstalliert, ohne Datenträger."},
+{id:"t_gpl",title:"GNU GPL",points:3,intro:"Ein Entwickler möchte ein Programm unter der GNU GPL verändern und an Kunden verkaufen.",subs:[{t:"Erläutern Sie, was er dabei beachten muss.",pt:3}],sol:"Verkaufen ist erlaubt (1 P). Wegen des Copylefts muss das veränderte Programm wieder unter der GPL weitergegeben werden (1 P), und die Kunden müssen den Quellcode erhalten oder Zugang dazu bekommen und dürfen das Programm selbst weitergeben und verändern (1 P)."},
+{id:"t_ppu",title:"Pay-per-Use",points:4,intro:"Ein Drucker-Anbieter bietet statt eines Kaufs ein Pay-per-Use-Modell an.",subs:[{t:"a) Erläutern Sie Pay-per-Use.",pt:2},{t:"b) Nennen Sie je einen Vorteil und einen Nachteil.",pt:2}],sol:"<b>a)</b> Es wird nur die tatsächliche Nutzung bezahlt, z. B. je gedruckter Seite, je Stunde Rechenzeit oder je Aufruf (2 P).<br><b>b)</b> Vorteil: keine hohe Anschaffung, Kosten passen sich der Nutzung an (1 P). Nachteil: Kosten schwer planbar, bei hoher Nutzung teurer als Kauf (1 P)."},
+{id:"t_urh",title:"Grundlagen des Urheberrechts",points:3,intro:"Ein Auszubildender meint: „Mein Programm ist erst geschützt, wenn ich es anmelde, und der Schutz endet mit meinem Tod.“",subs:[{t:"Stellen Sie die Aussage richtig und nennen Sie die Schutzdauer.",pt:3}],sol:"Der Schutz entsteht automatisch mit der Schöpfung des Werks, ohne Anmeldung oder ©-Zeichen (1 P). Computerprogramme sind ausdrücklich geschützt, § 69a UrhG (1 P). Der Schutz endet 70 Jahre nach dem Tod des Urhebers (1 P)."},
+{id:"t_ag",title:"Software von Angestellten",points:2,intro:"Eine angestellte Entwicklerin hat im Auftrag ihres Arbeitgebers ein Programm geschrieben und möchte es nun selbst verkaufen.",subs:[{t:"Beurteilen Sie, ob sie das darf.",pt:2}],sol:"Nein (1 P). Schreibt ein Arbeitnehmer Software in Erfüllung seiner Aufgaben, stehen alle wirtschaftlichen Nutzungsrechte dem Arbeitgeber zu, § 69b UrhG (1 P)."},
+{id:"t_frei",title:"Freigabe einrichten",points:4,intro:"Für die Abteilung Vertrieb soll auf dem Windows-Dateiserver ein gemeinsamer Ordner eingerichtet werden. Nur der Vertrieb soll darin arbeiten dürfen, die Geschäftsleitung soll nur lesen.",subs:[{t:"Beschreiben Sie vier Schritte bzw. Grundsätze für die Einrichtung.",pt:4}],sol:"je 1 P: Ordner auf einem NTFS-Laufwerk anlegen; Ordner freigeben (Freigabename, z. B. Authentifizierte Benutzer mit Ändern) und die Feinsteuerung über NTFS vornehmen; NTFS-Rechte an Gruppen vergeben: Gruppe Vertrieb Ändern, Gruppe Geschäftsleitung Lesen; nicht benötigte Einträge (z. B. Jeder) entfernen und Vererbung prüfen; Zugriff mit einem Testbenutzer prüfen; Laufwerk per Gruppenrichtlinie oder Anmeldeskript verbinden."},
+{id:"t_krit",title:"Beurteilungskriterien",points:3,intro:"Für eine neue Warenwirtschaftssoftware sollen Angebote verglichen werden.",subs:[{t:"Erläutern Sie die Kriterien Anpassbarkeit, Wartbarkeit und Schnittstellen mit je einem Beispiel.",pt:3}],sol:"je 1 P: <b>Anpassbarkeit:</b> Software lässt sich an die Abläufe anpassen, z. B. eigene Felder, Masken, Berichte. <b>Wartbarkeit:</b> Fehler können behoben und Updates eingespielt werden, z. B. regelmäßige Sicherheitsupdates, lange Supportdauer. <b>Schnittstellen:</b> Datenaustausch mit anderen Systemen, z. B. CSV-Import, API zum Onlineshop, Anbindung an die Buchhaltung."},
+{id:"t_ki",title:"KI-Software im Support",points:4,intro:"Ein Systemhaus möchte einen KI-Chatbot einsetzen, der Kundenanfragen beantwortet.",subs:[{t:"Nennen Sie zwei Chancen und zwei Risiken.",pt:4}],sol:"je 1 P: <b>Chancen:</b> Erreichbarkeit rund um die Uhr; schnelle Antworten auf Standardfragen; Entlastung der Mitarbeitenden; Vorsortierung von Tickets. <b>Risiken:</b> falsche oder erfundene Antworten; Datenschutz, wenn Kundendaten an einen Cloud-Anbieter gehen; Kunden fühlen sich schlecht beraten; Kosten und Abhängigkeit vom Anbieter; Transparenzpflicht, dass eine KI antwortet."},
+{id:"t_ide",title:"Integrierte Entwicklungsumgebung",points:3,intro:"Ein neuer Auszubildender soll kleine Skripte schreiben und fragt, wozu eine IDE gut ist.",subs:[{t:"Nennen Sie drei Bestandteile einer IDE.",pt:3}],sol:"je 1 P: Editor mit Syntaxhervorhebung und Autovervollständigung; Compiler oder Interpreter; Debugger; Build-Werkzeuge; Anbindung an die Versionsverwaltung; Testwerkzeuge."},
+{id:"t_bs",title:"Betriebssystem nach Einsatzzweck",points:3,intro:"Ein Unternehmen braucht einen Dateiserver, 20 Büro-PCs und Tablets für das Lager.",subs:[{t:"Ordnen Sie jedem Einsatz eine passende Art von Betriebssystem mit Beispiel zu.",pt:3}],sol:"je 1 P: Dateiserver: Server-Betriebssystem, z. B. Windows Server oder Linux. Büro-PCs: Desktop-Betriebssystem, z. B. Windows 11. Tablets: mobiles Betriebssystem, z. B. Android oder iPadOS."},
+{id:"t_fs",title:"Dateisystem wählen",points:2,intro:"Ein Mitarbeiter kann eine 5 GB große Videodatei nicht auf seinen USB-Stick kopieren, obwohl noch 20 GB frei sind.",subs:[{t:"Nennen Sie die Ursache und eine Lösung.",pt:2}],sol:"Ursache: Der Stick ist mit FAT32 formatiert, dort ist eine Datei höchstens 4 GiB groß (1 P). Lösung: Daten sichern und den Stick mit exFAT (oder NTFS) formatieren (1 P)."}
+];
+var GORDER=["freigabe","lizkosten","lizenz","standard","oss","urheber","krit","bs","dateisys"];
+var pData=store.get("pData",{});
+var pIn=store.get("pIn",{});
+var pSelf=store.get("pSelf",{});
+var pOpen=store.get("pOpen",{});
+function pSave(){store.set("pData",pData);store.set("pIn",pIn);store.set("pSelf",pSelf);store.set("pOpen",pOpen)}
+function ensure(k){if(!pData[k])pData[k]=GEN[k].make()}
+function inputVal(key){return pIn[key]===undefined?"":pIn[key]}
+function selfSel(id,max){var v=pSelf[id];var h='<div class="self"><b>Selbstbewertung:</b><select data-self="'+id+'"><option value="">– Punkte –</option>';for(var i=0;i<=max;i+=0.5){h+='<option value="'+i+'"'+(v!==undefined&&+v===i?" selected":"")+'>'+fmt(i,1)+' von '+max+'</option>'}return h+'</select></div>'}
+function pRender(){var L=$("pList"),h="",nr=1;GORDER.forEach(function(k){ensure(k);var g=GEN[k],p=pData[k],r=g.render(p),s=g.solve(p);h+='<div class="task" id="task_'+k+'"><h3>'+nr+++'. '+esc(g.title)+'<span>'+g.points+' Punkte</span></h3><p>'+r.intro+'</p><div class="given">'+r.given+'</div>';r.subs.forEach(function(sb,j){h+='<div class="sub"><span class="pt">'+sb.pt+' P</span>'+sb.t+'</div>'});h+='<textarea data-in="'+k+'_weg" placeholder="Lösungsweg / Notizen">'+esc(inputVal(k+"_weg"))+'</textarea>';s.ans.forEach(function(a,j){var key=k+"_a"+j;h+='<div class="ans'+(a.txt||(a.sel&&a.sel.some(function(o){return o.length>22}))?" wide":"")+'"><label for="in_'+key+'">'+esc(a.l)+'</label>';if(a.sel){h+='<select id="in_'+key+'" data-in="'+key+'"><option value="">wählen</option>'+a.sel.map(function(o){return'<option'+(inputVal(key)===o?" selected":"")+'>'+esc(o)+'</option>'}).join("")+'</select>'}else{h+='<input id="in_'+key+'" data-in="'+key+'" '+(a.txt?'spellcheck="false" autocapitalize="off"':'inputmode="decimal"')+' autocomplete="off" value="'+esc(inputVal(key))+'">'}h+='<span class="u">'+esc(a.u)+'</span></div>'});h+='<div class="row" style="margin-top:8px"><button class="btn" data-check="'+k+'">Ergebnisse prüfen</button><button class="btn sec" data-new="'+k+'">Neue Variante</button></div><div data-res="'+k+'"></div><details data-det="'+k+'"'+(pOpen[k]?" open":"")+'><summary>Musterlösung mit Lösungsweg</summary><ol class="steps">'+s.steps.map(function(x){return"<li>"+x+"</li>"}).join("")+'</ol><p><b>Ergebnisse:</b> '+s.ans.map(function(a){return esc(a.l)+": <b>"+(a.sel||a.txt?esc(a.v):a.u==="€"?fmtF(a.v,2):fmt(a.v,2))+" "+esc(a.u)+"</b>"}).join(" · ")+'</p><p class="stat">'+esc(s.note)+'</p></details>'+selfSel(k,g.points)+'</div>'});TXT.forEach(function(t){h+='<div class="task" id="task_'+t.id+'"><h3>'+nr+++'. '+esc(t.title)+'<span>'+t.points+' Punkte</span></h3><p>'+t.intro+'</p>';t.subs.forEach(function(sb,j){var key=t.id+"_"+j;h+='<div class="sub"><span class="pt">'+sb.pt+' P</span>'+esc(sb.t)+'</div><textarea data-in="'+key+'" placeholder="Ihre Antwort">'+esc(inputVal(key))+'</textarea>'});h+='<details data-det="'+t.id+'"'+(pOpen[t.id]?" open":"")+'><summary>Musterlösung und Bewertung</summary><p>'+t.sol+'</p></details>'+selfSel(t.id,t.points)+'</div>'});L.innerHTML=h;pSave();pSum()}
+function pCheck(k){var s=GEN[k].solve(pData[k]),ok=0;s.ans.forEach(function(a,j){var el=$("in_"+k+"_a"+j),val=el.value,good;if(a.chk){good=a.chk(val)}else if(a.sel){good=val===a.v}else{var n=parseNum(val);good=!isNaN(n)&&Math.abs(n-a.v)<=a.tol+1e-9}el.classList.remove("r","w");el.classList.add(good?"r":"w");if(good)ok++});document.querySelector('[data-res="'+k+'"]').innerHTML='<div class="fb '+(ok===s.ans.length?"r":"w")+'">'+ok+" von "+s.ans.length+" Ergebnissen richtig."+(ok===s.ans.length?" Prüfe noch deinen Lösungsweg in der Musterlösung.":" Vergleiche deinen Lösungsweg mit der Musterlösung.")+'</div>'}
+function pSum(){var max=0,got=0,rated=0,mr=0;GORDER.forEach(function(k){max+=GEN[k].points;if(pSelf[k]!==undefined&&pSelf[k]!==""){got+=+pSelf[k];rated++;mr+=GEN[k].points}});TXT.forEach(function(t){max+=t.points;if(pSelf[t.id]!==undefined&&pSelf[t.id]!==""){got+=+pSelf[t.id];rated++;mr+=t.points}});var tot=GORDER.length+TXT.length;$("pSum").innerHTML="Selbstbewertung: <b>"+fmt(got,1)+" von "+mr+" P</b> ("+rated+" von "+tot+" Aufgaben bewertet, gesamt "+max+" P)";if(!mr){$("pNote").textContent="";return}var pc=got/mr*100,n=pc>=92?1:pc>=81?2:pc>=67?3:pc>=50?4:pc>=30?5:6;$("pNote").innerHTML=fmt(pc,1)+" % → IHK-Note <b>"+n+"</b>"}
+$("pList").addEventListener("input",function(e){var k=e.target.dataset.in;if(k){pIn[k]=e.target.value;pSave()}});
+$("pList").addEventListener("change",function(e){var s=e.target.dataset.self;if(s!==undefined){pSelf[s]=e.target.value;pSave();pSum()}var k=e.target.dataset.in;if(k){pIn[k]=e.target.value;pSave()}});
+$("pList").addEventListener("toggle",function(e){var d=e.target.dataset&&e.target.dataset.det;if(d){pOpen[d]=e.target.open;pSave()}},true);
+$("pList").addEventListener("click",function(e){var c=e.target.dataset.check,n=e.target.dataset["new"];if(c)pCheck(c);if(n){pData[n]=GEN[n].make();Object.keys(pIn).forEach(function(x){if(x.indexOf(n+"_")===0)delete pIn[x]});delete pSelf[n];pOpen[n]=false;pSave();pRender();var el=$("task_"+n);if(el)el.scrollIntoView({block:"start"})}});
+$("pAllNew").addEventListener("click",function(){GORDER.forEach(function(k){pData[k]=GEN[k].make();Object.keys(pIn).forEach(function(x){if(x.indexOf(k+"_")===0)delete pIn[x]});delete pSelf[k];pOpen[k]=false});pSave();pRender()});
+$("pReset").addEventListener("click",function(){pIn={};pSelf={};pOpen={};pSave();pRender()});
+
+kRender();qRender();pRender();
+showTab(store.get("tab","zettel"));
+
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AP1 · 6.03 Sicherheitskonzept nach BSI IT-Grundschutz</title>
+<style>
+:root{--bg:#f4f6f9;--card:#fff;--ink:#1d2430;--mut:#5b6575;--line:#dde2ea;--acc:#1f5fbf;--acc2:#e8f0fc;--ok:#1d8a4e;--okb:#e5f5ec;--bad:#c0392b;--badb:#fbeaea;--warn:#a86400;--warnb:#fff4e0}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;font-size:16px}
+header{background:#14213d;color:#fff;padding:14px 16px 0}
+header h1{margin:0;font-size:1.15rem;font-weight:650}
+header p{margin:2px 0 10px;color:#c8d1e0;font-size:.85rem}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav button{flex:1 1 0;white-space:nowrap;background:transparent;border:0;color:#c8d1e0;padding:10px 14px;font-size:.95rem;border-bottom:3px solid transparent;cursor:pointer;font-weight:600}
+nav button.on{color:#fff;border-bottom-color:#7fb0ff}
+main{max-width:920px;margin:0 auto;padding:16px}
+section.tab{display:none}
+section.tab.on{display:block}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+h2{font-size:1.15rem;margin:0 0 10px}
+h3{font-size:1rem;margin:16px 0 6px}
+table{border-collapse:collapse;width:100%;font-size:.9rem;margin:8px 0}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#eef2f7}
+.tw{overflow-x:auto}
+.merk{background:var(--acc2);border-left:4px solid var(--acc);padding:8px 12px;border-radius:6px;margin:8px 0}
+.err{background:var(--badb);border-left:4px solid var(--bad);padding:8px 12px;border-radius:6px;margin:8px 0}
+.bsp{background:#f7f9fc;border:1px dashed #b9c4d6;padding:8px 12px;border-radius:6px;margin:8px 0;font-size:.93rem}
+code,.mono{font-family:ui-monospace,Consolas,monospace;font-size:.9em}
+.toc{display:flex;flex-wrap:wrap;gap:6px}
+.toc a{background:var(--acc2);color:var(--acc);text-decoration:none;padding:4px 10px;border-radius:14px;font-size:.85rem}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:9px 14px;font-size:.92rem;cursor:pointer;font-weight:600}
+.btn.sec{background:#e4e9f1;color:var(--ink)}
+.btn.ok{background:var(--ok)}
+.btn.bad{background:var(--bad)}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.stat{font-size:.88rem;color:var(--mut)}
+.bar{height:8px;background:#e4e9f1;border-radius:4px;overflow:hidden;margin:8px 0}
+.bar>i{display:block;height:100%;background:var(--ok);width:0}
+.flip{perspective:1200px;margin:12px 0;cursor:pointer;user-select:none}
+.flip .in{position:relative;min-height:210px;transition:transform .45s;transform-style:preserve-3d}
+.flip.turn .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px;padding:20px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:1.05rem;border:1px solid var(--line)}
+.flip .f{background:#fff;font-weight:650}
+.flip .b{background:#fffdf3;transform:rotateY(180deg)}
+.hint{font-size:.8rem;color:var(--mut);text-align:center}
+.q{font-weight:650;margin-bottom:10px}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:6px 0;font-size:.95rem;cursor:pointer;color:var(--ink)}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt.r{background:var(--okb);border-color:var(--ok)}
+.opt.w{background:var(--badb);border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.fb{margin-top:10px;padding:10px 12px;border-radius:8px;font-size:.93rem}
+.fb.r{background:var(--okb)}
+.fb.w{background:var(--badb)}
+.task{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+.task h3{margin-top:0;display:flex;justify-content:space-between;gap:10px}
+.task h3 span{white-space:nowrap;color:var(--mut);font-weight:600}
+.given{background:#f7f9fc;border-radius:8px;padding:8px 12px;margin:8px 0;font-size:.93rem}
+.sub{margin:10px 0}
+.sub .pt{float:right;color:var(--mut);font-size:.85rem;margin-left:8px}
+textarea{width:100%;min-height:80px;border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit;font-size:.93rem;resize:vertical}
+.ans{display:grid;grid-template-columns:1fr 190px 40px;gap:6px;align-items:center;margin:4px 0;font-size:.92rem}
+.ans input,.ans select{padding:7px 8px;border:1px solid var(--line);border-radius:6px;font:inherit;width:100%}
+.ans input.r,.ans select.r{border-color:var(--ok);background:var(--okb)}
+.ans input.w,.ans select.w{border-color:var(--bad);background:var(--badb)}
+.ans .u{color:var(--mut);font-size:.85rem}
+.ans.wide{grid-template-columns:1fr 2fr 40px}
+.con{background:#0f172a;color:#e2e8f0;font-family:ui-monospace,Consolas,monospace;font-size:.72rem;white-space:pre-wrap;overflow-wrap:anywhere;padding:10px;border-radius:6px;margin:4px 0;line-height:1.4}
+.mono{font-family:ui-monospace,Consolas,monospace;word-break:break-all}
+details{margin-top:10px;border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:#fcfcfd}
+details summary{cursor:pointer;font-weight:650;color:var(--acc)}
+.steps{margin:8px 0;padding-left:20px;overflow-wrap:anywhere}
+.task details p{overflow-wrap:anywhere}
+.steps li{margin:4px 0}
+.self{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:.9rem}
+.self select{padding:6px;border-radius:6px;border:1px solid var(--line);font:inherit}
+.sumbox{position:sticky;bottom:0;background:#14213d;color:#fff;border-radius:10px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:10px}
+.pill{display:inline-block;padding:2px 8px;border-radius:10px;font-size:.78rem;font-weight:650;background:var(--warnb);color:var(--warn)}
+@media (max-width:560px){nav button{padding:10px 6px;font-size:.86rem}.sumbox{padding:8px 12px;font-size:.85rem}main{padding:10px}.box,.task{padding:12px}.ans{grid-template-columns:1fr 1fr;}.ans .u{grid-column:2}.ans.wide{grid-template-columns:1fr}.ans.wide .u{display:none}th,td{padding:5px}}
+</style>
+</head>
+<body>
+<header>
+<h1>AP1 · Kategorie 6.03 – Sicherheitskonzept nach BSI IT-Grundschutz modellieren</h1>
+<p>Fragenkomplex 06 · 6.03 bisher nicht gefragt · Vorgehen nach IT-Grundschutz, Bausteine, Schutzbedarfskategorien, Risikomatrix, Risikobehandlung, ISMS</p>
+<nav id="nav">
+<button data-t="zettel" class="on">Lernzettel</button>
+<button data-t="karten">Lernkarten</button>
+<button data-t="quiz">Quiz</button>
+<button data-t="pruef">Prüfungsaufgaben</button>
+</nav>
+</header>
+<main>
+
+<section class="tab on" id="zettel">
+<div class="box">
+<h2>Worum geht es?</h2>
+<p><b>Katalog 6.03:</b> Modellierung eines arbeitsplatzbezogenen Sicherheitskonzeptes nach BSI IT-Grundschutz: Bausteine aus dem Grundschutzkatalog, Schutzbedarfskategorien (normal, hoch, sehr hoch) ableiten und begründen, Risiko-Klassifikation (z. B. mit Matrix), Informationssicherheitsmanagementsystem (ISMS) kennen und unterstützen.</p>
+<div class="merk">6.03 wurde in den sieben ausgewerteten Prüfungen noch nie gefragt. Nah dran waren H 2021 (Schutzbedarf begründen, Kategorie 6.02) und F 2023 (Aufgaben des BSI, Kategorie 6.01). Die Schutzbedarfsanalyse mit Maximumprinzip steht auf Seite 6.04/6.02, Schutzziele, ISB und BSI-Standards auf Seite 6.01.</div>
+<p>Aktueller Stand: Der Katalog bezieht sich auf das IT-Grundschutz-Kompendium mit seinen Bausteinen (letzte Edition 2023). Das BSI hat 2026 mit <b>Grundschutz++</b> (BSI-Standard 300-1) einen Nachfolger veröffentlicht, der bisherige IT-Grundschutz bleibt aber bis Ende 2028 gültig. Für die Prüfung gilt der Stoff unten.</p>
+<div class="toc">
+<a href="#z-ablauf">Vorgehen nach IT-Grundschutz</a><a href="#z-bau">Bausteine</a><a href="#z-mod">Modellierung</a><a href="#z-kat">Schutzbedarf ableiten</a><a href="#z-risk">Risiko-Klassifikation</a><a href="#z-quant">Risiko berechnen</a><a href="#z-beh">Risikobehandlung</a><a href="#z-isms">ISMS</a><a href="#z-fehler">Typische Fehler</a>
+</div>
+</div>
+
+<div class="box" id="z-ablauf">
+<h2>1. Vorgehen nach IT-Grundschutz (BSI-Standard 200-2)</h2>
+<ol>
+<li><b>Strukturanalyse:</b> Informationsverbund erfassen: Geschäftsprozesse, Anwendungen, IT-Systeme, Räume, Netze (Netzplan).</li>
+<li><b>Schutzbedarfsfeststellung:</b> je Objekt und Schutzziel normal, hoch oder sehr hoch.</li>
+<li><b>Modellierung:</b> passende Bausteine aus dem Kompendium den Zielobjekten zuordnen.</li>
+<li><b>IT-Grundschutz-Check:</b> Soll-Ist-Vergleich: Welche Anforderungen der Bausteine sind erfüllt, teilweise oder nicht?</li>
+<li><b>Risikoanalyse</b> (BSI-Standard 200-3): bei hohem oder sehr hohem Schutzbedarf oder wenn es keinen passenden Baustein gibt.</li>
+<li><b>Umsetzung</b> der fehlenden Maßnahmen planen und realisieren, danach aufrechterhalten und verbessern.</li>
+</ol>
+<div class="tw"><table>
+<tr><th>Vorgehensweise</th><th>Idee</th></tr>
+<tr><td>Basis-Absicherung</td><td>breiter Einstieg: nur die Basis-Anforderungen für alle Bereiche, schnell umsetzbar, keine ISO-27001-Zertifizierung</td></tr>
+<tr><td>Kern-Absicherung</td><td>zuerst die besonders wichtigen Werte („Kronjuwelen“) umfassend schützen</td></tr>
+<tr><td>Standard-Absicherung</td><td>die ganze Institution umfassend nach IT-Grundschutz absichern, empfohlenes Ziel, zertifizierbar</td></tr>
+</table></div>
+</div>
+
+<div class="box" id="z-bau">
+<h2>2. Bausteine aus dem Grundschutz-Kompendium</h2>
+<p>Ein <b>Baustein</b> behandelt ein Thema, z. B. ein IT-System oder einen Prozess. Er enthält eine <b>Beschreibung</b>, die <b>Gefährdungslage</b> und die <b>Anforderungen</b>. Diese sind gestuft: <b>Basis-Anforderungen</b> (MÜSSEN vorrangig erfüllt werden), <b>Standard-Anforderungen</b> (SOLLTEN für normalen Schutzbedarf erfüllt werden) und <b>Anforderungen bei erhöhtem Schutzbedarf</b>. Grundlage der Gefährdungslage sind die 47 <b>elementaren Gefährdungen</b> (G 0.1 bis G 0.47), z. B. Feuer, Schadprogramme, Social Engineering.</p>
+<div class="tw"><table>
+<tr><th>Schicht</th><th>Beispiele für Bausteine</th></tr>
+<tr><td><b>ISMS</b><br>Sicherheits&shy;management</td><td>ISMS.1 Sicherheits&shy;management</td></tr>
+<tr><td><b>ORP</b><br>Organisation und Personal</td><td>ORP.3 Sensibili&shy;sierung und Schulung, ORP.4 Identitäts- und Berechtigungs&shy;management</td></tr>
+<tr><td><b>CON</b><br>Konzepte und Vorgehensweisen</td><td>CON.1 Kryptokonzept, CON.2 Datenschutz, CON.3 Datensicherungs&shy;konzept</td></tr>
+<tr><td><b>OPS</b><br>Betrieb</td><td>OPS.1.1.3 Patch- und Änderungs&shy;management, OPS.1.1.4 Schutz vor Schad&shy;programmen</td></tr>
+<tr><td><b>DER</b><br>Detektion und Reaktion</td><td>DER.2.1 Behandlung von Sicherheits&shy;vorfällen, DER.4 Notfall&shy;management</td></tr>
+<tr><td><b>APP</b><br>Anwendungen</td><td>APP.1.1 Office-Produkte, APP.1.2 Webbrowser</td></tr>
+<tr><td><b>SYS</b><br>IT-Systeme</td><td>SYS.2.1 Allgemeiner Client, SYS.3.1 Laptops, SYS.4.1 Drucker, Kopierer und Multifunktions&shy;geräte</td></tr>
+<tr><td><b>IND</b><br>Industrielle IT</td><td>Steuerungen in der Produktion</td></tr>
+<tr><td><b>NET</b><br>Netze und Kommunikation</td><td>NET.2.1 WLAN-Betrieb, NET.3.2 Firewall</td></tr>
+<tr><td><b>INF</b><br>Infrastruktur</td><td>INF.7 Büroarbeitsplatz, INF.8 Häuslicher Arbeitsplatz</td></tr>
+</table></div>
+<p>ISMS, ORP, CON, OPS und DER sind <b>Prozess-Bausteine</b>, APP, SYS, IND, NET und INF <b>System-Bausteine</b>.</p>
+</div>
+
+<div class="box" id="z-mod">
+<h2>3. Modellierung eines Arbeitsplatzes</h2>
+<p><b>Modellieren</b> heißt: Für jedes Zielobjekt aus der Strukturanalyse werden die passenden Bausteine ausgewählt. Die Summe der Anforderungen ergibt das Sicherheitskonzept.</p>
+<div class="bsp"><b>Büroarbeitsplatz mit Windows-PC, Office, Browser und Netzwerkdrucker:</b> INF.7 Büroarbeitsplatz (Raum), SYS.2.1 Allgemeiner Client und SYS.2.2.3 Clients unter Windows (PC), APP.1.1 Office-Produkte, APP.1.2 Webbrowser, SYS.4.1 Drucker, Kopierer und Multifunktionsgeräte. Dazu Prozess-Bausteine für die ganze Institution, z. B. OPS.1.1.4 Schutz vor Schadprogrammen, CON.3 Datensicherungskonzept, ORP.3 Sensibilisierung und Schulung.<br><b>Homeoffice:</b> zusätzlich INF.8 Häuslicher Arbeitsplatz, für ein Notebook SYS.3.1 Laptops.</div>
+</div>
+
+<div class="box" id="z-kat">
+<h2>4. Schutzbedarfskategorien ableiten und begründen</h2>
+<div class="tw"><table>
+<tr><th>Kategorie</th><th>Schadensauswirkungen (BSI)</th></tr>
+<tr><td>normal</td><td>begrenzt und überschaubar</td></tr>
+<tr><td>hoch</td><td>können beträchtlich sein</td></tr>
+<tr><td>sehr hoch</td><td>können ein existenziell bedrohliches, katastrophales Ausmaß erreichen</td></tr>
+</table></div>
+<p><b>Ableiten:</b> Für jedes Schutzziel fragt man, welcher Schaden in den Schadensszenarien entstehen kann: Verstoß gegen Gesetze und Verträge, Beeinträchtigung des Datenschutzes, der persönlichen Unversehrtheit oder der Aufgabenerfüllung, negative Innen- oder Außenwirkung, finanzielle Auswirkungen. Das <b>schlimmste Szenario</b> bestimmt die Kategorie.</p>
+<p>Was „beträchtlich“ heißt, legt jedes Unternehmen selbst fest, z. B. mit Grenzwerten für Ausfallzeit und Schaden:</p>
+<div class="tw"><table>
+<tr><th>Beispiel</th><th>normal</th><th>hoch</th><th>sehr hoch</th></tr>
+<tr><td>tolerierbare Ausfallzeit</td><td>mehr als 24 h</td><td>4 bis 24 h</td><td>weniger als 4 h</td></tr>
+<tr><td>finanzieller Schaden</td><td>bis 10.000 €</td><td>bis 250.000 €</td><td>mehr als 250.000 €</td></tr>
+</table></div>
+<div class="bsp">Ein Onlineshop darf höchstens 12 h ausfallen → nach Ausfallzeit <b>hoch</b>. Pro Stunde gehen 3.000 € Umsatz verloren, die Wiederherstellung dauert 8 h: 3.000 € · 8 = 24.000 € → nach Schaden ebenfalls <b>hoch</b>. Schutzbedarf Verfügbarkeit: <b>hoch</b>.<br><b>Begründen</b> heißt: Szenario und Folge nennen, z. B. „Vertraulichkeit sehr hoch, weil Gesundheitsdaten betroffen sind und eine Offenlegung gegen DSGVO und Schweigepflicht verstößt.“</div>
+</div>
+
+<div class="box" id="z-risk">
+<h2>5. Risiko-Klassifikation mit Matrix (BSI-Standard 200-3)</h2>
+<p>Risiko = Kombination aus <b>Eintrittshäufigkeit</b> und <b>Schadensauswirkung</b> einer Gefährdung.</p>
+<div class="tw"><table>
+<tr><th>Häufigkeit</th><th>Bedeutung</th></tr>
+<tr><td>selten</td><td>höchstens alle 5 Jahre</td></tr>
+<tr><td>mittel</td><td>alle 5 Jahre bis einmal im Jahr</td></tr>
+<tr><td>häufig</td><td>einmal im Jahr bis einmal im Monat</td></tr>
+<tr><td>sehr häufig</td><td>mehrmals im Monat</td></tr>
+</table></div>
+<p>Schadensauswirkungen: vernachlässigbar, begrenzt, beträchtlich, existenzbedrohend. Beispielmatrix (jedes Unternehmen passt sie an):</p>
+<div class="tw"><table>
+<tr><th>Schaden</th><th>selten</th><th>mittel</th><th>häufig</th><th>sehr häufig</th></tr>
+<tr><td>existenzbedrohend</td><td>mittel</td><td>hoch</td><td>sehr hoch</td><td>sehr hoch</td></tr>
+<tr><td>beträchtlich</td><td>mittel</td><td>mittel</td><td>hoch</td><td>sehr hoch</td></tr>
+<tr><td>begrenzt</td><td>gering</td><td>gering</td><td>mittel</td><td>hoch</td></tr>
+<tr><td>vernachlässigbar</td><td>gering</td><td>gering</td><td>gering</td><td>gering</td></tr>
+</table></div>
+<p><b>Gering:</b> Maßnahmen reichen, Risiko wird meist akzeptiert und beobachtet. <b>Mittel:</b> Maßnahmen reichen eventuell nicht. <b>Hoch / sehr hoch:</b> Maßnahmen reichen nicht, es muss gehandelt werden. Vorteil der Matrix: Risiken werden vergleichbar und lassen sich nach Dringlichkeit ordnen.</p>
+</div>
+
+<div class="box" id="z-quant">
+<h2>6. Risiko berechnen</h2>
+<p>Quantitativ: <b>Risiko pro Jahr = Schadenshöhe · Eintrittswahrscheinlichkeit pro Jahr</b>. Eine Maßnahme lohnt sich, wenn die Senkung des Risikos größer ist als ihre jährlichen Kosten.</p>
+<div class="bsp">Ransomware: Schaden 80.000 €, Wahrscheinlichkeit 10 % pro Jahr → 80.000 · 0,10 = <b>8.000 € pro Jahr</b>. Ein besserer Mailfilter mit Schulung kostet 3.000 € pro Jahr und senkt die Wahrscheinlichkeit auf 2 % → neues Risiko 1.600 €. Nutzen: 8.000 − 1.600 − 3.000 = <b>3.400 €</b> → lohnt sich.</div>
+</div>
+
+<div class="box" id="z-beh">
+<h2>7. Risikobehandlung</h2>
+<div class="tw"><table>
+<tr><th>Option</th><th>Bedeutung</th><th>Beispiel</th></tr>
+<tr><td>vermeiden</td><td>Prozess so ändern, dass das Risiko entfällt</td><td>Kundendaten nicht mehr auf USB-Sticks transportieren</td></tr>
+<tr><td>reduzieren</td><td>zusätzliche Maßnahmen senken Häufigkeit oder Schaden</td><td>Virenschutz, Backup, Schulung, USV</td></tr>
+<tr><td>übertragen</td><td>Risiko an Dritte abgeben</td><td>Cyberversicherung, Outsourcing an ein Rechenzentrum</td></tr>
+<tr><td>akzeptieren</td><td>Restrisiko bewusst tragen, Entscheidung der Leitung</td><td>seltener Ausfall eines einzelnen Druckers</td></tr>
+</table></div>
+<p>Was nach den Maßnahmen bleibt, ist das <b>Restrisiko</b>. Es muss von der Leitungsebene bewusst akzeptiert werden.</p>
+</div>
+
+<div class="box" id="z-isms">
+<h2>8. Informationssicherheits&shy;managementsystem (ISMS)</h2>
+<p>Ein <b>ISMS</b> legt Regeln, Verfahren, Zuständigkeiten und Ressourcen fest, um Informationssicherheit dauerhaft zu steuern und zu verbessern (BSI-Standard 200-1, international ISO/IEC 27001). Bestandteile: Leitlinie zur Informationssicherheit, Sicherheitsorganisation mit Informationssicherheitsbeauftragtem (ISB), Sicherheitskonzept, Ressourcen, Einbindung der Mitarbeitenden. Die <b>Leitung</b> trägt die Gesamtverantwortung.</p>
+<div class="tw"><table>
+<tr><th>PDCA</th><th>Im ISMS</th></tr>
+<tr><td>Plan</td><td>Leitlinie und Ziele festlegen, Risiken analysieren, Sicherheitskonzept planen</td></tr>
+<tr><td>Do</td><td>Maßnahmen umsetzen, Mitarbeitende schulen</td></tr>
+<tr><td>Check</td><td>Wirksamkeit prüfen: Audits, Kennzahlen, Auswertung von Vorfällen</td></tr>
+<tr><td>Act</td><td>Mängel beheben, Konzept und Leitlinie verbessern</td></tr>
+</table></div>
+<p><b>Unterstützen</b> als Mitarbeitende: Regeln einhalten, an Schulungen teilnehmen, Sicherheitsvorfälle und Auffälligkeiten sofort melden, Maßnahmen technisch umsetzen und dokumentieren, Verbesserungen vorschlagen, bei Audits und beim IT-Grundschutz-Check mitwirken.</p>
+</div>
+
+<div class="box" id="z-fehler">
+<h2>9. Typische Fehler und Prüfungstipps</h2>
+<div class="err">Schutzbedarf und Risiko verwechseln. Schutzbedarf: Wie schlimm wäre ein Schaden? Risiko: zusätzlich, wie oft er eintritt.</div>
+<div class="err">Kategorie ohne Begründung nennen. Immer Szenario und Folge angeben.</div>
+<div class="err">Mehrere Schadensszenarien mitteln. Es zählt das schlimmste.</div>
+<div class="err">Prozent bei der Risikoberechnung nicht durch 100 teilen oder die Kosten der Maßnahme vergessen.</div>
+<div class="err">Restrisiko vom ISB statt von der Leitung akzeptieren lassen.</div>
+<div class="merk">Schichtkürzel merken: ISMS, ORP, CON, OPS, DER für Prozesse; APP, SYS, IND, NET, INF für Systeme.</div>
+</div>
+</section>
+
+
+<section class="tab" id="karten">
+<div class="box">
+<div class="row" style="justify-content:space-between">
+<div class="stat" id="kStat"></div>
+<div class="row">
+<button class="btn sec" id="kMix">Mischen</button>
+<button class="btn sec" id="kWrong">Nur „nicht gewusst“</button>
+<button class="btn sec" id="kAll">Alle Karten</button>
+<button class="btn sec" id="kReset">Zurücksetzen</button>
+</div>
+</div>
+<div class="bar"><i id="kBar"></i></div>
+<div class="flip" id="kCard"><div class="in"><div class="f" id="kF"></div><div class="b" id="kB"></div></div></div>
+<p class="hint">Karte antippen zum Umdrehen</p>
+<div class="row" style="justify-content:center">
+<button class="btn sec" id="kPrev">◀</button>
+<button class="btn bad" id="kNo">Nicht gewusst</button>
+<button class="btn ok" id="kYes">Gewusst</button>
+<button class="btn sec" id="kNext">▶</button>
+</div>
+</div>
+</section>
+
+<section class="tab" id="quiz">
+<div class="box">
+<div class="row" style="justify-content:space-between">
+<div class="stat" id="qStat"></div>
+<div class="row">
+<button class="btn sec" id="qWrong">Falsche wiederholen</button>
+<button class="btn sec" id="qNew">Neu starten (gemischt)</button>
+</div>
+</div>
+<div class="bar"><i id="qBar"></i></div>
+<div id="qBox"></div>
+<div class="row" style="justify-content:flex-end;margin-top:10px"><button class="btn" id="qNext">Weiter</button></div>
+</div>
+</section>
+
+<section class="tab" id="pruef">
+<div class="box">
+<h2>Prüfungsaufgaben im IHK-Stil</h2>
+<p class="stat">Die Aufgaben 1 bis 8 bekommen bei jedem Klick auf „Neue Variante“ andere Daten und Fälle. Trage deine Ergebnisse ein, prüfe sie, klappe dann die Musterlösung auf und bewerte dich selbst. Alles wird im Browser gespeichert.</p>
+<div class="row"><button class="btn sec" id="pAllNew">Alle Aufgaben 1 bis 8 neu</button><button class="btn sec" id="pReset">Eingaben und Bewertung löschen</button></div>
+</div>
+<div id="pList"></div>
+<div class="sumbox"><div id="pSum"></div><div id="pNote"></div></div>
+</section>
+</main>
+
+<script>
+(function(){
+var store={get:function(k,d){try{var v=localStorage.getItem("ap1_603_"+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set:function(k,v){try{localStorage.setItem("ap1_603_"+k,JSON.stringify(v))}catch(e){}},del:function(k){try{localStorage.removeItem("ap1_603_"+k)}catch(e){}}};
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function rnd(x,d){var f=Math.pow(10,d);return Math.round((x+(x>=0?1:-1)*1e-9)*f)/f}
+function fmt(x,d){if(d===undefined)d=2;return Number(x).toLocaleString("de-DE",{minimumFractionDigits:0,maximumFractionDigits:d})}
+function fmtF(x,d){return Number(x).toLocaleString("de-DE",{minimumFractionDigits:d,maximumFractionDigits:d})}
+function parseNum(s){s=String(s).trim().replace(/\s/g,"").replace(/[^\d,.\-]/g,"");if(!s)return NaN;if(s.indexOf(",")>=0){s=s.replace(/\./g,"").replace(",",".")}else if(/^-?\d{1,3}(\.\d{3})+$/.test(s)){s=s.replace(/\./g,"")}return parseFloat(s)}
+
+var tabs=document.querySelectorAll("#nav button");
+function showTab(t){tabs.forEach(function(b){b.classList.toggle("on",b.dataset.t===t)});document.querySelectorAll("section.tab").forEach(function(s){s.classList.toggle("on",s.id===t)});store.set("tab",t);window.scrollTo(0,0)}
+tabs.forEach(function(b){b.addEventListener("click",function(){showTab(b.dataset.t)})});
+
+var CARDS=[
+["IT-Grundschutz","Methode des BSI, um mit Standardmaßnahmen ein angemessenes Sicherheitsniveau zu erreichen"],
+["IT-Grundschutz-Kompendium","Sammlung der Bausteine mit Gefährdungen und Anforderungen"],
+["BSI-Standard 200-1","Managementsysteme für Informationssicherheit (ISMS)"],
+["BSI-Standard 200-2","IT-Grundschutz-Methodik: Vorgehen von der Strukturanalyse bis zur Umsetzung"],
+["BSI-Standard 200-3","Risikoanalyse auf der Basis von IT-Grundschutz"],
+["Grundschutz++","Nachfolger des IT-Grundschutz (BSI-Standard 300-1, 2026); bisheriger Grundschutz gilt bis Ende 2028"],
+["Schritte nach 200-2 (Standard-Absicherung)","Strukturanalyse → Schutzbedarfsfeststellung → Modellierung → IT-Grundschutz-Check → Risikoanalyse → Umsetzung"],
+["Strukturanalyse","Informationsverbund erfassen: Prozesse, Anwendungen, IT-Systeme, Räume, Netze"],
+["Modellierung","Den Zielobjekten die passenden Bausteine aus dem Kompendium zuordnen"],
+["IT-Grundschutz-Check","Soll-Ist-Vergleich: Sind die Anforderungen der Bausteine erfüllt?"],
+["Wann ist eine Risikoanalyse nötig?","Bei hohem oder sehr hohem Schutzbedarf oder wenn kein passender Baustein existiert"],
+["Basis-Absicherung","Breiter Einstieg: nur Basis-Anforderungen für alle Bereiche, nicht ISO-27001-zertifizierbar"],
+["Kern-Absicherung","Die wichtigsten Werte („Kronjuwelen“) zuerst umfassend schützen"],
+["Standard-Absicherung","Gesamte Institution umfassend absichern, vom BSI empfohlenes Ziel"],
+["Baustein","Teil des Kompendiums zu einem Thema mit Beschreibung, Gefährdungslage und Anforderungen"],
+["Basis-Anforderungen","MÜSSEN vorrangig erfüllt werden"],
+["Standard-Anforderungen","SOLLTEN für normalen Schutzbedarf erfüllt werden"],
+["Anforderungen bei erhöhtem Schutzbedarf","Zusätzliche Maßnahmen für hohen oder sehr hohen Schutzbedarf"],
+["Elementare Gefährdungen","47 Grundgefährdungen G 0.1 bis G 0.47, z. B. Feuer, Schadprogramme, Social Engineering"],
+["Prozess-Bausteine","Schichten ISMS, ORP, CON, OPS, DER"],
+["System-Bausteine","Schichten APP, SYS, IND, NET, INF"],
+["Schicht ISMS","Sicherheitsmanagement"],
+["Schicht ORP","Organisation und Personal, z. B. Schulung, Berechtigungsmanagement"],
+["Schicht CON","Konzepte und Vorgehensweisen, z. B. Kryptokonzept, Datensicherungskonzept"],
+["Schicht OPS","Betrieb, z. B. Patchmanagement, Schutz vor Schadprogrammen, Protokollierung"],
+["Schicht DER","Detektion und Reaktion, z. B. Sicherheitsvorfälle, Notfallmanagement"],
+["Schicht APP","Anwendungen, z. B. Office-Produkte, Webbrowser"],
+["Schicht SYS","IT-Systeme, z. B. Allgemeiner Client, Laptops, Drucker"],
+["Schicht NET","Netze und Kommunikation, z. B. WLAN-Betrieb, Firewall"],
+["Schicht INF","Infrastruktur, z. B. Büroarbeitsplatz, Häuslicher Arbeitsplatz, Serverraum"],
+["Schicht IND","Industrielle IT, z. B. Produktionssteuerungen"],
+["INF.7","Büroarbeitsplatz"],
+["INF.8","Häuslicher Arbeitsplatz"],
+["SYS.2.1","Allgemeiner Client"],
+["SYS.3.1","Laptops"],
+["APP.1.1","Office-Produkte"],
+["CON.3","Datensicherungskonzept"],
+["OPS.1.1.4","Schutz vor Schadprogrammen"],
+["ORP.3","Sensibilisierung und Schulung zur Informationssicherheit"],
+["Bausteine für einen Büroarbeitsplatz","INF.7 Büroarbeitsplatz, SYS.2.1 Allgemeiner Client, APP.1.1 Office-Produkte, APP.1.2 Webbrowser, SYS.4.1 Drucker"],
+["Schutzbedarf normal","Schadensauswirkungen begrenzt und überschaubar"],
+["Schutzbedarf hoch","Schadensauswirkungen können beträchtlich sein"],
+["Schutzbedarf sehr hoch","Schadensauswirkungen können existenziell bedrohlich, katastrophal sein"],
+["Schadensszenarien","Gesetzesverstoß, Datenschutz, persönliche Unversehrtheit, Aufgabenerfüllung, Innen-/Außenwirkung, Finanzen"],
+["Mehrere Szenarien, unterschiedliche Kategorien","Das schlimmste Szenario bestimmt den Schutzbedarf"],
+["Wer legt fest, was „beträchtlich“ ist?","Das Unternehmen selbst, z. B. mit Grenzen für Ausfallzeit und Schadenshöhe"],
+["Schutzbedarf begründen","Schadensszenario und konkrete Folge nennen"],
+["Risiko (qualitativ)","Kombination aus Eintrittshäufigkeit und Schadensauswirkung"],
+["Risiko (quantitativ)","Schadenshöhe · Eintrittswahrscheinlichkeit pro Jahr"],
+["Häufigkeit „selten“ (200-3)","höchstens alle 5 Jahre"],
+["Häufigkeit „mittel“ (200-3)","alle 5 Jahre bis einmal im Jahr"],
+["Häufigkeit „häufig“ (200-3)","einmal im Jahr bis einmal im Monat"],
+["Häufigkeit „sehr häufig“ (200-3)","mehrmals im Monat"],
+["Stufen der Schadensauswirkung (200-3)","vernachlässigbar, begrenzt, beträchtlich, existenzbedrohend"],
+["Risikokategorien (200-3)","gering, mittel, hoch, sehr hoch"],
+["Risiko gering","Maßnahmen reichen, Risiko wird meist akzeptiert und beobachtet"],
+["Risiko hoch","Vorhandene Maßnahmen reichen nicht, es muss gehandelt werden"],
+["Vorteil einer Risikomatrix","Risiken vergleichbar, nach Dringlichkeit ordnen, übersichtlich für die Leitung"],
+["Wann lohnt eine Maßnahme wirtschaftlich?","Wenn die Senkung des Risikos pro Jahr größer ist als ihre Kosten pro Jahr"],
+["Risiko vermeiden","Prozess ändern, sodass das Risiko entfällt"],
+["Risiko reduzieren","Zusätzliche Maßnahmen senken Häufigkeit oder Schaden"],
+["Risiko übertragen","An Dritte abgeben, z. B. Versicherung, Outsourcing"],
+["Risiko akzeptieren","Restrisiko bewusst tragen, Entscheidung der Leitung"],
+["Restrisiko","Risiko, das nach allen Maßnahmen bleibt; muss von der Leitung akzeptiert werden"],
+["ISMS","Informationssicherheitsmanagementsystem: Regeln, Verfahren, Zuständigkeiten, um Sicherheit dauerhaft zu steuern"],
+["Internationale Norm für ISMS","ISO/IEC 27001"],
+["Bestandteile eines ISMS","Leitlinie, Sicherheitsorganisation mit ISB, Sicherheitskonzept, Ressourcen, Einbindung der Mitarbeitenden"],
+["Leitlinie zur Informationssicherheit","Grundsatzdokument der Leitung mit Zielen und Stellenwert der Sicherheit"],
+["Wer trägt die Gesamtverantwortung für Informationssicherheit?","Die Leitung des Unternehmens"],
+["PDCA","Plan, Do, Check, Act: Kreislauf der ständigen Verbesserung"],
+["Check-Phase im ISMS","Wirksamkeit prüfen: Audits, Kennzahlen, Auswertung von Vorfällen"],
+["Act-Phase im ISMS","Mängel beheben, Konzept und Ziele verbessern"],
+["ISMS als Mitarbeiter unterstützen","Regeln einhalten, Vorfälle melden, Maßnahmen umsetzen und dokumentieren, an Schulungen teilnehmen"]
+];
+var kDone=store.get("kDone",{});
+var kOrder=store.get("kOrder",null);
+var kPos=store.get("kPos",0);
+var kMode=store.get("kMode","all");
+function kInit(){var ids=CARDS.map(function(c,i){return i});if(kMode==="wrong"){ids=ids.filter(function(i){return kDone[i]==="n"})}if(!kOrder||kOrder.length!==ids.length||kOrder.some(function(i){return ids.indexOf(i)<0})){kOrder=ids}if(kPos>=kOrder.length)kPos=0}
+function kSave(){store.set("kDone",kDone);store.set("kOrder",kOrder);store.set("kPos",kPos);store.set("kMode",kMode)}
+function kRender(){kInit();var y=0,n=0;CARDS.forEach(function(c,i){if(kDone[i]==="y")y++;else if(kDone[i]==="n")n++});$("kStat").innerHTML=(kMode==="wrong"?"Modus: nur nicht gewusste · ":"")+"Karte "+(kOrder.length?kPos+1:0)+" von "+kOrder.length+" · gewusst "+y+" · nicht gewusst "+n+" · offen "+(CARDS.length-y-n);$("kBar").style.width=(y/CARDS.length*100)+"%";$("kCard").classList.remove("turn");if(!kOrder.length){$("kF").innerHTML="Keine Karten in diesem Modus. Super!";$("kB").innerHTML="Wechsle zu „Alle Karten“.";return}var c=CARDS[kOrder[kPos]];var st=kDone[kOrder[kPos]];setTimeout(function(){$("kF").innerHTML="<div>"+c[0]+(st?'<br><span class="pill" style="margin-top:8px">'+(st==="y"?"gewusst":"nicht gewusst")+"</span>":"")+"</div>";$("kB").innerHTML="<div>"+c[1]+"</div>"},kAnimating?200:0);kAnimating=false;kSave()}
+var kAnimating=false;
+$("kCard").addEventListener("click",function(){$("kCard").classList.toggle("turn")});
+function kMark(v){if(!kOrder.length)return;kDone[kOrder[kPos]]=v;if(kMode==="wrong"&&v==="y"){kOrder.splice(kPos,1);if(kPos>=kOrder.length)kPos=0}else{kPos=(kPos+1)%kOrder.length}kAnimating=$("kCard").classList.contains("turn");kRender()}
+$("kYes").addEventListener("click",function(){kMark("y")});
+$("kNo").addEventListener("click",function(){kMark("n")});
+$("kNext").addEventListener("click",function(){if(kOrder.length){kPos=(kPos+1)%kOrder.length;kAnimating=$("kCard").classList.contains("turn");kRender()}});
+$("kPrev").addEventListener("click",function(){if(kOrder.length){kPos=(kPos-1+kOrder.length)%kOrder.length;kAnimating=$("kCard").classList.contains("turn");kRender()}});
+$("kMix").addEventListener("click",function(){kInit();kOrder=shuffle(kOrder);kPos=0;kRender()});
+$("kWrong").addEventListener("click",function(){kMode="wrong";kOrder=null;kPos=0;kInit();kOrder=shuffle(kOrder);kRender()});
+$("kAll").addEventListener("click",function(){kMode="all";kOrder=null;kPos=0;kRender()});
+$("kReset").addEventListener("click",function(){kDone={};kMode="all";kOrder=null;kPos=0;kRender()});
+
+var QZ=[
+["Welcher BSI-Standard beschreibt die IT-Grundschutz-Methodik?",["200-2","200-1","200-3","200-4"],0,"200-1 ISMS, 200-3 Risikoanalyse, 200-4 Notfallmanagement."],
+["Welcher BSI-Standard beschreibt die Risikoanalyse?",["200-3","200-1","200-2","27001"],0,"Risikoanalyse auf Basis von IT-Grundschutz."],
+["Welcher BSI-Standard beschreibt Managementsysteme für Informationssicherheit?",["200-1","200-2","200-3","200-4"],0,"ISMS."],
+["Was ist der erste Schritt der Standard-Absicherung?",["Strukturanalyse","Modellierung","IT-Grundschutz-Check","Risikoanalyse"],0,"Erst den Informationsverbund erfassen."],
+["Was folgt auf die Schutzbedarfsfeststellung?",["Modellierung","Strukturanalyse","Zertifizierung","Abnahme"],0,"Danach der IT-Grundschutz-Check."],
+["Was ist der IT-Grundschutz-Check?",["Soll-Ist-Vergleich der Anforderungen","Virenscan aller Clients","Penetrationstest","Zertifizierungsaudit"],0,"Erfüllt, teilweise, nicht erfüllt."],
+["Was bedeutet Modellierung?",["Bausteine den Zielobjekten zuordnen","Netzplan zeichnen","Schutzbedarf festlegen","Risiko berechnen"],0,"Ergebnis: Prüfplan bzw. Sicherheitskonzept."],
+["Wann ist eine zusätzliche Risikoanalyse nötig?",["Bei hohem Schutzbedarf oder ohne passenden Baustein","Immer bei normalem Schutzbedarf","Nie","Nur bei Druckern"],0,"BSI-Standard 200-3."],
+["Welche Vorgehensweise schützt zuerst nur die Kronjuwelen?",["Kern-Absicherung","Basis-Absicherung","Standard-Absicherung","Risikotransfer"],0,"Fokus auf wichtigste Werte."],
+["Welche Vorgehensweise ist nicht ISO-27001-zertifizierbar?",["Basis-Absicherung","Kern-Absicherung","Standard-Absicherung","Alle sind zertifizierbar"],0,"Sie ist der Einstieg."],
+["Welche Vorgehensweise empfiehlt das BSI als Ziel?",["Standard-Absicherung","Basis-Absicherung","Kern-Absicherung","Keine"],0,"Umfassender Schutz der ganzen Institution."],
+["Aus welchen Teilen besteht ein Baustein?",["Beschreibung, Gefährdungslage, Anforderungen","Preis, Lizenz, Support","Hardware, Software, Netz","Plan, Do, Check, Act"],0,"So sind alle Bausteine aufgebaut."],
+["Welche Anforderungen MÜSSEN vorrangig erfüllt werden?",["Basis-Anforderungen","Standard-Anforderungen","Anforderungen bei erhöhtem Schutzbedarf","Optionale Anforderungen"],0,"Standard: SOLLTEN."],
+["Wie viele elementare Gefährdungen kennt das Kompendium?",["47","10","100","5"],0,"G 0.1 bis G 0.47."],
+["Zu welcher Schicht gehört der Baustein „Datensicherungskonzept“?",["CON","OPS","SYS","INF"],0,"CON.3."],
+["Zu welcher Schicht gehört „Schutz vor Schadprogrammen“?",["OPS","CON","APP","DER"],0,"OPS.1.1.4."],
+["Zu welcher Schicht gehört „Büroarbeitsplatz“?",["INF","SYS","ORP","APP"],0,"INF.7."],
+["Zu welcher Schicht gehört „Allgemeiner Client“?",["SYS","APP","NET","INF"],0,"SYS.2.1."],
+["Zu welcher Schicht gehört „WLAN-Betrieb“?",["NET","SYS","INF","OPS"],0,"NET.2.1."],
+["Zu welcher Schicht gehört „Sensibilisierung und Schulung“?",["ORP","ISMS","CON","DER"],0,"ORP.3."],
+["Zu welcher Schicht gehört „Behandlung von Sicherheitsvorfällen“?",["DER","OPS","ISMS","CON"],0,"DER.2.1."],
+["Zu welcher Schicht gehört „Webbrowser“?",["APP","SYS","NET","OPS"],0,"APP.1.2."],
+["Welcher Baustein passt zum Homeoffice?",["INF.8 Häuslicher Arbeitsplatz","INF.2 Rechenzentrum","NET.3.2 Firewall","DER.4 Notfallmanagement"],0,"Dazu ggf. SYS.3.1 Laptops."],
+["Welche Schichten sind Prozess-Bausteine?",["ISMS, ORP, CON, OPS, DER","APP, SYS, NET, INF, IND","ISMS, SYS, NET","nur ISMS"],0,"Die anderen sind System-Bausteine."],
+["Was bedeutet die Schicht IND?",["Industrielle IT","Individualsoftware","Indizes","Infrastruktur"],0,"Infrastruktur ist INF."],
+["Schutzbedarf „hoch“ bedeutet …",["Schadensauswirkungen können beträchtlich sein","Schaden begrenzt und überschaubar","Schaden existenzbedrohend","kein Schaden"],0,"Definition des BSI."],
+["Schutzbedarf „sehr hoch“ bedeutet …",["Schaden kann existenziell bedrohlich sein","Schaden ist überschaubar","Schaden ist beträchtlich","Schaden ist ausgeschlossen"],0,"Katastrophales Ausmaß."],
+["Welche Kategorien kennt die Schutzbedarfsfeststellung?",["normal, hoch, sehr hoch","gering, mittel, hoch","A, B, C, D","niedrig, normal"],0,"Drei Kategorien."],
+["Ein Szenario ergibt normal, ein anderes hoch. Welcher Schutzbedarf gilt?",["hoch","normal","Mittelwert","sehr hoch"],0,"Das schlimmste Szenario zählt."],
+["Was gehört NICHT zu den Schadensszenarien des BSI?",["Farbe des Gehäuses","Verstoß gegen Gesetze","Beeinträchtigung der Aufgabenerfüllung","Finanzielle Auswirkungen"],0,"Dazu Datenschutz, Unversehrtheit, Image."],
+["Wer legt die Grenzen (z. B. Ausfallzeiten) für die Kategorien fest?",["Das Unternehmen selbst","Das BSI für alle verbindlich","Die IHK","Der Hersteller"],0,"Abhängig von der Institution."],
+["Gesundheitsdaten werden verarbeitet. Welcher Vertraulichkeitsbedarf ist plausibel?",["hoch oder sehr hoch","normal","keiner","gering"],0,"Besondere Kategorie nach DSGVO."],
+["Woraus ergibt sich das Risiko in der Matrix?",["Eintrittshäufigkeit und Schadensauswirkung","Preis und Leistung","Vertraulichkeit und Integrität","Anzahl der Clients"],0,"BSI-Standard 200-3."],
+["Was bedeutet „selten“ nach BSI 200-3?",["höchstens alle 5 Jahre","einmal im Monat","mehrmals im Monat","einmal im Jahr"],0,"mittel: alle 5 Jahre bis jährlich."],
+["Was bedeutet „sehr häufig“ nach BSI 200-3?",["mehrmals im Monat","einmal im Jahr","alle 5 Jahre","nie"],0,"häufig: jährlich bis monatlich."],
+["Welche Stufe der Schadensauswirkung ist die höchste?",["existenzbedrohend","beträchtlich","begrenzt","vernachlässigbar"],0,"Katastrophales Ausmaß."],
+["Beispielmatrix: häufig und beträchtlich. Welches Risiko?",["hoch","gering","mittel","sehr hoch"],0,"Beispiel aus BSI 200-3."],
+["Beispielmatrix: selten und existenzbedrohend. Welches Risiko?",["mittel","gering","hoch","sehr hoch"],0,"Beispiel aus BSI 200-3."],
+["Wie werden geringe Risiken meist behandelt?",["akzeptiert und beobachtet","sofort versichert","Prozess eingestellt","ignoriert ohne Dokumentation"],0,"Dokumentiert akzeptieren."],
+["Was ist ein Vorteil der Risikomatrix?",["Risiken lassen sich vergleichen und priorisieren","Sie ersetzt alle Maßnahmen","Sie berechnet exakte Euro-Beträge","Sie verhindert Angriffe"],0,"Übersichtlich für die Leitung."],
+["Schaden 50.000 €, Wahrscheinlichkeit 4 % pro Jahr. Risiko pro Jahr?",["2.000 €","200 €","20.000 €","12.500 €"],0,"50.000 · 0,04."],
+["Risiko 6.000 €/Jahr, nach Maßnahme 1.000 €/Jahr, Maßnahme kostet 4.000 €/Jahr. Nutzen?",["1.000 €","5.000 €","−3.000 €","2.000 €"],0,"6.000 − 1.000 − 4.000."],
+["Eine Cyberversicherung wird abgeschlossen. Welche Option?",["Risiko übertragen","Risiko vermeiden","Risiko reduzieren","Risiko akzeptieren"],0,"Transfer an Dritte."],
+["Virenschutz und Schulungen werden eingeführt. Welche Option?",["Risiko reduzieren","Risiko übertragen","Risiko vermeiden","Risiko akzeptieren"],0,"Senkt Häufigkeit oder Schaden."],
+["Ein unsicherer Dienst wird abgeschaltet. Welche Option?",["Risiko vermeiden","Risiko reduzieren","Risiko übertragen","Risiko akzeptieren"],0,"Das Risiko entfällt."],
+["Wer muss das Restrisiko akzeptieren?",["Die Leitung","Der Azubi","Der Hersteller","Das BSI"],0,"Bewusste Entscheidung der Leitungsebene."],
+["Wofür steht ISMS?",["Informationssicherheitsmanagementsystem","Internes Sicherheits-Monitoring-System","Integriertes Server-Management-System","Internet Security Mail Service"],0,"BSI-Standard 200-1, ISO/IEC 27001."],
+["Welche Norm beschreibt ein ISMS international?",["ISO/IEC 27001","ISO 9001","DIN 5008","IEEE 802.11"],0,"9001 ist Qualitätsmanagement."],
+["Wer trägt die Gesamtverantwortung für die Informationssicherheit?",["Die Leitung","Der ISB allein","Jeder Mitarbeiter allein","Der Datenschutzbeauftragte"],0,"Der ISB unterstützt und koordiniert."],
+["Was gehört zu einem ISMS?",["Leitlinie, Sicherheitsorganisation, Sicherheitskonzept","Nur eine Firewall","Nur ein Virenscanner","Nur ein Backup"],0,"Dazu Ressourcen und Mitarbeitende."],
+["Ein internes Audit prüft die Einhaltung der Regeln. Welche PDCA-Phase?",["Check","Plan","Do","Act"],0,"Wirksamkeit prüfen."],
+["Gefundene Mängel werden behoben. Welche PDCA-Phase?",["Act","Check","Do","Plan"],0,"Verbessern."],
+["Eine Leitlinie wird beschlossen. Welche PDCA-Phase?",["Plan","Do","Check","Act"],0,"Ziele festlegen."],
+["Patches werden nach Konzept verteilt. Welche PDCA-Phase?",["Do","Plan","Check","Act"],0,"Umsetzen."],
+["Wie unterstützt ein Mitarbeiter das ISMS am besten?",["Regeln einhalten und Vorfälle sofort melden","Vorfälle verschweigen","Eigene Software installieren","Passwörter teilen"],0,"Mitwirkung ist Teil des ISMS."],
+["Was ist Grundschutz++?",["Nachfolger des IT-Grundschutz (BSI-Standard 300-1)","Ein Virenscanner","Eine ISO-Norm für Qualität","Ein Baustein der Schicht SYS"],0,"Der bisherige Grundschutz bleibt bis Ende 2028 gültig."]
+];
+var qState=store.get("qState",null);
+function qFresh(ids){return{order:shuffle(ids),pos:0,ans:{},opt:{}}}
+if(!qState||!qState.order||qState.order.some(function(i){return i>=QZ.length}))qState=qFresh(QZ.map(function(q,i){return i}));
+function qSave(){store.set("qState",qState)}
+function qRender(){var tot=qState.order.length,done=0,right=0;qState.order.forEach(function(i){if(qState.ans[i]!==undefined){done++;if(qState.ans[i]===QZ[i][2])right++}});$("qStat").textContent="Frage "+Math.min(qState.pos+1,tot)+" von "+tot+" · beantwortet "+done+" · richtig "+right+(done?" ("+Math.round(right/done*100)+" %)":"");$("qBar").style.width=(done/tot*100)+"%";var box=$("qBox");if(qState.pos>=tot){var wrong=qState.order.filter(function(i){return qState.ans[i]!==QZ[i][2]}).length;box.innerHTML='<h2>Auswertung</h2><p>Du hast <b>'+right+' von '+tot+'</b> Fragen richtig beantwortet ('+Math.round(right/tot*100)+' %).</p><p>'+(wrong?'Mit „Falsche wiederholen“ übst du die '+wrong+' falsch beantworteten Fragen noch einmal.':'Alles richtig. Sehr gut!')+'</p>';$("qNext").style.display="none";var best=store.get("qBest",0);if(tot===QZ.length&&right>best)store.set("qBest",right);qSave();return}$("qNext").style.display="";var i=qState.order[qState.pos],q=QZ[i];if(!qState.opt[i])qState.opt[i]=shuffle([0,1,2,3]);var h='<div class="q">'+esc(q[0])+'</div>';qState.opt[i].forEach(function(o){h+='<button class="opt" data-o="'+o+'">'+esc(q[1][o])+'</button>'});h+='<div id="qFb"></div>';box.innerHTML=h;box.querySelectorAll(".opt").forEach(function(b){b.addEventListener("click",function(){qAnswer(i,+b.dataset.o)})});if(qState.ans[i]!==undefined)qShow(i);$("qNext").disabled=qState.ans[i]===undefined;qSave()}
+function qShow(i){var a=qState.ans[i],q=QZ[i];$("qBox").querySelectorAll(".opt").forEach(function(b){var o=+b.dataset.o;b.disabled=true;if(o===q[2])b.classList.add("r");else if(o===a)b.classList.add("w")});var ok=a===q[2];$("qFb").innerHTML='<div class="fb '+(ok?"r":"w")+'"><b>'+(ok?"Richtig.":"Leider falsch. Richtig ist: "+esc(q[1][q[2]]))+'</b><br>'+esc(q[3])+'</div>'}
+function qAnswer(i,o){if(qState.ans[i]!==undefined)return;qState.ans[i]=o;qShow(i);$("qNext").disabled=false;qSave();var tot=qState.order.length,done=0,right=0;qState.order.forEach(function(k){if(qState.ans[k]!==undefined){done++;if(qState.ans[k]===QZ[k][2])right++}});$("qStat").textContent="Frage "+(qState.pos+1)+" von "+tot+" · beantwortet "+done+" · richtig "+right+" ("+Math.round(right/done*100)+" %)";$("qBar").style.width=(done/tot*100)+"%"}
+$("qNext").addEventListener("click",function(){qState.pos++;qRender()});
+$("qNew").addEventListener("click",function(){qState=qFresh(QZ.map(function(q,i){return i}));qRender()});
+$("qWrong").addEventListener("click",function(){var w=qState.order.filter(function(i){return qState.ans[i]!==undefined&&qState.ans[i]!==QZ[i][2]});if(!w.length){$("qBox").insertAdjacentHTML("afterbegin",'<div class="fb r" style="margin-bottom:10px">Keine falsch beantworteten Fragen vorhanden.</div>');return}qState=qFresh(w);qRender()});
+
+function tbl(head,rows){return'<div class="tw"><table><tr>'+head.map(function(h){return"<th>"+h+"</th>"}).join("")+"</tr>"+rows.map(function(r){return"<tr>"+r.map(function(c){return"<td>"+c+"</td>"}).join("")+"</tr>"}).join("")+"</table></div>"}
+function ri(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function eur(x){return fmtF(x,2)+" €"}
+function zuord(o){return{title:o.title,points:o.n,make:function(){return{i:shuffle(o.pool.map(function(x,k){return k})).slice(0,o.n)}},render:function(p){return{intro:o.intro,given:o.head+"<br>"+p.i.map(function(k,j){return(j+1)+". "+esc(o.pool[k][0])}).join("<br>"),subs:[{t:o.task,pt:o.n}]}},solve:function(p){return{ans:p.i.map(function(k,j){return{l:(j+1)+". "+o.pool[k][0],u:"",sel:o.opts,v:o.pool[k][1]}}),steps:p.i.map(function(k){return esc(o.pool[k][0])+" → <b>"+esc(o.pool[k][1])+"</b>"+(o.pool[k][2]?": "+esc(o.pool[k][2]):"")}),note:o.note}}}}
+var HF=["selten","mittel","häufig","sehr häufig"];
+var SH=["vernachlässigbar","begrenzt","beträchtlich","existenzbedrohend"];
+var RK=["gering","mittel","hoch","sehr hoch"];
+var MX=[[0,0,0,0],[0,0,1,2],[1,1,2,3],[1,2,3,3]];
+var GF=["Feuer","Ausfall oder Störung der Stromversorgung","Ausspähen von Informationen (Spionage)","Abhören","Diebstahl von Geräten, Datenträgern oder Dokumenten","Software-Schwachstellen oder -Fehler","Unbefugtes Eindringen in IT-Systeme","Ausfall von Geräten oder Systemen","Missbrauch von Berechtigungen","Schadprogramme","Verhinderung von Diensten (Denial of Service)","Social Engineering","Datenverlust","Fehlerhafte Nutzung oder Administration von Geräten und Systemen"];
+var RZ=["Ransomware-Angriff","Diebstahl eines Notebooks mit Kundendaten","Ausfall des Datenbankservers","Phishing mit gestohlenen Zugangsdaten","Brand im Serverraum","Wasserschaden im Archiv"];
+var KAT=["normal","hoch","sehr hoch"];
+var APPN=["Onlineshop","Warenwirtschaft","E-Mail-System","Lohnbuchhaltung","Ticketsystem","CAD-Datenbank","Kassensystem","Terminplanung"];
+var ABL=["Strukturanalyse","Schutzbedarfsfeststellung","Modellierung","IT-Grundschutz-Check","Risikoanalyse","Umsetzung der Maßnahmen"];
+var ABLE=["Informationsverbund erfassen: Prozesse, Anwendungen, Systeme, Räume, Netze","Schutzbedarf je Objekt und Schutzziel festlegen","Bausteine den Zielobjekten zuordnen","Soll-Ist-Vergleich der Anforderungen","Zusätzliche Analyse bei hohem Schutzbedarf oder fehlendem Baustein (BSI 200-3)","Fehlende Maßnahmen planen und realisieren"];
+var SCH=[["Sicherheitsmanagement","ISMS"],["Sensibilisierung und Schulung zur Informationssicherheit","ORP"],["Identitäts- und Berechtigungsmanagement","ORP"],["Personal","ORP"],["Kryptokonzept","CON"],["Datensicherungskonzept","CON"],["Löschen und Vernichten","CON"],["Patch- und Änderungsmanagement","OPS"],["Schutz vor Schadprogrammen","OPS"],["Protokollierung","OPS"],["Behandlung von Sicherheitsvorfällen","DER"],["Notfallmanagement","DER"],["Office-Produkte","APP"],["Webbrowser","APP"],["Allgemeiner Client","SYS"],["Laptops","SYS"],["Drucker, Kopierer und Multifunktionsgeräte","SYS"],["WLAN-Betrieb","NET"],["Firewall","NET"],["Büroarbeitsplatz","INF"],["Häuslicher Arbeitsplatz","INF"],["Rechenzentrum sowie Serverraum","INF"]];
+var ABS=[["Ein Kleinbetrieb will schnell einen ersten Schutz für alle Bereiche erreichen.","Basis-Absicherung"],["Nur die Basis-Anforderungen der Bausteine werden umgesetzt.","Basis-Absicherung"],["Einstieg mit wenig Aufwand, eine ISO-27001-Zertifizierung ist damit nicht möglich.","Basis-Absicherung"],["Zuerst werden nur die Konstruktionsdaten als wichtigstes Gut umfassend geschützt.","Kern-Absicherung"],["Der Schutz konzentriert sich auf die „Kronjuwelen“ des Unternehmens.","Kern-Absicherung"],["Ein abgegrenzter, besonders kritischer Bereich wird vollständig abgesichert, der Rest später.","Kern-Absicherung"],["Die gesamte Institution wird umfassend nach IT-Grundschutz abgesichert.","Standard-Absicherung"],["Vom BSI empfohlenes Ziel, entspricht der klassischen IT-Grundschutz-Vorgehensweise","Standard-Absicherung"],["Basis- und Standard-Anforderungen aller relevanten Bausteine werden im ganzen Informationsverbund umgesetzt.","Standard-Absicherung"]];
+var PD=[["Die Leitung beschließt eine Leitlinie zur Informationssicherheit.","Plan"],["Risiken werden analysiert und bewertet.","Plan"],["Ein Sicherheitskonzept mit Maßnahmen und Zuständigkeiten wird erstellt.","Plan"],["Die geplanten Patches werden auf allen Clients eingespielt.","Do"],["Alle Mitarbeitenden nehmen an einer Phishing-Schulung teil.","Do"],["Die Firewall wird nach dem Konzept konfiguriert.","Do"],["Ein internes Audit prüft, ob die Regeln eingehalten werden.","Check"],["Kennzahlen wie die Zahl der Sicherheitsvorfälle werden ausgewertet.","Check"],["Ein Test zeigt, ob die Wiederherstellung aus dem Backup funktioniert.","Check"],["Die beim Audit gefundenen Mängel werden behoben.","Act"],["Nach einem Vorfall wird das Sicherheitskonzept verbessert.","Act"],["Die Managementbewertung führt zu angepassten Sicherheitszielen.","Act"]];
+var BEH=[["Die Firma verbietet, Kundendaten auf privaten Smartphones zu speichern.","vermeiden"],["Ein unsicherer Fernzugang wird abgeschaltet, weil er nicht mehr gebraucht wird.","vermeiden"],["Ein riskanter Cloud-Dienst wird nicht eingeführt.","vermeiden"],["Alle Clients erhalten Virenschutz und automatische Updates.","reduzieren"],["Eine USV überbrückt kurze Stromausfälle.","reduzieren"],["Mitarbeitende werden zu Phishing geschult.","reduzieren"],["Eine Cyberversicherung übernimmt Schäden durch Angriffe.","übertragen"],["Der Serverbetrieb wird mit SLA an ein Rechenzentrum ausgelagert.","übertragen"],["Die Geschäftsleitung trägt das geringe Restrisiko eines Druckerausfalls bewusst.","akzeptieren"],["Für ein selten genutztes Testsystem wird kein Zusatzschutz beschafft, die Leitung zeichnet das ab.","akzeptieren"]];
+function tkat(t,p){return t>p.t1?0:t<p.t2?2:1}
+function fkat(f,p){return f<=p.f1?0:f<=p.f2?1:2}
+var GEN={
+matrix:{title:"Risiken mit der Matrix einstufen",points:5,make:function(){var o;do{o={g:shuffle(GF.map(function(x,k){return k})).slice(0,5),h:[0,0,0,0,0].map(function(){return ri(0,3)}),s:[0,0,0,0,0].map(function(){return ri(0,3)})};var c={};o.g.forEach(function(x,i){c[MX[o.s[i]][o.h[i]]]=1})}while(Object.keys(c).length<3);return o},
+render:function(p){return{intro:"Für einen Büroarbeitsplatz mit Anbindung an den Dateiserver wurde eine Risikoanalyse durchgeführt. Das Unternehmen nutzt die folgende Matrix (Beispiel nach BSI-Standard 200-3).",given:"Risikomatrix (Zeile = Schaden, Spalte = Häufigkeit):"+tbl(["Schaden","selten","mittel","häufig","sehr häufig"],[3,2,1,0].map(function(s){return[SH[s]].concat(MX[s].map(function(r){return RK[r]}))}))+"Ergebnis der Analyse:"+tbl(["Gefährdung","Häufigkeit","Schaden"],p.g.map(function(g,i){return[(i+1)+". "+GF[g],HF[p.h[i]],SH[p.s[i]]]})),subs:[{t:"Stufen Sie das Risiko jeder Gefährdung ein.",pt:5}]}},
+solve:function(p){return{ans:p.g.map(function(g,i){return{l:(i+1)+". "+GF[g],u:"",sel:RK,v:RK[MX[p.s[i]][p.h[i]]]}}),steps:p.g.map(function(g,i){var r=MX[p.s[i]][p.h[i]];return GF[g]+": Zeile „"+SH[p.s[i]]+"“, Spalte „"+HF[p.h[i]]+"“ → <b>"+RK[r]+"</b>"+(r>=2?", Maßnahmen reichen nicht aus, es muss gehandelt werden":"")}),note:"Hohe und sehr hohe Risiken zuerst behandeln. Geringe Risiken werden meist akzeptiert und beobachtet."}}},
+risiko:{title:"Risiko berechnen und Maßnahme bewerten",points:8,make:function(){var o,r,ok;do{o={z:shuffle(RZ.map(function(x,k){return k})).slice(0,3),s:[0,0,0].map(function(){return ri(2,60)*2500}),pr:[0,0,0].map(function(){return ri(1,30)})};r=o.s.map(function(s,i){return s*o.pr[i]/100});var m=r.indexOf(Math.max.apply(null,r));o.m=m;o.p2=ri(1,Math.max(1,Math.floor(o.pr[m]/2)));var red=o.s[m]*(o.pr[m]-o.p2)/100;o.k=Math.round(red*pick([0.3,0.5,0.7,0.8,1.2,1.4])/100)*100;var n=red-o.k;ok=r.slice().sort(function(a,b){return a-b}).every(function(x,i,a){return i===0||x-a[i-1]>=500})&&Math.abs(n)>=200&&o.k>=500}while(!ok);return o},
+render:function(p){return{intro:"Für drei Gefährdungen wurden Schadenshöhe und Eintrittswahrscheinlichkeit pro Jahr geschätzt. Risiko pro Jahr = Schadenshöhe · Eintrittswahrscheinlichkeit.",given:tbl(["Gefährdung","Schaden","Wahrsch. pro Jahr"],p.z.map(function(z,i){return[RZ[z],eur(p.s[i]),p.pr[i]+" %"]}))+"Für die Gefährdung mit dem höchsten Risiko wird eine Maßnahme angeboten: Sie kostet <b>"+eur(p.k)+" pro Jahr</b> und senkt die Eintrittswahrscheinlichkeit auf <b>"+p.p2+" %</b>.",subs:[{t:"a) Berechnen Sie das Risiko pro Jahr für jede Gefährdung.",pt:3},{t:"b) Nennen Sie die Gefährdung mit dem höchsten Risiko.",pt:1},{t:"c) Berechnen Sie das Risiko nach der Maßnahme.",pt:1},{t:"d) Berechnen Sie den jährlichen Nutzen der Maßnahme nach Abzug ihrer Kosten und entscheiden Sie, ob sie sich lohnt.",pt:3}]}},
+solve:function(p){var r=p.s.map(function(s,i){return s*p.pr[i]/100}),m=p.m,nw=p.s[m]*p.p2/100,n=r[m]-nw-p.k,N=p.z.map(function(z){return RZ[z]});return{ans:r.map(function(x,i){return{l:"a) "+N[i],u:"€",v:x,tol:0.01}}).concat([{l:"b) höchstes Risiko",u:"",sel:N,v:N[m]},{l:"c) Risiko nach Maßnahme",u:"€",v:nw,tol:0.01},{l:"d) Nutzen nach Kosten",u:"€",v:n,tol:0.01},{l:"d) lohnt sich?",u:"",sel:["ja","nein"],v:n>0?"ja":"nein"}]),steps:r.map(function(x,i){return N[i]+": "+eur(p.s[i])+" · "+p.pr[i]+" % = <b>"+eur(x)+"</b>"}).concat(["Höchstes Risiko: <b>"+N[m]+"</b>","Nach der Maßnahme: "+eur(p.s[m])+" · "+p.p2+" % = <b>"+eur(nw)+"</b>","Senkung: "+eur(r[m])+" − "+eur(nw)+" = "+eur(r[m]-nw)+"; Nutzen: "+eur(r[m]-nw)+" − "+eur(p.k)+" = <b>"+eur(n)+"</b>",n>0?"Die Risikosenkung ist größer als die Kosten → <b>lohnt sich</b>":"Die Kosten sind größer als die Risikosenkung → <b>lohnt sich nicht</b>, andere Maßnahme suchen oder Risiko anders behandeln"]),note:"Prozent durch 100 teilen. Auch eine wirtschaftlich unrentable Maßnahme kann wegen gesetzlicher Pflichten nötig sein."}}},
+ableiten:{title:"Schutzbedarf Verfügbarkeit ableiten",points:6,make:function(){var o,ok;do{o={t1:pick([24,48,72]),t2:pick([2,4,8]),f1:pick([5000,10000,25000]),f2:pick([100000,250000,500000]),a:shuffle(APPN.map(function(x,k){return k})).slice(0,3)};var T=[1,3,6,10,12,16,20,30,36,60,96,120].filter(function(t){return t!==o.t1&&t!==o.t2});o.t=[0,0,0].map(function(){return pick(T)});o.u=[0,0,0].map(function(){return ri(2,60)*100});o.d=[0,0,0].map(function(){return pick([2,4,6,8,12,16,24,48])});var c={},mix=false;ok=true;for(var i=0;i<3;i++){var f=o.u[i]*o.d[i];if(f===o.f1||f===o.f2)ok=false;var a=tkat(o.t[i],o),b=fkat(f,o);if(a!==b)mix=true;c[Math.max(a,b)]=1}ok=ok&&mix&&Object.keys(c).length>=2}while(!ok);return o},
+render:function(p){return{intro:"Das Unternehmen hat für die Verfügbarkeit folgende Grenzen festgelegt. Es gilt das schlimmste Schadensszenario. In der zweiten Tabelle steht „tolerierbar“ für die tolerierbare Ausfallzeit und „Dauer“ für die Wiederherstellungsdauer.",given:tbl(["Kriterium","normal","hoch","sehr hoch"],[["Ausfallzeit","über "+p.t1+" h",p.t2+" bis "+p.t1+" h","unter "+p.t2+" h"],["Schaden","bis "+fmtF(p.f1,0)+" €","bis "+fmtF(p.f2,0)+" €","über "+fmtF(p.f2,0)+" €"]])+tbl(["Anwendung","tolerierbar","Verlust je h","Dauer"],p.a.map(function(a,i){return[APPN[a],p.t[i]+" h",fmtF(p.u[i],0)+" €",p.d[i]+" h"]})),subs:[{t:"a) Berechnen Sie für jede Anwendung den Schaden bei einem Ausfall über die gesamte Wiederherstellungsdauer.",pt:3},{t:"b) Leiten Sie für jede Anwendung den Schutzbedarf bezüglich Verfügbarkeit ab.",pt:3}]}},
+solve:function(p){var ans=[],st=[];p.a.forEach(function(a,i){var f=p.u[i]*p.d[i];ans.push({l:"a) Schaden "+APPN[a],u:"€",v:f,tol:0.01})});p.a.forEach(function(a,i){var f=p.u[i]*p.d[i],x=tkat(p.t[i],p),y=fkat(f,p),z=Math.max(x,y);ans.push({l:"b) "+APPN[a],u:"",sel:KAT,v:KAT[z]});st.push(APPN[a]+": Schaden "+eur(p.u[i])+" · "+p.d[i]+" h = "+eur(f)+" → "+KAT[y]+"; Ausfallzeit "+p.t[i]+" h → "+KAT[x]+"; schlimmstes Szenario → <b>"+KAT[z]+"</b>")});return{ans:ans,steps:st,note:"Begründung in der Prüfung: Szenario und Folge nennen, z. B. „hoch, weil ein Ausfall über "+p.t1+" h hinaus nicht tolerierbar ist“."}}},
+ablauf:{title:"Vorgehen nach IT-Grundschutz ordnen",points:6,make:function(){return{o:shuffle([0,1,2,3,4,5])}},
+render:function(p){return{intro:"Für einen neuen Standort soll ein Sicherheitskonzept nach IT-Grundschutz (Standard-Absicherung, BSI-Standard 200-2) erstellt werden.",given:"Schritte:<br>"+p.o.map(function(k,j){return"ABCDEF"[j]+") "+ABL[k]}).join("<br>"),subs:[{t:"Bringen Sie die Schritte in die richtige Reihenfolge (1 = zuerst).",pt:6}]}},
+solve:function(p){return{ans:p.o.map(function(k,j){return{l:"ABCDEF"[j]+") "+ABL[k],u:"",sel:["1","2","3","4","5","6"],v:String(k+1)}}),steps:ABL.map(function(n,k){return(k+1)+". <b>"+n+"</b>: "+ABLE[k]}),note:"Die Risikoanalyse ist nur bei hohem oder sehr hohem Schutzbedarf oder ohne passenden Baustein nötig."}}},
+schicht:zuord({title:"Bausteine den Schichten zuordnen",n:6,pool:SCH,opts:["ISMS","ORP","CON","OPS","DER","APP","SYS","IND","NET","INF"],intro:"Für einen Büroarbeitsplatz werden Bausteine aus dem IT-Grundschutz-Kompendium ausgewählt (Katalog 6.03).",head:"Bausteine:",task:"Ordnen Sie jeden Baustein seiner Schicht zu.",note:"ORP = Organisation und Personal, CON = Konzepte, OPS = Betrieb, DER = Detektion und Reaktion, APP = Anwendungen, SYS = IT-Systeme, NET = Netze, INF = Infrastruktur."}),
+absicherung:zuord({title:"Basis-, Kern- oder Standard-Absicherung?",n:5,pool:ABS,opts:["Basis-Absicherung","Kern-Absicherung","Standard-Absicherung"],intro:"Unternehmen wählen unterschiedliche Vorgehensweisen nach IT-Grundschutz (BSI-Standard 200-2).",head:"Situationen:",task:"Ordnen Sie jede Situation der Vorgehensweise zu.",note:"Basis = breit, aber nur Basis-Anforderungen. Kern = wenige wichtige Werte vollständig. Standard = alles umfassend."}),
+pdca:zuord({title:"ISMS im PDCA-Zyklus",n:6,pool:PD,opts:["Plan","Do","Check","Act"],intro:"Ein ISMS verbessert die Informationssicherheit fortlaufend nach dem PDCA-Zyklus (Katalog 6.03).",head:"Tätigkeiten:",task:"Ordnen Sie jede Tätigkeit der Phase zu.",note:"Plan = planen, Do = umsetzen, Check = Wirksamkeit prüfen, Act = verbessern."}),
+behandlung:zuord({title:"Risikobehandlung erkennen",n:5,pool:BEH,opts:["vermeiden","reduzieren","übertragen","akzeptieren"],intro:"Nach der Risikoanalyse entscheidet das Unternehmen, wie es mit den Risiken umgeht (BSI-Standard 200-3).",head:"Entscheidungen:",task:"Ordnen Sie jede Entscheidung der Option zu.",note:"Das Restrisiko muss die Leitung bewusst akzeptieren."})
+};
+var TXT=[
+{id:"t_bau",title:"Aufbau eines Bausteins",points:3,intro:"Ihr Ausbilder legt Ihnen den Baustein SYS.2.1 Allgemeiner Client aus dem IT-Grundschutz-Kompendium vor.",subs:[{t:"a) Nennen Sie die drei Teile eines Bausteins.",pt:2},{t:"b) Erläutern Sie die Abstufung der Anforderungen.",pt:1}],sol:"<b>a)</b> Beschreibung (Einleitung, Ziel, Abgrenzung), Gefährdungslage, Anforderungen (2 P).<br><b>b)</b> Basis-Anforderungen müssen vorrangig erfüllt werden, Standard-Anforderungen sollten für normalen Schutzbedarf erfüllt werden, dazu Anforderungen bei erhöhtem Schutzbedarf (1 P)."},
+{id:"t_mod",title:"Arbeitsplatz modellieren",points:4,intro:"Ein Sachbearbeiter erhält einen Büroarbeitsplatz mit Windows-PC, Office-Paket, Webbrowser und Zugriff auf einen Netzwerkdrucker.",subs:[{t:"a) Erläutern Sie, was Modellierung nach IT-Grundschutz bedeutet.",pt:1},{t:"b) Nennen Sie drei passende Bausteine.",pt:3}],sol:"<b>a)</b> Den Zielobjekten aus der Strukturanalyse werden die passenden Bausteine aus dem Kompendium zugeordnet; deren Anforderungen ergeben das Sicherheitskonzept (1 P).<br><b>b)</b> je 1 P, z. B. INF.7 Büroarbeitsplatz, SYS.2.1 Allgemeiner Client bzw. SYS.2.2.3 Clients unter Windows, APP.1.1 Office-Produkte, APP.1.2 Webbrowser, SYS.4.1 Drucker, Kopierer und Multifunktionsgeräte."},
+{id:"t_kat",title:"Schutzbedarfskategorien",points:3,intro:"Die Geschäftsleitung fragt, was die Kategorien der Schutzbedarfsfeststellung bedeuten.",subs:[{t:"Nennen und beschreiben Sie die drei Schutzbedarfskategorien nach BSI.",pt:3}],sol:"je 1 P: <b>normal:</b> Schadensauswirkungen sind begrenzt und überschaubar. <b>hoch:</b> Schadensauswirkungen können beträchtlich sein. <b>sehr hoch:</b> Schadensauswirkungen können ein existenziell bedrohliches, katastrophales Ausmaß erreichen."},
+{id:"t_sb",title:"Schutzbedarf ableiten und begründen",points:4,intro:"Die Lohnbuchhaltung verarbeitet Gehälter, Bankverbindungen und Krankmeldungen aller 250 Beschäftigten. Die Gehaltszahlung erfolgt einmal im Monat.",subs:[{t:"Leiten Sie den Schutzbedarf für Vertraulichkeit und Verfügbarkeit ab und begründen Sie ihn.",pt:4}],sol:"<b>Vertraulichkeit hoch bis sehr hoch</b> (2 P): personenbezogene Daten, Krankmeldungen sind Gesundheitsdaten; eine Offenlegung verstößt gegen die DSGVO, schadet den Beschäftigten und dem Ansehen, Bußgelder drohen.<br><b>Verfügbarkeit normal</b> (2 P): Ein Ausfall von einigen Tagen lässt sich außerhalb des Zahltermins überbrücken; nur kurz vor der Gehaltszahlung wäre er kritisch. Andere Kategorien sind mit schlüssiger Begründung ebenfalls vertretbar (eigene Musterlösung)."},
+{id:"t_mat",title:"Risikomatrix",points:3,intro:"Im Sicherheitsteam soll eine Risikomatrix eingeführt werden.",subs:[{t:"a) Beschreiben Sie, wie Risiken mit einer Matrix eingestuft werden.",pt:2},{t:"b) Nennen Sie einen Vorteil.",pt:1}],sol:"<b>a)</b> Für jede Gefährdung werden Eintrittshäufigkeit (z. B. selten bis sehr häufig) und Schadensauswirkung (z. B. vernachlässigbar bis existenzbedrohend) eingeschätzt; der Schnittpunkt in der Matrix ergibt die Risikokategorie gering, mittel, hoch oder sehr hoch (2 P).<br><b>b)</b> Risiken werden vergleichbar und können nach Dringlichkeit abgearbeitet werden; Ergebnis ist übersichtlich für die Leitung (1 P)."},
+{id:"t_beh",title:"Optionen der Risikobehandlung",points:4,intro:"Für das Risiko eines Ransomware-Angriffs soll entschieden werden, wie damit umgegangen wird.",subs:[{t:"Nennen Sie die vier Optionen der Risikobehandlung mit je einem Beispiel.",pt:4}],sol:"je 1 P: <b>Vermeiden:</b> riskanten Dienst nicht anbieten, z. B. keinen Fernzugang ohne VPN. <b>Reduzieren:</b> Backups, Updates, Virenschutz, Schulungen. <b>Übertragen:</b> Cyberversicherung, Auslagerung an einen Dienstleister. <b>Akzeptieren:</b> Restrisiko bewusst durch die Leitung tragen."},
+{id:"t_isms",title:"ISMS",points:4,intro:"Ein mittelständisches Unternehmen will ein ISMS einführen.",subs:[{t:"a) Erläutern Sie den Begriff ISMS.",pt:2},{t:"b) Nennen Sie zwei Bestandteile eines ISMS.",pt:2}],sol:"<b>a)</b> Informationssicherheitsmanagementsystem: Regeln, Verfahren, Zuständigkeiten und Ressourcen, mit denen die Informationssicherheit geplant, umgesetzt, überprüft und fortlaufend verbessert wird (BSI-Standard 200-1, ISO/IEC 27001) (2 P).<br><b>b)</b> je 1 P: Leitlinie zur Informationssicherheit; Sicherheitsorganisation mit ISB; Sicherheitskonzept; Ressourcen; Einbindung und Schulung der Mitarbeitenden; Verantwortung der Leitung."},
+{id:"t_pdca",title:"PDCA-Zyklus",points:4,intro:"Ein ISMS folgt dem PDCA-Zyklus.",subs:[{t:"Beschreiben Sie die vier Phasen mit je einer Tätigkeit aus der Informationssicherheit.",pt:4}],sol:"je 1 P: <b>Plan:</b> Ziele und Leitlinie festlegen, Risiken analysieren, Konzept erstellen. <b>Do:</b> Maßnahmen umsetzen, z. B. Updates, Schulungen. <b>Check:</b> Wirksamkeit prüfen, z. B. Audit, Auswertung von Vorfällen, Restore-Test. <b>Act:</b> Mängel beheben, Konzept verbessern, neuer Durchlauf."},
+{id:"t_unt",title:"ISMS unterstützen",points:3,intro:"Als Mitarbeiter der IT-Abteilung sollen Sie das ISMS unterstützen.",subs:[{t:"Nennen Sie drei Möglichkeiten.",pt:3}],sol:"je 1 P: Sicherheitsregeln einhalten und vorleben; Sicherheitsvorfälle und Auffälligkeiten sofort melden; technische Maßnahmen umsetzen und dokumentieren; beim IT-Grundschutz-Check und bei Audits mitwirken; Kollegen sensibilisieren; Verbesserungen vorschlagen."},
+{id:"t_check",title:"IT-Grundschutz-Check",points:2,intro:"Nach der Modellierung steht der IT-Grundschutz-Check an.",subs:[{t:"Erläutern Sie, was dabei geschieht.",pt:2}],sol:"Soll-Ist-Vergleich (1 P): Für jede Anforderung der modellierten Bausteine wird geprüft, ob sie erfüllt, teilweise erfüllt, nicht erfüllt oder entbehrlich ist. Fehlende Maßnahmen werden für die Umsetzung geplant (1 P)."},
+{id:"t_abs",title:"Vorgehensweisen",points:3,intro:"Ein kleines Ingenieurbüro beginnt mit Informationssicherheit und hat wenig Personal dafür.",subs:[{t:"Beschreiben Sie Basis-, Kern- und Standard-Absicherung.",pt:3}],sol:"je 1 P: <b>Basis:</b> breiter Einstieg, nur Basis-Anforderungen in allen Bereichen, schnell umsetzbar. <b>Kern:</b> die wichtigsten Werte (Kronjuwelen, z. B. Konstruktionsdaten) werden zuerst umfassend geschützt. <b>Standard:</b> die gesamte Institution wird umfassend abgesichert, vom BSI empfohlenes Ziel. Für das Büro bietet sich die Basis-Absicherung als Einstieg an."},
+{id:"t_rest",title:"Restrisiko",points:2,intro:"Nach Umsetzung aller Maßnahmen bleibt ein Restrisiko.",subs:[{t:"Erläutern Sie, wie damit umzugehen ist.",pt:2}],sol:"Ein Restrisiko lässt sich nie ganz ausschließen (1 P). Es wird dokumentiert und von der Leitung bewusst akzeptiert; es wird regelmäßig neu bewertet (1 P)."}
+];
+var GORDER=["matrix","risiko","ableiten","ablauf","schicht","absicherung","pdca","behandlung"];
+var pData=store.get("pData",{});
+var pIn=store.get("pIn",{});
+var pSelf=store.get("pSelf",{});
+var pOpen=store.get("pOpen",{});
+function pSave(){store.set("pData",pData);store.set("pIn",pIn);store.set("pSelf",pSelf);store.set("pOpen",pOpen)}
+function ensure(k){if(!pData[k])pData[k]=GEN[k].make()}
+function inputVal(key){return pIn[key]===undefined?"":pIn[key]}
+function selfSel(id,max){var v=pSelf[id];var h='<div class="self"><b>Selbstbewertung:</b><select data-self="'+id+'"><option value="">– Punkte –</option>';for(var i=0;i<=max;i+=0.5){h+='<option value="'+i+'"'+(v!==undefined&&+v===i?" selected":"")+'>'+fmt(i,1)+' von '+max+'</option>'}return h+'</select></div>'}
+function pRender(){var L=$("pList"),h="",nr=1;GORDER.forEach(function(k){ensure(k);var g=GEN[k],p=pData[k],r=g.render(p),s=g.solve(p);h+='<div class="task" id="task_'+k+'"><h3>'+nr+++'. '+esc(g.title)+'<span>'+g.points+' Punkte</span></h3><p>'+r.intro+'</p><div class="given">'+r.given+'</div>';r.subs.forEach(function(sb,j){h+='<div class="sub"><span class="pt">'+sb.pt+' P</span>'+sb.t+'</div>'});h+='<textarea data-in="'+k+'_weg" placeholder="Lösungsweg / Notizen">'+esc(inputVal(k+"_weg"))+'</textarea>';s.ans.forEach(function(a,j){var key=k+"_a"+j;h+='<div class="ans'+(a.txt||(a.sel&&a.sel.some(function(o){return o.length>22}))?" wide":"")+'"><label for="in_'+key+'">'+esc(a.l)+'</label>';if(a.sel){h+='<select id="in_'+key+'" data-in="'+key+'"><option value="">wählen</option>'+a.sel.map(function(o){return'<option'+(inputVal(key)===o?" selected":"")+'>'+esc(o)+'</option>'}).join("")+'</select>'}else{h+='<input id="in_'+key+'" data-in="'+key+'" '+(a.txt?'spellcheck="false" autocapitalize="off"':'inputmode="decimal"')+' autocomplete="off" value="'+esc(inputVal(key))+'">'}h+='<span class="u">'+esc(a.u)+'</span></div>'});h+='<div class="row" style="margin-top:8px"><button class="btn" data-check="'+k+'">Ergebnisse prüfen</button><button class="btn sec" data-new="'+k+'">Neue Variante</button></div><div data-res="'+k+'"></div><details data-det="'+k+'"'+(pOpen[k]?" open":"")+'><summary>Musterlösung mit Lösungsweg</summary><ol class="steps">'+s.steps.map(function(x){return"<li>"+x+"</li>"}).join("")+'</ol><p><b>Ergebnisse:</b> '+s.ans.map(function(a){return esc(a.l)+": <b>"+(a.sel||a.txt?esc(a.v):a.u==="€"?fmtF(a.v,2):fmt(a.v,2))+" "+esc(a.u)+"</b>"}).join(" · ")+'</p><p class="stat">'+esc(s.note)+'</p></details>'+selfSel(k,g.points)+'</div>'});TXT.forEach(function(t){h+='<div class="task" id="task_'+t.id+'"><h3>'+nr+++'. '+esc(t.title)+'<span>'+t.points+' Punkte</span></h3><p>'+t.intro+'</p>';t.subs.forEach(function(sb,j){var key=t.id+"_"+j;h+='<div class="sub"><span class="pt">'+sb.pt+' P</span>'+esc(sb.t)+'</div><textarea data-in="'+key+'" placeholder="Ihre Antwort">'+esc(inputVal(key))+'</textarea>'});h+='<details data-det="'+t.id+'"'+(pOpen[t.id]?" open":"")+'><summary>Musterlösung und Bewertung</summary><p>'+t.sol+'</p></details>'+selfSel(t.id,t.points)+'</div>'});L.innerHTML=h;pSave();pSum()}
+function pCheck(k){var s=GEN[k].solve(pData[k]),ok=0;s.ans.forEach(function(a,j){var el=$("in_"+k+"_a"+j),val=el.value,good;if(a.chk){good=a.chk(val)}else if(a.sel){good=val===a.v}else{var n=parseNum(val);good=!isNaN(n)&&Math.abs(n-a.v)<=a.tol+1e-9}el.classList.remove("r","w");el.classList.add(good?"r":"w");if(good)ok++});document.querySelector('[data-res="'+k+'"]').innerHTML='<div class="fb '+(ok===s.ans.length?"r":"w")+'">'+ok+" von "+s.ans.length+" Ergebnissen richtig."+(ok===s.ans.length?" Prüfe noch deinen Lösungsweg in der Musterlösung.":" Vergleiche deinen Lösungsweg mit der Musterlösung.")+'</div>'}
+function pSum(){var max=0,got=0,rated=0,mr=0;GORDER.forEach(function(k){max+=GEN[k].points;if(pSelf[k]!==undefined&&pSelf[k]!==""){got+=+pSelf[k];rated++;mr+=GEN[k].points}});TXT.forEach(function(t){max+=t.points;if(pSelf[t.id]!==undefined&&pSelf[t.id]!==""){got+=+pSelf[t.id];rated++;mr+=t.points}});var tot=GORDER.length+TXT.length;$("pSum").innerHTML="Selbstbewertung: <b>"+fmt(got,1)+" von "+mr+" P</b> ("+rated+" von "+tot+" Aufgaben bewertet, gesamt "+max+" P)";if(!mr){$("pNote").textContent="";return}var pc=got/mr*100,n=pc>=92?1:pc>=81?2:pc>=67?3:pc>=50?4:pc>=30?5:6;$("pNote").innerHTML=fmt(pc,1)+" % → IHK-Note <b>"+n+"</b>"}
+$("pList").addEventListener("input",function(e){var k=e.target.dataset.in;if(k){pIn[k]=e.target.value;pSave()}});
+$("pList").addEventListener("change",function(e){var s=e.target.dataset.self;if(s!==undefined){pSelf[s]=e.target.value;pSave();pSum()}var k=e.target.dataset.in;if(k){pIn[k]=e.target.value;pSave()}});
+$("pList").addEventListener("toggle",function(e){var d=e.target.dataset&&e.target.dataset.det;if(d){pOpen[d]=e.target.open;pSave()}},true);
+$("pList").addEventListener("click",function(e){var c=e.target.dataset.check,n=e.target.dataset["new"];if(c)pCheck(c);if(n){pData[n]=GEN[n].make();Object.keys(pIn).forEach(function(x){if(x.indexOf(n+"_")===0)delete pIn[x]});delete pSelf[n];pOpen[n]=false;pSave();pRender();var el=$("task_"+n);if(el)el.scrollIntoView({block:"start"})}});
+$("pAllNew").addEventListener("click",function(){GORDER.forEach(function(k){pData[k]=GEN[k].make();Object.keys(pIn).forEach(function(x){if(x.indexOf(k+"_")===0)delete pIn[x]});delete pSelf[k];pOpen[k]=false});pSave();pRender()});
+$("pReset").addEventListener("click",function(){pIn={};pSelf={};pOpen={};pSave();pRender()});
+
+kRender();qRender();pRender();
+showTab(store.get("tab","zettel"));
+
+})();
+</script>
+</body>
+</html>

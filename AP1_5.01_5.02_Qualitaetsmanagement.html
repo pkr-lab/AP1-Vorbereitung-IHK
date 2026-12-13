@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AP1 · 5.01 + 5.02 Qualitätsmanagement und Testprotokoll</title>
+<style>
+:root{--bg:#f4f6f9;--card:#fff;--ink:#1d2430;--mut:#5b6575;--line:#dde2ea;--acc:#1f5fbf;--acc2:#e8f0fc;--ok:#1d8a4e;--okb:#e5f5ec;--bad:#c0392b;--badb:#fbeaea;--warn:#a86400;--warnb:#fff4e0}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;font-size:16px}
+header{background:#14213d;color:#fff;padding:14px 16px 0}
+header h1{margin:0;font-size:1.15rem;font-weight:650}
+header p{margin:2px 0 10px;color:#c8d1e0;font-size:.85rem}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav button{flex:1 1 0;white-space:nowrap;background:transparent;border:0;color:#c8d1e0;padding:10px 14px;font-size:.95rem;border-bottom:3px solid transparent;cursor:pointer;font-weight:600}
+nav button.on{color:#fff;border-bottom-color:#7fb0ff}
+main{max-width:920px;margin:0 auto;padding:16px}
+section.tab{display:none}
+section.tab.on{display:block}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+h2{font-size:1.15rem;margin:0 0 10px}
+h3{font-size:1rem;margin:16px 0 6px}
+table{border-collapse:collapse;width:100%;font-size:.9rem;margin:8px 0}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#eef2f7}
+.tw{overflow-x:auto}
+.merk{background:var(--acc2);border-left:4px solid var(--acc);padding:8px 12px;border-radius:6px;margin:8px 0}
+.err{background:var(--badb);border-left:4px solid var(--bad);padding:8px 12px;border-radius:6px;margin:8px 0}
+.bsp{background:#f7f9fc;border:1px dashed #b9c4d6;padding:8px 12px;border-radius:6px;margin:8px 0;font-size:.93rem}
+code,.mono{font-family:ui-monospace,Consolas,monospace;font-size:.9em}
+.toc{display:flex;flex-wrap:wrap;gap:6px}
+.toc a{background:var(--acc2);color:var(--acc);text-decoration:none;padding:4px 10px;border-radius:14px;font-size:.85rem}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:9px 14px;font-size:.92rem;cursor:pointer;font-weight:600}
+.btn.sec{background:#e4e9f1;color:var(--ink)}
+.btn.ok{background:var(--ok)}
+.btn.bad{background:var(--bad)}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.stat{font-size:.88rem;color:var(--mut)}
+.bar{height:8px;background:#e4e9f1;border-radius:4px;overflow:hidden;margin:8px 0}
+.bar>i{display:block;height:100%;background:var(--ok);width:0}
+.flip{perspective:1200px;margin:12px 0;cursor:pointer;user-select:none}
+.flip .in{position:relative;min-height:210px;transition:transform .45s;transform-style:preserve-3d}
+.flip.turn .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px;padding:20px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:1.05rem;border:1px solid var(--line)}
+.flip .f{background:#fff;font-weight:650}
+.flip .b{background:#fffdf3;transform:rotateY(180deg)}
+.hint{font-size:.8rem;color:var(--mut);text-align:center}
+.q{font-weight:650;margin-bottom:10px}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:6px 0;font-size:.95rem;cursor:pointer;color:var(--ink)}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt.r{background:var(--okb);border-color:var(--ok)}
+.opt.w{background:var(--badb);border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.fb{margin-top:10px;padding:10px 12px;border-radius:8px;font-size:.93rem}
+.fb.r{background:var(--okb)}
+.fb.w{background:var(--badb)}
+.task{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+.task h3{margin-top:0;display:flex;justify-content:space-between;gap:10px}
+.task h3 span{white-space:nowrap;color:var(--mut);font-weight:600}
+.given{background:#f7f9fc;border-radius:8px;padding:8px 12px;margin:8px 0;font-size:.93rem}
+.sub{margin:10px 0}
+.sub .pt{float:right;color:var(--mut);font-size:.85rem;margin-left:8px}
+textarea{width:100%;min-height:80px;border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit;font-size:.93rem;resize:vertical}
+.ans{display:grid;grid-template-columns:1fr 190px 40px;gap:6px;align-items:center;margin:4px 0;font-size:.92rem}
+.ans input,.ans select{padding:7px 8px;border:1px solid var(--line);border-radius:6px;font:inherit;width:100%}
+.ans input.r,.ans select.r{border-color:var(--ok);background:var(--okb)}
+.ans input.w,.ans select.w{border-color:var(--bad);background:var(--badb)}
+.ans .u{color:var(--mut);font-size:.85rem}
+.ans.wide{grid-template-columns:1fr 2fr 40px}
+.con{background:#0f172a;color:#e2e8f0;font-family:ui-monospace,Consolas,monospace;font-size:.72rem;white-space:pre-wrap;overflow-wrap:anywhere;padding:10px;border-radius:6px;margin:4px 0;line-height:1.4}
+.mono{font-family:ui-monospace,Consolas,monospace;word-break:break-all}
+details{margin-top:10px;border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:#fcfcfd}
+details summary{cursor:pointer;font-weight:650;color:var(--acc)}
+.steps{margin:8px 0;padding-left:20px;overflow-wrap:anywhere}
+.task details p{overflow-wrap:anywhere}
+.steps li{margin:4px 0}
+.self{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:.9rem}
+.self select{padding:6px;border-radius:6px;border:1px solid var(--line);font:inherit}
+.sumbox{position:sticky;bottom:0;background:#14213d;color:#fff;border-radius:10px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:10px}
+.pill{display:inline-block;padding:2px 8px;border-radius:10px;font-size:.78rem;font-weight:650;background:var(--warnb);color:var(--warn)}
+@media (max-width:560px){nav button{padding:10px 6px;font-size:.86rem}.sumbox{padding:8px 12px;font-size:.85rem}main{padding:10px}.box,.task{padding:12px}.ans{grid-template-columns:1fr 1fr;}.ans .u{grid-column:2}.ans.wide{grid-template-columns:1fr}.ans.wide .u{display:none}th,td{padding:5px}}
+</style>
+</head>
+<body>
+<header>
+<h1>AP1 · Kategorien 5.01 und 5.02 – Qualitätssichernde Maßnahmen durchführen und dokumentieren</h1>
+<p>Fragenkomplex 05 · bisher nicht gefragt · QM-Systeme, Normen, Zertifizierung, Qualitätsplanung und -lenkung, PDCA, Testprotokoll</p>
+<nav id="nav">
+<button data-t="zettel" class="on">Lernzettel</button>
+<button data-t="karten">Lernkarten</button>
+<button data-t="quiz">Quiz</button>
+<button data-t="pruef">Prüfungsaufgaben</button>
+</nav>
+</header>
+<main>
+
+<section class="tab on" id="zettel">
+<div class="box">
+<h2>Worum geht es?</h2>
+<p><b>Katalog 5.01:</b> Grundverständnis zu Fachbegriffen: betriebliche QM-Systeme, „OS-Normen“, Zertifizierung. Ausdrücklich <b>ohne</b> ISO 9000, ohne Auditprozesse und ohne die Kriterien der Softwarequalität.<br><b>Katalog 5.02:</b> Maßnahmen des Qualitätsmanagements für den eigenen Arbeitsbereich kennen, planen und anwenden: Qualitätsplanung und Qualitätsziele (Ist-Zustand ermitteln, Ziel-Zustand festlegen), Qualitätslenkung (Umsetzung der Planphase), PDCA als Qualitätsmanagementzyklus, Testprotokoll für das Einrichten eines Arbeitsplatzes.</p>
+<div class="merk">Fragenkomplex 05 wurde in den sieben ausgewerteten Prüfungen noch nie gefragt. „OS-Normen“ steht so im Katalog, gemeint sind sehr wahrscheinlich ISO-Normen. Diese Seite behandelt sie so.</div>
+<div class="toc">
+<a href="#z-qm">QM-System</a><a href="#z-doku">QM-Dokumentation</a><a href="#z-norm">Normen</a><a href="#z-zert">Zertifizierung</a><a href="#z-zeichen">Prüfzeichen</a><a href="#z-plan">Planung und Lenkung</a><a href="#z-kenn">Kennzahlen</a><a href="#z-pdca">PDCA</a><a href="#z-tp">Testprotokoll</a><a href="#z-fk">Fehlerkosten</a><a href="#z-fehler">Typische Fehler</a>
+</div>
+</div>
+
+<div class="box" id="z-qm">
+<h2>1. Betriebliche QM-Systeme (5.01)</h2>
+<p><b>Qualität</b> heißt: Ein Produkt oder eine Dienstleistung erfüllt die Anforderungen des Kunden. Ein <b>Qualitätsmanagementsystem (QM-System)</b> ist die Gesamtheit der Regeln, Abläufe, Zuständigkeiten und Mittel, mit denen ein Unternehmen Qualität plant, lenkt, prüft und laufend verbessert.</p>
+<ul>
+<li><b>Ziele:</b> zufriedene Kunden, weniger Fehler und Nacharbeit, gleichbleibende Ergebnisse, klare Zuständigkeiten, ständige Verbesserung.</li>
+<li><b>Qualitätssicherung</b> ist der Teil, der durch Prüfen und Vorbeugen sicherstellt, dass Anforderungen erfüllt werden. <b>Qualitätsmanagement</b> umfasst zusätzlich Planung, Lenkung, Verbesserung und Führung.</li>
+<li><b>TQM</b> (Total Quality Management): Qualität als Aufgabe aller Mitarbeitenden und aller Bereiche.</li>
+<li><b>KVP</b> (kontinuierlicher Verbesserungsprozess, japanisch Kaizen): viele kleine, ständige Verbesserungen, oft durch Vorschläge der Mitarbeitenden.</li>
+</ul>
+<p><b>Vorteile:</b> weniger Fehlerkosten, nachvollziehbare Abläufe, schnellere Einarbeitung, Vertrauen der Kunden. <b>Nachteile:</b> Aufwand für Einführung und Dokumentation, Gefahr von Bürokratie.</p>
+</div>
+
+<div class="box" id="z-doku">
+<h2>2. QM-Dokumentation</h2>
+<div class="tw"><table>
+<tr><th>Dokument</th><th>Inhalt</th></tr>
+<tr><td>QM-Handbuch</td><td>Qualitätspolitik, Qualitätsziele, Aufbau des QM-Systems, Verweise auf alle weiteren Dokumente</td></tr>
+<tr><td>Prozessbeschreibung</td><td>Ablauf eines Prozesses mit Zuständigkeiten und Schnittstellen, z. B. „Arbeitsplatz einrichten“</td></tr>
+<tr><td>Arbeitsanweisung</td><td>genaue Schritt-für-Schritt-Vorgabe für eine Tätigkeit, z. B. Image aufspielen</td></tr>
+<tr><td>Checkliste, Formular</td><td>Vorlage zum Abhaken oder Ausfüllen, z. B. leeres Testprotokoll</td></tr>
+<tr><td>Aufzeichnung (Nachweis)</td><td>ausgefülltes Dokument, das zeigt, was gemacht wurde, z. B. unterschriebenes Testprotokoll</td></tr>
+</table></div>
+</div>
+
+<div class="box" id="z-norm">
+<h2>3. Normen</h2>
+<p>Eine <b>Norm</b> ist eine anerkannte Regel, die von einer Normungsorganisation im Konsens erarbeitet wird. Die Anwendung ist grundsätzlich freiwillig, kann aber durch Verträge oder Gesetze verbindlich werden.</p>
+<div class="tw"><table>
+<tr><th>Kürzel</th><th>Organisation</th><th>Gültigkeit</th></tr>
+<tr><td>DIN</td><td>Deutsches Institut für Normung</td><td>Deutschland</td></tr>
+<tr><td>EN</td><td>Europäische Normungsorganisationen (CEN, CENELEC)</td><td>Europa</td></tr>
+<tr><td>ISO</td><td>International Organization for Standardization</td><td>international</td></tr>
+</table></div>
+<p><b>DIN EN ISO …</b> bedeutet: eine internationale Norm, die als europäische und deutsche Norm übernommen wurde.</p>
+<div class="tw"><table>
+<tr><th>Norm</th><th>Thema</th></tr>
+<tr><td>ISO 9001</td><td>Anforderungen an ein QM-System, zertifizierbar</td></tr>
+<tr><td>ISO/IEC 27001</td><td>Informationssicherheitsmanagementsystem (ISMS)</td></tr>
+<tr><td>ISO/IEC 20000</td><td>IT-Service-Management</td></tr>
+<tr><td>ISO 14001</td><td>Umweltmanagement</td></tr>
+<tr><td>ISO 50001</td><td>Energiemanagement</td></tr>
+<tr><td>DIN EN ISO 9241</td><td>Ergonomie der Mensch-System-Interaktion, z. B. Bildschirmarbeit, Gebrauchstauglichkeit von Software</td></tr>
+</table></div>
+<p><b>Nutzen von Normen:</b> einheitliche Begriffe und Anforderungen, Vergleichbarkeit, Kompatibilität, Rechtssicherheit, Vertrauen bei Kunden.</p>
+</div>
+
+<div class="box" id="z-zert">
+<h2>4. Zertifizierung</h2>
+<p>Bei einer <b>Zertifizierung</b> bestätigt eine unabhängige, akkreditierte Stelle (z. B. TÜV, DEKRA) nach einer Prüfung, dass ein Unternehmen, ein Managementsystem, ein Produkt oder eine Person die Anforderungen einer Norm erfüllt. Ergebnis ist ein <b>Zertifikat</b>. Es gilt befristet, bei ISO 9001 drei Jahre mit jährlicher Überwachung.</p>
+<div class="tw"><table>
+<tr><th>Vorteile</th><th>Nachteile</th></tr>
+<tr><td>Vertrauen bei Kunden, Wettbewerbsvorteil, oft Voraussetzung bei Ausschreibungen und Großkunden, Abläufe werden geordnet und verbessert</td><td>Kosten für Zertifizierungsstelle und Vorbereitung, Zeitaufwand, Dokumentationsaufwand, Zertifikat allein garantiert keine gute Qualität</td></tr>
+</table></div>
+</div>
+
+<div class="box" id="z-zeichen">
+<h2>5. Prüfzeichen an IT-Geräten</h2>
+<div class="tw"><table>
+<tr><th>Zeichen</th><th>Bedeutung</th></tr>
+<tr><td>CE</td><td>Der Hersteller erklärt selbst, dass das Produkt die EU-Vorschriften erfüllt. Pflicht für viele Produkte im EU-Handel, kein Prüfsiegel einer neutralen Stelle.</td></tr>
+<tr><td>GS</td><td>„Geprüfte Sicherheit“: freiwillig, eine unabhängige Prüfstelle hat die Sicherheit geprüft.</td></tr>
+<tr><td>Blauer Engel</td><td>Umweltzeichen der Bundesregierung, z. B. für emissionsarme Drucker.</td></tr>
+<tr><td>TCO Certified</td><td>Nachhaltigkeitszertifikat für IT-Produkte: Ergonomie, Umwelt, soziale Verantwortung.</td></tr>
+<tr><td>EU-Energielabel</td><td>Effizienzklassen A bis G, bei Bildschirmen mit Verbrauch in kWh pro 1.000 Stunden.</td></tr>
+</table></div>
+</div>
+
+<div class="box" id="z-plan">
+<h2>6. Qualitätsplanung und Qualitätslenkung (5.02)</h2>
+<div class="tw"><table>
+<tr><th>Schritt</th><th>Inhalt</th><th>Beispiel Arbeitsplatz-Rollout</th></tr>
+<tr><td>Qualitätsplanung</td><td>Ist-Zustand ermitteln, Qualitätsziele (Soll) festlegen, Prüfmerkmale und Maßnahmen planen</td><td>Ist: 18 % der neuen Arbeitsplätze brauchen Nacharbeit. Ziel: höchstens 5 % bis Jahresende. Maßnahme: Checkliste und Testprotokoll.</td></tr>
+<tr><td>Qualitätslenkung</td><td>Umsetzung der Planung: Abläufe steuern, Mitarbeitende einweisen, Abweichungen sofort korrigieren</td><td>Techniker richten nach Checkliste ein, Teamleitung prüft die Einhaltung.</td></tr>
+<tr><td>Qualitätsprüfung</td><td>Ergebnisse messen und mit den Zielen vergleichen</td><td>Testprotokoll je Arbeitsplatz, Fehlerquote je Quartal</td></tr>
+<tr><td>Qualitätsverbesserung</td><td>Ursachen von Fehlern beseitigen, Vorgaben anpassen</td><td>häufige Fehler in die Checkliste aufnehmen</td></tr>
+</table></div>
+<p><b>Qualitätsziele</b> werden SMART formuliert: spezifisch, messbar, attraktiv bzw. akzeptiert, realistisch, terminiert. Beispiel: „Bis 31.12. werden mindestens 95 % der neuen Arbeitsplätze ohne Nacharbeit übergeben.“</p>
+</div>
+
+<div class="box" id="z-kenn">
+<h2>7. Kennzahlen für Ist und Ziel</h2>
+<ul>
+<li><b>Quote</b> = Anzahl ÷ Gesamtzahl · 100, z. B. Fehlerquote, Erstlösungsquote im Support, Rücklaufquote.</li>
+<li><b>Abweichung zum Ziel</b> in Prozentpunkten = Ziel-Quote − Ist-Quote.</li>
+<li><b>Benötigte Anzahl</b> = Gesamtzahl · Ziel-Quote ÷ 100, aufrunden.</li>
+</ul>
+<div class="bsp">Im Monat gingen 480 Tickets ein, 300 wurden beim ersten Kontakt gelöst: 300 ÷ 480 · 100 = <b>62,50 %</b>. Ziel 75 %: Abweichung <b>12,5 Prozentpunkte</b>. Benötigt: 480 · 0,75 = 360, also <b>60 Tickets</b> mehr beim Erstkontakt.</div>
+</div>
+
+<div class="box" id="z-pdca">
+<h2>8. PDCA-Zyklus</h2>
+<div class="tw"><table>
+<tr><th>Phase</th><th>Inhalt</th><th>Beispiel</th></tr>
+<tr><td>Plan</td><td>Ist-Zustand und Ursachen analysieren, Ziel und Maßnahmen planen</td><td>neues Testprotokoll entwerfen</td></tr>
+<tr><td>Do</td><td>Maßnahme umsetzen, oft zuerst im kleinen Rahmen</td><td>Testprotokoll an zehn Arbeitsplätzen erproben</td></tr>
+<tr><td>Check</td><td>Ergebnisse messen und mit dem Ziel vergleichen</td><td>Fehlerquote der Pilotphase auswerten</td></tr>
+<tr><td>Act</td><td>Bewährtes zum Standard machen, sonst neu planen</td><td>Testprotokoll für alle Standorte verbindlich</td></tr>
+</table></div>
+<p>Der Zyklus beginnt danach von vorn: Das ist der Kern der kontinuierlichen Verbesserung (nach W. E. Deming, deshalb auch Deming-Kreis).</p>
+</div>
+
+<div class="box" id="z-tp">
+<h2>9. Testprotokoll für das Einrichten eines Arbeitsplatzes</h2>
+<p>Ein Testprotokoll weist nach, dass der Arbeitsplatz wie vereinbart funktioniert. Es dient als Qualitätsnachweis, Grundlage der Abnahme und Dokumentation für spätere Störungen.</p>
+<p><b>Kopf:</b> Kunde bzw. Abteilung, Arbeitsplatz oder Inventarnummer, Benutzer, Datum, Prüfer. <b>Je Testfall:</b> Nummer, Prüfpunkt, Vorgehen, erwartetes Ergebnis (Soll), tatsächliches Ergebnis (Ist), Bewertung i. O. / n. i. O., Bemerkung oder Maßnahme. <b>Abschluss:</b> Gesamtergebnis, Unterschriften von Prüfer und Anwender.</p>
+<div class="tw"><table>
+<tr><th>Nr.</th><th>Prüfpunkt</th><th>Soll</th><th>Ist</th><th>Bewertung</th></tr>
+<tr><td>1</td><td>Domänenanmeldung</td><td>Anmeldung mit eigenem Konto</td><td>wie Soll</td><td>i. O.</td></tr>
+<tr><td>2</td><td>Netzlaufwerk H:</td><td>wird verbunden</td><td>fehlt</td><td>n. i. O.</td></tr>
+<tr><td>3</td><td>Virenschutz</td><td>aktiv, Signaturen aktuell</td><td>wie Soll</td><td>i. O.</td></tr>
+</table></div>
+<p><b>Typische Prüfpunkte:</b> Start ohne Fehler, Netzwerk und IP-Adresse, Domänenanmeldung, Netzlaufwerke, Drucker, E-Mail, Office aktiviert, Updates installiert, Virenschutz aktiv, Datensicherung eingebunden, Bildschirmsperre, Peripherie, Bildschirm ergonomisch eingestellt.</p>
+<div class="merk">Bei n. i. O.: Fehler beheben, Testfall erneut prüfen und das neue Ergebnis dokumentieren. Übergabe erst, wenn alle Pflichtpunkte i. O. sind oder der Kunde die offenen Punkte schriftlich akzeptiert.</div>
+</div>
+
+<div class="box" id="z-fk">
+<h2>10. Fehlerkosten und Vorbeugung</h2>
+<p>Fehler verursachen Kosten für Nacharbeit, Ausfallzeit und unzufriedene Kunden. Vorbeugende Maßnahmen wie Checklisten und Testprotokolle kosten Zeit, sparen aber oft mehr Fehlerkosten ein.</p>
+<div class="bsp">200 Arbeitsplätze pro Jahr, 30 davon mit Nacharbeit: Fehlerquote 15 %. Nacharbeit je Fall 2 h zu 80 € = 160 €, Fehlerkosten 30 · 160 = <b>4.800,00 €</b>. Mit Testprotokoll sinkt die Quote auf 4 %: 8 Fälle = <b>1.280,00 €</b>. Prüfaufwand 6 min je Arbeitsplatz: 200 · 0,1 h · 80 € = <b>1.600,00 €</b>. Einmalige Einführung 1.000 €. Einsparung im ersten Jahr: 4.800 − 1.280 − 1.600 − 1.000 = <b>920,00 €</b>.</div>
+</div>
+
+<div class="box" id="z-fehler">
+<h2>11. Typische Fehler und Prüfungstipps</h2>
+<div class="err">CE-Kennzeichen als Prüfsiegel einer unabhängigen Stelle bezeichnen. Der Hersteller erklärt die Konformität selbst.</div>
+<div class="err">Qualitätsziele ohne Zahl und Termin formulieren („Wir werden besser“).</div>
+<div class="err">Im Testprotokoll nur „funktioniert“ schreiben. Soll und Ist müssen nachvollziehbar sein.</div>
+<div class="err">Prozent und Prozentpunkte verwechseln: von 62,5 % auf 75 % sind 12,5 Prozentpunkte.</div>
+<div class="err">Check und Act vertauschen: Check misst, Act zieht die Konsequenz.</div>
+<div class="merk">Eine Zertifizierung bestätigt, dass ein System den Anforderungen entspricht, nicht, dass jedes Produkt fehlerfrei ist.</div>
+</div>
+</section>
+
+
+<section class="tab" id="karten">
+<div class="box">
+<div class="row" style="justify-content:space-between">
+<div class="stat" id="kStat"></div>
+<div class="row">
+<button class="btn sec" id="kMix">Mischen</button>
+<button class="btn sec" id="kWrong">Nur „nicht gewusst“</button>
+<button class="btn sec" id="kAll">Alle Karten</button>
+<button class="btn sec" id="kReset">Zurücksetzen</button>
+</div>
+</div>
+<div class="bar"><i id="kBar"></i></div>
+<div class="flip" id="kCard"><div class="in"><div class="f" id="kF"></div><div class="b" id="kB"></div></div></div>
+<p class="hint">Karte antippen zum Umdrehen</p>
+<div class="row" style="justify-content:center">
+<button class="btn sec" id="kPrev">◀</button>
+<button class="btn bad" id="kNo">Nicht gewusst</button>
+<button class="btn ok" id="kYes">Gewusst</button>
+<button class="btn sec" id="kNext">▶</button>
+</div>
+</div>
+</section>
+
+<section class="tab" id="quiz">
+<div class="box">
+<div class="row" style="justify-content:space-between">
+<div class="stat" id="qStat"></div>
+<div class="row">
+<button class="btn sec" id="qWrong">Falsche wiederholen</button>
+<button class="btn sec" id="qNew">Neu starten (gemischt)</button>
+</div>
+</div>
+<div class="bar"><i id="qBar"></i></div>
+<div id="qBox"></div>
+<div class="row" style="justify-content:flex-end;margin-top:10px"><button class="btn" id="qNext">Weiter</button></div>
+</div>
+</section>
+
+<section class="tab" id="pruef">
+<div class="box">
+<h2>Prüfungsaufgaben im IHK-Stil</h2>
+<p class="stat">Die Aufgaben 1 bis 8 bekommen bei jedem Klick auf „Neue Variante“ andere Daten und Fälle. Trage deine Ergebnisse ein, prüfe sie, klappe dann die Musterlösung auf und bewerte dich selbst. Alles wird im Browser gespeichert.</p>
+<div class="row"><button class="btn sec" id="pAllNew">Alle Aufgaben 1 bis 8 neu</button><button class="btn sec" id="pReset">Eingaben und Bewertung löschen</button></div>
+</div>
+<div id="pList"></div>
+<div class="sumbox"><div id="pSum"></div><div id="pNote"></div></div>
+</section>
+</main>
+
+<script>
+(function(){
+var store={get:function(k,d){try{var v=localStorage.getItem("ap1_501_"+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set:function(k,v){try{localStorage.setItem("ap1_501_"+k,JSON.stringify(v))}catch(e){}},del:function(k){try{localStorage.removeItem("ap1_501_"+k)}catch(e){}}};
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function rnd(x,d){var f=Math.pow(10,d);return Math.round((x+(x>=0?1:-1)*1e-9)*f)/f}
+function fmt(x,d){if(d===undefined)d=2;return Number(x).toLocaleString("de-DE",{minimumFractionDigits:0,maximumFractionDigits:d})}
+function fmtF(x,d){return Number(x).toLocaleString("de-DE",{minimumFractionDigits:d,maximumFractionDigits:d})}
+function parseNum(s){s=String(s).trim().replace(/\s/g,"").replace(/[^\d,.\-]/g,"");if(!s)return NaN;if(s.indexOf(",")>=0){s=s.replace(/\./g,"").replace(",",".")}else if(/^-?\d{1,3}(\.\d{3})+$/.test(s)){s=s.replace(/\./g,"")}return parseFloat(s)}
+
+var tabs=document.querySelectorAll("#nav button");
+function showTab(t){tabs.forEach(function(b){b.classList.toggle("on",b.dataset.t===t)});document.querySelectorAll("section.tab").forEach(function(s){s.classList.toggle("on",s.id===t)});store.set("tab",t);window.scrollTo(0,0)}
+tabs.forEach(function(b){b.addEventListener("click",function(){showTab(b.dataset.t)})});
+
+var CARDS=[
+["Qualität","Ein Produkt oder eine Dienstleistung erfüllt die Anforderungen des Kunden"],
+["QM-System","Gesamtheit der Regeln, Abläufe, Zuständigkeiten und Mittel, um Qualität zu planen, lenken, prüfen und verbessern"],
+["Ziele eines QM-Systems","Zufriedene Kunden, weniger Fehler und Nacharbeit, gleichbleibende Ergebnisse, ständige Verbesserung"],
+["Qualitätssicherung","Prüfen und Vorbeugen, damit Anforderungen erfüllt werden"],
+["Qualitätsmanagement","Planung, Lenkung, Sicherung und Verbesserung der Qualität einschließlich Führung"],
+["TQM","Total Quality Management: Qualität als Aufgabe aller Mitarbeitenden und Bereiche"],
+["KVP","Kontinuierlicher Verbesserungsprozess: ständige kleine Verbesserungen"],
+["Kaizen","Japanischer Begriff für kontinuierliche Verbesserung"],
+["Vorteile eines QM-Systems","Weniger Fehlerkosten, klare Abläufe, schnellere Einarbeitung, Vertrauen der Kunden"],
+["Nachteile eines QM-Systems","Aufwand für Einführung und Dokumentation, Gefahr von Bürokratie"],
+["QM-Handbuch","Beschreibt Qualitätspolitik, Ziele und Aufbau des QM-Systems"],
+["Prozessbeschreibung","Ablauf eines Prozesses mit Zuständigkeiten und Schnittstellen"],
+["Arbeitsanweisung","Genaue Schritt-für-Schritt-Vorgabe für eine Tätigkeit"],
+["Checkliste","Vorlage zum Abhaken einzelner Punkte"],
+["Aufzeichnung","Ausgefülltes Dokument als Nachweis, z. B. unterschriebenes Testprotokoll"],
+["Norm","Im Konsens erarbeitete, anerkannte Regel einer Normungsorganisation, grundsätzlich freiwillig"],
+["DIN","Deutsches Institut für Normung"],
+["EN","Europäische Norm (CEN, CENELEC)"],
+["ISO","International Organization for Standardization"],
+["DIN EN ISO …","Internationale Norm, als europäische und deutsche Norm übernommen"],
+["Katalog: „OS-Normen“","Steht so im Katalog, gemeint sind sehr wahrscheinlich ISO-Normen"],
+["ISO 9001","Anforderungen an ein Qualitätsmanagementsystem, zertifizierbar"],
+["ISO/IEC 27001","Informationssicherheitsmanagementsystem (ISMS)"],
+["ISO/IEC 20000","IT-Service-Management"],
+["ISO 14001","Umweltmanagement"],
+["ISO 50001","Energiemanagement"],
+["DIN EN ISO 9241","Ergonomie der Mensch-System-Interaktion, z. B. Bildschirmarbeit, Usability"],
+["Nutzen von Normen","Einheitliche Anforderungen, Vergleichbarkeit, Kompatibilität, Rechtssicherheit, Vertrauen"],
+["Zertifizierung","Unabhängige, akkreditierte Stelle bestätigt, dass Anforderungen einer Norm erfüllt sind"],
+["Wer zertifiziert?","Akkreditierte Zertifizierungsstellen, z. B. TÜV, DEKRA"],
+["Gültigkeit ISO-9001-Zertifikat","Drei Jahre, mit jährlicher Überwachung"],
+["Vorteile einer Zertifizierung","Kundenvertrauen, Wettbewerbsvorteil, Voraussetzung bei Ausschreibungen, geordnete Abläufe"],
+["Nachteile einer Zertifizierung","Kosten, Zeitaufwand, Dokumentationsaufwand"],
+["Garantiert ein Zertifikat fehlerfreie Produkte?","Nein, es bestätigt nur, dass das System den Anforderungen entspricht"],
+["CE-Kennzeichen","Hersteller erklärt selbst die Konformität mit EU-Vorschriften"],
+["GS-Zeichen","Geprüfte Sicherheit: freiwillig, von unabhängiger Prüfstelle"],
+["Blauer Engel","Umweltzeichen der Bundesregierung"],
+["TCO Certified","Nachhaltigkeitszertifikat für IT-Produkte: Ergonomie, Umwelt, soziale Kriterien"],
+["EU-Energielabel bei Monitoren","Klassen A bis G, Verbrauch in kWh pro 1.000 Stunden"],
+["Qualitätsplanung","Ist-Zustand ermitteln, Qualitätsziele festlegen, Prüfmerkmale und Maßnahmen planen"],
+["Qualitätslenkung","Umsetzung der Planung: Abläufe steuern, Abweichungen sofort korrigieren"],
+["Qualitätsprüfung","Ergebnisse messen und mit den Zielen vergleichen"],
+["Qualitätsverbesserung","Fehlerursachen beseitigen, Vorgaben anpassen"],
+["SMART","Spezifisch, messbar, attraktiv/akzeptiert, realistisch, terminiert"],
+["SMARTes Qualitätsziel (Beispiel)","Bis 31.12. werden mind. 95 % der neuen Arbeitsplätze ohne Nacharbeit übergeben"],
+["Quote","Anzahl ÷ Gesamtzahl · 100"],
+["Prozentpunkte","Differenz zweier Prozentwerte, z. B. 75 % − 62,5 % = 12,5 Prozentpunkte"],
+["Erstlösungsquote","Anteil der Tickets, die beim ersten Kontakt gelöst werden"],
+["PDCA","Plan, Do, Check, Act: Qualitätsmanagementzyklus"],
+["Plan (PDCA)","Ist analysieren, Ziel und Maßnahmen planen"],
+["Do (PDCA)","Maßnahmen umsetzen, oft zuerst im Kleinen erproben"],
+["Check (PDCA)","Ergebnisse messen und mit dem Ziel vergleichen"],
+["Act (PDCA)","Bewährtes zum Standard machen oder neuen Zyklus starten"],
+["Deming-Kreis","Anderer Name für den PDCA-Zyklus"],
+["Testprotokoll","Nachweis, dass ein Arbeitsplatz wie vereinbart funktioniert; Grundlage der Abnahme"],
+["Kopf eines Testprotokolls","Kunde, Arbeitsplatz/Inventarnummer, Benutzer, Datum, Prüfer"],
+["Spalten je Testfall","Nr., Prüfpunkt, Vorgehen, Soll, Ist, Bewertung, Bemerkung"],
+["i. O. / n. i. O.","in Ordnung / nicht in Ordnung"],
+["Abschluss eines Testprotokolls","Gesamtergebnis, Unterschriften von Prüfer und Anwender"],
+["Typische Prüfpunkte am Arbeitsplatz","Start, Netzwerk, Anmeldung, Netzlaufwerke, Drucker, E-Mail, Office, Updates, Virenschutz, Backup"],
+["Vorgehen bei n. i. O.","Dokumentieren, Ursache beheben, erneut testen, neues Ergebnis eintragen"],
+["Wann wird ein Arbeitsplatz übergeben?","Wenn alle Pflichtpunkte i. O. sind oder der Kunde offene Punkte schriftlich akzeptiert"],
+["Nutzen eines Testprotokolls","Qualitätsnachweis, Grundlage der Abnahme, Hilfe bei späteren Störungen"],
+["Fehlerkosten","Kosten durch Nacharbeit, Ausfallzeit und unzufriedene Kunden"],
+["Fehlerkosten berechnen","Anzahl Fehlerfälle · Stunden je Fall · Stundensatz"],
+["Prüfkosten berechnen","Anzahl Prüfungen · Prüfzeit in Stunden · Stundensatz"],
+["Lohnt eine Vorbeugemaßnahme?","Wenn eingesparte Fehlerkosten größer sind als Prüf- und Einführungskosten"]
+];
+var kDone=store.get("kDone",{});
+var kOrder=store.get("kOrder",null);
+var kPos=store.get("kPos",0);
+var kMode=store.get("kMode","all");
+function kInit(){var ids=CARDS.map(function(c,i){return i});if(kMode==="wrong"){ids=ids.filter(function(i){return kDone[i]==="n"})}if(!kOrder||kOrder.length!==ids.length||kOrder.some(function(i){return ids.indexOf(i)<0})){kOrder=ids}if(kPos>=kOrder.length)kPos=0}
+function kSave(){store.set("kDone",kDone);store.set("kOrder",kOrder);store.set("kPos",kPos);store.set("kMode",kMode)}
+function kRender(){kInit();var y=0,n=0;CARDS.forEach(function(c,i){if(kDone[i]==="y")y++;else if(kDone[i]==="n")n++});$("kStat").innerHTML=(kMode==="wrong"?"Modus: nur nicht gewusste · ":"")+"Karte "+(kOrder.length?kPos+1:0)+" von "+kOrder.length+" · gewusst "+y+" · nicht gewusst "+n+" · offen "+(CARDS.length-y-n);$("kBar").style.width=(y/CARDS.length*100)+"%";$("kCard").classList.remove("turn");if(!kOrder.length){$("kF").innerHTML="Keine Karten in diesem Modus. Super!";$("kB").innerHTML="Wechsle zu „Alle Karten“.";return}var c=CARDS[kOrder[kPos]];var st=kDone[kOrder[kPos]];setTimeout(function(){$("kF").innerHTML="<div>"+c[0]+(st?'<br><span class="pill" style="margin-top:8px">'+(st==="y"?"gewusst":"nicht gewusst")+"</span>":"")+"</div>";$("kB").innerHTML="<div>"+c[1]+"</div>"},kAnimating?200:0);kAnimating=false;kSave()}
+var kAnimating=false;
+$("kCard").addEventListener("click",function(){$("kCard").classList.toggle("turn")});
+function kMark(v){if(!kOrder.length)return;kDone[kOrder[kPos]]=v;if(kMode==="wrong"&&v==="y"){kOrder.splice(kPos,1);if(kPos>=kOrder.length)kPos=0}else{kPos=(kPos+1)%kOrder.length}kAnimating=$("kCard").classList.contains("turn");kRender()}
+$("kYes").addEventListener("click",function(){kMark("y")});
+$("kNo").addEventListener("click",function(){kMark("n")});
+$("kNext").addEventListener("click",function(){if(kOrder.length){kPos=(kPos+1)%kOrder.length;kAnimating=$("kCard").classList.contains("turn");kRender()}});
+$("kPrev").addEventListener("click",function(){if(kOrder.length){kPos=(kPos-1+kOrder.length)%kOrder.length;kAnimating=$("kCard").classList.contains("turn");kRender()}});
+$("kMix").addEventListener("click",function(){kInit();kOrder=shuffle(kOrder);kPos=0;kRender()});
+$("kWrong").addEventListener("click",function(){kMode="wrong";kOrder=null;kPos=0;kInit();kOrder=shuffle(kOrder);kRender()});
+$("kAll").addEventListener("click",function(){kMode="all";kOrder=null;kPos=0;kRender()});
+$("kReset").addEventListener("click",function(){kDone={};kMode="all";kOrder=null;kPos=0;kRender()});
+
+var QZ=[
+["Was ist ein QM-System?",["Regeln, Abläufe und Zuständigkeiten zur Sicherung und Verbesserung der Qualität","Ein Virenscanner","Ein Ticketsystem","Ein Backup-Verfahren"],0,"Planen, lenken, prüfen, verbessern."],
+["Was bedeutet Qualität im QM?",["Anforderungen des Kunden werden erfüllt","Das teuerste Produkt","Möglichst viele Funktionen","Neueste Technik"],0,"Maßstab sind die Anforderungen."],
+["Was ist KVP?",["Kontinuierlicher Verbesserungsprozess","Kunden-Vertriebs-Plan","Kosten-Verteilungs-Prinzip","Kontrollierter Versandprozess"],0,"Kaizen."],
+["Was kennzeichnet TQM?",["Qualität ist Aufgabe aller Mitarbeitenden","Nur die QM-Abteilung ist zuständig","Nur Endkontrolle","Nur Kostensenkung"],0,"Total Quality Management."],
+["Welches Dokument beschreibt Qualitätspolitik und Aufbau des QM-Systems?",["QM-Handbuch","Arbeitsanweisung","Checkliste","Lieferschein"],0,"Übergeordnetes Dokument."],
+["Eine Schritt-für-Schritt-Anleitung zum Aufspielen eines Images ist eine …",["Arbeitsanweisung","Prozessbeschreibung","QM-Handbuch","Aufzeichnung"],0,"Genaue Vorgabe für eine Tätigkeit."],
+["Ein ausgefülltes, unterschriebenes Testprotokoll ist eine …",["Aufzeichnung","Arbeitsanweisung","Prozessbeschreibung","Norm"],0,"Nachweis."],
+["Was ist ein Nachteil eines QM-Systems?",["Dokumentationsaufwand","Weniger Fehler","Zufriedenere Kunden","Klare Abläufe"],0,"Gefahr von Bürokratie."],
+["Wofür steht ISO?",["International Organization for Standardization","Internet Security Office","Internationale Software-Ordnung","Integrated System Operation"],0,"Internationale Normungsorganisation."],
+["Wofür steht DIN?",["Deutsches Institut für Normung","Daten-Integritäts-Norm","Deutsche Industrie-Netzwerke","Digitale Informationsnorm"],0,"Nationale Normung."],
+["Was bedeutet DIN EN ISO?",["Internationale Norm, europäisch und deutsch übernommen","Nur deutsche Norm","Nur Firmenstandard","Gesetz der EU"],0,"Gilt auf allen drei Ebenen."],
+["Ist die Anwendung von Normen grundsätzlich Pflicht?",["Nein, freiwillig, außer Gesetz oder Vertrag verlangt es","Ja, immer","Nur für Behörden freiwillig","Nur in Deutschland Pflicht"],0,"Verbindlich durch Vertrag oder Gesetz."],
+["Welche Norm beschreibt Anforderungen an ein QM-System?",["ISO 9001","ISO 14001","ISO/IEC 27001","ISO 50001"],0,"Zertifizierbar."],
+["Welche Norm gehört zum Umweltmanagement?",["ISO 14001","ISO 9001","ISO/IEC 20000","DIN EN ISO 9241"],0,"Umwelt."],
+["Welche Norm betrifft Ergonomie am Bildschirmarbeitsplatz?",["DIN EN ISO 9241","ISO 9001","ISO 50001","ISO/IEC 27001"],0,"Mensch-System-Interaktion."],
+["Welche Norm betrifft IT-Service-Management?",["ISO/IEC 20000","ISO 14001","ISO 9001","ISO 50001"],0,"Service-Prozesse."],
+["Welche Norm betrifft Energiemanagement?",["ISO 50001","ISO 14001","ISO 9001","ISO/IEC 27001"],0,"Energieverbrauch systematisch senken."],
+["Was ist ein Nutzen von Normen?",["Vergleichbarkeit und Kompatibilität","Höhere Preise","Weniger Dokumentation","Keine Prüfungen mehr nötig"],0,"Dazu Rechtssicherheit, Vertrauen."],
+["Was ist eine Zertifizierung?",["Bestätigung einer unabhängigen Stelle, dass Normanforderungen erfüllt sind","Selbsterklärung des Herstellers","Ein Softwaretest","Eine Garantie"],0,"Durch akkreditierte Stelle."],
+["Wer führt eine ISO-9001-Zertifizierung durch?",["Eine akkreditierte Zertifizierungsstelle, z. B. TÜV","Der eigene Geschäftsführer","Die IHK","Das Finanzamt"],0,"Unabhängig."],
+["Wie lange gilt ein ISO-9001-Zertifikat?",["Drei Jahre mit jährlicher Überwachung","Unbegrenzt","Ein Monat","Zehn Jahre ohne Prüfung"],0,"Danach Rezertifizierung."],
+["Was ist ein Vorteil einer Zertifizierung?",["Voraussetzung bei Ausschreibungen und Großkunden","Keine Kosten","Fehlerfreiheit garantiert","Weniger Kundenkontakt"],0,"Wettbewerbsvorteil."],
+["Was garantiert ein Zertifikat nicht?",["Dass jedes Produkt fehlerfrei ist","Dass ein Audit stattfand","Dass Anforderungen geprüft wurden","Dass eine Stelle es ausgestellt hat"],0,"Es bestätigt das System."],
+["Was bedeutet das CE-Kennzeichen?",["Hersteller erklärt Konformität mit EU-Vorschriften","TÜV hat das Gerät geprüft","Gerät ist umweltfreundlich","Gerät ist besonders energiesparend"],0,"Selbsterklärung."],
+["Was bedeutet das GS-Zeichen?",["Geprüfte Sicherheit durch unabhängige Prüfstelle","Gute Software","Garantierte Stromersparnis","Großkunden-Service"],0,"Freiwillig."],
+["Was ist der Blaue Engel?",["Umweltzeichen der Bundesregierung","Sicherheitszeichen der EU","ISO-Norm","Energieklasse"],0,"Z. B. emissionsarme Drucker."],
+["Was prüft TCO Certified zusätzlich zu Ergonomie und Umwelt?",["Soziale Verantwortung in der Herstellung","Den Kaufpreis","Die Garantiedauer","Die Lieferzeit"],0,"Nachhaltigkeitszertifikat."],
+["Was zeigt das EU-Energielabel bei Monitoren?",["Effizienzklasse und kWh pro 1.000 Stunden","Die Bildschirmdiagonale","Die Pixeldichte","Die Garantie"],0,"Klassen A bis G."],
+["Was gehört zur Qualitätsplanung?",["Ist-Zustand ermitteln und Ziel festlegen","Arbeitsplätze nach Checkliste einrichten","Testprotokolle auswerten","Fehlerursachen beseitigen"],0,"Laut Katalog 5.02."],
+["Was ist Qualitätslenkung?",["Umsetzung der Planung, Abweichungen korrigieren","Ziele festlegen","Zertifikat beantragen","Normen schreiben"],0,"Laut Katalog: Umsetzung der Planphase."],
+["Die Fehlerquote des Quartals wird ausgewertet. Das ist …",["Qualitätsprüfung","Qualitätsplanung","Qualitätslenkung","Zertifizierung"],0,"Messen und vergleichen."],
+["Häufige Fehler werden in die Checkliste aufgenommen. Das ist …",["Qualitätsverbesserung","Qualitätsplanung","Qualitätslenkung","Qualitätsprüfung"],0,"Ursachen beseitigen."],
+["Was bedeutet das M in SMART?",["messbar","modern","maximal","manuell"],0,"Spezifisch, messbar, attraktiv, realistisch, terminiert."],
+["Welches Ziel ist SMART?",["Bis 30.06. werden 90 % der Tickets innerhalb von 4 h bearbeitet","Der Support soll besser werden","Wir wollen schneller sein","Alle sollen zufrieden sein"],0,"Zahl, Kennzahl, Termin."],
+["300 von 480 Tickets beim Erstkontakt gelöst. Erstlösungsquote?",["62,5 %","60 %","48 %","75 %"],0,"300 ÷ 480 · 100."],
+["Ist 62,5 %, Ziel 75 %. Abweichung?",["12,5 Prozentpunkte","12,5 %","20 Prozentpunkte","75 Prozentpunkte"],0,"Differenz in Prozentpunkten."],
+["480 Tickets, Ziel 75 %. Wie viele müssen beim Erstkontakt gelöst werden?",["360","300","375","120"],0,"480 · 0,75."],
+["Wofür steht PDCA?",["Plan, Do, Check, Act","Prüfen, Dokumentieren, Controllen, Abnehmen","Plan, Design, Code, Apply","Process, Data, Control, Audit"],0,"Deming-Kreis."],
+["Das neue Testprotokoll wird an zehn Arbeitsplätzen erprobt. Welche Phase?",["Do","Plan","Check","Act"],0,"Umsetzen im Kleinen."],
+["Messwerte werden mit dem Ziel verglichen. Welche Phase?",["Check","Do","Act","Plan"],0,"Prüfen."],
+["Das Testprotokoll wird für alle Standorte verbindlich. Welche Phase?",["Act","Check","Do","Plan"],0,"Standard festlegen."],
+["Ursachen langer Wartezeiten werden analysiert. Welche Phase?",["Plan","Do","Check","Act"],0,"Analyse und Planung."],
+["Was passiert nach Act?",["Ein neuer Zyklus beginnt","Das QM endet","Das Zertifikat läuft ab","Nichts"],0,"Kontinuierliche Verbesserung."],
+["Wozu dient ein Testprotokoll beim Einrichten eines Arbeitsplatzes?",["Nachweis, dass alles wie vereinbart funktioniert","Ersatz für die Rechnung","Werbung","Lizenznachweis"],0,"Grundlage der Abnahme."],
+["Was gehört in den Kopf eines Testprotokolls?",["Arbeitsplatz, Benutzer, Datum, Prüfer","Nur die Testfälle","Die Preisliste","Das Passwort des Benutzers"],0,"Passwörter gehören nie ins Protokoll."],
+["Welche Spalten hat ein Testfall typischerweise?",["Prüfpunkt, Soll, Ist, Bewertung","Preis, Menge, Rabatt","Name, Adresse, Telefon","Start, Ende, Pause"],0,"Dazu Nr., Vorgehen, Bemerkung."],
+["Was bedeutet n. i. O.?",["nicht in Ordnung","neu installiert ohne Fehler","noch im Original","nur intern offen"],0,"Abweichung vom Soll."],
+["Soll: Laufwerk H: wird verbunden. Ist: Laufwerk fehlt. Bewertung?",["n. i. O.","i. O.","entfällt","bedingt i. O."],0,"Ist weicht vom Soll ab."],
+["Was tun bei einem Testfall n. i. O.?",["Dokumentieren, beheben, erneut testen","Ignorieren","Zeile löschen","Sofort übergeben"],0,"Neues Ergebnis eintragen."],
+["Wann wird ein Arbeitsplatz übergeben?",["Wenn alle Pflichtpunkte i. O. sind","Sobald der PC startet","Wenn der Benutzer drängt","Nach Ablauf eines Tages"],0,"Oder der Kunde akzeptiert offene Punkte schriftlich."],
+["Wer unterschreibt das Testprotokoll?",["Prüfer und Anwender","Nur der Hersteller","Niemand","Nur die IHK"],0,"Abnahme dokumentieren."],
+["Was ist ein typischer Prüfpunkt beim Arbeitsplatz?",["Virenschutz aktiv, Signaturen aktuell","Farbe des Gehäuses","Name des Händlers","Preis des Monitors"],0,"Dazu Anmeldung, Laufwerke, Drucker."],
+["30 Fehlerfälle, 2 h je Fall, 80 €/h. Fehlerkosten?",["4.800 €","2.400 €","160 €","6.000 €"],0,"30 · 2 · 80."],
+["200 Arbeitsplätze, 6 min Prüfung, 80 €/h. Prüfkosten?",["1.600 €","960 €","16.000 €","1.200 €"],0,"200 · 0,1 h · 80 €."],
+["Wann lohnt sich eine vorbeugende Prüfung wirtschaftlich?",["Wenn die eingesparten Fehlerkosten größer sind als ihre Kosten","Immer","Nie","Nur bei Zertifizierung"],0,"Vergleich der Kosten."],
+["Welche Begriffe schließt der Katalog für FK 05 ausdrücklich aus?",["ISO 9000, Auditprozesse, Kriterien der Softwarequalität","PDCA und Testprotokoll","Zertifizierung und Normen","Qualitätsplanung"],0,"Steht in der Spalte „Ohne“ des Katalogs."]
+];
+var qState=store.get("qState",null);
+function qFresh(ids){return{order:shuffle(ids),pos:0,ans:{},opt:{}}}
+if(!qState||!qState.order||qState.order.some(function(i){return i>=QZ.length}))qState=qFresh(QZ.map(function(q,i){return i}));
+function qSave(){store.set("qState",qState)}
+function qRender(){var tot=qState.order.length,done=0,right=0;qState.order.forEach(function(i){if(qState.ans[i]!==undefined){done++;if(qState.ans[i]===QZ[i][2])right++}});$("qStat").textContent="Frage "+Math.min(qState.pos+1,tot)+" von "+tot+" · beantwortet "+done+" · richtig "+right+(done?" ("+Math.round(right/done*100)+" %)":"");$("qBar").style.width=(done/tot*100)+"%";var box=$("qBox");if(qState.pos>=tot){var wrong=qState.order.filter(function(i){return qState.ans[i]!==QZ[i][2]}).length;box.innerHTML='<h2>Auswertung</h2><p>Du hast <b>'+right+' von '+tot+'</b> Fragen richtig beantwortet ('+Math.round(right/tot*100)+' %).</p><p>'+(wrong?'Mit „Falsche wiederholen“ übst du die '+wrong+' falsch beantworteten Fragen noch einmal.':'Alles richtig. Sehr gut!')+'</p>';$("qNext").style.display="none";var best=store.get("qBest",0);if(tot===QZ.length&&right>best)store.set("qBest",right);qSave();return}$("qNext").style.display="";var i=qState.order[qState.pos],q=QZ[i];if(!qState.opt[i])qState.opt[i]=shuffle([0,1,2,3]);var h='<div class="q">'+esc(q[0])+'</div>';qState.opt[i].forEach(function(o){h+='<button class="opt" data-o="'+o+'">'+esc(q[1][o])+'</button>'});h+='<div id="qFb"></div>';box.innerHTML=h;box.querySelectorAll(".opt").forEach(function(b){b.addEventListener("click",function(){qAnswer(i,+b.dataset.o)})});if(qState.ans[i]!==undefined)qShow(i);$("qNext").disabled=qState.ans[i]===undefined;qSave()}
+function qShow(i){var a=qState.ans[i],q=QZ[i];$("qBox").querySelectorAll(".opt").forEach(function(b){var o=+b.dataset.o;b.disabled=true;if(o===q[2])b.classList.add("r");else if(o===a)b.classList.add("w")});var ok=a===q[2];$("qFb").innerHTML='<div class="fb '+(ok?"r":"w")+'"><b>'+(ok?"Richtig.":"Leider falsch. Richtig ist: "+esc(q[1][q[2]]))+'</b><br>'+esc(q[3])+'</div>'}
+function qAnswer(i,o){if(qState.ans[i]!==undefined)return;qState.ans[i]=o;qShow(i);$("qNext").disabled=false;qSave();var tot=qState.order.length,done=0,right=0;qState.order.forEach(function(k){if(qState.ans[k]!==undefined){done++;if(qState.ans[k]===QZ[k][2])right++}});$("qStat").textContent="Frage "+(qState.pos+1)+" von "+tot+" · beantwortet "+done+" · richtig "+right+" ("+Math.round(right/done*100)+" %)";$("qBar").style.width=(done/tot*100)+"%"}
+$("qNext").addEventListener("click",function(){qState.pos++;qRender()});
+$("qNew").addEventListener("click",function(){qState=qFresh(QZ.map(function(q,i){return i}));qRender()});
+$("qWrong").addEventListener("click",function(){var w=qState.order.filter(function(i){return qState.ans[i]!==undefined&&qState.ans[i]!==QZ[i][2]});if(!w.length){$("qBox").insertAdjacentHTML("afterbegin",'<div class="fb r" style="margin-bottom:10px">Keine falsch beantworteten Fragen vorhanden.</div>');return}qState=qFresh(w);qRender()});
+
+function tbl(head,rows){return'<div class="tw"><table><tr>'+head.map(function(h){return"<th>"+h+"</th>"}).join("")+"</tr>"+rows.map(function(r){return"<tr>"+r.map(function(c){return"<td>"+c+"</td>"}).join("")+"</tr>"}).join("")+"</table></div>"}
+function ri(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function eur(x){return fmtF(x,2)+" €"}
+function zuord(o){return{title:o.title,points:o.n,make:function(){return{i:shuffle(o.pool.map(function(x,k){return k})).slice(0,o.n)}},render:function(p){return{intro:o.intro,given:o.head+"<br>"+p.i.map(function(k,j){return(j+1)+". "+esc(o.pool[k][0])}).join("<br>"),subs:[{t:o.task,pt:o.n}]}},solve:function(p){return{ans:p.i.map(function(k,j){return{l:(j+1)+". "+o.pool[k][0],u:"",sel:o.opts,v:o.pool[k][1]}}),steps:p.i.map(function(k){return esc(o.pool[k][0])+" → <b>"+esc(o.pool[k][1])+"</b>"+(o.pool[k][2]?": "+esc(o.pool[k][2]):"")}),note:o.note}}}}
+var TP=[["Systemstart","startet ohne Fehlermeldung","Bluescreen beim Start"],["Netzwerk","IP-Adresse per DHCP aus 192.168.10.0/24","APIPA-Adresse 169.254.12.7"],["Domänenanmeldung","Anmeldung mit eigenem Konto","nur lokales Konto möglich"],["Netzlaufwerk H","wird automatisch verbunden","Laufwerk fehlt"],["Drucker","Testseite auf Etagendrucker","Auftrag hängt in der Warteschlange"],["E-Mail","Testmail senden und empfangen","Senden schlägt fehl"],["Office","Office aktiviert","Testversion, 5 Tage übrig"],["Updates","alle Updates installiert","12 Updates ausstehend"],["Virenschutz","aktiv, Signaturen aktuell","Signaturen 30 Tage alt"],["Bildschirmsperre","Sperre nach 5 min","keine Sperre eingerichtet"],["Datensicherung","Dokumente im Sicherungsplan","Ordner nicht im Plan"],["Bildschirm","1920 × 1080, Höhe eingestellt","Auflösung 1024 × 768"]];
+var IO=["i. O.","n. i. O."];
+var QPH=[["Den Ist-Zustand der Kundenzufriedenheit ermitteln","Qualitätsplanung"],["Ziel festlegen: 95 % der Arbeitsplätze ohne Nacharbeit bis Jahresende","Qualitätsplanung"],["Prüfmerkmale für das Testprotokoll festlegen","Qualitätsplanung"],["Techniker richten die Arbeitsplätze nach der Checkliste ein","Qualitätslenkung"],["Abweichungen werden während der Einrichtung sofort korrigiert","Qualitätslenkung"],["Mitarbeitende werden in das neue Verfahren eingewiesen","Qualitätslenkung"],["Jeder Arbeitsplatz wird anhand des Testprotokolls geprüft","Qualitätsprüfung"],["Die Fehlerquote des Quartals wird ausgewertet","Qualitätsprüfung"],["Kunden werden nach der Übergabe befragt","Qualitätsprüfung"],["Häufige Fehler werden in die Checkliste aufgenommen","Qualitätsverbesserung"],["Die Ursache eines wiederkehrenden Mangels wird beseitigt","Qualitätsverbesserung"],["Der Verbesserungsvorschlag eines Technikers wird umgesetzt","Qualitätsverbesserung"]];
+var PDQ=[["Für die Hotline wird das Ziel „Reaktion innerhalb von 2 Stunden“ festgelegt","Plan"],["Ursachen langer Wartezeiten werden analysiert und Maßnahmen geplant","Plan"],["Ein neues Testprotokoll wird entworfen","Plan"],["Das neue Testprotokoll wird an zehn Arbeitsplätzen erprobt","Do"],["Die geplante Schulung wird durchgeführt","Do"],["Das Pilotteam nutzt die neue Ticketvorlage","Do"],["Die Messwerte nach vier Wochen werden mit dem Ziel verglichen","Check"],["Die Testprotokolle der Pilotphase werden ausgewertet","Check"],["Das Kundenfeedback zur neuen Vorlage wird ausgewertet","Check"],["Das bewährte Testprotokoll wird für alle Standorte verbindlich","Act"],["Die Vorlage wird als Standard ins QM-Handbuch übernommen","Act"],["Das Ziel wurde verfehlt, ein neuer Zyklus mit geänderten Maßnahmen beginnt","Act"]];
+var NRM=[["Qualitätsmanagementsystem eines Systemhauses zertifizieren","ISO 9001"],["Kundenorientierung und ständige Verbesserung der Prozesse nachweisen","ISO 9001"],["Informationssicherheitsmanagementsystem zertifizieren","ISO/IEC 27001"],["Schutz von Informationen nach anerkanntem Standard nachweisen","ISO/IEC 27001"],["Umweltmanagementsystem einführen","ISO 14001"],["Umweltauswirkungen des Betriebs systematisch verringern","ISO 14001"],["Ergonomie von Bildschirmarbeitsplätzen","DIN EN ISO 9241"],["Gebrauchstauglichkeit (Usability) von Software","DIN EN ISO 9241"],["Energiemanagementsystem einführen","ISO 50001"],["Energieverbrauch des Rechenzentrums systematisch senken","ISO 50001"],["IT-Service-Management eines Dienstleisters zertifizieren","ISO/IEC 20000"],["Service-Prozesse wie Incident-Management nach Standard ausrichten","ISO/IEC 20000"]];
+var ZCH=[["Der Hersteller erklärt, dass das Produkt die EU-Vorschriften erfüllt","CE-Kennzeichen"],["Pflicht für viele Produkte, die in der EU verkauft werden","CE-Kennzeichen"],["Eine unabhängige Prüfstelle bestätigt die Sicherheit des Produkts","GS-Zeichen"],["Freiwilliges Zeichen „Geprüfte Sicherheit“","GS-Zeichen"],["Umweltzeichen der Bundesregierung für umweltfreundliche Produkte","Blauer Engel"],["Drucker mit geringen Emissionen und recyclinggerechtem Aufbau","Blauer Engel"],["Nachhaltigkeitszertifikat für IT-Produkte mit Ergonomie-, Umwelt- und Sozialkriterien","TCO Certified"],["Monitor wurde auch auf faire Arbeitsbedingungen in der Herstellung geprüft","TCO Certified"],["Effizienzklassen A bis G auf einem Monitor","EU-Energielabel"],["Zeigt den Verbrauch eines Bildschirms in kWh pro 1.000 Stunden","EU-Energielabel"]];
+var DOK=[["Beschreibt Qualitätspolitik, Ziele und Aufbau des QM-Systems","QM-Handbuch"],["Übergeordnetes Dokument, das auf alle weiteren QM-Dokumente verweist","QM-Handbuch"],["Ablauf „Arbeitsplatz einrichten“ mit Zuständigkeiten und Schnittstellen","Prozessbeschreibung"],["Ablaufdiagramm des Störungsmanagements von der Meldung bis zur Lösung","Prozessbeschreibung"],["Schritt-für-Schritt-Anleitung zum Aufspielen des Firmen-Images","Arbeitsanweisung"],["Genaue Vorgabe, wie ein Netzwerkdrucker eingerichtet wird","Arbeitsanweisung"],["Liste zum Abhaken aller Punkte vor der Übergabe eines PCs","Checkliste"],["Packliste für den Vor-Ort-Einsatz","Checkliste"],["Ausgefülltes und unterschriebenes Testprotokoll eines Arbeitsplatzes","Aufzeichnung"],["Gespeicherte Ergebnisse der Kundenbefragung des letzten Quartals","Aufzeichnung"]];
+var GEN={
+testprot:{title:"Testprotokoll auswerten",points:8,make:function(){var o;do{o={i:shuffle(TP.map(function(x,k){return k})).slice(0,6),f:[0,0,0,0,0,0].map(function(){return Math.random()<0.25?1:0}),u:pick(["Lena Hoffmann","Tim Becker","Sara Yilmaz","Jonas Wagner"]),n:ri(1000,1999)};var s=o.f.reduce(function(a,x){return a+x},0)}while(s>3||(s===0&&Math.random()<0.6));return o},
+render:function(p){return{intro:"Sie haben für <b>"+p.u+"</b> den Arbeitsplatz mit Inventarnummer <b>PC-"+p.n+"</b> eingerichtet und getestet. Laut Prozessbeschreibung darf der Arbeitsplatz nur übergeben werden, wenn alle Prüfpunkte in Ordnung (i. O.) sind.",given:"Auszug aus dem Testprotokoll:<br>"+p.i.map(function(k,j){return"<b>"+(j+1)+". "+TP[k][0]+"</b><br>Soll: "+TP[k][1]+"<br>Ist: "+(p.f[j]?TP[k][2]:"wie Soll")}).join("<br>"),subs:[{t:"a) Bewerten Sie jeden Prüfpunkt mit i. O. oder n. i. O.",pt:6},{t:"b) Berechnen Sie den Anteil der Prüfpunkte, die i. O. sind.",pt:1},{t:"c) Darf der Arbeitsplatz übergeben werden?",pt:1}]}},
+solve:function(p){var ok=p.f.filter(function(x){return!x}).length,q=ok/6*100,fl=p.i.filter(function(k,j){return p.f[j]}).map(function(k){return TP[k][0]});return{ans:p.i.map(function(k,j){return{l:"a) "+(j+1)+". "+TP[k][0],u:"",sel:IO,v:IO[p.f[j]]}}).concat([{l:"b) Anteil i. O.",u:"%",v:q,tol:0.006},{l:"c) Übergabe",u:"",sel:["ja","nein"],v:fl.length?"nein":"ja"}]),steps:p.i.map(function(k,j){return(j+1)+". "+TP[k][0]+": Ist "+(p.f[j]?"„"+TP[k][2]+"“ weicht vom Soll ab → <b>n. i. O.</b>":"entspricht dem Soll → <b>i. O.</b>")}).concat(["Anteil: "+ok+" ÷ 6 · 100 = <b>"+fmtF(q,2)+" %</b>",fl.length?"Nicht alle Punkte i. O. ("+fl.join(", ")+") → <b>keine Übergabe</b>. Fehler beheben, erneut testen, Ergebnis dokumentieren.":"Alle Punkte i. O. → <b>Übergabe</b>, Protokoll von Prüfer und Anwender unterschreiben lassen."]),note:"Das ausgefüllte Testprotokoll ist eine Aufzeichnung und dient als Qualitätsnachweis."}}},
+qziel:{title:"Qualitätsziel im Support prüfen",points:6,make:function(){var o,ok;do{o={t:ri(20,90)*10,qi:ri(45,78)};o.e=Math.round(o.t*o.qi/100);o.z=(Math.ceil(o.qi/5)+ri(1,3))*5;o.t2=ri(20,90)*10;o.e2=Math.round(o.t2*(o.z+ri(-6,6))/100);var q1=o.e/o.t*100,q2=o.e2/o.t2*100;ok=o.z<=95&&Math.abs(q2-o.z)>0.3&&o.e2<=o.t2&&o.z-q1>1}while(!ok);return o},
+render:function(p){return{intro:"Ein Systemhaus misst als Qualitätsmerkmal seines Supports die <b>Erstlösungsquote</b>: den Anteil der Tickets, die schon beim ersten Kontakt gelöst werden.",given:tbl(["Monat","Tickets","beim Erstkontakt gelöst"],[["März",p.t,p.e],["Juni (nach Maßnahmen)",p.t2,p.e2]])+"Qualitätsziel: Erstlösungsquote mindestens <b>"+p.z+" %</b>.",subs:[{t:"a) Ermitteln Sie den Ist-Zustand im März.",pt:1},{t:"b) Berechnen Sie die Abweichung vom Ziel in Prozentpunkten.",pt:1},{t:"c) Wie viele Tickets hätten im März zusätzlich beim Erstkontakt gelöst werden müssen, um das Ziel zu erreichen?",pt:2},{t:"d) Berechnen Sie die Quote im Juni und beurteilen Sie, ob das Ziel erreicht ist.",pt:2}]}},
+solve:function(p){var q1=p.e/p.t*100,d=p.z-q1,n=Math.ceil(p.t*p.z/100-1e-9),x=n-p.e,q2=p.e2/p.t2*100,ok=q2>=p.z;return{ans:[{l:"a) Ist-Quote März",u:"%",v:q1,tol:0.006},{l:"b) Abweichung",u:"Prozentpunkte",v:d,tol:0.006},{l:"c) zusätzlich",u:"Tickets",v:x,tol:0},{l:"d) Quote Juni",u:"%",v:q2,tol:0.006},{l:"d) Ziel erreicht?",u:"",sel:["ja","nein"],v:ok?"ja":"nein"}],steps:["März: "+p.e+" ÷ "+p.t+" · 100 = <b>"+fmtF(q1,2)+" %</b>","Abweichung: "+p.z+" % − "+fmtF(q1,2)+" % = <b>"+fmtF(d,2)+" Prozentpunkte</b>","Benötigt: "+p.t+" · "+p.z+" % = "+fmt(p.t*p.z/100,2)+(Number.isInteger(p.t*p.z/100)?"":" → aufrunden auf "+n)+"; zusätzlich: "+n+" − "+p.e+" = <b>"+x+" Tickets</b>","Juni: "+p.e2+" ÷ "+p.t2+" · 100 = <b>"+fmtF(q2,2)+" %</b> → Ziel "+(ok?"<b>erreicht</b>":"<b>nicht erreicht</b>")],note:"Ist ermitteln und Ziel festlegen gehört zur Qualitätsplanung, der Vergleich nach den Maßnahmen zur Check-Phase im PDCA."}}},
+fehlerkosten:{title:"Fehlerkosten und Testprotokoll",points:7,make:function(){var o,ok;do{o={n:ri(2,8)*50,q1:ri(5,12)*2,h:pick([1,1.5,2,2.5,3]),s:ri(11,19)*5,m:pick([6,12,15,18,30]),q2:pick([2,4,6]),c:ri(5,25)*100};o.f=o.n*o.q1/100;var a=o.f*o.h*o.s,b=o.n*o.q2/100*o.h*o.s,pr=o.n*o.m/60*o.s,e=a-b-pr-o.c;ok=o.q2<o.q1/2&&Math.abs(e)>=100}while(!ok);return o},
+render:function(p){return{intro:"Ein Systemhaus will Nacharbeit beim Einrichten von Arbeitsplätzen verringern. Künftig soll jeder Arbeitsplatz vor der Übergabe nach einem Testprotokoll geprüft werden. Die Zahl der Arbeitsplätze bleibt gleich, der Stundensatz gilt auch für die Prüfung.",given:tbl(["Angabe","Wert"],[["Arbeitsplätze im letzten Jahr",p.n],["davon mit Nacharbeit",p.f],["Nacharbeit je Fall",fmt(p.h,1)+" h"],["Stundensatz",eur(p.s)],["Testprotokoll: Einführung einmalig",eur(p.c)],["Prüfaufwand je Arbeitsplatz",p.m+" min"],["erwartete Fehlerquote mit Testprotokoll",p.q2+" %"]]),subs:[{t:"a) Berechnen Sie die bisherige Fehlerquote.",pt:1},{t:"b) Berechnen Sie die Fehlerkosten bisher und mit Testprotokoll.",pt:2},{t:"c) Berechnen Sie die jährlichen Prüfkosten.",pt:1},{t:"d) Berechnen Sie die Einsparung im ersten Jahr und beurteilen Sie, ob sich das Testprotokoll schon im ersten Jahr lohnt.",pt:3}]}},
+solve:function(p){var q=p.f/p.n*100,a=p.f*p.h*p.s,f2=p.n*p.q2/100,b=f2*p.h*p.s,pr=p.n*p.m/60*p.s,e=a-b-pr-p.c;return{ans:[{l:"a) Fehlerquote bisher",u:"%",v:q,tol:0.006},{l:"b) Fehlerkosten bisher",u:"€",v:a,tol:0.01},{l:"b) Fehlerkosten neu",u:"€",v:b,tol:0.01},{l:"c) Prüfkosten",u:"€",v:pr,tol:0.01},{l:"d) Einsparung 1. Jahr",u:"€",v:e,tol:0.01},{l:"d) lohnt im 1. Jahr?",u:"",sel:["ja","nein"],v:e>0?"ja":"nein"}],steps:["Fehlerquote: "+p.f+" ÷ "+p.n+" · 100 = <b>"+fmtF(q,2)+" %</b>","Kosten je Fall: "+fmt(p.h,1)+" h · "+eur(p.s)+" = "+eur(p.h*p.s),"Bisher: "+p.f+" · "+eur(p.h*p.s)+" = <b>"+eur(a)+"</b>","Neu: "+p.n+" · "+p.q2+" % = "+f2+" Fälle · "+eur(p.h*p.s)+" = <b>"+eur(b)+"</b>","Prüfkosten: "+p.n+" · "+p.m+" min = "+fmt(p.n*p.m/60,2)+" h · "+eur(p.s)+" = <b>"+eur(pr)+"</b>","Einsparung: "+eur(a)+" − "+eur(b)+" − "+eur(pr)+" − "+eur(p.c)+" = <b>"+eur(e)+"</b> → "+(e>0?"<b>lohnt sich</b>":"<b>lohnt sich im ersten Jahr nicht</b>"+(e+p.c>0?". Ab dem zweiten Jahr entfallen die einmaligen Kosten, dann spart es "+eur(e+p.c)+" pro Jahr":". Auch ohne die einmaligen Kosten sind Prüfkosten und verbleibende Fehlerkosten höher als bisher, die Prüfzeit müsste kürzer werden"))],note:"Nicht in Geld gemessen: zufriedenere Kunden und ein Qualitätsnachweis durch das Protokoll."}}},
+qphase:zuord({title:"Planung, Lenkung, Prüfung oder Verbesserung?",n:6,pool:QPH,opts:["Qualitätsplanung","Qualitätslenkung","Qualitätsprüfung","Qualitätsverbesserung"],intro:"Ein Systemhaus führt Qualitätsmanagement für die Einrichtung von Arbeitsplätzen ein (Katalog 5.02).",head:"Tätigkeiten:",task:"Ordnen Sie jede Tätigkeit zu.",note:"Planung = Ist und Ziel, Lenkung = Umsetzung der Planung, Prüfung = messen und vergleichen, Verbesserung = Ursachen beseitigen."}),
+pdca:zuord({title:"PDCA als QM-Zyklus",n:6,pool:PDQ,opts:["Plan","Do","Check","Act"],intro:"Die Servicequalität soll mit dem PDCA-Zyklus verbessert werden (Katalog 5.02).",head:"Schritte:",task:"Ordnen Sie jeden Schritt der Phase zu.",note:"Plan = planen, Do = erproben und umsetzen, Check = mit dem Ziel vergleichen, Act = Standard festlegen oder neuer Zyklus."}),
+norm:zuord({title:"Welche Norm passt?",n:5,pool:NRM,opts:["ISO 9001","ISO/IEC 27001","ISO 14001","DIN EN ISO 9241","ISO 50001","ISO/IEC 20000"],intro:"Ein IT-Dienstleister will sich an Normen ausrichten (Katalog 5.01).",head:"Vorhaben:",task:"Ordnen Sie jedem Vorhaben die passende Norm zu.",note:"ISO 9001 Qualität, 27001 Informationssicherheit, 14001 Umwelt, 9241 Ergonomie, 50001 Energie, 20000 IT-Service."}),
+zeichen:zuord({title:"Prüfzeichen an IT-Geräten",n:5,pool:ZCH,opts:["CE-Kennzeichen","GS-Zeichen","Blauer Engel","TCO Certified","EU-Energielabel"],intro:"Bei der Beschaffung von Monitoren und Druckern achten Sie auf Kennzeichen und Zertifikate (Katalog 5.01).",head:"Beschreibungen:",task:"Ordnen Sie jeder Beschreibung das Zeichen zu.",note:"CE ist eine Erklärung des Herstellers, GS bestätigt eine unabhängige Prüfstelle."}),
+doku:zuord({title:"QM-Dokumente unterscheiden",n:5,pool:DOK,opts:["QM-Handbuch","Prozessbeschreibung","Arbeitsanweisung","Checkliste","Aufzeichnung"],intro:"Ein QM-System wird dokumentiert (Katalog 5.01).",head:"Dokumente:",task:"Ordnen Sie jedes Dokument der Dokumentart zu.",note:"Ein leeres Testprotokoll ist eine Vorlage, das ausgefüllte ist eine Aufzeichnung (Nachweis)."})
+};
+var TXT=[
+{id:"t_qms",title:"Betriebliches QM-System",points:4,intro:"Die Geschäftsleitung eines Systemhauses überlegt, ein QM-System einzuführen.",subs:[{t:"a) Erläutern Sie den Begriff QM-System.",pt:2},{t:"b) Nennen Sie zwei Vorteile.",pt:2}],sol:"<b>a)</b> Gesamtheit der Regeln, Abläufe, Zuständigkeiten und Mittel, mit denen ein Unternehmen die Qualität seiner Produkte und Leistungen plant, lenkt, prüft und laufend verbessert (2 P).<br><b>b)</b> je 1 P: weniger Fehler und Nacharbeit; zufriedenere Kunden; klare, nachvollziehbare Abläufe; schnellere Einarbeitung; Grundlage für eine Zertifizierung; Wettbewerbsvorteil."},
+{id:"t_norm",title:"Normen",points:3,intro:"Auf einem Monitor-Datenblatt steht „entspricht DIN EN ISO 9241“.",subs:[{t:"a) Erläutern Sie, was eine Norm ist.",pt:1},{t:"b) Erläutern Sie die Bezeichnung DIN EN ISO.",pt:2}],sol:"<b>a)</b> Eine im Konsens erarbeitete, anerkannte Regel einer Normungsorganisation, deren Anwendung grundsätzlich freiwillig ist (1 P).<br><b>b)</b> Die Norm ist international (ISO), wurde als europäische Norm (EN) und als deutsche Norm (DIN) übernommen (2 P). DIN EN ISO 9241 behandelt die Ergonomie der Mensch-System-Interaktion."},
+{id:"t_zert",title:"Zertifizierung",points:4,intro:"Ein Großkunde verlangt von Ihrem Ausbildungsbetrieb ein Zertifikat nach ISO 9001.",subs:[{t:"a) Erläutern Sie den Begriff Zertifizierung.",pt:2},{t:"b) Nennen Sie je einen Vorteil und einen Nachteil.",pt:2}],sol:"<b>a)</b> Eine unabhängige, akkreditierte Stelle prüft, ob das Unternehmen bzw. sein Managementsystem die Anforderungen einer Norm erfüllt, und bestätigt dies mit einem befristeten Zertifikat (2 P).<br><b>b)</b> Vorteil: Vertrauen der Kunden, Voraussetzung für Aufträge und Ausschreibungen, geordnete Abläufe (1 P). Nachteil: Kosten und Zeitaufwand, Dokumentationsaufwand (1 P)."},
+{id:"t_ce",title:"CE- und GS-Zeichen",points:2,intro:"Ein Kunde meint, das CE-Zeichen zeige, dass der TÜV das Gerät geprüft hat.",subs:[{t:"Stellen Sie den Unterschied zwischen CE- und GS-Zeichen dar.",pt:2}],sol:"CE: Der Hersteller erklärt selbst, dass das Produkt die EU-Vorschriften erfüllt; Pflicht für viele Produkte im EU-Handel (1 P). GS (Geprüfte Sicherheit): freiwillig, eine unabhängige Prüfstelle hat die Sicherheit geprüft (1 P)."},
+{id:"t_plan",title:"Qualitätsplanung",points:3,intro:"Viele Kunden beschweren sich, dass neue Arbeitsplätze nach der Übergabe nicht vollständig funktionieren.",subs:[{t:"Beschreiben Sie die Qualitätsplanung für dieses Problem.",pt:3}],sol:"je 1 P: <b>Ist-Zustand ermitteln:</b> Beschwerden und Nacharbeiten auswerten, Fehlerquote berechnen (z. B. 18 %). <b>Ziel festlegen</b> (SMART): z. B. höchstens 5 % Nacharbeit bis zum Jahresende. <b>Maßnahmen und Prüfmerkmale planen:</b> Checkliste und Testprotokoll einführen, Schulung der Techniker."},
+{id:"t_lenk",title:"Qualitätslenkung",points:2,intro:"Nach der Planung beginnt die Qualitätslenkung.",subs:[{t:"Erläutern Sie Qualitätslenkung mit einem Beispiel.",pt:2}],sol:"Qualitätslenkung ist die Umsetzung der Planung: Abläufe werden gesteuert und überwacht, Abweichungen sofort korrigiert (1 P). Beispiel: Techniker richten Arbeitsplätze nach der neuen Checkliste ein, die Teamleitung kontrolliert stichprobenartig und weist bei Fehlern nach (1 P)."},
+{id:"t_pdca",title:"PDCA-Zyklus",points:4,intro:"Die Reaktionszeit der Hotline soll verbessert werden.",subs:[{t:"Beschreiben Sie die vier Phasen des PDCA-Zyklus an diesem Beispiel.",pt:4}],sol:"je 1 P: <b>Plan:</b> Ist-Reaktionszeit messen, Ursachen analysieren, Ziel (z. B. unter 2 h) und Maßnahmen festlegen. <b>Do:</b> Maßnahmen erproben, z. B. Rufbereitschaft im Pilotteam. <b>Check:</b> Reaktionszeiten nach einigen Wochen mit dem Ziel vergleichen. <b>Act:</b> Bewährtes zum Standard machen, sonst Ursachen neu analysieren und den Zyklus wiederholen."},
+{id:"t_smart",title:"Qualitätsziel formulieren",points:3,intro:"Ein Kollege formuliert das Ziel: „Unser Support soll schneller werden.“",subs:[{t:"Formulieren Sie das Ziel SMART und erläutern Sie zwei Kriterien.",pt:3}],sol:"z. B. „Bis zum 30.06. werden 90 % aller Tickets innerhalb von 4 Stunden bearbeitet.“ (1 P). je 1 P: <b>messbar:</b> Anteil und Stundenzahl können ausgewertet werden; <b>terminiert:</b> fester Stichtag; <b>spezifisch:</b> klar, was gemeint ist; <b>realistisch:</b> mit dem vorhandenen Personal erreichbar; <b>akzeptiert:</b> vom Team getragen."},
+{id:"t_tp",title:"Testprotokoll gestalten",points:4,intro:"Sie sollen eine Vorlage für ein Testprotokoll zum Einrichten von Arbeitsplätzen erstellen.",subs:[{t:"Nennen Sie vier Angaben, die das Protokoll enthalten muss.",pt:4}],sol:"je 1 P: Kunde bzw. Abteilung und Benutzer; Arbeitsplatz oder Inventarnummer; Datum und Prüfer; Nummer und Bezeichnung des Testfalls; Vorgehen; erwartetes Ergebnis (Soll); tatsächliches Ergebnis (Ist); Bewertung i. O. / n. i. O.; Bemerkung bzw. Maßnahme; Gesamtergebnis; Unterschriften von Prüfer und Anwender."},
+{id:"t_tf",title:"Testfälle für einen Arbeitsplatz",points:4,intro:"Ein neuer Windows-Arbeitsplatz in der Buchhaltung wurde eingerichtet.",subs:[{t:"Nennen Sie vier Testfälle mit erwartetem Ergebnis.",pt:4}],sol:"je 1 P, z. B.: Domänenanmeldung → Anmeldung mit eigenem Konto möglich; Netzlaufwerke → werden automatisch verbunden; Drucker → Testseite wird gedruckt; E-Mail → Testmail wird gesendet und empfangen; Buchhaltungssoftware → startet, Zugriff auf Mandanten; Virenschutz → aktiv, Signaturen aktuell; Updates → alle installiert; Bildschirmsperre → greift nach eingestellter Zeit."},
+{id:"t_nio",title:"Testfall nicht in Ordnung",points:3,intro:"Beim Test eines Arbeitsplatzes wird das Netzlaufwerk nicht verbunden.",subs:[{t:"Beschreiben Sie das weitere Vorgehen.",pt:3}],sol:"je 1 P: Ergebnis als n. i. O. mit Beschreibung im Protokoll festhalten; Ursache suchen und beheben (z. B. Gruppenmitgliedschaft, Anmeldeskript); Testfall erneut durchführen und neues Ergebnis dokumentieren; Arbeitsplatz erst übergeben, wenn alle Pflichtpunkte i. O. sind oder der Kunde offene Punkte schriftlich akzeptiert."},
+{id:"t_kvp",title:"Kontinuierlicher Verbesserungsprozess",points:2,intro:"Im QM-Handbuch Ihres Betriebs steht „KVP“.",subs:[{t:"Erläutern Sie den Begriff.",pt:2}],sol:"Kontinuierlicher Verbesserungsprozess (Kaizen): Abläufe werden in vielen kleinen Schritten ständig verbessert (1 P), oft durch Vorschläge der Mitarbeitenden, umgesetzt z. B. mit dem PDCA-Zyklus (1 P)."}
+];
+var GORDER=["testprot","qziel","fehlerkosten","qphase","pdca","norm","zeichen","doku"];
+var pData=store.get("pData",{});
+var pIn=store.get("pIn",{});
+var pSelf=store.get("pSelf",{});
+var pOpen=store.get("pOpen",{});
+function pSave(){store.set("pData",pData);store.set("pIn",pIn);store.set("pSelf",pSelf);store.set("pOpen",pOpen)}
+function ensure(k){if(!pData[k])pData[k]=GEN[k].make()}
+function inputVal(key){return pIn[key]===undefined?"":pIn[key]}
+function selfSel(id,max){var v=pSelf[id];var h='<div class="self"><b>Selbstbewertung:</b><select data-self="'+id+'"><option value="">– Punkte –</option>';for(var i=0;i<=max;i+=0.5){h+='<option value="'+i+'"'+(v!==undefined&&+v===i?" selected":"")+'>'+fmt(i,1)+' von '+max+'</option>'}return h+'</select></div>'}
+function pRender(){var L=$("pList"),h="",nr=1;GORDER.forEach(function(k){ensure(k);var g=GEN[k],p=pData[k],r=g.render(p),s=g.solve(p);h+='<div class="task" id="task_'+k+'"><h3>'+nr+++'. '+esc(g.title)+'<span>'+g.points+' Punkte</span></h3><p>'+r.intro+'</p><div class="given">'+r.given+'</div>';r.subs.forEach(function(sb,j){h+='<div class="sub"><span class="pt">'+sb.pt+' P</span>'+sb.t+'</div>'});h+='<textarea data-in="'+k+'_weg" placeholder="Lösungsweg / Notizen">'+esc(inputVal(k+"_weg"))+'</textarea>';s.ans.forEach(function(a,j){var key=k+"_a"+j;h+='<div class="ans'+(a.txt||(a.sel&&a.sel.some(function(o){return o.length>22}))?" wide":"")+'"><label for="in_'+key+'">'+esc(a.l)+'</label>';if(a.sel){h+='<select id="in_'+key+'" data-in="'+key+'"><option value="">wählen</option>'+a.sel.map(function(o){return'<option'+(inputVal(key)===o?" selected":"")+'>'+esc(o)+'</option>'}).join("")+'</select>'}else{h+='<input id="in_'+key+'" data-in="'+key+'" '+(a.txt?'spellcheck="false" autocapitalize="off"':'inputmode="decimal"')+' autocomplete="off" value="'+esc(inputVal(key))+'">'}h+='<span class="u">'+esc(a.u)+'</span></div>'});h+='<div class="row" style="margin-top:8px"><button class="btn" data-check="'+k+'">Ergebnisse prüfen</button><button class="btn sec" data-new="'+k+'">Neue Variante</button></div><div data-res="'+k+'"></div><details data-det="'+k+'"'+(pOpen[k]?" open":"")+'><summary>Musterlösung mit Lösungsweg</summary><ol class="steps">'+s.steps.map(function(x){return"<li>"+x+"</li>"}).join("")+'</ol><p><b>Ergebnisse:</b> '+s.ans.map(function(a){return esc(a.l)+": <b>"+(a.sel||a.txt?esc(a.v):a.u==="€"?fmtF(a.v,2):fmt(a.v,2))+" "+esc(a.u)+"</b>"}).join(" · ")+'</p><p class="stat">'+esc(s.note)+'</p></details>'+selfSel(k,g.points)+'</div>'});TXT.forEach(function(t){h+='<div class="task" id="task_'+t.id+'"><h3>'+nr+++'. '+esc(t.title)+'<span>'+t.points+' Punkte</span></h3><p>'+t.intro+'</p>';t.subs.forEach(function(sb,j){var key=t.id+"_"+j;h+='<div class="sub"><span class="pt">'+sb.pt+' P</span>'+esc(sb.t)+'</div><textarea data-in="'+key+'" placeholder="Ihre Antwort">'+esc(inputVal(key))+'</textarea>'});h+='<details data-det="'+t.id+'"'+(pOpen[t.id]?" open":"")+'><summary>Musterlösung und Bewertung</summary><p>'+t.sol+'</p></details>'+selfSel(t.id,t.points)+'</div>'});L.innerHTML=h;pSave();pSum()}
+function pCheck(k){var s=GEN[k].solve(pData[k]),ok=0;s.ans.forEach(function(a,j){var el=$("in_"+k+"_a"+j),val=el.value,good;if(a.chk){good=a.chk(val)}else if(a.sel){good=val===a.v}else{var n=parseNum(val);good=!isNaN(n)&&Math.abs(n-a.v)<=a.tol+1e-9}el.classList.remove("r","w");el.classList.add(good?"r":"w");if(good)ok++});document.querySelector('[data-res="'+k+'"]').innerHTML='<div class="fb '+(ok===s.ans.length?"r":"w")+'">'+ok+" von "+s.ans.length+" Ergebnissen richtig."+(ok===s.ans.length?" Prüfe noch deinen Lösungsweg in der Musterlösung.":" Vergleiche deinen Lösungsweg mit der Musterlösung.")+'</div>'}
+function pSum(){var max=0,got=0,rated=0,mr=0;GORDER.forEach(function(k){max+=GEN[k].points;if(pSelf[k]!==undefined&&pSelf[k]!==""){got+=+pSelf[k];rated++;mr+=GEN[k].points}});TXT.forEach(function(t){max+=t.points;if(pSelf[t.id]!==undefined&&pSelf[t.id]!==""){got+=+pSelf[t.id];rated++;mr+=t.points}});var tot=GORDER.length+TXT.length;$("pSum").innerHTML="Selbstbewertung: <b>"+fmt(got,1)+" von "+mr+" P</b> ("+rated+" von "+tot+" Aufgaben bewertet, gesamt "+max+" P)";if(!mr){$("pNote").textContent="";return}var pc=got/mr*100,n=pc>=92?1:pc>=81?2:pc>=67?3:pc>=50?4:pc>=30?5:6;$("pNote").innerHTML=fmt(pc,1)+" % → IHK-Note <b>"+n+"</b>"}
+$("pList").addEventListener("input",function(e){var k=e.target.dataset.in;if(k){pIn[k]=e.target.value;pSave()}});
+$("pList").addEventListener("change",function(e){var s=e.target.dataset.self;if(s!==undefined){pSelf[s]=e.target.value;pSave();pSum()}var k=e.target.dataset.in;if(k){pIn[k]=e.target.value;pSave()}});
+$("pList").addEventListener("toggle",function(e){var d=e.target.dataset&&e.target.dataset.det;if(d){pOpen[d]=e.target.open;pSave()}},true);
+$("pList").addEventListener("click",function(e){var c=e.target.dataset.check,n=e.target.dataset["new"];if(c)pCheck(c);if(n){pData[n]=GEN[n].make();Object.keys(pIn).forEach(function(x){if(x.indexOf(n+"_")===0)delete pIn[x]});delete pSelf[n];pOpen[n]=false;pSave();pRender();var el=$("task_"+n);if(el)el.scrollIntoView({block:"start"})}});
+$("pAllNew").addEventListener("click",function(){GORDER.forEach(function(k){pData[k]=GEN[k].make();Object.keys(pIn).forEach(function(x){if(x.indexOf(k+"_")===0)delete pIn[x]});delete pSelf[k];pOpen[k]=false});pSave();pRender()});
+$("pReset").addEventListener("click",function(){pIn={};pSelf={};pOpen={};pSave();pRender()});
+
+kRender();qRender();pRender();
+showTab(store.get("tab","zettel"));
+
+})();
+</script>
+</body>
+</html>
