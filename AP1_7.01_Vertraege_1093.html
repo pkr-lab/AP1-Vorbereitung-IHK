@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AP1 · 7.01 Verträge</title>
+<style>
+:root{--bg:#f4f6f9;--card:#fff;--ink:#1d2430;--mut:#5b6575;--line:#dde2ea;--acc:#1f5fbf;--acc2:#e8f0fc;--ok:#1d8a4e;--okb:#e5f5ec;--bad:#c0392b;--badb:#fbeaea;--warn:#a86400;--warnb:#fff4e0}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;font-size:16px}
+header{background:#14213d;color:#fff;padding:14px 16px 0}
+header h1{margin:0;font-size:1.15rem;font-weight:650}
+header p{margin:2px 0 10px;color:#c8d1e0;font-size:.85rem}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav button{flex:1 1 0;white-space:nowrap;background:transparent;border:0;color:#c8d1e0;padding:10px 14px;font-size:.95rem;border-bottom:3px solid transparent;cursor:pointer;font-weight:600}
+nav button.on{color:#fff;border-bottom-color:#7fb0ff}
+main{max-width:920px;margin:0 auto;padding:16px}
+section.tab{display:none}
+section.tab.on{display:block}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+h2{font-size:1.15rem;margin:0 0 10px}
+h3{font-size:1rem;margin:16px 0 6px}
+table{border-collapse:collapse;width:100%;font-size:.9rem;margin:8px 0}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#eef2f7}
+.tw{overflow-x:auto}
+.merk{background:var(--acc2);border-left:4px solid var(--acc);padding:8px 12px;border-radius:6px;margin:8px 0}
+.err{background:var(--badb);border-left:4px solid var(--bad);padding:8px 12px;border-radius:6px;margin:8px 0}
+.bsp{background:#f7f9fc;border:1px dashed #b9c4d6;padding:8px 12px;border-radius:6px;margin:8px 0;font-size:.93rem}
+code,.mono{font-family:ui-monospace,Consolas,monospace;font-size:.9em}
+.toc{display:flex;flex-wrap:wrap;gap:6px}
+.toc a{background:var(--acc2);color:var(--acc);text-decoration:none;padding:4px 10px;border-radius:14px;font-size:.85rem}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:9px 14px;font-size:.92rem;cursor:pointer;font-weight:600}
+.btn.sec{background:#e4e9f1;color:var(--ink)}
+.btn.ok{background:var(--ok)}
+.btn.bad{background:var(--bad)}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.stat{font-size:.88rem;color:var(--mut)}
+.bar{height:8px;background:#e4e9f1;border-radius:4px;overflow:hidden;margin:8px 0}
+.bar>i{display:block;height:100%;background:var(--ok);width:0}
+.flip{perspective:1200px;margin:12px 0;cursor:pointer;user-select:none}
+.flip .in{position:relative;min-height:210px;transition:transform .45s;transform-style:preserve-3d}
+.flip.turn .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px;padding:20px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:1.05rem;border:1px solid var(--line)}
+.flip .f{background:#fff;font-weight:650}
+.flip .b{background:#fffdf3;transform:rotateY(180deg)}
+.hint{font-size:.8rem;color:var(--mut);text-align:center}
+.q{font-weight:650;margin-bottom:10px}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:6px 0;font-size:.95rem;cursor:pointer;color:var(--ink)}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt.r{background:var(--okb);border-color:var(--ok)}
+.opt.w{background:var(--badb);border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.fb{margin-top:10px;padding:10px 12px;border-radius:8px;font-size:.93rem}
+.fb.r{background:var(--okb)}
+.fb.w{background:var(--badb)}
+.task{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+.task h3{margin-top:0;display:flex;justify-content:space-between;gap:10px}
+.task h3 span{white-space:nowrap;color:var(--mut);font-weight:600}
+.given{background:#f7f9fc;border-radius:8px;padding:8px 12px;margin:8px 0;font-size:.93rem}
+.sub{margin:10px 0}
+.sub .pt{float:right;color:var(--mut);font-size:.85rem;margin-left:8px}
+textarea{width:100%;min-height:80px;border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit;font-size:.93rem;resize:vertical}
+.ans{display:grid;grid-template-columns:1fr 190px 40px;gap:6px;align-items:center;margin:4px 0;font-size:.92rem}
+.ans input,.ans select{padding:7px 8px;border:1px solid var(--line);border-radius:6px;font:inherit;width:100%}
+.ans input.r,.ans select.r{border-color:var(--ok);background:var(--okb)}
+.ans input.w,.ans select.w{border-color:var(--bad);background:var(--badb)}
+.ans .u{color:var(--mut);font-size:.85rem}
+.ans.wide{grid-template-columns:1fr 2fr 40px}
+.con{background:#0f172a;color:#e2e8f0;font-family:ui-monospace,Consolas,monospace;font-size:.72rem;white-space:pre-wrap;overflow-wrap:anywhere;padding:10px;border-radius:6px;margin:4px 0;line-height:1.4}
+.mono{font-family:ui-monospace,Consolas,monospace;word-break:break-all}
+details{margin-top:10px;border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:#fcfcfd}
+details summary{cursor:pointer;font-weight:650;color:var(--acc)}
+.steps{margin:8px 0;padding-left:20px;overflow-wrap:anywhere}
+.task details p{overflow-wrap:anywhere}
+.steps li{margin:4px 0}
+.self{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:.9rem}
+.self select{padding:6px;border-radius:6px;border:1px solid var(--line);font:inherit}
+.sumbox{position:sticky;bottom:0;background:#14213d;color:#fff;border-radius:10px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:10px}
+.pill{display:inline-block;padding:2px 8px;border-radius:10px;font-size:.78rem;font-weight:650;background:var(--warnb);color:var(--warn)}
+@media (max-width:560px){nav button{padding:10px 6px;font-size:.86rem}.sumbox{padding:8px 12px;font-size:.85rem}main{padding:10px}.box,.task{padding:12px}.ans{grid-template-columns:1fr 1fr;}.ans .u{grid-column:2}.ans.wide{grid-template-columns:1fr}.ans.wide .u{display:none}th,td{padding:5px}}
+</style>
+</head>
+<body>
+<header>
+<h1>AP1 · Kategorie 7.01 – Vertragsarten, Vertragsbestandteile und Vertragsstörungen</h1>
+<p>Fragenkomplex 07 · in 4 von 7 Prüfungen · 21 Punkte gesamt · Kaufvertrag, Leasing, Werk- und Dienstvertrag, SLA, Vertragsstrafe, Lieferverzug, Mängel</p>
+<nav id="nav">
+<button data-t="zettel" class="on">Lernzettel</button>
+<button data-t="karten">Lernkarten</button>
+<button data-t="quiz">Quiz</button>
+<button data-t="pruef">Prüfungsaufgaben</button>
+</nav>
+</header>
+<main>
+
+<section class="tab on" id="zettel">
+<div class="box">
+<h2>Worum geht es?</h2>
+<p><b>Katalog 7.01:</b> Vertragsarten, Vertragsbestandteile und Vertragsstörungen kennen und unterscheiden: Kaufvertrag, Mietvertrag, Leasing, Lizenzvertrag, Servicevertrag und Service Level Agreement (SLA), Werkvertrag, Dienstvertrag, Vertragsbestandteile (z. B. Leistungsbeschreibung, Termine, Entgelte, Sanktionen/Konventionalstrafen) und Vertragsstörungen.</p>
+<div class="tw"><table>
+<tr><th>Prüfung</th><th>Was gefragt wurde</th><th>Punkte</th></tr>
+<tr><td>Herbst 2022</td><td>Dienst- oder Werkvertrag für einen Projektberater</td><td>2</td></tr>
+<tr><td>Frühjahr 2023</td><td>Grundprinzip Leasing mit Eigentum und Besitz, Kaufoption erläutern</td><td>6</td></tr>
+<tr><td>Frühjahr 2024</td><td>Zeitpunkt des Kaufvertrags, drei Inhalte eines Kaufvertrags, zwei Kaufvertragsstörungen mit Maßnahmen</td><td>9</td></tr>
+<tr><td>Frühjahr 2026</td><td>Recht des Kunden bei Lieferverzug, Folge eines Imageverlusts</td><td>4</td></tr>
+</table></div>
+<div class="merk">Die Rechnung „Kauf gegen Leasing“ (F 2023 bb) und Vorteile des Leasings werden auch auf der Seite 3.04 geübt. Lizenzarten wie EULA, OEM und GNU gehören zu 4.03.</div>
+<div class="toc">
+<a href="#z-kv">Kaufvertrag</a><a href="#z-arten">Vertragsarten</a><a href="#z-leas">Leasing</a><a href="#z-dw">Dienst- und Werkvertrag</a><a href="#z-sla">Servicevertrag, SLA</a><a href="#z-liz">Lizenzvertrag</a><a href="#z-best">Vertragsbestandteile</a><a href="#z-stoe">Vertragsstörungen</a><a href="#z-lv">Lieferverzug</a><a href="#z-mang">Mangelhafte Lieferung</a><a href="#z-kaeufer">Annahme- und Zahlungsverzug</a><a href="#z-fehler">Typische Fehler</a>
+</div>
+</div>
+
+<div class="box" id="z-kv">
+<h2>1. Kaufvertrag: Zustandekommen und Pflichten</h2>
+<p>Ein Vertrag entsteht durch <b>zwei übereinstimmende Willenserklärungen</b>: <b>Antrag</b> und <b>Annahme</b>. Wer zuerst verbindlich erklärt, macht den Antrag.</p>
+<div class="tw"><table>
+<tr><th>Ausgangslage</th><th>Antrag</th><th>Annahme</th></tr>
+<tr><td>Verbindliches Angebot, Bestellung rechtzeitig und unverändert</td><td>Angebot</td><td>Bestellung</td></tr>
+<tr><td>Kein Angebot vorher</td><td>Bestellung</td><td>Auftragsbestätigung oder Lieferung</td></tr>
+<tr><td>Angebot „freibleibend“ oder „unverbindlich“</td><td>Bestellung</td><td>Auftragsbestätigung oder Lieferung</td></tr>
+<tr><td>Werbung, Prospekt, Katalog, Onlineshop-Anzeige</td><td>Bestellung</td><td>Auftragsbestätigung oder Lieferung</td></tr>
+<tr><td>Bestellung weicht vom Angebot ab oder kommt nach der Bindefrist</td><td>Bestellung (neuer Antrag)</td><td>Auftragsbestätigung oder Lieferung</td></tr>
+</table></div>
+<p>Werbung richtet sich an die Allgemeinheit und ist nur eine <b>Aufforderung zur Abgabe eines Angebots</b>. Die Lieferung ohne Auftragsbestätigung ist eine Annahme durch <b>schlüssiges Handeln</b>. Die Rechnung hat mit dem Zustandekommen nichts zu tun.</p>
+<div class="tw"><table>
+<tr><th>Verkäufer muss</th><th>Käufer muss</th></tr>
+<tr><td>die Sache übergeben und das Eigentum verschaffen, frei von Mängeln</td><td>den Kaufpreis zahlen und die Sache abnehmen</td></tr>
+</table></div>
+<div class="bsp"><b>F 2024 d (2 P):</b> Nach einem Angebot wurden die Monitore am 1. September bestellt, keine Auftragsbestätigung, Lieferung am 7. Oktober, Rechnung am 9. Oktober. Antrag = Angebot, Annahme = Bestellung, der Vertrag kam am <b>1. September</b> zustande. Hierzu gibt es keinen offiziellen Lösungshinweis. Wer das Angebot als unverbindlich wertet, kommt auf die Lieferung am 7. Oktober (Annahme durch schlüssiges Handeln) und muss das begründen.</div>
+</div>
+
+<div class="box" id="z-arten">
+<h2>2. Vertragsarten im Überblick</h2>
+<div class="tw"><table>
+<tr><th>Vertrag</th><th>Was ist geschuldet?</th><th>IT-Beispiel</th></tr>
+<tr><td>Kaufvertrag</td><td>Übergabe und Eigentum gegen Kaufpreis</td><td>20 Monitore kaufen</td></tr>
+<tr><td>Mietvertrag</td><td>Überlassung zum Gebrauch auf Zeit gegen Miete, Eigentum bleibt beim Vermieter, meist kurzfristig</td><td>Notebooks für eine Messe mieten</td></tr>
+<tr><td>Leasingvertrag</td><td>Nutzung für eine feste Grundlaufzeit gegen Raten, Eigentum beim Leasinggeber, oft Kaufoption</td><td>Server für 48 Monate leasen</td></tr>
+<tr><td>Lizenzvertrag</td><td>Nutzungsrecht an Software, nicht die Software selbst</td><td>CAD-Software für 5 Arbeitsplätze</td></tr>
+<tr><td>Servicevertrag mit SLA</td><td>wiederkehrende Dienstleistung mit messbarer Qualität</td><td>Serverbetrieb mit 99,9 % Verfügbarkeit</td></tr>
+<tr><td>Werkvertrag</td><td>ein <b>Erfolg</b> (fertiges Werk), Abnahme</td><td>Netzwerk fertig einrichten, Software programmieren</td></tr>
+<tr><td>Dienstvertrag</td><td>nur die <b>Tätigkeit</b>, kein Erfolg</td><td>Beratung nach Stunden, Schulung, Hotline-Personal</td></tr>
+</table></div>
+</div>
+
+<div class="box" id="z-leas">
+<h2>3. Leasing</h2>
+<p>Der <b>Leasinggeber</b> (Hersteller oder Leasinggesellschaft) überlässt dem <b>Leasingnehmer</b> ein Wirtschaftsgut für eine feste Laufzeit gegen regelmäßige Leasingraten zur Nutzung.</p>
+<div class="tw"><table>
+<tr><th></th><th>Leasinggeber</th><th>Leasingnehmer</th></tr>
+<tr><td>Eigentum (rechtliche Herrschaft)</td><td>ja</td><td>nein</td></tr>
+<tr><td>Besitz (tatsächliche Herrschaft, Nutzung)</td><td>nein</td><td>ja</td></tr>
+</table></div>
+<div class="tw"><table>
+<tr><th>Vorteile</th><th>Nachteile</th></tr>
+<tr><td>keine hohe Anschaffungsausgabe, Liquidität bleibt erhalten; feste, planbare Raten; Raten als Betriebsausgaben absetzbar; nach der Laufzeit aktuelle Geräte; oft Service inklusive</td><td>insgesamt meist teurer als Kauf; feste Laufzeit, kaum kündbar; kein Eigentum; Pflichten wie Wartung und Versicherung oft beim Leasingnehmer</td></tr>
+</table></div>
+<p><b>Kaufoption:</b> das Recht, aber nicht die Pflicht, das Leasinggut am Ende der Laufzeit zu einem vorher vereinbarten Restwert zu kaufen.</p>
+<div class="bsp"><b>F 2023 b:</b> Kauf 300.000 € oder Leasing 5 Jahre zu 6.000 € pro Monat. Leasing: 60 · 6.000 € = 360.000 €, also 60.000 € teurer als der Kauf.</div>
+<div class="merk"><b>Miete gegen Leasing:</b> Miete ist meist kurzfristig und kündbar, Instandhaltung trägt der Vermieter. Leasing hat eine feste Grundlaufzeit, Instandhaltung und Risiko trägt meist der Leasingnehmer, oft mit Kaufoption.</div>
+</div>
+
+<div class="box" id="z-dw">
+<h2>4. Dienstvertrag und Werkvertrag</h2>
+<div class="tw"><table>
+<tr><th></th><th>Dienstvertrag</th><th>Werkvertrag</th></tr>
+<tr><td>Geschuldet</td><td>Tätigkeit, Arbeitsleistung</td><td>Erfolg, fertiges Werk</td></tr>
+<tr><td>Vergütung</td><td>für die Zeit, auch ohne Erfolg</td><td>nach Abnahme des Werks</td></tr>
+<tr><td>Mängelrechte</td><td>nein (nur bei schlechter Arbeit Schadensersatz)</td><td>ja, Nacherfüllung, Rücktritt, Minderung</td></tr>
+<tr><td>Beispiel</td><td>Beratung, Schulung, Support nach Stunden</td><td>Netzwerk einrichten, Website erstellen</td></tr>
+</table></div>
+<p><b>Abnahme beim Werkvertrag:</b> Der Auftraggeber bestätigt, dass das Werk im Wesentlichen vertragsgemäß ist. Ab dann ist die Vergütung fällig, die Gefahr geht über und die Gewährleistungsfrist beginnt. Dokumentiert wird sie im Abnahmeprotokoll.</p>
+<div class="bsp"><b>H 2022 f (2 P), Lösungshinweis der IHK:</b> „Werkvertrag, da dieser ergebnisabhängig ist, bei einem Dienstvertrag genügt die Arbeitsleistung.“</div>
+</div>
+
+<div class="box" id="z-sla">
+<h2>5. Servicevertrag und Service Level Agreement</h2>
+<p>Ein <b>SLA</b> ist eine Vereinbarung zwischen Auftraggeber und Dienstleister über messbare Qualität und Umfang einer wiederkehrenden Leistung.</p>
+<div class="tw"><table>
+<tr><th>Inhalt</th><th>Beispiel</th></tr>
+<tr><td>Servicezeit</td><td>24/7 oder Mo–Fr 8–18 Uhr</td></tr>
+<tr><td>Verfügbarkeit</td><td>99,9 % pro Monat</td></tr>
+<tr><td>Reaktionszeit</td><td>Rückmeldung innerhalb von 1 Stunde</td></tr>
+<tr><td>Wiederherstellungszeit</td><td>System läuft spätestens nach 4 Stunden wieder</td></tr>
+<tr><td>Eskalation, Ansprechpartner</td><td>Stufe 1 Hotline, Stufe 2 Techniker, Stufe 3 Hersteller</td></tr>
+<tr><td>Messung und Berichte</td><td>monatlicher Report</td></tr>
+<tr><td>Sanktionen</td><td>Gutschrift oder Vertragsstrafe bei Unterschreitung</td></tr>
+</table></div>
+<div class="merk">Verfügbarkeit = (Servicezeit − Ausfallzeit) / Servicezeit · 100 %<br>Zulässige Ausfallzeit = Servicezeit · (100 % − Verfügbarkeit)</div>
+<div class="bsp">99,9 % in einem Monat mit 30 Tagen, 24/7: 720 h · 60 = 43.200 min. Zulässig: 43.200 · 0,1 / 100 = <b>43,2 min</b>. Bei 60 min Ausfall: (43.200 − 60) / 43.200 · 100 = 99,861 %, das SLA ist nicht eingehalten.</div>
+</div>
+
+<div class="box" id="z-liz">
+<h2>6. Lizenzvertrag</h2>
+<p>Der Käufer erhält ein <b>Nutzungsrecht</b>, das Urheberrecht bleibt beim Hersteller. Der Vertrag regelt z. B.:</p>
+<ul><li>Umfang: Anzahl Nutzer, Geräte oder Installationen</li><li>Laufzeit: dauerhaft oder als Abonnement</li><li>Preis und Abrechnung: einmalig, pro Nutzer, Pay-per-Use</li><li>Weitergabe und Weiterverkauf</li><li>Updates, Support, Haftung</li></ul>
+</div>
+
+<div class="box" id="z-best">
+<h2>7. Vertragsbestandteile</h2>
+<div class="tw"><table>
+<tr><th>Bestandteil</th><th>Beispiel</th></tr>
+<tr><td>Leistungsbeschreibung</td><td>Art, Menge, Beschaffenheit: 20 Monitore 27 Zoll; Installation von 5 Arbeitsplätzen</td></tr>
+<tr><td>Termine</td><td>Liefertermin, Fertigstellung, Abnahme</td></tr>
+<tr><td>Entgelt und Zahlung</td><td>Preis, Rabatt, Zahlungsziel, Skonto</td></tr>
+<tr><td>Sanktionen, Konventionalstrafe</td><td>0,2 % des Auftragswerts je Tag Verzug, höchstens 5 %</td></tr>
+<tr><td>Weitere</td><td>Lieferbedingungen, Erfüllungsort, Gerichtsstand, Eigentumsvorbehalt, Gewährleistung, Garantie</td></tr>
+</table></div>
+<p><b>Konventionalstrafe (Vertragsstrafe):</b> vorher vereinbarter Betrag, den der Lieferant bei Vertragsverletzung zahlt. Der Kunde muss keinen Schaden nachweisen. Oft gibt es eine Obergrenze.</p>
+<div class="bsp">Auftragswert 40.000 €, 0,2 % je Kalendertag, höchstens 5 %, 30 Tage zu spät: 40.000 · 0,2 % · 30 = 2.400 €. Obergrenze 40.000 · 5 % = 2.000 €. Zu zahlen sind <b>2.000 €</b>.</div>
+<div class="bsp"><b>F 2024 e (3 P):</b> Gefragt waren Inhalte, die ein Kaufvertrag regelt, ausdrücklich nicht die juristischen Bestandteile wie Willenserklärungen. Also z. B. Art und Menge der Ware, Preis, Liefertermin, Zahlungsbedingungen.</div>
+</div>
+
+<div class="box" id="z-stoe">
+<h2>8. Vertragsstörungen</h2>
+<div class="tw"><table>
+<tr><th>Störung</th><th>Verursacher</th><th>Was passiert?</th></tr>
+<tr><td>Lieferverzug</td><td>Verkäufer</td><td>liefert nicht rechtzeitig</td></tr>
+<tr><td>Mangelhafte Lieferung (Schlechtleistung)</td><td>Verkäufer</td><td>Ware hat einen Mangel oder ist falsch</td></tr>
+<tr><td>Annahmeverzug</td><td>Käufer</td><td>nimmt ordnungsgemäß angebotene Ware nicht an</td></tr>
+<tr><td>Zahlungsverzug</td><td>Käufer</td><td>zahlt nicht rechtzeitig</td></tr>
+</table></div>
+<div class="tw"><table>
+<tr><th>Störung</th><th>Vorbeugen (F 2024 fb)</th></tr>
+<tr><td>Lieferverzug</td><td>festen Liefertermin (Datum) und Vertragsstrafe vereinbaren, zuverlässigen Lieferanten wählen, Zeitpuffer einplanen</td></tr>
+<tr><td>Mangelhafte Lieferung</td><td>genaue Leistungsbeschreibung, Wareneingang sofort prüfen, Lieferanten mit guten Bewertungen wählen</td></tr>
+<tr><td>Annahmeverzug</td><td>Liefertermin abstimmen, Annahme bei Abwesenheit regeln</td></tr>
+<tr><td>Zahlungsverzug</td><td>Fälligkeiten überwachen, Zahlungen termingerecht anweisen, Skonto nutzen</td></tr>
+</table></div>
+</div>
+
+<div class="box" id="z-lv">
+<h2>9. Lieferverzug</h2>
+<p><b>Voraussetzungen:</b> Die Lieferung ist fällig und bleibt aus. Eine Mahnung ist nötig, außer der Termin ist kalendermäßig bestimmt (z. B. „am 15.10.“). Für Schadensersatz muss der Lieferant den Verzug verschuldet haben.</p>
+<div class="tw"><table>
+<tr><th>Ohne Nachfrist</th><th>Nach erfolgloser, angemessener Nachfrist</th></tr>
+<tr><td>Lieferung weiter verlangen; zusätzlich Ersatz des Verzögerungsschadens (bei Verschulden); vereinbarte Vertragsstrafe</td><td>Rücktritt vom Vertrag (z. B. bei einem anderen Lieferanten kaufen); Schadensersatz statt der Leistung (bei Verschulden), z. B. Mehrkosten eines Deckungskaufs</td></tr>
+</table></div>
+<p>Beim <b>Fixgeschäft</b> (Lieferung genau zu einem Termin, sonst sinnlos) ist der Rücktritt ohne Nachfrist möglich.</p>
+<div class="bsp"><b>F 2026 c (4 P):</b> ca) ein Recht beschreiben, z. B. nach Nachfrist vom Vertrag zurücktreten und bei einem anderen Lieferanten kaufen. cb) Folge des Imageverlusts: Kunden wandern zur Konkurrenz ab, Umsatz und Gewinn sinken, Neukunden sind schwerer zu gewinnen.</div>
+</div>
+
+<div class="box" id="z-mang">
+<h2>10. Mangelhafte Lieferung</h2>
+<div class="tw"><table>
+<tr><th>Mangelart</th><th>Beispiel</th></tr>
+<tr><td>Sachmangel: Beschaffenheit</td><td>Display gesprungen, Pixelfehler</td></tr>
+<tr><td>Sachmangel: falsche Ware</td><td>24 statt 27 Zoll</td></tr>
+<tr><td>Montagemangel</td><td>Verkäufer baut falsch ein, Anleitung fehlerhaft</td></tr>
+<tr><td>Rechtsmangel</td><td>Ware gehört einem Dritten, Software ohne gültige Lizenz</td></tr>
+</table></div>
+<p>Nach Erkennbarkeit: <b>offen</b> (sofort sichtbar), <b>versteckt</b> (zeigt sich später), <b>arglistig verschwiegen</b>. Unter Kaufleuten muss die Ware unverzüglich geprüft und ein Mangel unverzüglich gerügt werden.</p>
+<div class="tw"><table>
+<tr><th>Stufe</th><th>Recht</th></tr>
+<tr><td>1. Vorrang</td><td><b>Nacherfüllung</b>: Nachbesserung (Reparatur) oder Ersatzlieferung, der Käufer wählt</td></tr>
+<tr><td>2. wenn Nacherfüllung fehlschlägt oder die Frist abläuft</td><td><b>Rücktritt</b> (nicht bei unerheblichem Mangel) oder <b>Minderung</b> des Preises; zusätzlich <b>Schadensersatz</b> bei Verschulden</td></tr>
+</table></div>
+<div class="merk"><b>Gewährleistung</b>: gesetzlich, Verkäufer haftet für Mängel bei Übergabe, bei neuen Waren 2 Jahre. <b>Garantie</b>: freiwillig, meist vom Hersteller, Umfang und Dauer frei festgelegt, zusätzlich zur Gewährleistung.</div>
+</div>
+
+<div class="box" id="z-kaeufer">
+<h2>11. Annahmeverzug und Zahlungsverzug</h2>
+<div class="tw"><table>
+<tr><th>Störung</th><th>Rechte des Verkäufers</th></tr>
+<tr><td>Annahmeverzug</td><td>Ware auf Kosten des Käufers einlagern; auf Abnahme bestehen bzw. klagen; Selbsthilfeverkauf nach Androhung; Rücktritt nach Nachfrist. Der Verkäufer haftet nur noch für Vorsatz und grobe Fahrlässigkeit.</td></tr>
+<tr><td>Zahlungsverzug</td><td>Zahlung verlangen, mahnen; Verzugszinsen und Mahnkosten; gerichtliches Mahnverfahren; nach Nachfrist Rücktritt bzw. Schadensersatz; bei Eigentumsvorbehalt Ware zurückfordern</td></tr>
+</table></div>
+<p>Ohne festen Zahlungstermin kommt der Käufer spätestens 30 Tage nach Fälligkeit und Zugang der Rechnung in Zahlungsverzug (bei Verbrauchern nur, wenn die Rechnung darauf hinweist).</p>
+</div>
+
+<div class="box" id="z-fehler">
+<h2>12. Typische Fehler und Prüfungstipps</h2>
+<div class="err">Rechnung oder Lieferung als Zeitpunkt des Vertrags nennen, obwohl ein verbindliches Angebot und eine passende Bestellung vorliegen.</div>
+<div class="err">Werbeprospekt oder Onlineshop für einen Antrag halten.</div>
+<div class="err">Eigentum und Besitz beim Leasing vertauschen: Eigentümer ist der Leasinggeber, Besitzer der Leasingnehmer.</div>
+<div class="err">Dienst- und Werkvertrag verwechseln: Nur beim Werkvertrag ist ein Ergebnis geschuldet.</div>
+<div class="err">Bei Mängeln sofort Rücktritt verlangen: Zuerst kommt die Nacherfüllung.</div>
+<div class="err">Annahmeverzug dem Verkäufer zuordnen: Er geht vom Käufer aus.</div>
+<div class="merk">Bei „Beschreiben“ und „Erläutern“ immer einen ganzen Satz mit Begründung schreiben und die Situation aus der Aufgabe aufgreifen.</div>
+</div>
+</section>
+
+
+<section class="tab" id="karten">
+<div class="box">
+<div class="row" style="justify-content:space-between">
+<div class="stat" id="kStat"></div>
+<div class="row">
+<button class="btn sec" id="kMix">Mischen</button>
+<button class="btn sec" id="kWrong">Nur „nicht gewusst“</button>
+<button class="btn sec" id="kAll">Alle Karten</button>
+<button class="btn sec" id="kReset">Zurücksetzen</button>
+</div>
+</div>
+<div class="bar"><i id="kBar"></i></div>
+<div class="flip" id="kCard"><div class="in"><div class="f" id="kF"></div><div class="b" id="kB"></div></div></div>
+<p class="hint">Karte antippen zum Umdrehen</p>
+<div class="row" style="justify-content:center">
+<button class="btn sec" id="kPrev">◀</button>
+<button class="btn bad" id="kNo">Nicht gewusst</button>
+<button class="btn ok" id="kYes">Gewusst</button>
+<button class="btn sec" id="kNext">▶</button>
+</div>
+</div>
+</section>
+
+<section class="tab" id="quiz">
+<div class="box">
+<div class="row" style="justify-content:space-between">
+<div class="stat" id="qStat"></div>
+<div class="row">
+<button class="btn sec" id="qWrong">Falsche wiederholen</button>
+<button class="btn sec" id="qNew">Neu starten (gemischt)</button>
+</div>
+</div>
+<div class="bar"><i id="qBar"></i></div>
+<div id="qBox"></div>
+<div class="row" style="justify-content:flex-end;margin-top:10px"><button class="btn" id="qNext">Weiter</button></div>
+</div>
+</section>
+
+<section class="tab" id="pruef">
+<div class="box">
+<h2>Prüfungsaufgaben im IHK-Stil</h2>
+<p class="stat">Die Aufgaben 1 bis 8 bekommen bei jedem Klick auf „Neue Variante“ andere Daten und Fälle. Trage deine Ergebnisse ein, prüfe sie, klappe dann die Musterlösung auf und bewerte dich selbst. Alles wird im Browser gespeichert.</p>
+<div class="row"><button class="btn sec" id="pAllNew">Alle Aufgaben 1 bis 8 neu</button><button class="btn sec" id="pReset">Eingaben und Bewertung löschen</button></div>
+</div>
+<div id="pList"></div>
+<div class="sumbox"><div id="pSum"></div><div id="pNote"></div></div>
+</section>
+</main>
+
+<script>
+(function(){
+var store={get:function(k,d){try{var v=localStorage.getItem("ap1_701_"+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set:function(k,v){try{localStorage.setItem("ap1_701_"+k,JSON.stringify(v))}catch(e){}},del:function(k){try{localStorage.removeItem("ap1_701_"+k)}catch(e){}}};
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function rnd(x,d){var f=Math.pow(10,d);return Math.round((x+(x>=0?1:-1)*1e-9)*f)/f}
+function fmt(x,d){if(d===undefined)d=2;return Number(x).toLocaleString("de-DE",{minimumFractionDigits:0,maximumFractionDigits:d})}
+function fmtF(x,d){return Number(x).toLocaleString("de-DE",{minimumFractionDigits:d,maximumFractionDigits:d})}
+function parseNum(s){s=String(s).trim().replace(/\s/g,"").replace(/[^\d,.\-]/g,"");if(!s)return NaN;if(s.indexOf(",")>=0){s=s.replace(/\./g,"").replace(",",".")}else if(/^-?\d{1,3}(\.\d{3})+$/.test(s)){s=s.replace(/\./g,"")}return parseFloat(s)}
+
+var tabs=document.querySelectorAll("#nav button");
+function showTab(t){tabs.forEach(function(b){b.classList.toggle("on",b.dataset.t===t)});document.querySelectorAll("section.tab").forEach(function(s){s.classList.toggle("on",s.id===t)});store.set("tab",t);window.scrollTo(0,0)}
+tabs.forEach(function(b){b.addEventListener("click",function(){showTab(b.dataset.t)})});
+
+var CARDS=[
+["Wie entsteht ein Vertrag?","Durch zwei übereinstimmende Willenserklärungen: Antrag und Annahme"],
+["Antrag","Die zuerst abgegebene, verbindliche Willenserklärung, z. B. ein verbindliches Angebot oder eine Bestellung ohne vorheriges Angebot"],
+["Annahme","Die Zustimmung zum Antrag, z. B. Bestellung auf ein verbindliches Angebot, Auftragsbestätigung oder Lieferung"],
+["Verbindliches Angebot und unveränderte Bestellung: wann entsteht der Kaufvertrag?","Mit der Bestellung, sie ist die Annahme"],
+["Bestellung ohne vorheriges Angebot: wann entsteht der Kaufvertrag?","Mit der Auftragsbestätigung oder, wenn es keine gibt, mit der Lieferung"],
+["Angebot „freibleibend“","Unverbindlich (Freizeichnungsklausel), erst die Bestellung ist der Antrag"],
+["Ist ein Werbeprospekt ein Antrag?","Nein, er richtet sich an die Allgemeinheit und ist nur eine Aufforderung zur Abgabe eines Angebots"],
+["Bestellung weicht vom Angebot ab","Sie gilt als Ablehnung und neuer Antrag, der Lieferant muss annehmen"],
+["Bestellung nach Ablauf der Bindefrist","Der Lieferant ist nicht mehr gebunden, die Bestellung ist ein neuer Antrag"],
+["Annahme durch schlüssiges Handeln","Annahme ohne ausdrückliche Erklärung, z. B. der Lieferant liefert die bestellte Ware"],
+["Welche Rolle spielt die Rechnung beim Zustandekommen?","Keine, sie gehört zur Abwicklung des Vertrags"],
+["Pflichten des Verkäufers","Sache übergeben, Eigentum verschaffen, frei von Mängeln"],
+["Pflichten des Käufers","Kaufpreis zahlen, Sache abnehmen"],
+["Kaufvertrag","Übergabe und Eigentum an einer Sache gegen Kaufpreis"],
+["Mietvertrag","Überlassung zum Gebrauch auf Zeit gegen Miete, meist kurzfristig, Instandhaltung beim Vermieter"],
+["Leasingvertrag","Nutzung eines Wirtschaftsguts für eine feste Grundlaufzeit gegen Raten, Eigentum beim Leasinggeber"],
+["Lizenzvertrag","Einräumung eines Nutzungsrechts an Software, z. B. für 50 Arbeitsplätze"],
+["Servicevertrag","Vertrag über wiederkehrende Dienstleistungen wie Wartung, Support oder Betrieb"],
+["Service Level Agreement (SLA)","Vereinbarung über messbare Qualität und Umfang einer Dienstleistung, z. B. Verfügbarkeit, Reaktionszeit"],
+["Werkvertrag","Ein Erfolg ist geschuldet, z. B. ein fertig eingerichtetes Netzwerk; Vergütung nach Abnahme"],
+["Dienstvertrag","Nur die Tätigkeit ist geschuldet, kein Erfolg, z. B. Beratung nach Stunden"],
+["H 2022 f: Dienst- oder Werkvertrag mit dem Projektberater?","Werkvertrag, da dieser ergebnisabhängig ist, beim Dienstvertrag genügt die Arbeitsleistung"],
+["Abnahme beim Werkvertrag","Auftraggeber bestätigt die vertragsgemäße Herstellung; Vergütung fällig, Gefahrübergang, Gewährleistung beginnt"],
+["Leasinggeber","Hersteller oder Leasinggesellschaft, bleibt Eigentümer"],
+["Leasingnehmer","Nutzt das Gut, ist Besitzer, zahlt die Raten"],
+["Eigentum","Rechtliche Herrschaft über eine Sache"],
+["Besitz","Tatsächliche Herrschaft über eine Sache, z. B. das Gerät nutzen"],
+["Kaufoption","Recht, aber nicht Pflicht, das Leasinggut am Ende zu einem vereinbarten Restwert zu kaufen"],
+["Vorteile von Leasing","Liquidität bleibt, planbare Raten, Raten als Betriebsausgaben absetzbar, aktuelle Technik, oft Service inklusive"],
+["Nachteile von Leasing","Meist teurer als Kauf, feste Laufzeit, kein Eigentum, Pflichten wie Wartung oft beim Leasingnehmer"],
+["Miete gegen Leasing: Laufzeit","Miete meist kurz und kündbar, Leasing feste Grundlaufzeit"],
+["F 2023 bb: 300.000 € Kauf oder 60 × 6.000 € Leasing","Leasing 360.000 €, also 60.000 € teurer"],
+["Gesamtkosten Leasing","Sonderzahlung + Laufzeit · Rate (+ Kaufpreis bei Ausübung der Kaufoption)"],
+["Inhalte eines SLA","Servicezeit, Verfügbarkeit, Reaktionszeit, Wiederherstellungszeit, Eskalation, Berichte, Sanktionen"],
+["Reaktionszeit","Zeit von der Störungsmeldung bis zum Beginn der Bearbeitung"],
+["Wiederherstellungszeit","Zeit, bis der Dienst nach einer Störung wieder läuft"],
+["Formel Verfügbarkeit","(Servicezeit − Ausfallzeit) / Servicezeit · 100 %"],
+["99,9 % im Monat mit 30 Tagen, 24/7","720 h = 43.200 min, zulässige Ausfallzeit 43,2 min"],
+["Inhalte eines Lizenzvertrags","Anzahl Nutzer oder Geräte, Laufzeit, Preis und Abrechnung, Weitergabe, Updates, Support"],
+["Vertragsbestandteile laut Katalog","Leistungsbeschreibung, Termine, Entgelte, Sanktionen bzw. Konventionalstrafen"],
+["Leistungsbeschreibung","Art, Menge und Beschaffenheit der Leistung, z. B. 20 Monitore 27 Zoll"],
+["Konventionalstrafe","Vorher vereinbarte Vertragsstrafe bei Vertragsverletzung, ohne Nachweis eines Schadens"],
+["Zweck einer Konventionalstrafe","Druck auf pünktliche und vertragsgemäße Leistung"],
+["F 2024 e: Inhalte eines Kaufvertrags","Art und Menge der Ware, Preis, Liefertermin, Lieferbedingungen, Zahlungsbedingungen, Erfüllungsort"],
+["Die vier Kaufvertragsstörungen","Lieferverzug, mangelhafte Lieferung, Annahmeverzug, Zahlungsverzug"],
+["Welche Störungen verursacht der Verkäufer?","Lieferverzug und mangelhafte Lieferung"],
+["Welche Störungen verursacht der Käufer?","Annahmeverzug und Zahlungsverzug"],
+["Lieferverzug vorbeugen","Festen Liefertermin und Vertragsstrafe vereinbaren, zuverlässigen Lieferanten wählen, Puffer einplanen"],
+["Mangelhafte Lieferung vorbeugen","Genaue Leistungsbeschreibung, Wareneingangsprüfung, Lieferanten mit guten Bewertungen"],
+["Voraussetzungen Lieferverzug","Fälligkeit, Nichtlieferung, Mahnung (entfällt bei kalendermäßigem Termin), für Schadensersatz Verschulden"],
+["Rechte bei Lieferverzug ohne Nachfrist","Lieferung verlangen, dazu Ersatz des Verzögerungsschadens bei Verschulden"],
+["Rechte bei Lieferverzug nach Nachfrist","Rücktritt vom Vertrag, Schadensersatz statt der Leistung bei Verschulden"],
+["Fixgeschäft","Lieferung genau zu einem Termin vereinbart, Rücktritt ohne Nachfrist möglich"],
+["F 2026 cb: Folge eines Imageverlusts durch Lieferverzug","Kunden wechseln zur Konkurrenz, Umsatz und Gewinn sinken, Neukunden schwerer zu gewinnen"],
+["Mangelarten","Sachmangel (Beschaffenheit, falsche Ware), Montagemangel, Rechtsmangel"],
+["Offener und versteckter Mangel","Offen: sofort erkennbar; versteckt: zeigt sich erst später"],
+["Rechtsmangel","Ein Dritter hat Rechte an der Ware, z. B. Software ohne gültige Lizenz"],
+["Vorrangiges Recht bei mangelhafter Lieferung","Nacherfüllung: Nachbesserung oder Ersatzlieferung, der Käufer wählt"],
+["Rechte nach fehlgeschlagener Nacherfüllung","Rücktritt, Minderung, Schadensersatz (bei Verschulden)"],
+["Minderung","Herabsetzung des Kaufpreises, der Käufer behält die mangelhafte Ware"],
+["Gewährleistung","Gesetzliche Haftung des Verkäufers für Mängel bei Übergabe, bei neuer Ware 2 Jahre"],
+["Garantie","Freiwillige Zusage meist des Herstellers, Umfang und Dauer frei festgelegt"],
+["Rechte des Verkäufers bei Annahmeverzug","Einlagern auf Kosten des Käufers, auf Abnahme klagen, Selbsthilfeverkauf, Rücktritt nach Nachfrist"],
+["Rechte des Verkäufers bei Zahlungsverzug","Zahlung und Verzugszinsen verlangen, Mahnverfahren, Rücktritt nach Nachfrist, bei Eigentumsvorbehalt Ware zurückfordern"],
+["Wann tritt Zahlungsverzug ohne festen Termin spätestens ein?","30 Tage nach Fälligkeit und Zugang der Rechnung"]
+];
+var kDone=store.get("kDone",{});
+var kOrder=store.get("kOrder",null);
+var kPos=store.get("kPos",0);
+var kMode=store.get("kMode","all");
+function kInit(){var ids=CARDS.map(function(c,i){return i});if(kMode==="wrong"){ids=ids.filter(function(i){return kDone[i]==="n"})}if(!kOrder||kOrder.length!==ids.length||kOrder.some(function(i){return ids.indexOf(i)<0})){kOrder=ids}if(kPos>=kOrder.length)kPos=0}
+function kSave(){store.set("kDone",kDone);store.set("kOrder",kOrder);store.set("kPos",kPos);store.set("kMode",kMode)}
+function kRender(){kInit();var y=0,n=0;CARDS.forEach(function(c,i){if(kDone[i]==="y")y++;else if(kDone[i]==="n")n++});$("kStat").innerHTML=(kMode==="wrong"?"Modus: nur nicht gewusste · ":"")+"Karte "+(kOrder.length?kPos+1:0)+" von "+kOrder.length+" · gewusst "+y+" · nicht gewusst "+n+" · offen "+(CARDS.length-y-n);$("kBar").style.width=(y/CARDS.length*100)+"%";$("kCard").classList.remove("turn");if(!kOrder.length){$("kF").innerHTML="Keine Karten in diesem Modus. Super!";$("kB").innerHTML="Wechsle zu „Alle Karten“.";return}var c=CARDS[kOrder[kPos]];var st=kDone[kOrder[kPos]];setTimeout(function(){$("kF").innerHTML="<div>"+c[0]+(st?'<br><span class="pill" style="margin-top:8px">'+(st==="y"?"gewusst":"nicht gewusst")+"</span>":"")+"</div>";$("kB").innerHTML="<div>"+c[1]+"</div>"},kAnimating?200:0);kAnimating=false;kSave()}
+var kAnimating=false;
+$("kCard").addEventListener("click",function(){$("kCard").classList.toggle("turn")});
+function kMark(v){if(!kOrder.length)return;kDone[kOrder[kPos]]=v;if(kMode==="wrong"&&v==="y"){kOrder.splice(kPos,1);if(kPos>=kOrder.length)kPos=0}else{kPos=(kPos+1)%kOrder.length}kAnimating=$("kCard").classList.contains("turn");kRender()}
+$("kYes").addEventListener("click",function(){kMark("y")});
+$("kNo").addEventListener("click",function(){kMark("n")});
+$("kNext").addEventListener("click",function(){if(kOrder.length){kPos=(kPos+1)%kOrder.length;kAnimating=$("kCard").classList.contains("turn");kRender()}});
+$("kPrev").addEventListener("click",function(){if(kOrder.length){kPos=(kPos-1+kOrder.length)%kOrder.length;kAnimating=$("kCard").classList.contains("turn");kRender()}});
+$("kMix").addEventListener("click",function(){kInit();kOrder=shuffle(kOrder);kPos=0;kRender()});
+$("kWrong").addEventListener("click",function(){kMode="wrong";kOrder=null;kPos=0;kInit();kOrder=shuffle(kOrder);kRender()});
+$("kAll").addEventListener("click",function(){kMode="all";kOrder=null;kPos=0;kRender()});
+$("kReset").addEventListener("click",function(){kDone={};kMode="all";kOrder=null;kPos=0;kRender()});
+
+var QZ=[
+["Wodurch kommt ein Kaufvertrag zustande?",["zwei übereinstimmende Willenserklärungen","Lieferung und Rechnung","die Unterschrift auf der Rechnung","die Zahlung des Kaufpreises"],0,"Antrag und Annahme müssen übereinstimmen."],
+["Verbindliches Angebot, Bestellung rechtzeitig und unverändert. Was ist die Annahme?",["die Bestellung","das Angebot","die Auftragsbestätigung","die Rechnung"],0,"Das Angebot ist der Antrag, die Bestellung die Annahme."],
+["Bestellung ohne vorheriges Angebot, keine Auftragsbestätigung. Wann entsteht der Vertrag?",["mit der Lieferung","mit der Bestellung","mit der Rechnung","mit der Zahlung"],0,"Der Lieferant nimmt durch schlüssiges Handeln an."],
+["Was ist ein Werbeprospekt rechtlich?",["Aufforderung zur Abgabe eines Angebots","verbindliches Angebot","Annahme","Auftragsbestätigung"],0,"Er richtet sich an die Allgemeinheit."],
+["Was bedeutet „freibleibend“ in einem Angebot?",["das Angebot ist unverbindlich","das Angebot ist kostenlos","die Lieferung ist versandkostenfrei","die Ware ist frei von Mängeln"],0,"Freizeichnungsklausel: Erst die Bestellung ist der Antrag."],
+["Der Kunde bestellt mit 10 % statt angebotenen 5 % Rabatt. Was ist die Bestellung?",["ein neuer Antrag","die Annahme","eine Auftragsbestätigung","eine Mängelrüge"],0,"Eine abweichende Annahme gilt als Ablehnung und neuer Antrag."],
+["Welche Rolle spielt die Rechnung beim Zustandekommen des Kaufvertrags?",["keine","sie ist die Annahme","sie ist der Antrag","sie ersetzt die Auftragsbestätigung"],0,"Sie gehört zur Abwicklung."],
+["Welche Pflicht hat der Käufer aus dem Kaufvertrag?",["Kaufpreis zahlen und Ware abnehmen","Eigentum verschaffen","Ware mangelfrei liefern","Rechnung schreiben"],0,"Übergabe und Eigentumsverschaffung sind Pflichten des Verkäufers."],
+["Welcher Vertrag passt: Notebooks für eine Messe eine Woche überlassen?",["Mietvertrag","Kaufvertrag","Werkvertrag","Lizenzvertrag"],0,"Kurzfristige Gebrauchsüberlassung gegen Entgelt."],
+["Welcher Vertrag passt: Ein Dienstleister schuldet ein fertig eingerichtetes Netzwerk?",["Werkvertrag","Dienstvertrag","Mietvertrag","Leasingvertrag"],0,"Ein Erfolg ist geschuldet."],
+["Welcher Vertrag passt: Berater wird nach Stunden bezahlt, ohne geschuldetes Ergebnis?",["Dienstvertrag","Werkvertrag","Kaufvertrag","Servicevertrag mit Abnahme"],0,"Nur die Tätigkeit ist geschuldet."],
+["H 2022 f: Welchen Vertrag empfiehlt die IHK für den Projektberater?",["Werkvertrag, da ergebnisabhängig","Dienstvertrag, da günstiger","Kaufvertrag","Mietvertrag"],0,"Beim Dienstvertrag genügt die Arbeitsleistung."],
+["Welcher Vertrag räumt ein Nutzungsrecht an Software ein?",["Lizenzvertrag","Kaufvertrag über die Software-Rechte","Werkvertrag","Mietvertrag"],0,"Das Urheberrecht bleibt beim Hersteller."],
+["Wann wird beim Werkvertrag die Vergütung fällig?",["mit der Abnahme","bei Vertragsschluss","stündlich","nach Ablauf der Gewährleistung"],0,"Die Abnahme bestätigt die vertragsgemäße Herstellung."],
+["Wer ist beim Leasing Eigentümer?",["der Leasinggeber","der Leasingnehmer","der Hersteller immer","niemand"],0,"Der Leasingnehmer ist Besitzer."],
+["Wer ist beim Leasing Besitzer?",["der Leasingnehmer","der Leasinggeber","die Bank","der Händler"],0,"Er hat die tatsächliche Herrschaft und nutzt das Gut."],
+["Was ist Besitz?",["die tatsächliche Herrschaft über eine Sache","die rechtliche Herrschaft","das Recht zum Weiterverkauf","die Pflicht zur Zahlung"],0,"Eigentum ist die rechtliche Herrschaft."],
+["Was bedeutet Kaufoption beim Leasing?",["Recht, das Gut am Ende zum vereinbarten Restwert zu kaufen","Pflicht, das Gut am Ende zu kaufen","Recht, die Raten zu senken","Pflicht des Leasinggebers zum Rückkauf"],0,"Recht, aber nicht Pflicht."],
+["Welcher ist ein Vorteil von Leasing?",["Liquidität bleibt erhalten","man wird sofort Eigentümer","es ist immer billiger als Kauf","jederzeit kündbar"],0,"Keine hohe Anschaffungsausgabe."],
+["F 2023: 60 Raten zu 6.000 € gegen 300.000 € Kaufpreis. Differenz?",["60.000 €","6.000 €","36.000 €","0 €"],0,"60 · 6.000 € = 360.000 €."],
+["Was unterscheidet Miete typischerweise von Leasing?",["Miete ist kurzfristig kündbar, Leasing hat feste Grundlaufzeit","bei Miete wird man Eigentümer","Leasing ist immer kürzer","bei Miete gibt es keine Raten"],0,"Bei der Miete trägt meist der Vermieter die Instandhaltung."],
+["Was regelt ein SLA?",["messbare Qualität einer Dienstleistung","nur den Kaufpreis","das Urheberrecht","die Eigentumsübertragung"],0,"Z. B. Verfügbarkeit, Reaktionszeit."],
+["Was ist die Reaktionszeit im SLA?",["Zeit bis zum Beginn der Bearbeitung einer Störung","Zeit bis zur Behebung","Laufzeit des Vertrags","Zeit bis zur Zahlung"],0,"Die Zeit bis zur Behebung ist die Wiederherstellungszeit."],
+["Zulässige Ausfallzeit bei 99,9 % in 30 Tagen 24/7?",["43,2 min","4,32 min","432 min","8,76 h"],0,"43.200 min · 0,1 % = 43,2 min."],
+["Zulässige Ausfallzeit bei 99 % in einem Jahr 24/7?",["87,6 h","8,76 h","3,65 h","876 h"],0,"8.760 h · 1 % = 87,6 h."],
+["Ausfall 120 min bei 99,9 % im 30-Tage-Monat 24/7: Ergebnis?",["SLA nicht eingehalten","SLA eingehalten","genau eingehalten","nicht prüfbar"],0,"Zulässig sind nur 43,2 min."],
+["Was ist eine Konventionalstrafe?",["vorher vereinbarte Vertragsstrafe","gesetzliche Verzugszinsen","Gerichtskosten","Rabatt bei pünktlicher Zahlung"],0,"Der Kunde muss keinen Schaden nachweisen."],
+["Auftragswert 50.000 €, 0,2 % je Tag, 10 Tage Verzug, max. 5 %. Strafe?",["1.000 €","2.500 €","100 €","10.000 €"],0,"50.000 · 0,2 % · 10 = 1.000 € < 2.500 €."],
+["Auftragswert 20.000 €, 0,5 % je Tag, 15 Tage Verzug, max. 5 %. Strafe?",["1.000 €","1.500 €","100 €","3.000 €"],0,"Ohne Grenze 1.500 €, Obergrenze 1.000 €."],
+["Welcher Punkt gehört zur Leistungsbeschreibung?",["20 Monitore, 27 Zoll","Zahlungsziel 30 Tage","Gerichtsstand Köln","Vertragsstrafe 0,2 %"],0,"Art, Menge und Beschaffenheit."],
+["Welcher Punkt ist laut F 2024 e kein gesuchter Vertragsinhalt?",["Willenserklärungen","Liefertermin","Preis","Zahlungsbedingungen"],0,"Juristische Bestandteile waren ausdrücklich ausgenommen."],
+["Welche Vertragsstörung verursacht der Käufer?",["Annahmeverzug","Lieferverzug","mangelhafte Lieferung","Falschlieferung"],0,"Auch Zahlungsverzug geht vom Käufer aus."],
+["Welche Vertragsstörung verursacht der Verkäufer?",["Lieferverzug","Annahmeverzug","Zahlungsverzug","Abnahmeverweigerung"],0,"Auch die mangelhafte Lieferung."],
+["Statt 27-Zoll- kommen 24-Zoll-Monitore. Welche Störung?",["mangelhafte Lieferung","Lieferverzug","Annahmeverzug","Zahlungsverzug"],0,"Falschlieferung ist ein Sachmangel."],
+["Wie beugt man Lieferverzug vor?",["fester Liefertermin mit Vertragsstrafe","Rechnung früher anfordern","Skonto nutzen","Gewährleistung verkürzen"],0,"Dazu zuverlässige Lieferanten und Puffer."],
+["Wie beugt man mangelhafter Lieferung vor?",["genaue Leistungsbeschreibung und Wareneingangsprüfung","Zahlung vorab","keinen Vertrag schließen","Lieferung ohne Termin"],0,"Mängel werden so früh erkannt und gerügt."],
+["Wann ist bei Lieferverzug keine Mahnung nötig?",["wenn der Termin kalendermäßig bestimmt ist","nie","wenn die Ware teuer ist","wenn der Käufer Verbraucher ist"],0,"Z. B. „Lieferung am 15.10.“."],
+["Welches Recht hat der Käufer bei Lieferverzug ohne Nachfrist?",["Lieferung verlangen","sofort Minderung","Nacherfüllung","Selbsthilfeverkauf"],0,"Zusätzlich Verzögerungsschaden bei Verschulden."],
+["Was braucht der Käufer bei Lieferverzug in der Regel vor dem Rücktritt?",["eine angemessene Nachfrist","eine Rechnung","eine Mängelrüge","eine Auftragsbestätigung"],0,"Außer beim Fixgeschäft."],
+["Wofür ist Verschulden des Lieferanten nötig?",["für Schadensersatz","für den Rücktritt","für die Lieferung","für die Nacherfüllung"],0,"Rücktritt geht auch ohne Verschulden."],
+["Was ist ein Fixgeschäft?",["Lieferung genau zu einem Termin, sonst sinnlos","Vertrag mit Festpreis","Vertrag ohne Gewährleistung","Kauf auf Probe"],0,"Rücktritt ohne Nachfrist möglich."],
+["F 2026 cb: Welche Folge kann ein Imageverlust haben?",["Kunden wechseln zur Konkurrenz","höhere Verzugszinsen","längere Gewährleistung","Wegfall der Konventionalstrafe"],0,"Umsatz und Gewinn sinken."],
+["Welches Recht hat bei Mängeln Vorrang?",["Nacherfüllung","Rücktritt","Minderung","Schadensersatz"],0,"Erst wenn sie fehlschlägt, folgen die anderen Rechte."],
+["Wer wählt zwischen Nachbesserung und Ersatzlieferung?",["der Käufer","der Verkäufer","der Hersteller","das Gericht"],0,"Die Wahl liegt beim Käufer."],
+["Was ist Minderung?",["Herabsetzung des Kaufpreises","Rückgabe der Ware","Reparatur","Ersatzlieferung"],0,"Der Käufer behält die Ware."],
+["Wann ist ein Rücktritt bei Mängeln ausgeschlossen?",["bei unerheblichem Mangel","bei verstecktem Mangel","bei teurer Ware","bei Lieferung durch Spedition"],0,"Dann bleiben Nacherfüllung und Minderung."],
+["Was ist ein Rechtsmangel?",["ein Dritter hat Rechte an der Ware","Display gesprungen","falsche Farbe","zu spät geliefert"],0,"Z. B. Software ohne gültige Lizenz."],
+["Was ist ein versteckter Mangel?",["ein Mangel, der sich erst später zeigt","ein sofort sichtbarer Kratzer","ein Lieferverzug","eine falsche Rechnung"],0,"Er wird nach Entdeckung gerügt."],
+["Wie lange gilt die gesetzliche Gewährleistung bei neuer Ware?",["2 Jahre","6 Monate","1 Jahr","5 Jahre"],0,"Ab Ablieferung."],
+["Was ist eine Garantie?",["freiwillige Zusage, meist vom Hersteller","gesetzliche Pflicht des Verkäufers","Vertragsstrafe","Versicherung des Käufers"],0,"Sie gilt zusätzlich zur Gewährleistung."],
+["Was darf der Verkäufer bei Annahmeverzug?",["Ware auf Kosten des Käufers einlagern","Minderung verlangen","Nacherfüllung verlangen","die Gewährleistung verlängern"],0,"Auch Selbsthilfeverkauf nach Androhung."],
+["Wofür haftet der Verkäufer während des Annahmeverzugs noch?",["nur Vorsatz und grobe Fahrlässigkeit","jede Fahrlässigkeit","gar nichts mehr","nur Transportschäden"],0,"Die Haftung ist eingeschränkt."],
+["Was kann der Verkäufer bei Zahlungsverzug verlangen?",["Verzugszinsen und Mahnkosten","Minderung","Nacherfüllung","Ersatzlieferung"],0,"Dazu gerichtliches Mahnverfahren."],
+["Ohne festen Termin: wann tritt Zahlungsverzug spätestens ein?",["30 Tage nach Fälligkeit und Rechnungszugang","sofort bei Lieferung","nach 14 Tagen","nach 6 Monaten"],0,"Bei Verbrauchern nur mit Hinweis auf der Rechnung."],
+["Was nützt ein Eigentumsvorbehalt bei Zahlungsverzug?",["die Ware bleibt bis zur Zahlung Eigentum des Verkäufers","der Käufer wird sofort Eigentümer","die Gewährleistung entfällt","die Lieferung wird kostenlos"],0,"Der Verkäufer kann die Ware zurückfordern."],
+["Welche Angabe gehört nicht in ein SLA?",["Eigentumsübertragung der Server","Verfügbarkeit","Reaktionszeit","Eskalationsstufen"],0,"Eigentum regelt der Kaufvertrag."],
+["Welche Angabe gehört in einen Lizenzvertrag?",["Anzahl der Nutzer oder Geräte","Reaktionszeit der Hotline in Minuten","Leasingrate","Mängelrüge"],0,"Dazu Laufzeit, Preis, Weitergabe."],
+["Ab wann beginnt beim Werkvertrag die Gewährleistung?",["mit der Abnahme","mit Vertragsschluss","mit der Rechnung","mit der ersten Rate"],0,"Mit der Abnahme geht auch die Gefahr über."]
+];
+var qState=store.get("qState",null);
+function qFresh(ids){return{order:shuffle(ids),pos:0,ans:{},opt:{}}}
+if(!qState||!qState.order||qState.order.some(function(i){return i>=QZ.length}))qState=qFresh(QZ.map(function(q,i){return i}));
+function qSave(){store.set("qState",qState)}
+function qRender(){var tot=qState.order.length,done=0,right=0;qState.order.forEach(function(i){if(qState.ans[i]!==undefined){done++;if(qState.ans[i]===QZ[i][2])right++}});$("qStat").textContent="Frage "+Math.min(qState.pos+1,tot)+" von "+tot+" · beantwortet "+done+" · richtig "+right+(done?" ("+Math.round(right/done*100)+" %)":"");$("qBar").style.width=(done/tot*100)+"%";var box=$("qBox");if(qState.pos>=tot){var wrong=qState.order.filter(function(i){return qState.ans[i]!==QZ[i][2]}).length;box.innerHTML='<h2>Auswertung</h2><p>Du hast <b>'+right+' von '+tot+'</b> Fragen richtig beantwortet ('+Math.round(right/tot*100)+' %).</p><p>'+(wrong?'Mit „Falsche wiederholen“ übst du die '+wrong+' falsch beantworteten Fragen noch einmal.':'Alles richtig. Sehr gut!')+'</p>';$("qNext").style.display="none";var best=store.get("qBest",0);if(tot===QZ.length&&right>best)store.set("qBest",right);qSave();return}$("qNext").style.display="";var i=qState.order[qState.pos],q=QZ[i];if(!qState.opt[i])qState.opt[i]=shuffle([0,1,2,3]);var h='<div class="q">'+esc(q[0])+'</div>';qState.opt[i].forEach(function(o){h+='<button class="opt" data-o="'+o+'">'+esc(q[1][o])+'</button>'});h+='<div id="qFb"></div>';box.innerHTML=h;box.querySelectorAll(".opt").forEach(function(b){b.addEventListener("click",function(){qAnswer(i,+b.dataset.o)})});if(qState.ans[i]!==undefined)qShow(i);$("qNext").disabled=qState.ans[i]===undefined;qSave()}
+function qShow(i){var a=qState.ans[i],q=QZ[i];$("qBox").querySelectorAll(".opt").forEach(function(b){var o=+b.dataset.o;b.disabled=true;if(o===q[2])b.classList.add("r");else if(o===a)b.classList.add("w")});var ok=a===q[2];$("qFb").innerHTML='<div class="fb '+(ok?"r":"w")+'"><b>'+(ok?"Richtig.":"Leider falsch. Richtig ist: "+esc(q[1][q[2]]))+'</b><br>'+esc(q[3])+'</div>'}
+function qAnswer(i,o){if(qState.ans[i]!==undefined)return;qState.ans[i]=o;qShow(i);$("qNext").disabled=false;qSave();var tot=qState.order.length,done=0,right=0;qState.order.forEach(function(k){if(qState.ans[k]!==undefined){done++;if(qState.ans[k]===QZ[k][2])right++}});$("qStat").textContent="Frage "+(qState.pos+1)+" von "+tot+" · beantwortet "+done+" · richtig "+right+" ("+Math.round(right/done*100)+" %)";$("qBar").style.width=(done/tot*100)+"%"}
+$("qNext").addEventListener("click",function(){qState.pos++;qRender()});
+$("qNew").addEventListener("click",function(){qState=qFresh(QZ.map(function(q,i){return i}));qRender()});
+$("qWrong").addEventListener("click",function(){var w=qState.order.filter(function(i){return qState.ans[i]!==undefined&&qState.ans[i]!==QZ[i][2]});if(!w.length){$("qBox").insertAdjacentHTML("afterbegin",'<div class="fb r" style="margin-bottom:10px">Keine falsch beantworteten Fragen vorhanden.</div>');return}qState=qFresh(w);qRender()});
+
+function tbl(head,rows){return'<div class="tw"><table><tr>'+head.map(function(h){return"<th>"+h+"</th>"}).join("")+"</tr>"+rows.map(function(r){return"<tr>"+r.map(function(c){return"<td>"+c+"</td>"}).join("")+"</tr>"}).join("")+"</table></div>"}
+function ri(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function zuord(o){return{title:o.title,points:o.n,make:function(){return{i:shuffle(o.pool.map(function(x,k){return k})).slice(0,o.n)}},render:function(p){return{intro:o.intro,given:o.head+"<br>"+p.i.map(function(k,j){return(j+1)+". "+esc(o.pool[k][0])}).join("<br>"),subs:[{t:o.task,pt:o.n}]}},solve:function(p){return{ans:p.i.map(function(k,j){return{l:(j+1)+". "+o.pool[k][0],u:"",sel:o.opts,v:o.pool[k][1]}}),steps:p.i.map(function(k){return esc(o.pool[k][0])+" → <b>"+esc(o.pool[k][1])+"</b>"+(o.pool[k][2]?": "+esc(o.pool[k][2]):"")}),note:o.note}}}}
+var DAY=864e5;
+function ds(t){var d=new Date(t);function z(n){return(n<10?"0":"")+n}return z(d.getUTCDate())+"."+z(d.getUTCMonth()+1)+"."+d.getUTCFullYear()}
+function d0(){return Date.UTC(pick([2025,2026]),0,1)+ri(0,330)*DAY}
+var DOK=["Angebot","Bestellung","Auftragsbestätigung","Lieferung","Rechnung"];
+var ITEMS=["20 Monitore","5 CAD-PCs","30 Headsets","12 Notebooks","8 Dockingstationen","4 Netzwerkdrucker"];
+var ZT=[{off:1},{off:1},{off:1,ch:1},{off:1,late:1},{off:2},{off:0},{off:3}];
+var SLAP=[{n:"Kalendermonat mit 30 Tagen, Betrieb rund um die Uhr (24/7)",h:720},{n:"Jahr mit 365 Tagen, Betrieb rund um die Uhr (24/7)",h:8760},{n:"Monat mit 22 Arbeitstagen, Servicezeit 8 bis 18 Uhr",h:220},{n:"Monat mit 21 Arbeitstagen, Servicezeit 7 bis 19 Uhr",h:252}];
+var SLAO=["SLA eingehalten","SLA nicht eingehalten"];
+var VER=[["Ein Unternehmen erwirbt 20 Monitore gegen Zahlung und wird Eigentümer.","Kaufvertrag"],["Ein Händler verkauft einem Kunden ein gebrauchtes Notebook.","Kaufvertrag"],["Für eine Messe werden 10 Notebooks gegen Entgelt für eine Woche überlassen und danach zurückgegeben.","Mietvertrag"],["Ein Beamer wird für eine Schulung gegen Entgelt kurzfristig überlassen, die Instandhaltung übernimmt der Eigentümer.","Mietvertrag"],["Drucker werden über eine feste Grundlaufzeit von 48 Monaten gegen Raten genutzt, am Ende gibt es eine Kaufoption.","Leasingvertrag"],["Eine Finanzierungsgesellschaft kauft die Server und überlässt sie dem Unternehmen gegen monatliche Raten.","Leasingvertrag"],["Ein IT-Dienstleister schuldet ein fertig eingerichtetes Netzwerk, das abgenommen wird.","Werkvertrag"],["Eine Firma programmiert eine individuelle Webanwendung, bezahlt wird nach erfolgreicher Abnahme.","Werkvertrag"],["Ein externer Berater wird nach Stunden bezahlt, ein bestimmtes Ergebnis ist nicht geschuldet.","Dienstvertrag"],["Ein Trainer hält eine zweitägige Schulung, bezahlt wird die Schulungszeit.","Dienstvertrag"],["Das Unternehmen erwirbt das Recht, eine Software auf 50 Arbeitsplätzen zu nutzen.","Lizenzvertrag"],["Ein Dienstleister sichert 99,9 % Verfügbarkeit des Servers und eine Reaktionszeit von 2 Stunden zu.","Servicevertrag (SLA)"],["Die Hotline ist laut Vertrag werktags von 8 bis 18 Uhr erreichbar, Störungen werden innerhalb von 4 Stunden bearbeitet.","Servicevertrag (SLA)"]];
+var STO=[["Die bestellten Notebooks kommen trotz fest vereinbartem Liefertermin 10 Tage zu spät.","Lieferverzug"],["Der Lieferant liefert zum vereinbarten Termin gar nicht, die Ware liegt noch beim Hersteller.","Lieferverzug"],["Statt der bestellten 27-Zoll-Monitore werden 24-Zoll-Monitore geliefert.","Mangelhafte Lieferung"],["Bei drei Druckern ist das Display gesprungen.","Mangelhafte Lieferung"],["Ein Server fällt nach vier Wochen wegen eines Fertigungsfehlers am Netzteil aus.","Mangelhafte Lieferung"],["Der Kunde verweigert die Annahme der pünktlich gelieferten, einwandfreien Ware.","Annahmeverzug"],["Der Kunde ist zum vereinbarten Liefertermin nicht anzutreffen, die Ware kann nicht übergeben werden.","Annahmeverzug"],["Der Kunde bezahlt die Rechnung auch 30 Tage nach Fälligkeit und Zugang der Rechnung nicht.","Zahlungsverzug"],["Trotz Mahnung ist der Kaufpreis drei Wochen nach dem vereinbarten Zahlungstermin nicht eingegangen.","Zahlungsverzug"]];
+var REC=[["Das neue Notebook hat einen Displayfehler, der Käufer möchte ein einwandfreies Gerät.","Nacherfüllung"],["Der Lieferant soll den defekten Lüfter zuerst reparieren oder das Gerät austauschen.","Nacherfüllung"],["Nach zwei erfolglosen Reparaturversuchen will der Käufer den Monitor zurückgeben und sein Geld zurück.","Rücktritt vom Vertrag"],["Die Nachfrist für die verspätete Lieferung ist erfolglos abgelaufen, der Käufer will die Ware nicht mehr.","Rücktritt vom Vertrag"],["Nach erfolgloser Frist zur Nacherfüllung behält der Käufer den Drucker mit dem Gehäuseschaden und zahlt weniger.","Minderung"],["Der Monitor hat nach gescheiterter Reparatur einen Pixelfehler, der Käufer nutzt ihn weiter, will aber nicht den vollen Preis zahlen.","Minderung"],["Durch die schuldhaft verspätete Lieferung muss der Käufer Ersatzgeräte mieten und verlangt diese Kosten vom Lieferanten.","Schadensersatz"],["Ein schuldhaft mangelhaft gelieferter Server verursacht einen Produktionsausfall, den der Käufer ersetzt haben will.","Schadensersatz"],["Die Lieferung ist verspätet, der Käufer ist auf genau diese Geräte angewiesen und besteht weiter auf Lieferung.","Lieferung verlangen"]];
+var BES=[["20 Monitore, 27 Zoll, 2560 × 1440, höhenverstellbar","Leistungsbeschreibung"],["Installation und Einrichtung von 5 CAD-Arbeitsplätzen inklusive Netzwerkanbindung","Leistungsbeschreibung"],["Lieferung bis spätestens 15.10.","Termine"],["Fertigstellung in KW 42, Abnahme in KW 43","Termine"],["Stückpreis 450 € netto abzüglich 5 % Rabatt","Entgelt und Zahlung"],["Zahlungsziel 30 Tage, 2 % Skonto innerhalb von 10 Tagen","Entgelt und Zahlung"],["0,2 % des Auftragswerts je Tag Lieferverzug, höchstens 5 %","Sanktionen"],["500 € Vertragsstrafe je angefangene Stunde über der zugesagten Wiederherstellungszeit","Sanktionen"],["Übergabe am Sitz des Käufers, Streitfälle werden am Gericht in Köln verhandelt","Erfüllungsort und Gerichtsstand"]];
+var GEN={
+zustande:{title:"Wann ist der Kaufvertrag zustande gekommen?",points:3,make:function(){var c=pick(ZT),t0=d0(),t1=t0+ri(3,9)*DAY;if(c.late)t1=t0+ri(15,25)*DAY;var t2=t1+ri(1,4)*DAY,t3=t2+ri(5,30)*DAY;return{off:c.off,ch:c.ch?1:0,late:c.late?1:0,ab:c.off===1&&!c.ch&&!c.late?ri(0,1):c.off===0||c.off===3?ri(0,1):1,it:ri(0,ITEMS.length-1),t:[t0,t1,t2,t3,t3+ri(1,5)*DAY,t0+(c.late?ri(7,10):ri(14,21))*DAY]}},
+render:function(p){var it=ITEMS[p.it],r=[];if(p.off===1)r.push([ds(p.t[0]),"Verbindliches Angebot des Lieferanten über "+it+", gültig bis "+ds(p.t[5])]);if(p.off===2)r.push([ds(p.t[0]),"Angebot des Lieferanten über "+it+" mit dem Zusatz „freibleibend“"]);if(p.off===3)r.push([ds(p.t[0]),"Werbeprospekt des Lieferanten mit "+it+" erhalten"]);r.push([ds(p.t[1]),"Bestellung von "+it+(p.ch?" mit 10 % Rabatt statt der angebotenen 5 %":p.off===0?" zum Listenpreis":p.off===3?" zum Prospektpreis":" zu den Bedingungen des Angebots")]);if(p.ab)r.push([ds(p.t[2]),"Auftragsbestätigung des Lieferanten"]);r.push([ds(p.t[3]),"Lieferung"]);r.push([ds(p.t[4]),"Rechnung erhalten"]);return{intro:"Für die neuen Arbeitsplätze werden "+it+" beschafft"+(p.off===0?". Vorher gab es kein Angebot des Lieferanten.":".")+(p.ab?"":" Eine Auftragsbestätigung gibt es nicht.")+" Ein Kaufvertrag kommt durch zwei übereinstimmende Willenserklärungen zustande, Antrag und Annahme (vgl. IHK F 2024 d).",given:tbl(["Datum","Vorgang"],r),subs:[{t:"a) Welcher Vorgang ist der Antrag?",pt:1},{t:"b) Welcher Vorgang ist die Annahme?",pt:1},{t:"c) An welchem Tag ist der Kaufvertrag zustande gekommen?",pt:1}]}},
+solve:function(p){var dates=[];if(p.off)dates.push(ds(p.t[0]));dates.push(ds(p.t[1]));if(p.ab)dates.push(ds(p.t[2]));dates.push(ds(p.t[3]),ds(p.t[4]));var direct=p.off===1&&!p.ch&&!p.late,an=direct?"Angebot":"Bestellung",am=direct?"Bestellung":p.ab?"Auftragsbestätigung":"Lieferung",dt=direct?p.t[1]:p.ab?p.t[2]:p.t[3],st=[];
+if(p.off===1&&direct)st.push("Das Angebot ist verbindlich und richtet sich an den Käufer, es ist also der <b>Antrag</b>.","Die Bestellung kommt innerhalb der Bindefrist (bis "+ds(p.t[5])+") und übernimmt die Bedingungen unverändert. Sie ist die <b>Annahme</b>.","Der Vertrag entsteht mit der Bestellung am <b>"+ds(dt)+"</b>."+(p.ab?" Die Auftragsbestätigung ist danach nur eine Bestätigung.":" Eine Auftragsbestätigung ist dafür nicht nötig."));
+else{if(p.off===1&&p.ch)st.push("Die Bestellung weicht vom Angebot ab (anderer Rabatt). Sie gilt als Ablehnung des Angebots und ist ein <b>neuer Antrag</b>.");if(p.off===1&&p.late)st.push("Die Bestellung kommt nach Ablauf der Bindefrist ("+ds(p.t[5])+"). Der Lieferant ist nicht mehr gebunden, die Bestellung ist ein <b>neuer Antrag</b>.");if(p.off===2)st.push("„Freibleibend“ ist eine Freizeichnungsklausel, das Angebot ist unverbindlich. Deshalb ist erst die Bestellung der <b>Antrag</b>.");if(p.off===3)st.push("Ein Werbeprospekt richtet sich an die Allgemeinheit und ist kein Antrag, sondern eine Aufforderung zur Abgabe eines Angebots. Die Bestellung ist der <b>Antrag</b>.");if(p.off===0)st.push("Ohne vorheriges Angebot ist die Bestellung der <b>Antrag</b>.");st.push(p.ab?"Der Lieferant nimmt mit der Auftragsbestätigung an. Sie ist die <b>Annahme</b>, der Vertrag entsteht am <b>"+ds(dt)+"</b>.":"Es gibt keine Auftragsbestätigung. Der Lieferant nimmt durch die Lieferung an (schlüssiges Handeln). Der Vertrag entsteht am <b>"+ds(dt)+"</b>.")}
+st.push("Die Rechnung spielt für das Zustandekommen keine Rolle.");
+return{ans:[{l:"a) Antrag",u:"",sel:DOK,v:an},{l:"b) Annahme",u:"",sel:DOK,v:am},{l:"c) Vertrag am",u:"",sel:dates,v:ds(dt)}],steps:st,note:"Zur IHK-Aufgabe F 2024 d gibt es keinen offiziellen Lösungshinweis. Dort lag ein Angebot vor, die Bestellung war am 1. September, eine Auftragsbestätigung gab es nicht. Nach dieser Regel kam der Vertrag mit der Bestellung am 01.09.2023 zustande."}}},
+sla:{title:"SLA: Verfügbarkeit prüfen",points:5,make:function(){var o,a,f;do{o={p:ri(0,SLAP.length-1),v:pick([99,99.5,99.8,99.9,99.95])};a=SLAP[o.p].h*60*(1-o.v/100);f=0.3+Math.random()*1.6;o.x=Math.max(1,Math.round(a*f))}while(Math.abs(o.x/a-1)<0.08||a<5);return o},
+render:function(p){var P=SLAP[p.p];return{intro:"Im Servicevertrag mit dem Rechenzentrum ist für den Server eine Verfügbarkeit von <b>"+fmt(p.v,2)+" %</b> vereinbart. Bezugszeitraum: "+P.n+". Im letzten Zeitraum war der Server insgesamt <b>"+p.x+" Minuten</b> innerhalb der Servicezeit nicht erreichbar.",given:tbl(["Angabe","Wert"],[["Vereinbarte Servicezeit",fmt(P.h,0)+" Stunden"],["Vereinbarte Verfügbarkeit",fmt(p.v,2)+" %"],["Tatsächliche Ausfallzeit",p.x+" min"]]),subs:[{t:"a) Berechnen Sie die höchstens zulässige Ausfallzeit in Minuten.",pt:2},{t:"b) Berechnen Sie die tatsächlich erreichte Verfügbarkeit in Prozent (2 Nachkommastellen).",pt:2},{t:"c) Beurteilen Sie, ob das SLA eingehalten wurde.",pt:1}]}},
+solve:function(p){var P=SLAP[p.p],m=P.h*60,a=m*(1-p.v/100),e=(m-p.x)/m*100,ok=p.x<=a;return{ans:[{l:"a) zulässige Ausfallzeit",u:"min",v:a,tol:0.05},{l:"b) erreichte Verfügbarkeit",u:"%",v:e,tol:0.0051},{l:"c) Ergebnis",u:"",sel:SLAO,v:SLAO[ok?0:1]}],steps:["Servicezeit in Minuten: "+fmt(P.h,0)+" h · 60 = "+fmt(m,0)+" min","Zulässige Ausfallzeit: "+fmt(m,0)+" · (100 % − "+fmt(p.v,2)+" %) = "+fmt(m,0)+" · "+fmt(100-p.v,2)+" / 100 = <b>"+fmt(a,1)+" min</b>"+(a>=60?" (≈ "+fmt(a/60,2)+" h)":""),"Erreichte Verfügbarkeit: ("+fmt(m,0)+" − "+p.x+") / "+fmt(m,0)+" · 100 = "+fmt(e,4)+" % ≈ <b>"+fmtF(e,2)+" %</b>",p.x+" min "+(ok?"≤":">")+" "+fmt(a,1)+" min → <b>"+SLAO[ok?0:1]+"</b>"+(ok?"":". Es gelten die im Vertrag vereinbarten Sanktionen, z. B. Gutschrift oder Vertragsstrafe.")],note:"Verfügbarkeit = (Servicezeit − Ausfallzeit) / Servicezeit · 100 %. Gerechnet wird nur innerhalb der vereinbarten Servicezeit."}}},
+konv:{title:"Vertragsstrafe bei Lieferverzug",points:5,make:function(){var o;do{o={w:ri(8,80)*1000,p:pick([0.1,0.2,0.25,0.5]),m:pick([5,5,10]),d:ri(3,45),t:d0()}}while(Math.abs(o.d*o.p-o.m)<1e-9);return o},
+render:function(p){return{intro:"Für die Lieferung und Installation neuer Arbeitsplatzrechner ist im Vertrag ein fester Liefertermin vereinbart. Für jeden Kalendertag Verspätung ist eine Vertragsstrafe (Konventionalstrafe) von <b>"+fmt(p.p,2)+" %</b> des Auftragswerts vereinbart, höchstens <b>"+p.m+" %</b> des Auftragswerts.",given:tbl(["Angabe","Wert"],[["Auftragswert (netto)",fmtF(p.w,2)+" €"],["Vereinbarter Liefertermin",ds(p.t)],["Tatsächliche Lieferung",ds(p.t+p.d*DAY)]]),subs:[{t:"a) Ermitteln Sie die Anzahl der Verzugstage (Kalendertage).",pt:1},{t:"b) Berechnen Sie die Vertragsstrafe ohne Obergrenze.",pt:2},{t:"c) Berechnen Sie die Obergrenze und die tatsächlich zu zahlende Vertragsstrafe.",pt:2}]}},
+solve:function(p){var s=p.w*p.p/100*p.d,c=p.w*p.m/100,z=Math.min(s,c);return{ans:[{l:"a) Verzugstage",u:"Tage",v:p.d,tol:0},{l:"b) Strafe ohne Obergrenze",u:"€",v:s,tol:0.01},{l:"c) Obergrenze",u:"€",v:c,tol:0.01},{l:"c) zu zahlende Strafe",u:"€",v:z,tol:0.01}],steps:["Verzugstage: vom "+ds(p.t)+" bis "+ds(p.t+p.d*DAY)+" = <b>"+p.d+" Tage</b>","Strafe je Tag: "+fmtF(p.w,2)+" € · "+fmt(p.p,2)+" % = "+fmtF(p.w*p.p/100,2)+" €","Ohne Obergrenze: "+fmtF(p.w*p.p/100,2)+" € · "+p.d+" = <b>"+fmtF(s,2)+" €</b> (= "+fmt(p.p*p.d,2)+" % des Auftragswerts)","Obergrenze: "+fmtF(p.w,2)+" € · "+p.m+" % = <b>"+fmtF(c,2)+" €</b>","Zu zahlen: "+(s<c?"Die Strafe liegt unter der Obergrenze → <b>"+fmtF(z,2)+" €</b>":"Die Strafe übersteigt die Obergrenze → nur <b>"+fmtF(z,2)+" €</b>")],note:"Eine Konventionalstrafe gilt nur, wenn sie im Vertrag vereinbart ist. Der Kunde muss dafür keinen Schaden nachweisen. Bei einem kalendermäßig festgelegten Liefertermin ist für den Verzug keine Mahnung nötig."}}},
+leasing:{title:"Kauf oder Leasing: Gesamtkosten",points:5,make:function(){var K=ri(10,300)*1000,n=pick([24,36,48,60]),f=1.05+ri(0,25)/100;return{k:K,n:n,r:Math.round(K*f/n/10)*10,s:pick([0,0,Math.round(K*0.1/100)*100]),b:Math.round(K*pick([0.05,0.1,0.15])/100)*100}},
+render:function(p){return{intro:"Für neue Arbeitsplatzrechner liegt ein Kaufangebot und alternativ ein Leasingangebot mit Kaufoption vor (vgl. IHK F 2023 b). Zinsen und Steuern werden nicht berücksichtigt.",given:tbl(["Angabe","Wert"],[["Kaufpreis",fmtF(p.k,2)+" €"],["Leasinglaufzeit",p.n+" Monate"],["Leasingrate",fmtF(p.r,2)+" € pro Monat"],["Sonderzahlung zu Beginn",fmtF(p.s,2)+" €"],["Kaufpreis bei Ausübung der Kaufoption",fmtF(p.b,2)+" €"]]),subs:[{t:"a) Berechnen Sie die Gesamtkosten des Leasings ohne Kaufoption.",pt:2},{t:"b) Ermitteln Sie die Differenz zum Kaufpreis.",pt:1},{t:"c) Berechnen Sie die Gesamtkosten, wenn die Kaufoption ausgeübt wird, und die Differenz zum Kaufpreis.",pt:2}]}},
+solve:function(p){var a=p.s+p.n*p.r,c=a+p.b;return{ans:[{l:"a) Leasing gesamt",u:"€",v:a,tol:0.01},{l:"b) Differenz zum Kauf",u:"€",v:a-p.k,tol:0.01},{l:"c) mit Kaufoption",u:"€",v:c,tol:0.01},{l:"c) Differenz zum Kauf",u:"€",v:c-p.k,tol:0.01}],steps:["Raten: "+p.n+" · "+fmtF(p.r,2)+" € = "+fmtF(p.n*p.r,2)+" €","Leasing gesamt: "+fmtF(p.n*p.r,2)+" € + "+fmtF(p.s,2)+" € Sonderzahlung = <b>"+fmtF(a,2)+" €</b>","Differenz: "+fmtF(a,2)+" € − "+fmtF(p.k,2)+" € = <b>"+fmtF(a-p.k,2)+" €</b> Mehrkosten durch Leasing","Mit Kaufoption: "+fmtF(a,2)+" € + "+fmtF(p.b,2)+" € = <b>"+fmtF(c,2)+" €</b>, Differenz zum Kauf <b>"+fmtF(c-p.k,2)+" €</b>"],note:"IHK F 2023 bb: 60 · 6.000 € = 360.000 €, Kaufpreis 300.000 €, Differenz 60.000 €. Leasing ist insgesamt teurer, schont aber die Liquidität (siehe Lernzettel)."}}},
+vertrag:zuord({title:"Vertragsarten unterscheiden",n:5,pool:VER,opts:["Kaufvertrag","Mietvertrag","Leasingvertrag","Werkvertrag","Dienstvertrag","Lizenzvertrag","Servicevertrag (SLA)"],intro:"Bei der Einrichtung neuer Arbeitsplätze werden verschiedene Verträge geschlossen.",head:"Situationen:",task:"Ordnen Sie jeder Situation die Vertragsart zu.",note:"Werkvertrag = Erfolg geschuldet, Dienstvertrag = nur die Tätigkeit (vgl. IHK H 2022 f)."}),
+stoerung:zuord({title:"Vertragsstörungen erkennen",n:5,pool:STO,opts:["Lieferverzug","Mangelhafte Lieferung","Annahmeverzug","Zahlungsverzug"],intro:"Bei der Abwicklung von Kaufverträgen treten Probleme auf (vgl. IHK F 2024 f).",head:"Situationen:",task:"Ordnen Sie jeder Situation die Kaufvertragsstörung zu.",note:"Lieferverzug und mangelhafte Lieferung verursacht der Verkäufer, Annahme- und Zahlungsverzug der Käufer."}),
+recht:zuord({title:"Rechte des Käufers wählen",n:5,pool:REC,opts:["Nacherfüllung","Rücktritt vom Vertrag","Minderung","Schadensersatz","Lieferung verlangen"],intro:"Ein Käufer möchte bei einer Vertragsstörung seine Rechte geltend machen (vgl. IHK F 2026 c).",head:"Situationen:",task:"Ordnen Sie jeder Situation das passende Recht zu.",note:"Bei Mängeln hat die Nacherfüllung Vorrang. Rücktritt und Minderung kommen erst danach, Schadensersatz nur bei Verschulden."}),
+bestand:zuord({title:"Vertragsbestandteile zuordnen",n:5,pool:BES,opts:["Leistungsbeschreibung","Termine","Entgelt und Zahlung","Sanktionen","Erfüllungsort und Gerichtsstand"],intro:"Für die Beschaffung neuer Arbeitsplätze wird ein Vertrag aufgesetzt (vgl. IHK F 2024 e).",head:"Vertragsinhalte:",task:"Ordnen Sie jeden Inhalt dem Vertragsbestandteil zu.",note:"Gefragt sind Inhalte des Vertrags, nicht die juristischen Bestandteile wie Willenserklärungen."})
+};
+var TXT=[
+{id:"t_dw",title:"Dienst- oder Werkvertrag?",points:2,intro:"Für ein Projekt wird ein externer Projektberater beauftragt. Es stellt sich die Frage, ob mit dem Projektberater ein Dienstvertrag oder ein Werkvertrag abgeschlossen werden soll.",subs:[{t:"Geben Sie eine begründete Empfehlung.",pt:2}],sol:"Lösungshinweis der IHK: <b>Werkvertrag</b>, da dieser ergebnisabhängig ist, bei einem Dienstvertrag genügt die Arbeitsleistung (vgl. IHK H 2022 f)."},
+{id:"t_leas",title:"Grundprinzip von Leasing",points:4,intro:"Ein Lieferant bietet 3.500 Notebooks für 300.000 € an, alternativ einen Leasingvertrag über fünf Jahre mit einer monatlichen Rate von 6.000 € und Kaufoption.",subs:[{t:"Beschreiben Sie das Grundprinzip von Leasing und erklären Sie dabei die Eigentums- und Besitzverhältnisse.",pt:4}],sol:"Beim Leasing überlässt der Leasinggeber dem Leasingnehmer ein Wirtschaftsgut für eine feste Laufzeit gegen regelmäßige Leasingraten zur Nutzung (2 P). <b>Eigentümer</b> bleibt der Leasinggeber, <b>Besitzer</b> ist der Leasingnehmer, er hat die tatsächliche Verfügungsgewalt und nutzt das Gerät (2 P). Am Ende der Laufzeit wird das Gerät zurückgegeben, oder der Leasingnehmer kauft es per Kaufoption (vgl. IHK F 2023 ba, ohne offiziellen Lösungshinweis)."},
+{id:"t_leasv",title:"Vorteile von Leasing",points:3,intro:"Die Geschäftsleitung überlegt, die Notebooks zu leasen statt zu kaufen.",subs:[{t:"Nennen Sie drei Vorteile, die für einen Leasingvertrag sprechen.",pt:3}],sol:"je 1 P: keine hohe Anschaffungsausgabe, die Liquidität bleibt erhalten; feste, planbare monatliche Raten; Leasingraten sind als Betriebsausgaben absetzbar; nach Ende der Laufzeit Austausch gegen aktuelle Geräte möglich; oft Service und Wartung im Vertrag; kein Aufwand für Verkauf oder Entsorgung der Altgeräte (vgl. IHK F 2023 bc)."},
+{id:"t_kopt",title:"Kaufoption erläutern",points:2,intro:"Der Leasingvertrag enthält eine Kaufoption.",subs:[{t:"Erläutern Sie den Begriff Kaufoption.",pt:2}],sol:"Der Leasingnehmer hat das Recht, aber nicht die Pflicht (1 P), das Leasinggut am Ende der Laufzeit zu einem vorher vereinbarten Restwert zu kaufen und damit Eigentümer zu werden (1 P) (vgl. IHK F 2023 bd)."},
+{id:"t_zust",title:"Zeitpunkt des Kaufvertrags",points:2,intro:"Nach einem Angebot des Lieferanten wurden die Monitore am 1. September 2023 bestellt. Es gibt keine Auftragsbestätigung, die Monitore wurden am 7. Oktober 2023 geliefert. Die Rechnung kam am 9. Oktober 2023.",subs:[{t:"Erläutern Sie, zu welchem Zeitpunkt der Kaufvertrag zustande gekommen ist, und begründen Sie Ihre Entscheidung.",pt:2}],sol:"Am <b>1. September 2023</b> (1 P): Ein Kaufvertrag entsteht durch zwei übereinstimmende Willenserklärungen. Das Angebot des Lieferanten ist der Antrag, die rechtzeitige und unveränderte Bestellung ist die Annahme. Eine Auftragsbestätigung ist nicht nötig, Lieferung und Rechnung sind bereits Erfüllung bzw. Abwicklung (1 P). Wäre das Angebot unverbindlich gewesen, wäre die Bestellung der Antrag und die Lieferung am 7. Oktober die Annahme (vgl. IHK F 2024 d, ohne offiziellen Lösungshinweis)."},
+{id:"t_inh",title:"Inhalte eines Kaufvertrags",points:3,intro:"Für die Beschaffung von CAD-Arbeitsplätzen wird ein Kaufvertrag geschlossen.",subs:[{t:"Nennen Sie drei mögliche Inhalte, die durch einen Kaufvertrag geregelt sind (nicht die juristischen Bestandteile wie Willenserklärungen).",pt:3}],sol:"je 1 P: Art, Menge und Beschaffenheit der Ware (Leistungsbeschreibung); Preis, Rabatt und Preisnachlässe; Lieferzeit bzw. Liefertermin; Lieferbedingungen (Verpackung, Transportkosten); Zahlungsbedingungen (Zahlungsziel, Skonto); Erfüllungsort und Gerichtsstand; Eigentumsvorbehalt; Gewährleistung, Garantie; Vertragsstrafe (vgl. IHK F 2024 e)."},
+{id:"t_stoe",title:"Kaufvertragsstörungen vermeiden",points:4,intro:"Die ordnungsgemäße Abwicklung des Kaufvertrags ist dem Kunden sehr wichtig.",subs:[{t:"a) Nennen Sie zwei Kaufvertragsstörungen.",pt:2},{t:"b) Geben Sie zu Ihren genannten Störungen je eine Maßnahme an, mit der der Kunde diese Störung vermeiden kann.",pt:2}],sol:"<b>a)</b> je 1 P: Lieferverzug, mangelhafte Lieferung (Schlechtleistung), Annahmeverzug, Zahlungsverzug.<br><b>b)</b> je 1 P, passend zu a): <b>Lieferverzug</b>: festen Liefertermin (kalendermäßig) und Vertragsstrafe vereinbaren, zuverlässigen Lieferanten wählen, Puffer einplanen. <b>Mangelhafte Lieferung</b>: genaue Leistungsbeschreibung, Wareneingangsprüfung, Lieferant mit guten Bewertungen bzw. Qualitätszertifikat. <b>Annahmeverzug</b>: Liefertermin abstimmen, Annahme bei Abwesenheit organisieren. <b>Zahlungsverzug</b>: Zahlungstermine überwachen, Skonto nutzen (vgl. IHK F 2024 f)."},
+{id:"t_lv",title:"Lieferverzug beim Kunden",points:4,intro:"Kunden aus der Pharmaindustrie benötigen die Produkte pünktlich zur Weiterverarbeitung.",subs:[{t:"a) Beschreiben Sie ein Recht, das die Kunden bei einer verspäteten Lieferung (Lieferverzug) in Anspruch nehmen könnten.",pt:2},{t:"b) Beschreiben Sie eine negative Konsequenz, die sich für den Lieferanten aus dem Imageverlust ergeben könnte.",pt:2}],sol:"<b>a)</b> eines, 2 P: weiterhin <b>Lieferung verlangen</b> und zusätzlich Ersatz des Verzögerungsschadens, wenn der Lieferant den Verzug verschuldet hat. Nach Ablauf einer angemessenen <b>Nachfrist</b>: <b>Rücktritt</b> vom Vertrag und bei einem anderen Lieferanten kaufen, oder <b>Schadensersatz statt der Leistung</b> (bei Verschulden), z. B. Mehrkosten eines Deckungskaufs. Bei vereinbarter Vertragsstrafe diese verlangen.<br><b>b)</b> eine, 2 P: Kunden wechseln zur Konkurrenz, dadurch sinken Umsatz und Gewinn; Neukunden sind schwerer zu gewinnen; schlechte Bewertungen und Ruf in der Branche; Kunden fordern künftig Preisnachlässe oder strengere Vertragsstrafen (vgl. IHK F 2026 c)."},
+{id:"t_sla",title:"Service Level Agreement",points:4,intro:"Für den Betrieb der Server im Rechenzentrum soll ein Servicevertrag mit einem Service Level Agreement (SLA) abgeschlossen werden.",subs:[{t:"a) Erläutern Sie den Begriff SLA.",pt:1},{t:"b) Nennen Sie drei Inhalte, die in einem SLA geregelt werden.",pt:3}],sol:"<b>a)</b> Ein SLA ist eine Vereinbarung zwischen Auftraggeber und Dienstleister über messbare Qualität und Umfang einer wiederkehrenden Dienstleistung (1 P).<br><b>b)</b> je 1 P: Verfügbarkeit in Prozent, Servicezeiten (z. B. 24/7 oder Mo–Fr 8–18 Uhr), Reaktionszeit, Wiederherstellungszeit, Ansprechpartner und Eskalationsstufen, Messung und Berichte, Sanktionen bzw. Vertragsstrafen bei Nichteinhaltung, Kosten."},
+{id:"t_miete",title:"Miete und Leasing unterscheiden",points:4,intro:"Für eine Schulung werden kurzfristig Notebooks benötigt, für den Dauerbetrieb neue Server.",subs:[{t:"Erläutern Sie zwei Unterschiede zwischen einem Mietvertrag und einem Leasingvertrag und geben Sie an, welche Vertragsart für die Schulung passt.",pt:4}],sol:"je 1 P: <b>Laufzeit</b>: Miete meist kurzfristig und kündbar, Leasing hat eine feste Grundlaufzeit ohne ordentliche Kündigung. <b>Instandhaltung und Risiko</b>: bei der Miete trägt der Vermieter Instandhaltung und Gefahr, beim Leasing in der Regel der Leasingnehmer. <b>Kaufoption</b>: beim Leasing oft vorgesehen, bei der Miete meist nicht. Eigentümer bleibt in beiden Fällen der Überlassende.<br>Für die Schulung passt die <b>Miete</b> (1 P), weil die Geräte nur kurz gebraucht werden (1 P)."},
+{id:"t_lizv",title:"Inhalte eines Lizenzvertrags",points:3,intro:"Für die neuen CAD-Arbeitsplätze wird eine Softwarelizenz erworben.",subs:[{t:"Nennen Sie drei Punkte, die ein Lizenzvertrag regelt.",pt:3}],sol:"je 1 P: Umfang des Nutzungsrechts (Anzahl Nutzer, Geräte oder Installationen); Laufzeit (dauerhaft oder Abonnement); Preis und Abrechnung (einmalig, pro Nutzer, Pay-per-Use); Weitergabe und Weiterverkauf; Updates und Support; Einsatzort bzw. Region; Haftung. Lizenzarten wie EULA, OEM oder GNU gehören zu Katalogpunkt 4.03."},
+{id:"t_gew",title:"Gewährleistung und Garantie",points:4,intro:"Ein Kunde fragt, ob er bei einem Defekt nach 18 Monaten Rechte aus „Garantie“ oder „Gewährleistung“ hat.",subs:[{t:"Erläutern Sie den Unterschied zwischen Gewährleistung und Garantie.",pt:4}],sol:"<b>Gewährleistung</b> (2 P): gesetzlich vorgeschrieben, der Verkäufer haftet für Mängel, die bei der Übergabe vorhanden waren, bei neuen beweglichen Sachen 2 Jahre ab Lieferung. Ansprechpartner ist der Verkäufer.<br><b>Garantie</b> (2 P): freiwillige, vertragliche Zusage meist des Herstellers, Umfang und Dauer legt der Garantiegeber selbst fest, z. B. 3 Jahre Vor-Ort-Austausch. Sie gilt zusätzlich zur Gewährleistung."},
+{id:"t_mang",title:"Rechte bei mangelhafter Lieferung",points:4,intro:"Bei 5 von 20 gelieferten Monitoren treten Pixelfehler auf.",subs:[{t:"a) Nennen Sie das Recht, das der Käufer zuerst geltend machen muss, und dessen zwei Formen.",pt:2},{t:"b) Nennen Sie zwei Rechte, die danach möglich sind.",pt:2}],sol:"<b>a)</b> <b>Nacherfüllung</b> (1 P), als Nachbesserung (Reparatur) oder Ersatzlieferung (neue, mangelfreie Monitore), der Käufer wählt (1 P).<br><b>b)</b> je 1 P, wenn die Nacherfüllung fehlschlägt oder eine angemessene Frist erfolglos abläuft: Rücktritt vom Vertrag (nicht bei unerheblichem Mangel), Minderung des Kaufpreises, Schadensersatz bzw. Ersatz vergeblicher Aufwendungen (bei Verschulden)."},
+{id:"t_konv",title:"Konventionalstrafe",points:2,intro:"Im Vertrag über die Lieferung der neuen Arbeitsplätze soll eine Konventionalstrafe vereinbart werden.",subs:[{t:"Erläutern Sie den Begriff und den Zweck einer Konventionalstrafe.",pt:2}],sol:"Eine Konventionalstrafe (Vertragsstrafe) ist ein vorher im Vertrag festgelegter Geldbetrag, den der Lieferant bei Vertragsverletzung zahlen muss, z. B. 0,2 % des Auftragswerts je Tag Verspätung (1 P). Zweck: Druck zur pünktlichen und vertragsgemäßen Leistung, der Kunde muss keinen Schaden nachweisen (1 P)."},
+{id:"t_zv",title:"Zahlungs- und Annahmeverzug",points:4,intro:"Ein IT-Händler hat 30 Headsets an ein Unternehmen verkauft.",subs:[{t:"a) Der Kunde nimmt die pünktlich gelieferte, einwandfreie Ware nicht an. Nennen Sie zwei Rechte des Händlers.",pt:2},{t:"b) Ein anderer Kunde zahlt die Rechnung nicht. Nennen Sie zwei Rechte des Händlers.",pt:2}],sol:"<b>a) Annahmeverzug</b>, je 1 P: Ware auf Kosten und Gefahr des Käufers einlagern (hinterlegen), auf Abnahme und Zahlung bestehen bzw. klagen, Selbsthilfeverkauf (z. B. Versteigerung) nach Androhung, Rücktritt nach Nachfrist. Der Händler haftet nur noch für Vorsatz und grobe Fahrlässigkeit.<br><b>b) Zahlungsverzug</b>, je 1 P: Zahlung verlangen und mahnen, Verzugszinsen und Mahnkosten verlangen, gerichtliches Mahnverfahren, nach Nachfrist Rücktritt bzw. Schadensersatz, bei Eigentumsvorbehalt Ware zurückfordern."},
+{id:"t_werk",title:"Abnahme beim Werkvertrag",points:3,intro:"Ein IT-Dienstleister richtet das komplette Netzwerk eines Büros ein. Vereinbart ist ein Werkvertrag.",subs:[{t:"Erläutern Sie die Bedeutung der Abnahme und nennen Sie ein geeignetes Dokument dafür.",pt:3}],sol:"Mit der Abnahme erklärt der Auftraggeber, dass das Werk im Wesentlichen vertragsgemäß ist (1 P). Ab der Abnahme wird die Vergütung fällig, die Gefahr geht über und die Gewährleistungsfrist beginnt (1 P). Dokument: Abnahmeprotokoll bzw. Testprotokoll mit festgestellten Mängeln und Unterschriften (1 P)."}
+];
+var GORDER=["zustande","sla","konv","leasing","vertrag","stoerung","recht","bestand"];
+var pData=store.get("pData",{});
+var pIn=store.get("pIn",{});
+var pSelf=store.get("pSelf",{});
+var pOpen=store.get("pOpen",{});
+function pSave(){store.set("pData",pData);store.set("pIn",pIn);store.set("pSelf",pSelf);store.set("pOpen",pOpen)}
+function ensure(k){if(!pData[k])pData[k]=GEN[k].make()}
+function inputVal(key){return pIn[key]===undefined?"":pIn[key]}
+function selfSel(id,max){var v=pSelf[id];var h='<div class="self"><b>Selbstbewertung:</b><select data-self="'+id+'"><option value="">– Punkte –</option>';for(var i=0;i<=max;i+=0.5){h+='<option value="'+i+'"'+(v!==undefined&&+v===i?" selected":"")+'>'+fmt(i,1)+' von '+max+'</option>'}return h+'</select></div>'}
+function pRender(){var L=$("pList"),h="",nr=1;GORDER.forEach(function(k){ensure(k);var g=GEN[k],p=pData[k],r=g.render(p),s=g.solve(p);h+='<div class="task" id="task_'+k+'"><h3>'+nr+++'. '+esc(g.title)+'<span>'+g.points+' Punkte</span></h3><p>'+r.intro+'</p><div class="given">'+r.given+'</div>';r.subs.forEach(function(sb,j){h+='<div class="sub"><span class="pt">'+sb.pt+' P</span>'+sb.t+'</div>'});h+='<textarea data-in="'+k+'_weg" placeholder="Lösungsweg / Notizen">'+esc(inputVal(k+"_weg"))+'</textarea>';s.ans.forEach(function(a,j){var key=k+"_a"+j;h+='<div class="ans'+(a.txt||(a.sel&&a.sel.some(function(o){return o.length>22}))?" wide":"")+'"><label for="in_'+key+'">'+esc(a.l)+'</label>';if(a.sel){h+='<select id="in_'+key+'" data-in="'+key+'"><option value="">wählen</option>'+a.sel.map(function(o){return'<option'+(inputVal(key)===o?" selected":"")+'>'+esc(o)+'</option>'}).join("")+'</select>'}else{h+='<input id="in_'+key+'" data-in="'+key+'" '+(a.txt?'spellcheck="false" autocapitalize="off"':'inputmode="decimal"')+' autocomplete="off" value="'+esc(inputVal(key))+'">'}h+='<span class="u">'+esc(a.u)+'</span></div>'});h+='<div class="row" style="margin-top:8px"><button class="btn" data-check="'+k+'">Ergebnisse prüfen</button><button class="btn sec" data-new="'+k+'">Neue Variante</button></div><div data-res="'+k+'"></div><details data-det="'+k+'"'+(pOpen[k]?" open":"")+'><summary>Musterlösung mit Lösungsweg</summary><ol class="steps">'+s.steps.map(function(x){return"<li>"+x+"</li>"}).join("")+'</ol><p><b>Ergebnisse:</b> '+s.ans.map(function(a){return esc(a.l)+": <b>"+(a.sel||a.txt?esc(a.v):a.u==="€"?fmtF(a.v,2):fmt(a.v,2))+" "+esc(a.u)+"</b>"}).join(" · ")+'</p><p class="stat">'+esc(s.note)+'</p></details>'+selfSel(k,g.points)+'</div>'});TXT.forEach(function(t){h+='<div class="task" id="task_'+t.id+'"><h3>'+nr+++'. '+esc(t.title)+'<span>'+t.points+' Punkte</span></h3><p>'+t.intro+'</p>';t.subs.forEach(function(sb,j){var key=t.id+"_"+j;h+='<div class="sub"><span class="pt">'+sb.pt+' P</span>'+esc(sb.t)+'</div><textarea data-in="'+key+'" placeholder="Ihre Antwort">'+esc(inputVal(key))+'</textarea>'});h+='<details data-det="'+t.id+'"'+(pOpen[t.id]?" open":"")+'><summary>Musterlösung und Bewertung</summary><p>'+t.sol+'</p></details>'+selfSel(t.id,t.points)+'</div>'});L.innerHTML=h;pSave();pSum()}
+function pCheck(k){var s=GEN[k].solve(pData[k]),ok=0;s.ans.forEach(function(a,j){var el=$("in_"+k+"_a"+j),val=el.value,good;if(a.chk){good=a.chk(val)}else if(a.sel){good=val===a.v}else{var n=parseNum(val);good=!isNaN(n)&&Math.abs(n-a.v)<=a.tol+1e-9}el.classList.remove("r","w");el.classList.add(good?"r":"w");if(good)ok++});document.querySelector('[data-res="'+k+'"]').innerHTML='<div class="fb '+(ok===s.ans.length?"r":"w")+'">'+ok+" von "+s.ans.length+" Ergebnissen richtig."+(ok===s.ans.length?" Prüfe noch deinen Lösungsweg in der Musterlösung.":" Vergleiche deinen Lösungsweg mit der Musterlösung.")+'</div>'}
+function pSum(){var max=0,got=0,rated=0,mr=0;GORDER.forEach(function(k){max+=GEN[k].points;if(pSelf[k]!==undefined&&pSelf[k]!==""){got+=+pSelf[k];rated++;mr+=GEN[k].points}});TXT.forEach(function(t){max+=t.points;if(pSelf[t.id]!==undefined&&pSelf[t.id]!==""){got+=+pSelf[t.id];rated++;mr+=t.points}});var tot=GORDER.length+TXT.length;$("pSum").innerHTML="Selbstbewertung: <b>"+fmt(got,1)+" von "+mr+" P</b> ("+rated+" von "+tot+" Aufgaben bewertet, gesamt "+max+" P)";if(!mr){$("pNote").textContent="";return}var pc=got/mr*100,n=pc>=92?1:pc>=81?2:pc>=67?3:pc>=50?4:pc>=30?5:6;$("pNote").innerHTML=fmt(pc,1)+" % → IHK-Note <b>"+n+"</b>"}
+$("pList").addEventListener("input",function(e){var k=e.target.dataset.in;if(k){pIn[k]=e.target.value;pSave()}});
+$("pList").addEventListener("change",function(e){var s=e.target.dataset.self;if(s!==undefined){pSelf[s]=e.target.value;pSave();pSum()}var k=e.target.dataset.in;if(k){pIn[k]=e.target.value;pSave()}});
+$("pList").addEventListener("toggle",function(e){var d=e.target.dataset&&e.target.dataset.det;if(d){pOpen[d]=e.target.open;pSave()}},true);
+$("pList").addEventListener("click",function(e){var c=e.target.dataset.check,n=e.target.dataset["new"];if(c)pCheck(c);if(n){pData[n]=GEN[n].make();Object.keys(pIn).forEach(function(x){if(x.indexOf(n+"_")===0)delete pIn[x]});delete pSelf[n];pOpen[n]=false;pSave();pRender();var el=$("task_"+n);if(el)el.scrollIntoView({block:"start"})}});
+$("pAllNew").addEventListener("click",function(){GORDER.forEach(function(k){pData[k]=GEN[k].make();Object.keys(pIn).forEach(function(x){if(x.indexOf(k+"_")===0)delete pIn[x]});delete pSelf[k];pOpen[k]=false});pSave();pRender()});
+$("pReset").addEventListener("click",function(){pIn={};pSelf={};pOpen={};pSave();pRender()});
+
+kRender();qRender();pRender();
+showTab(store.get("tab","zettel"));
+
+})();
+</script>
+</body>
+</html>

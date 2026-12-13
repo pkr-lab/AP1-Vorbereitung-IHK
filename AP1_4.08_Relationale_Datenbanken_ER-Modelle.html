@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AP1 · 4.08 Relationale Datenbanken und ER-Modelle</title>
+<style>
+:root{--bg:#f4f6f9;--card:#fff;--ink:#1d2430;--mut:#5b6575;--line:#dde2ea;--acc:#1f5fbf;--acc2:#e8f0fc;--ok:#1d8a4e;--okb:#e5f5ec;--bad:#c0392b;--badb:#fbeaea;--warn:#a86400;--warnb:#fff4e0}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;font-size:16px}
+header{background:#14213d;color:#fff;padding:14px 16px 0}
+header h1{margin:0;font-size:1.15rem;font-weight:650}
+header p{margin:2px 0 10px;color:#c8d1e0;font-size:.85rem}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav button{flex:1 1 0;white-space:nowrap;background:transparent;border:0;color:#c8d1e0;padding:10px 14px;font-size:.95rem;border-bottom:3px solid transparent;cursor:pointer;font-weight:600}
+nav button.on{color:#fff;border-bottom-color:#7fb0ff}
+main{max-width:920px;margin:0 auto;padding:16px}
+section.tab{display:none}
+section.tab.on{display:block}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+h2{font-size:1.15rem;margin:0 0 10px}
+h3{font-size:1rem;margin:16px 0 6px}
+table{border-collapse:collapse;width:100%;font-size:.9rem;margin:8px 0}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#eef2f7}
+.tw{overflow-x:auto}
+.merk{background:var(--acc2);border-left:4px solid var(--acc);padding:8px 12px;border-radius:6px;margin:8px 0}
+.err{background:var(--badb);border-left:4px solid var(--bad);padding:8px 12px;border-radius:6px;margin:8px 0}
+.bsp{background:#f7f9fc;border:1px dashed #b9c4d6;padding:8px 12px;border-radius:6px;margin:8px 0;font-size:.93rem}
+code,.mono{font-family:ui-monospace,Consolas,monospace;font-size:.9em}
+.toc{display:flex;flex-wrap:wrap;gap:6px}
+.toc a{background:var(--acc2);color:var(--acc);text-decoration:none;padding:4px 10px;border-radius:14px;font-size:.85rem}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:9px 14px;font-size:.92rem;cursor:pointer;font-weight:600}
+.btn.sec{background:#e4e9f1;color:var(--ink)}
+.btn.ok{background:var(--ok)}
+.btn.bad{background:var(--bad)}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.stat{font-size:.88rem;color:var(--mut)}
+.bar{height:8px;background:#e4e9f1;border-radius:4px;overflow:hidden;margin:8px 0}
+.bar>i{display:block;height:100%;background:var(--ok);width:0}
+.flip{perspective:1200px;margin:12px 0;cursor:pointer;user-select:none}
+.flip .in{position:relative;min-height:210px;transition:transform .45s;transform-style:preserve-3d}
+.flip.turn .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px;padding:20px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:1.05rem;border:1px solid var(--line)}
+.flip .f{background:#fff;font-weight:650}
+.flip .b{background:#fffdf3;transform:rotateY(180deg)}
+.hint{font-size:.8rem;color:var(--mut);text-align:center}
+.q{font-weight:650;margin-bottom:10px}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:6px 0;font-size:.95rem;cursor:pointer;color:var(--ink)}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt.r{background:var(--okb);border-color:var(--ok)}
+.opt.w{background:var(--badb);border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.fb{margin-top:10px;padding:10px 12px;border-radius:8px;font-size:.93rem}
+.fb.r{background:var(--okb)}
+.fb.w{background:var(--badb)}
+.task{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+.task h3{margin-top:0;display:flex;justify-content:space-between;gap:10px}
+.task h3 span{white-space:nowrap;color:var(--mut);font-weight:600}
+.given{background:#f7f9fc;border-radius:8px;padding:8px 12px;margin:8px 0;font-size:.93rem}
+.sub{margin:10px 0}
+.sub .pt{float:right;color:var(--mut);font-size:.85rem;margin-left:8px}
+textarea{width:100%;min-height:80px;border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit;font-size:.93rem;resize:vertical}
+.ans{display:grid;grid-template-columns:1fr 190px 40px;gap:6px;align-items:center;margin:4px 0;font-size:.92rem}
+.ans input,.ans select{padding:7px 8px;border:1px solid var(--line);border-radius:6px;font:inherit;width:100%}
+.ans input.r,.ans select.r{border-color:var(--ok);background:var(--okb)}
+.ans input.w,.ans select.w{border-color:var(--bad);background:var(--badb)}
+.ans .u{color:var(--mut);font-size:.85rem}
+.ans.wide{grid-template-columns:1fr 2fr 40px}
+.con{background:#0f172a;color:#e2e8f0;font-family:ui-monospace,Consolas,monospace;font-size:.72rem;white-space:pre-wrap;overflow-wrap:anywhere;padding:10px;border-radius:6px;margin:4px 0;line-height:1.4}
+.mono{font-family:ui-monospace,Consolas,monospace;word-break:break-all}
+details{margin-top:10px;border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:#fcfcfd}
+details summary{cursor:pointer;font-weight:650;color:var(--acc)}
+.steps{margin:8px 0;padding-left:20px;overflow-wrap:anywhere}
+.task details p{overflow-wrap:anywhere}
+.steps li{margin:4px 0}
+.self{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:.9rem}
+.self select{padding:6px;border-radius:6px;border:1px solid var(--line);font:inherit}
+.sumbox{position:sticky;bottom:0;background:#14213d;color:#fff;border-radius:10px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:10px}
+.pill{display:inline-block;padding:2px 8px;border-radius:10px;font-size:.78rem;font-weight:650;background:var(--warnb);color:var(--warn)}
+@media (max-width:560px){nav button{padding:10px 6px;font-size:.86rem}.sumbox{padding:8px 12px;font-size:.85rem}main{padding:10px}.box,.task{padding:12px}.ans{grid-template-columns:1fr 1fr;}.ans .u{grid-column:2}.ans.wide{grid-template-columns:1fr}.ans.wide .u{display:none}th,td{padding:5px}}
+</style>
+</head>
+<body>
+<header>
+<h1>AP1 · Kategorie 4.08 – Relationale Datenbanken und ER-Modelle</h1>
+<p>Fragenkomplex 04 · in 3 von 7 Prüfungen · 22 Punkte gesamt · ER-Modell, Schlüssel, Kardinalitäten, ohne SQL</p>
+<nav id="nav">
+<button data-t="zettel" class="on">Lernzettel</button>
+<button data-t="karten">Lernkarten</button>
+<button data-t="quiz">Quiz</button>
+<button data-t="pruef">Prüfungsaufgaben</button>
+</nav>
+</header>
+<main>
+
+<section class="tab on" id="zettel">
+<div class="box">
+<h2>Worum geht es?</h2>
+<p><b>Katalog 4.08:</b> Grundlagen von relationalen Datenbanken kennen und anwenden können, einfache ER-Modelle. <b>Ausdrücklich ohne SQL</b> (Hinweis im Prüfungskatalog bei Fragenkomplex 04). SQL-Abfragen aus älteren Prüfungen gehören deshalb nicht mehr zum Stoff.</p>
+<div class="tw"><table>
+<tr><th>Prüfung</th><th>Was gefragt wurde</th><th>Punkte</th></tr>
+<tr><td>Herbst 2022</td><td>ERM Walzanlage – Produktionsdaten mit Attributen und Kardinalitäten vervollständigen</td><td>6</td></tr>
+<tr><td>Herbst 2023</td><td>Phasen des Datenbankentwurfs ordnen (3 P), ERD Ticketsystem um Tätigkeiten ergänzen (5 P)</td><td>8</td></tr>
+<tr><td>Frühjahr 2026</td><td>ERD Artikel – LKW mit Verladezeit und Menge, Primärschlüssel kennzeichnen</td><td>8</td></tr>
+</table></div>
+<div class="merk">Gefragt wird immer dasselbe Muster: Text lesen, Entitäten, Attribute, Primärschlüssel, Beziehung und Kardinalität in ein vorgegebenes Diagramm eintragen.</div>
+<div class="toc">
+<a href="#z-grund">Grundbegriffe</a><a href="#z-key">Schlüssel</a><a href="#z-chen">Chen-Notation</a><a href="#z-kard">Kardinalitäten</a><a href="#z-text">Vom Text zum ERD</a><a href="#z-f26">F 2026 Artikel–LKW</a><a href="#z-h22">H 2022 Walzanlage</a><a href="#z-h23">H 2023 Tätigkeiten</a><a href="#z-tab">ERD in Tabellen</a><a href="#z-anom">Redundanz und Anomalien</a><a href="#z-phase">Entwurfsphasen</a><a href="#z-fehler">Typische Fehler</a>
+</div>
+</div>
+
+<div class="box" id="z-grund">
+<h2>1. Grundbegriffe der relationalen Datenbank</h2>
+<div class="tw"><table>
+<tr><th>Begriff</th><th>Bedeutung</th><th>Beispiel</th></tr>
+<tr><td>Relation (Tabelle)</td><td>Daten gleicher Art in Zeilen und Spalten</td><td>Tabelle Kunde</td></tr>
+<tr><td>Datensatz (Tupel, Zeile)</td><td>ein Eintrag, beschreibt ein Objekt</td><td>Kunde 4711, Müller, Dresden</td></tr>
+<tr><td>Attribut (Spalte, Feld)</td><td>eine Eigenschaft</td><td>Ort</td></tr>
+<tr><td>Wertebereich (Domäne)</td><td>erlaubte Werte eines Attributs</td><td>PLZ: 5 Ziffern</td></tr>
+<tr><td>DBMS</td><td>Datenbankmanagementsystem: Software, die die Datenbank verwaltet</td><td>MySQL, MariaDB, PostgreSQL, Microsoft SQL Server, Access</td></tr>
+</table></div>
+<p><b>Vorteile einer Datenbank gegenüber einzelnen Dateien oder Tabellenblättern:</b> keine oder kaum Redundanz, Daten bleiben widerspruchsfrei (Konsistenz, Integrität), mehrere Benutzer gleichzeitig, Zugriffsrechte, zentrale Datensicherung, Daten unabhängig von den Programmen, die sie nutzen.</p>
+</div>
+
+<div class="box" id="z-key">
+<h2>2. Primärschlüssel und Fremdschlüssel</h2>
+<ul>
+<li><b>Primärschlüssel (PK):</b> identifiziert jeden Datensatz eindeutig, darf nicht leer sein und sich nicht wiederholen. Meist eine künstliche Nummer (KundenID, AID, LID).</li>
+<li><b>Zusammengesetzter Schlüssel:</b> mehrere Attribute zusammen sind eindeutig, z. B. (AID, LID) in einer Zwischentabelle.</li>
+<li><b>Natürlicher Schlüssel:</b> stammt aus den Daten selbst, z. B. Kfz-Kennzeichen oder ISBN. <b>Künstlicher Schlüssel:</b> fortlaufende Nummer ohne Bedeutung, ändert sich nie.</li>
+<li><b>Fremdschlüssel (FK):</b> Attribut, das auf den Primärschlüssel einer anderen Tabelle verweist und so die Beziehung herstellt.</li>
+<li><b>Referenzielle Integrität:</b> Ein Fremdschlüssel darf nur auf vorhandene Datensätze zeigen. Ein Kunde mit Tickets kann nicht einfach gelöscht werden.</li>
+</ul>
+<div class="merk">Name oder Geburtsdatum sind keine guten Primärschlüssel: Sie können doppelt vorkommen oder sich ändern.</div>
+</div>
+
+<div class="box" id="z-chen">
+<h2>3. ER-Diagramm in Chen-Notation</h2>
+<p>Die IHK gibt die Notation als Hinweis mit (H 2022). So sieht sie aus:</p>
+<div class="tw"><table>
+<tr><th>Element</th><th>Darstellung</th></tr>
+<tr><td>Entitätstyp</td><td>Rechteck, Name im Singular (Kunde, Ticket)</td></tr>
+<tr><td>Attribut</td><td>Ellipse, mit einer Linie am Entitätstyp</td></tr>
+<tr><td>Primärschlüssel</td><td>Attribut <u>unterstrichen</u></td></tr>
+<tr><td>Fremdschlüssel</td><td>nachgestelltes # (H 2022) oder Zusatz (FK) (H 2023), z. B. KundenID#</td></tr>
+<tr><td>Beziehung</td><td>Raute mit einem Verb (eröffnet, erfasst, führt aus)</td></tr>
+<tr><td>Kardinalität</td><td>1, n oder m an den Linien zwischen Raute und Rechteck</td></tr>
+<tr><td>Beziehungsattribut</td><td>Ellipse an der Raute (z. B. Verladezeit, Menge)</td></tr>
+</table></div>
+<p><b>Entität</b> = ein konkretes Objekt (der Kunde Müller). <b>Entitätstyp</b> = die Art (Kunde). Im Diagramm stehen Entitätstypen.</p>
+</div>
+
+<div class="box" id="z-kard">
+<h2>4. Kardinalitäten</h2>
+<div class="tw"><table>
+<tr><th>Art</th><th>Bedeutung</th><th>Beispiel</th></tr>
+<tr><td>1:1</td><td>einem Datensatz steht genau einer gegenüber</td><td>Mitarbeiter – Dienstwagen (wenn jeder höchstens einen hat)</td></tr>
+<tr><td>1:n</td><td>einer auf der einen Seite, viele auf der anderen</td><td>Kunde – Ticket: ein Kunde eröffnet viele Tickets, ein Ticket gehört zu einem Kunden</td></tr>
+<tr><td>n:m</td><td>auf beiden Seiten viele</td><td>Artikel – LKW: ein Artikel auf mehreren LKW, ein LKW lädt mehrere Artikel</td></tr>
+</table></div>
+<div class="bsp"><b>So liest du es (Chen):</b> Bei Kunde steht 1, bei Ticket steht n. Lies von links: „<b>Ein</b> Kunde eröffnet <b>n</b> Tickets.“ Und zurück: „Ein Ticket wird von <b>einem</b> Kunden eröffnet.“ Die Zahl steht jeweils auf der Seite der Entität, deren Anzahl sie angibt.</div>
+<div class="merk">Prüfe jede Beziehung in beide Richtungen mit „Ein … hat wie viele …?“. Zweimal „viele“ ergibt n:m.</div>
+</div>
+
+<div class="box" id="z-text">
+<h2>5. Vom Aufgabentext zum ERD</h2>
+<ol>
+<li><b>Substantive</b> markieren. Was eigene Eigenschaften hat und mehrfach vorkommt, wird ein <b>Entitätstyp</b> (Artikel, LKW). Einfache Werte werden <b>Attribute</b> (Artikelname, Kennzeichen).</li>
+<li>Für jeden Entitätstyp einen <b>Primärschlüssel</b> festlegen und unterstreichen. Gibt der Text eine ID vor (AID, LID), diese nehmen.</li>
+<li><b>Verben</b> werden <b>Beziehungen</b> (verladen, eröffnet, führt aus).</li>
+<li><b>Mengenwörter</b> geben die Kardinalität: „mehrere“, „jede“, „eine oder mehrere“, „genau ein“.</li>
+<li>Attribute, die zu beiden Seiten gehören (Verladezeit, Menge pro Artikel und LKW), an die <b>Beziehung</b> hängen.</li>
+<li>Am Ende jedes Attribut aus dem Text abhaken: Fehlt keins? Steht keins doppelt?</li>
+</ol>
+</div>
+
+<div class="box" id="z-f26">
+<h2>6. Frühjahr 2026: Artikel und LKW (8 P)</h2>
+<p>Text: Artikel werden auf mehreren LKW verladen. Gespeichert werden Artikelnummer (AID), Artikelname, Einzelgewicht, Fahrzeugnummer (LID), Kennzeichen, LKW-Typ, Verladezeit und Menge pro Artikel. Primärschlüssel kennzeichnen.</p>
+<div class="bsp"><b>Lösung:</b><br>
+<b>Artikel</b>: <u>AID</u>, Artikelname, Einzelgewicht<br>
+<b>LKW</b>: <u>LID</u>, Kennzeichen, Typ<br>
+Beziehung <b>wird verladen auf</b> zwischen Artikel (<b>n</b>) und LKW (<b>m</b>)<br>
+Beziehungsattribute an der Raute: <b>Verladezeit</b>, <b>Menge</b><br>
+Begründung: Ein Artikel kommt auf mehrere LKW, ein LKW lädt mehrere Artikel → n:m. Verladezeit und Menge hängen von Artikel <b>und</b> LKW ab, deshalb gehören sie an die Beziehung.</div>
+<p>Als Tabellen: Artikel(<u>AID</u>, Artikelname, Einzelgewicht), LKW(<u>LID</u>, Kennzeichen, Typ), Verladung(<u>AID#</u>, <u>LID#</u>, Verladezeit, Menge). Soll derselbe Artikel mehrmals auf denselben LKW geladen werden, kommt die Verladezeit mit in den Schlüssel.</p>
+</div>
+
+<div class="box" id="z-h22">
+<h2>7. Herbst 2022: Walzanlage und Produktionsdaten (6 P)</h2>
+<p>Text: mehrere Walzanlagen, je Anlage Spezifikation (herstellbare Dicken), Baujahr, Bezeichnung, eindeutige Maschinennummer. Für jede Walzanlage Produktionsdaten (Breite, Länge, Dicke, Anzahl) mit Zeitstempel. Fremdschlüssel müssen nicht eingetragen werden.</p>
+<div class="bsp"><b>Lösung:</b><br>
+<b>Walzanlage</b>: <u>Maschinennummer</u>, Bezeichnung, Baujahr, Spezifikation<br>
+<b>Produktionsdaten</b>: <u>ProduktionsID</u>, Zeitstempel, Breite, Länge, Dicke, Anzahl<br>
+Beziehung <b>produziert</b>: Walzanlage <b>1</b> – Produktionsdaten <b>n</b><br>
+Begründung: Eine Anlage erzeugt viele Produktionsdatensätze, jeder Datensatz stammt von genau einer Anlage.</div>
+<p>In der Tabelle käme Maschinennummer# als Fremdschlüssel zu den Produktionsdaten (n-Seite). Statt ProduktionsID ist auch (Maschinennummer, Zeitstempel) als Schlüssel denkbar.</p>
+</div>
+
+<div class="box" id="z-h23">
+<h2>8. Herbst 2023: Ticketsystem um Tätigkeiten ergänzen (5 P)</h2>
+<p>Gegeben: Kunde 1 – eröffnet – n Ticket, Mitarbeiter 1 – erfasst – n Ticket. Neu: Ein Ticket wird in einer oder mehreren Tätigkeiten bearbeitet, die Mitarbeiter der Serviceabteilung durchführen. Zu jeder Tätigkeit Beschreibung, Ergebnis, Start und Ende. Im Diagramm vorgegeben: Tätigkeiten mit TätigkeitsID, TicketID(FK), Ergebnis, Beschreibung und drei leeren Ellipsen, Rauten „führt zu“ und „führt aus“ ohne Kardinalitäten.</p>
+<div class="bsp"><b>Lösung:</b><br>
+Leere Ellipsen: <b>Start</b>, <b>Ende</b>, <b>MitarbeiterID(FK)</b><br>
+Ticket <b>1</b> – führt zu – <b>n</b> Tätigkeiten<br>
+Mitarbeiter <b>1</b> – führt aus – <b>n</b> Tätigkeiten<br>
+Begründung: Ein Ticket hat eine oder mehrere Tätigkeiten, jede Tätigkeit gehört zu einem Ticket. Ein Mitarbeiter führt viele Tätigkeiten aus, jede Tätigkeit führt ein Mitarbeiter aus. Der Fremdschlüssel steht immer auf der n-Seite.</div>
+</div>
+
+<div class="box" id="z-tab">
+<h2>9. Vom ERD zu den Tabellen</h2>
+<div class="tw"><table>
+<tr><th>Beziehung</th><th>Umsetzung</th></tr>
+<tr><td>1:n</td><td>Primärschlüssel der 1-Seite als Fremdschlüssel in die Tabelle der n-Seite. Ticket bekommt KundenID#.</td></tr>
+<tr><td>n:m</td><td>Eigene <b>Zwischentabelle</b> (Verbindungstabelle) mit beiden Fremdschlüsseln, die zusammen den Primärschlüssel bilden, plus die Beziehungsattribute. Aus 2 Entitätstypen werden 3 Tabellen.</td></tr>
+<tr><td>1:1</td><td>Fremdschlüssel in eine der beiden Tabellen, oft dorthin, wo die Beziehung optional ist. Manchmal werden beide Tabellen zusammengelegt.</td></tr>
+</table></div>
+<div class="bsp"><b>Kurzschreibweise:</b> Kunde(<u>KundenID</u>, Name, PLZ, Ort) · Ticket(<u>TicketID</u>, Problembeschreibung, Priorität, KundenID#)</div>
+<div class="merk">Relationale Datenbanken können n:m nicht direkt speichern. Eine n:m-Beziehung wird immer in zwei 1:n-Beziehungen zur Zwischentabelle aufgelöst.</div>
+</div>
+
+<div class="box" id="z-anom">
+<h2>10. Redundanz und Anomalien</h2>
+<p>Stehen Kundendaten in jeder Bestellzeile, werden sie mehrfach gespeichert (<b>Redundanz</b>). Das führt zu Fehlern:</p>
+<div class="tw"><table>
+<tr><th>Anomalie</th><th>Problem</th><th>Beispiel</th></tr>
+<tr><td>Änderungsanomalie</td><td>eine Änderung muss in vielen Zeilen erfolgen, sonst widersprechen sich die Daten</td><td>Kunde zieht um, Ort steht in 5 Bestellzeilen</td></tr>
+<tr><td>Einfügeanomalie</td><td>ein Datensatz kann nicht ohne andere Daten angelegt werden</td><td>neuer Kunde ohne Bestellung nicht speicherbar</td></tr>
+<tr><td>Löschanomalie</td><td>beim Löschen gehen ungewollt andere Daten verloren</td><td>letzte Bestellung gelöscht, Kundenadresse weg</td></tr>
+</table></div>
+<p><b>Lösung:</b> Daten auf mehrere Tabellen verteilen und über Schlüssel verbinden (Normalisierung). Kurz: <b>1. NF</b> nur einzelne Werte je Feld (keine Listen wie „Tel1, Tel2“ in einem Feld). <b>2. NF</b> jedes Nichtschlüsselattribut hängt vom ganzen Schlüssel ab. <b>3. NF</b> keine Abhängigkeit zwischen Nichtschlüsselattributen (Ort hängt an der PLZ).</p>
+<div class="merk">Normalformen wurden in den 7 vorliegenden Prüfungen nicht abgefragt. Wichtig ist das Prinzip: jede Information nur einmal speichern.</div>
+</div>
+
+<div class="box" id="z-phase">
+<h2>11. Phasen des Datenbankentwurfs (H 2023, 3 P)</h2>
+<p>Aufgabe: Die Vorgänge nach der Anforderungsanalyse ordnen: Test und Validation, Entwurf der Verteilung im Netz, Logischer Entwurf, Konzeptioneller Entwurf, Anwendung und Wartung, Physischer Entwurf/Implementierung.</p>
+<ol>
+<li><b>Anforderungsanalyse:</b> Welche Daten, welche Abläufe, welche Nutzer? (vorgegeben)</li>
+<li><b>Konzeptioneller Entwurf:</b> ER-Modell, unabhängig vom DBMS.</li>
+<li><b>Logischer Entwurf:</b> ER-Modell in Tabellen mit Schlüsseln umsetzen, normalisieren.</li>
+<li><b>Entwurf der Verteilung im Netz:</b> Auf welchen Servern liegen welche Daten?</li>
+<li><b>Physischer Entwurf/Implementierung:</b> Tabellen im gewählten DBMS anlegen, Datentypen, Indizes, Speicher.</li>
+<li><b>Test und Validation:</b> Mit Testdaten prüfen, ob alle Anforderungen erfüllt sind.</li>
+<li><b>Anwendung und Wartung:</b> Betrieb, Sicherung, Anpassungen.</li>
+</ol>
+<div class="merk">Fest steht die Reihenfolge konzeptionell → logisch → physisch → Test → Betrieb. Die Lage des Verteilungsentwurfs unterscheidet sich je nach Lehrbuch: Manche setzen ihn vor den logischen Entwurf. Die offizielle IHK-Lösung liegt hier nicht vor. Begründe deine Reihenfolge kurz, wenn Platz ist.</div>
+</div>
+
+<div class="box" id="z-fehler">
+<h2>12. Typische Fehler und Prüfungstipps</h2>
+<div class="err">Primärschlüssel nicht unterstrichen, obwohl der Hinweis es verlangt (F 2026: „Kennzeichnen Sie die Primärschlüssel“).</div>
+<div class="err">Kardinalität auf der falschen Seite: „Ein Kunde hat n Tickets“ → das n steht bei Ticket.</div>
+<div class="err">Beziehungsattribute wie Menge oder Verladezeit an eine Entität hängen, obwohl sie von beiden Seiten abhängen.</div>
+<div class="err">Fremdschlüssel auf die 1-Seite statt auf die n-Seite setzen.</div>
+<div class="err">Attribute aus dem Text vergessen. Jedes Wort abhaken.</div>
+<div class="err">SQL lernen: Steht ausdrücklich nicht mehr im Katalog.</div>
+<div class="merk">Für jede Beziehung beide Richtungen in einem Satz formulieren. Das kostet zehn Sekunden und verhindert die meisten Punktverluste.</div>
+</div>
+</section>
+
+
+<section class="tab" id="karten">
+<div class="box">
+<div class="row" style="justify-content:space-between">
+<div class="stat" id="kStat"></div>
+<div class="row">
+<button class="btn sec" id="kMix">Mischen</button>
+<button class="btn sec" id="kWrong">Nur „nicht gewusst“</button>
+<button class="btn sec" id="kAll">Alle Karten</button>
+<button class="btn sec" id="kReset">Zurücksetzen</button>
+</div>
+</div>
+<div class="bar"><i id="kBar"></i></div>
+<div class="flip" id="kCard"><div class="in"><div class="f" id="kF"></div><div class="b" id="kB"></div></div></div>
+<p class="hint">Karte antippen zum Umdrehen</p>
+<div class="row" style="justify-content:center">
+<button class="btn sec" id="kPrev">◀</button>
+<button class="btn bad" id="kNo">Nicht gewusst</button>
+<button class="btn ok" id="kYes">Gewusst</button>
+<button class="btn sec" id="kNext">▶</button>
+</div>
+</div>
+</section>
+
+<section class="tab" id="quiz">
+<div class="box">
+<div class="row" style="justify-content:space-between">
+<div class="stat" id="qStat"></div>
+<div class="row">
+<button class="btn sec" id="qWrong">Falsche wiederholen</button>
+<button class="btn sec" id="qNew">Neu starten (gemischt)</button>
+</div>
+</div>
+<div class="bar"><i id="qBar"></i></div>
+<div id="qBox"></div>
+<div class="row" style="justify-content:flex-end;margin-top:10px"><button class="btn" id="qNext">Weiter</button></div>
+</div>
+</section>
+
+<section class="tab" id="pruef">
+<div class="box">
+<h2>Prüfungsaufgaben im IHK-Stil</h2>
+<p class="stat">Die Aufgaben 1 bis 8 bekommen bei jedem Klick auf „Neue Variante“ andere Daten und Fälle. Trage deine Ergebnisse ein, prüfe sie, klappe dann die Musterlösung auf und bewerte dich selbst. Alles wird im Browser gespeichert.</p>
+<div class="row"><button class="btn sec" id="pAllNew">Alle Aufgaben 1 bis 8 neu</button><button class="btn sec" id="pReset">Eingaben und Bewertung löschen</button></div>
+</div>
+<div id="pList"></div>
+<div class="sumbox"><div id="pSum"></div><div id="pNote"></div></div>
+</section>
+</main>
+
+<script>
+(function(){
+var store={get:function(k,d){try{var v=localStorage.getItem("ap1_408_"+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set:function(k,v){try{localStorage.setItem("ap1_408_"+k,JSON.stringify(v))}catch(e){}},del:function(k){try{localStorage.removeItem("ap1_408_"+k)}catch(e){}}};
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function rnd(x,d){var f=Math.pow(10,d);return Math.round((x+(x>=0?1:-1)*1e-9)*f)/f}
+function fmt(x,d){if(d===undefined)d=2;return Number(x).toLocaleString("de-DE",{minimumFractionDigits:0,maximumFractionDigits:d})}
+function fmtF(x,d){return Number(x).toLocaleString("de-DE",{minimumFractionDigits:d,maximumFractionDigits:d})}
+function parseNum(s){s=String(s).trim().replace(/\s/g,"").replace(/[^\d,.\-]/g,"");if(!s)return NaN;if(s.indexOf(",")>=0){s=s.replace(/\./g,"").replace(",",".")}else if(/^-?\d{1,3}(\.\d{3})+$/.test(s)){s=s.replace(/\./g,"")}return parseFloat(s)}
+
+var tabs=document.querySelectorAll("#nav button");
+function showTab(t){tabs.forEach(function(b){b.classList.toggle("on",b.dataset.t===t)});document.querySelectorAll("section.tab").forEach(function(s){s.classList.toggle("on",s.id===t)});store.set("tab",t);window.scrollTo(0,0)}
+tabs.forEach(function(b){b.addEventListener("click",function(){showTab(b.dataset.t)})});
+
+var CARDS=[
+["Relationale Datenbank","Speichert Daten in Tabellen (Relationen), die über Schlüssel miteinander verbunden sind"],
+["Relation","Andere Bezeichnung für eine Tabelle"],
+["Datensatz / Tupel","Eine Zeile der Tabelle, beschreibt ein einzelnes Objekt"],
+["Attribut","Eine Spalte der Tabelle, eine Eigenschaft wie Name oder Ort"],
+["Wertebereich (Domäne)","Menge der erlaubten Werte eines Attributs, z. B. PLZ mit 5 Ziffern"],
+["DBMS","Datenbankmanagementsystem: Software zur Verwaltung der Datenbank, z. B. MySQL, MariaDB, PostgreSQL, Microsoft SQL Server"],
+["Vorteile einer Datenbank","Wenig Redundanz, konsistente Daten, Mehrbenutzerbetrieb, Zugriffsrechte, zentrale Sicherung, Datenunabhängigkeit"],
+["Primärschlüssel (PK)","Attribut oder Attributkombination, die jeden Datensatz eindeutig identifiziert, nie leer, nie doppelt"],
+["Fremdschlüssel (FK)","Attribut, das auf den Primärschlüssel einer anderen Tabelle verweist und die Beziehung herstellt"],
+["Zusammengesetzter Schlüssel","Primärschlüssel aus mehreren Attributen, z. B. (AID, LID) in einer Zwischentabelle"],
+["Natürlicher Schlüssel","Schlüssel aus den Daten selbst, z. B. ISBN oder Kfz-Kennzeichen"],
+["Künstlicher Schlüssel","Fortlaufende Nummer ohne inhaltliche Bedeutung, z. B. KundenID, ändert sich nie"],
+["Warum ist der Name kein guter Primärschlüssel?","Namen können doppelt vorkommen und sich ändern, z. B. durch Heirat"],
+["Referenzielle Integrität","Fremdschlüssel dürfen nur auf vorhandene Datensätze verweisen"],
+["ER-Modell","Entity-Relationship-Modell: grafischer Entwurf von Entitätstypen, Attributen und Beziehungen vor der Umsetzung in Tabellen"],
+["Entität","Ein konkretes Objekt, z. B. der Kunde Müller oder der LKW DD-AB 123"],
+["Entitätstyp","Die Art gleichartiger Entitäten, z. B. Kunde oder LKW, im ERD ein Rechteck"],
+["Chen-Notation: Rechteck","Entitätstyp"],
+["Chen-Notation: Ellipse","Attribut"],
+["Chen-Notation: Raute","Beziehung, beschriftet mit einem Verb"],
+["Chen-Notation: unterstrichenes Attribut","Primärschlüssel"],
+["Attribut mit nachgestelltem # (IHK-Hinweis)","Fremdschlüssel, z. B. KundenID#"],
+["Beziehungsattribut","Attribut an der Raute, das von beiden beteiligten Entitäten abhängt, z. B. Menge, Verladezeit"],
+["Kardinalität","Gibt an, wie viele Datensätze der einen Seite mit wie vielen der anderen in Beziehung stehen: 1:1, 1:n, n:m"],
+["1:1-Beziehung","Einem Datensatz steht genau einer gegenüber, z. B. Mitarbeiter – Dienstwagen"],
+["1:n-Beziehung","Einer auf der einen Seite, viele auf der anderen, z. B. Kunde – Ticket"],
+["n:m-Beziehung","Auf beiden Seiten viele, z. B. Artikel – LKW"],
+["Wie liest man „Kunde 1 – eröffnet – n Ticket“?","Ein Kunde eröffnet n Tickets, ein Ticket wird von einem Kunden eröffnet"],
+["Test für die Kardinalität","Beide Richtungen fragen: Ein A hat wie viele B? Ein B hat wie viele A? Zweimal viele = n:m"],
+["Signalwörter für viele","mehrere, eine oder mehrere, beliebig viele, jeweils viele"],
+["Vom Text zum ERD: Substantive","Werden Entitätstypen (mit eigenen Eigenschaften) oder Attribute (einfache Werte)"],
+["Vom Text zum ERD: Verben","Werden Beziehungen, z. B. verladen, eröffnet, führt aus"],
+["1:n in Tabellen umsetzen","Primärschlüssel der 1-Seite als Fremdschlüssel in die Tabelle der n-Seite"],
+["n:m in Tabellen umsetzen","Zwischentabelle mit beiden Fremdschlüsseln als gemeinsamem Primärschlüssel plus Beziehungsattribute"],
+["1:1 in Tabellen umsetzen","Fremdschlüssel in eine der beiden Tabellen, oder Tabellen zusammenlegen"],
+["Wie viele Tabellen ergibt eine n:m-Beziehung zwischen 2 Entitätstypen?","3: zwei Entitätstabellen und eine Zwischentabelle"],
+["Zwischentabelle","Verbindungstabelle, die eine n:m-Beziehung in zwei 1:n-Beziehungen auflöst"],
+["Kurzschreibweise einer Tabelle","Tabellenname(PK unterstrichen, Attribute, FK#), z. B. Ticket(TicketID, Priorität, KundenID#)"],
+["F 2026: Entitätstypen","Artikel (AID, Artikelname, Einzelgewicht) und LKW (LID, Kennzeichen, Typ)"],
+["F 2026: Beziehung","Artikel n – wird verladen auf – m LKW, mit Verladezeit und Menge an der Beziehung"],
+["F 2026: Warum Menge an der Beziehung?","Die Menge hängt vom Artikel und vom LKW ab, gehört also zu keiner Seite allein"],
+["H 2022: Walzanlage","Maschinennummer (PK), Bezeichnung, Baujahr, Spezifikation"],
+["H 2022: Produktionsdaten","ProduktionsID (PK), Zeitstempel, Breite, Länge, Dicke, Anzahl"],
+["H 2022: Kardinalität","Walzanlage 1 – n Produktionsdaten"],
+["H 2023: fehlende Attribute der Tätigkeit","Start, Ende, MitarbeiterID(FK)"],
+["H 2023: Kardinalitäten der Tätigkeit","Ticket 1 – n Tätigkeiten, Mitarbeiter 1 – n Tätigkeiten"],
+["Wo steht der Fremdschlüssel bei 1:n?","Immer auf der n-Seite"],
+["Redundanz","Dieselbe Information ist mehrfach gespeichert"],
+["Änderungsanomalie","Eine Änderung muss in vielen Zeilen erfolgen, sonst widersprechen sich die Daten"],
+["Einfügeanomalie","Ein Datensatz kann nicht angelegt werden, ohne andere Daten mit anzulegen"],
+["Löschanomalie","Beim Löschen eines Datensatzes gehen ungewollt andere Informationen verloren"],
+["Normalisierung","Aufteilen der Daten auf mehrere Tabellen, um Redundanz und Anomalien zu vermeiden"],
+["1. Normalform","Jedes Feld enthält nur einen einzelnen Wert, keine Listen"],
+["2. Normalform","1. NF und jedes Nichtschlüsselattribut hängt vom ganzen Primärschlüssel ab"],
+["3. Normalform","2. NF und kein Nichtschlüsselattribut hängt von einem anderen Nichtschlüsselattribut ab"],
+["Konzeptioneller Entwurf","ER-Modell erstellen, unabhängig vom DBMS"],
+["Logischer Entwurf","ER-Modell in Tabellen mit Schlüsseln überführen und normalisieren"],
+["Physischer Entwurf","Tabellen im konkreten DBMS mit Datentypen, Indizes und Speicherorten anlegen"],
+["Reihenfolge des Datenbankentwurfs (Kern)","Anforderungsanalyse → konzeptionell → logisch → physisch/Implementierung → Test → Betrieb und Wartung"],
+["Konsistenz","Die Daten sind widerspruchsfrei"],
+["Ist SQL Prüfungsstoff in AP1?","Nein, der Katalog nennt bei Fragenkomplex 04 ausdrücklich „Ohne: SQL“"]
+];
+var kDone=store.get("kDone",{});
+var kOrder=store.get("kOrder",null);
+var kPos=store.get("kPos",0);
+var kMode=store.get("kMode","all");
+function kInit(){var ids=CARDS.map(function(c,i){return i});if(kMode==="wrong"){ids=ids.filter(function(i){return kDone[i]==="n"})}if(!kOrder||kOrder.length!==ids.length||kOrder.some(function(i){return ids.indexOf(i)<0})){kOrder=ids}if(kPos>=kOrder.length)kPos=0}
+function kSave(){store.set("kDone",kDone);store.set("kOrder",kOrder);store.set("kPos",kPos);store.set("kMode",kMode)}
+function kRender(){kInit();var y=0,n=0;CARDS.forEach(function(c,i){if(kDone[i]==="y")y++;else if(kDone[i]==="n")n++});$("kStat").innerHTML=(kMode==="wrong"?"Modus: nur nicht gewusste · ":"")+"Karte "+(kOrder.length?kPos+1:0)+" von "+kOrder.length+" · gewusst "+y+" · nicht gewusst "+n+" · offen "+(CARDS.length-y-n);$("kBar").style.width=(y/CARDS.length*100)+"%";$("kCard").classList.remove("turn");if(!kOrder.length){$("kF").innerHTML="Keine Karten in diesem Modus. Super!";$("kB").innerHTML="Wechsle zu „Alle Karten“.";return}var c=CARDS[kOrder[kPos]];var st=kDone[kOrder[kPos]];setTimeout(function(){$("kF").innerHTML="<div>"+c[0]+(st?'<br><span class="pill" style="margin-top:8px">'+(st==="y"?"gewusst":"nicht gewusst")+"</span>":"")+"</div>";$("kB").innerHTML="<div>"+c[1]+"</div>"},kAnimating?200:0);kAnimating=false;kSave()}
+var kAnimating=false;
+$("kCard").addEventListener("click",function(){$("kCard").classList.toggle("turn")});
+function kMark(v){if(!kOrder.length)return;kDone[kOrder[kPos]]=v;if(kMode==="wrong"&&v==="y"){kOrder.splice(kPos,1);if(kPos>=kOrder.length)kPos=0}else{kPos=(kPos+1)%kOrder.length}kAnimating=$("kCard").classList.contains("turn");kRender()}
+$("kYes").addEventListener("click",function(){kMark("y")});
+$("kNo").addEventListener("click",function(){kMark("n")});
+$("kNext").addEventListener("click",function(){if(kOrder.length){kPos=(kPos+1)%kOrder.length;kAnimating=$("kCard").classList.contains("turn");kRender()}});
+$("kPrev").addEventListener("click",function(){if(kOrder.length){kPos=(kPos-1+kOrder.length)%kOrder.length;kAnimating=$("kCard").classList.contains("turn");kRender()}});
+$("kMix").addEventListener("click",function(){kInit();kOrder=shuffle(kOrder);kPos=0;kRender()});
+$("kWrong").addEventListener("click",function(){kMode="wrong";kOrder=null;kPos=0;kInit();kOrder=shuffle(kOrder);kRender()});
+$("kAll").addEventListener("click",function(){kMode="all";kOrder=null;kPos=0;kRender()});
+$("kReset").addEventListener("click",function(){kDone={};kMode="all";kOrder=null;kPos=0;kRender()});
+
+var QZ=[
+["Wie heißt eine Tabelle im relationalen Modell?",["Relation","Entität","Domäne","Kardinalität"],0,"Relation = Tabelle, Tupel = Zeile, Attribut = Spalte."],
+["Was ist ein Tupel?",["eine Zeile, also ein Datensatz","eine Spalte","eine Beziehung","ein Schlüssel"],0,"Ein Tupel beschreibt ein einzelnes Objekt."],
+["Was beschreibt ein Attribut?",["eine Eigenschaft, also eine Spalte","einen ganzen Datensatz","eine Beziehung zwischen Tabellen","das DBMS"],0,"Zum Beispiel Name, Ort, Kennzeichen."],
+["Welche Eigenschaft muss ein Primärschlüssel haben?",["eindeutig und nie leer","immer ein Text","immer zweistellig","darf sich wiederholen"],0,"Er identifiziert jeden Datensatz eindeutig."],
+["Was ist ein Fremdschlüssel?",["ein Attribut, das auf den Primärschlüssel einer anderen Tabelle verweist","ein verschlüsseltes Passwortfeld","der zweite Primärschlüssel einer Tabelle","ein Schlüssel aus einer fremden Datenbank"],0,"Er stellt die Beziehung zwischen Tabellen her."],
+["Welches Attribut eignet sich am besten als Primärschlüssel für Kunden?",["KundenID","Nachname","Geburtsdatum","Ort"],0,"Namen und Daten können doppelt sein oder sich ändern."],
+["Was bedeutet referenzielle Integrität?",["Fremdschlüssel verweisen nur auf vorhandene Datensätze","alle Tabellen sind verschlüsselt","jede Tabelle hat genau 3 Spalten","Daten werden täglich gesichert"],0,"Ein Ticket kann nicht auf einen nicht vorhandenen Kunden zeigen."],
+["Was ist ein zusammengesetzter Schlüssel?",["ein Primärschlüssel aus mehreren Attributen","ein Fremdschlüssel mit Bindestrich","zwei Primärschlüssel in zwei Tabellen","ein Passwort aus Zahlen und Buchstaben"],0,"Zum Beispiel (AID, LID) in einer Zwischentabelle."],
+["Wofür steht DBMS?",["Datenbankmanagementsystem","Daten-Backup-Management-Server","Datenbank-Modell-Schema","Digital Business Management Software"],0,"Software, die Datenbanken verwaltet."],
+["Welches Programm ist ein DBMS?",["MariaDB","Wireshark","Apache Tomcat","Notepad++"],0,"Weitere: MySQL, PostgreSQL, Microsoft SQL Server."],
+["Was ist ein Vorteil einer Datenbank gegenüber vielen Excel-Dateien?",["Daten werden nur einmal gespeichert und bleiben konsistent","sie braucht keinen Speicherplatz","sie funktioniert ohne Rechte","sie muss nie gesichert werden"],0,"Weitere Vorteile: Mehrbenutzerbetrieb, Zugriffsrechte."],
+["Wie wird in der Chen-Notation ein Entitätstyp dargestellt?",["Rechteck","Ellipse","Raute","Kreis mit Punkt"],0,"Attribut = Ellipse, Beziehung = Raute."],
+["Wie wird ein Attribut dargestellt?",["Ellipse","Rechteck","Raute","Dreieck"],0,"Mit einer Linie am Entitätstyp."],
+["Wie wird eine Beziehung dargestellt?",["Raute mit einem Verb","Rechteck mit Substantiv","Ellipse mit Zahl","gestrichelter Pfeil"],0,"Zum Beispiel „eröffnet“."],
+["Wie kennzeichnet man im ERD den Primärschlüssel?",["Attribut unterstreichen","Attribut durchstreichen","Attribut fett in Rot","Attribut mit Stern am Ende"],0,"So steht es im IHK-Hinweis."],
+["Wie kennzeichnet der IHK-Hinweis (H 2022) einen Fremdschlüssel?",["mit nachgestelltem #","mit Unterstreichung","mit Fragezeichen","mit Großbuchstaben"],0,"Zum Beispiel KundenID#. In H 2023 steht (FK)."],
+["Was ist der Unterschied zwischen Entität und Entitätstyp?",["Entität = konkretes Objekt, Entitätstyp = die Art","es gibt keinen","Entität = Tabelle, Entitätstyp = Spalte","Entitätstyp = Beziehung"],0,"Kunde Müller ist eine Entität des Typs Kunde."],
+["Ein Kunde kann viele Tickets eröffnen, ein Ticket gehört zu genau einem Kunden. Kardinalität?",["1:n","1:1","n:m","0:0"],0,"Das n steht bei Ticket."],
+["Artikel werden auf mehrere LKW verladen, ein LKW lädt mehrere Artikel. Kardinalität?",["n:m","1:n","1:1","n:1 nur von LKW aus"],0,"F 2026."],
+["Ein Mitarbeiter hat genau einen Dienstausweis, ein Ausweis gehört genau einem Mitarbeiter.",["1:1","1:n","n:m","keine Beziehung"],0,"Je Seite genau einer."],
+["Eine Walzanlage erzeugt viele Produktionsdatensätze, jeder Datensatz stammt von einer Anlage.",["1:n","n:m","1:1","m:1 zur Anlage hin"],0,"H 2022."],
+["Studierende belegen mehrere Kurse, Kurse haben viele Studierende.",["n:m","1:n","1:1","n:1"],0,"Zweimal viele."],
+["Bei „Kunde 1 – eröffnet – n Ticket“: Wo steht das n?",["an der Linie bei Ticket","an der Linie bei Kunde","in der Raute","am Attribut KundenID"],0,"Es gibt an, wie viele Tickets ein Kunde hat."],
+["Wohin gehört das Attribut „Menge pro Artikel“ bei Artikel n – verladen – m LKW?",["an die Beziehung","zum Artikel","zum LKW","als eigene Entität"],0,"Die Menge hängt von Artikel und LKW ab."],
+["Welches Attribut gehört bei F 2026 zum LKW?",["Kennzeichen","Einzelgewicht","Artikelname","Menge"],0,"LKW: LID, Kennzeichen, Typ."],
+["Welches ist bei F 2026 der Primärschlüssel des Artikels?",["AID","Artikelname","Einzelgewicht","LID"],0,"Artikelnummer AID."],
+["Wie wird eine 1:n-Beziehung in Tabellen umgesetzt?",["PK der 1-Seite als FK in die Tabelle der n-Seite","PK der n-Seite als FK in die 1-Seite","immer eine Zwischentabelle","beide Tabellen zusammenlegen"],0,"Ticket bekommt KundenID#."],
+["Wie wird eine n:m-Beziehung umgesetzt?",["über eine Zwischentabelle mit beiden Fremdschlüsseln","Fremdschlüssel in eine der beiden Tabellen","gar nicht, sie ist verboten","durch Zusammenlegen der Tabellen"],0,"Daraus werden zwei 1:n-Beziehungen."],
+["Wie viele Tabellen entstehen aus Artikel n:m LKW?",["3","2","4","1"],0,"Artikel, LKW, Verladung."],
+["Was ist meist der Primärschlüssel der Zwischentabelle?",["die Kombination beider Fremdschlüssel","eine der beiden Entitätstabellen","das Beziehungsattribut Menge","es gibt keinen"],0,"Zum Beispiel (AID, LID)."],
+["Auf welcher Seite steht bei 1:n der Fremdschlüssel?",["auf der n-Seite","auf der 1-Seite","auf beiden Seiten","in der Raute"],0,"Sonst müsste ein Feld viele Werte aufnehmen."],
+["Welche drei Attribute fehlten bei H 2023 an der Tätigkeit?",["Start, Ende, MitarbeiterID(FK)","Priorität, Zustand, KundenID","Name, Vorname, Telefon","Problembeschreibung, Datum, Ort"],0,"Beschreibung, Ergebnis, TätigkeitsID und TicketID(FK) waren vorgegeben."],
+["Kardinalität Ticket – führt zu – Tätigkeiten (H 2023)?",["1:n","n:m","1:1","n:1"],0,"Ein Ticket hat eine oder mehrere Tätigkeiten."],
+["Kardinalität Mitarbeiter – führt aus – Tätigkeiten (H 2023)?",["1:n","n:m","1:1","0:1"],0,"Jede Tätigkeit wird von einem Mitarbeiter ausgeführt."],
+["Welches Attribut gehört bei H 2022 zu den Produktionsdaten?",["Zeitstempel","Baujahr","Maschinennummer als Primärschlüssel","Bezeichnung der Anlage"],0,"Breite, Länge, Dicke, Anzahl, Zeitstempel."],
+["Was wird aus Verben im Aufgabentext?",["Beziehungen","Entitätstypen","Primärschlüssel","Tabellenzeilen"],0,"Substantive werden Entitätstypen oder Attribute."],
+["Was ist Redundanz?",["dieselbe Information ist mehrfach gespeichert","eine Datensicherung","ein Spiegel-RAID","ein Primärschlüssel"],0,"Sie führt zu Anomalien."],
+["Ein Kunde zieht um, sein Ort steht in 8 Bestellzeilen. Welche Anomalie droht?",["Änderungsanomalie","Einfügeanomalie","Löschanomalie","keine"],0,"Wird eine Zeile vergessen, widersprechen sich die Daten."],
+["Ein neuer Kunde kann erst gespeichert werden, wenn er etwas bestellt. Welche Anomalie?",["Einfügeanomalie","Änderungsanomalie","Löschanomalie","Redundanz-Fehler 3"],0,"Daten hängen ungewollt aneinander."],
+["Die letzte Bestellung wird gelöscht, damit ist die Adresse des Kunden weg. Welche Anomalie?",["Löschanomalie","Einfügeanomalie","Änderungsanomalie","Integritätsprüfung"],0,"Information geht ungewollt verloren."],
+["Was bewirkt die Normalisierung?",["Daten werden aufgeteilt, um Redundanz zu vermeiden","Daten werden verschlüsselt","Daten werden komprimiert","Tabellen werden zusammengelegt"],0,"Verbindung über Schlüssel."],
+["Ein Feld „Telefon“ enthält „0351 1234, 0172 555“. Welche Regel ist verletzt?",["1. Normalform","3. Normalform","referenzielle Integrität","Kardinalität"],0,"Nur ein Wert je Feld."],
+["Ort hängt von der PLZ ab, beide sind Nichtschlüsselattribute. Welche Normalform ist verletzt?",["3. Normalform","1. Normalform","2. Normalform","keine"],0,"Transitive Abhängigkeit."],
+["Was passiert im konzeptionellen Entwurf?",["ER-Modell erstellen, unabhängig vom DBMS","Tabellen im DBMS anlegen","Testdaten einspielen","Server kaufen"],0,"Danach folgt der logische Entwurf."],
+["Was passiert im logischen Entwurf?",["ER-Modell in Tabellen mit Schlüsseln überführen","Anforderungen sammeln","Datenbank in Betrieb nehmen","Speicherplatz bestellen"],0,"Mit Normalisierung."],
+["Was passiert im physischen Entwurf?",["Tabellen im konkreten DBMS mit Datentypen und Indizes anlegen","ER-Diagramm zeichnen","Nutzer befragen","Daten löschen"],0,"Abhängig vom gewählten DBMS."],
+["Welche Phase kommt direkt nach der Anforderungsanalyse?",["konzeptioneller Entwurf","physischer Entwurf","Test","Wartung"],0,"Erst das ER-Modell."],
+["Welche Phase steht am Ende des Datenbankentwurfs?",["Anwendung und Wartung","logischer Entwurf","konzeptioneller Entwurf","Anforderungsanalyse"],0,"Nach Test und Validation."],
+["Ist SQL im aktuellen AP1-Katalog enthalten?",["nein, ausdrücklich ausgenommen","ja, SELECT und JOIN","ja, nur CREATE TABLE","nur für Fachinformatiker"],0,"„Ohne: SQL“ bei Fragenkomplex 04."],
+["Was gehört nicht in ein ER-Diagramm nach Chen?",["Programmablaufplan-Symbole","Rechteck","Raute","Ellipse"],0,"PAP gehört zur Ablaufdarstellung."],
+["Warum ist ein künstlicher Schlüssel oft besser als ein natürlicher?",["er ändert sich nie und ist sicher eindeutig","er ist kürzer zu schreiben","er ist geheim","er braucht keinen Speicher"],0,"Kennzeichen oder E-Mail können sich ändern."],
+["Was ist ein Beziehungsattribut?",["ein Attribut an der Raute, das von beiden Entitäten abhängt","ein Fremdschlüssel","ein Primärschlüssel aus zwei Teilen","die Kardinalität"],0,"Zum Beispiel Verladezeit."],
+["Eine Beziehung „Mitarbeiter arbeitet in Abteilung“: Jeder Mitarbeiter in genau einer Abteilung, eine Abteilung hat viele Mitarbeiter.",["Abteilung 1 – n Mitarbeiter","Abteilung n – m Mitarbeiter","Abteilung 1 – 1 Mitarbeiter","Mitarbeiter 1 – n Abteilung"],0,"FK AbteilungsID# beim Mitarbeiter."],
+["Ein Arzt behandelt viele Patienten, ein Patient wird von mehreren Ärzten behandelt.",["n:m","1:n","1:1","keine"],0,"Zwischentabelle Behandlung."],
+["In der Zwischentabelle Behandlung soll das Datum stehen. Warum dort?",["es hängt von Arzt und Patient ab","weil Datum immer in Zwischentabellen steht","weil es ein Primärschlüssel ist","weil es ein Fremdschlüssel ist"],0,"Es beschreibt die Beziehung."],
+["Was bedeutet Konsistenz?",["Daten sind widerspruchsfrei","Daten sind verschlüsselt","Daten sind komprimiert","Daten sind öffentlich"],0,"Redundanz gefährdet die Konsistenz."],
+["Welche Angabe ist im ERD eine Kardinalität?",["n","PK","#","FK"],0,"1, n oder m an den Linien."],
+["Welche Tabelle in Kurzschreibweise ist korrekt für Ticket mit Kundenbezug?",["Ticket(TicketID, Priorität, KundenID#)","Ticket(KundenID, TicketID#)","Kunde(KundenID, TicketID#, TicketID2#)","Ticket(Priorität#)"],0,"PK unterstrichen, FK mit #."]
+];
+var qState=store.get("qState",null);
+function qFresh(ids){return{order:shuffle(ids),pos:0,ans:{},opt:{}}}
+if(!qState||!qState.order||qState.order.some(function(i){return i>=QZ.length}))qState=qFresh(QZ.map(function(q,i){return i}));
+function qSave(){store.set("qState",qState)}
+function qRender(){var tot=qState.order.length,done=0,right=0;qState.order.forEach(function(i){if(qState.ans[i]!==undefined){done++;if(qState.ans[i]===QZ[i][2])right++}});$("qStat").textContent="Frage "+Math.min(qState.pos+1,tot)+" von "+tot+" · beantwortet "+done+" · richtig "+right+(done?" ("+Math.round(right/done*100)+" %)":"");$("qBar").style.width=(done/tot*100)+"%";var box=$("qBox");if(qState.pos>=tot){var wrong=qState.order.filter(function(i){return qState.ans[i]!==QZ[i][2]}).length;box.innerHTML='<h2>Auswertung</h2><p>Du hast <b>'+right+' von '+tot+'</b> Fragen richtig beantwortet ('+Math.round(right/tot*100)+' %).</p><p>'+(wrong?'Mit „Falsche wiederholen“ übst du die '+wrong+' falsch beantworteten Fragen noch einmal.':'Alles richtig. Sehr gut!')+'</p>';$("qNext").style.display="none";var best=store.get("qBest",0);if(tot===QZ.length&&right>best)store.set("qBest",right);qSave();return}$("qNext").style.display="";var i=qState.order[qState.pos],q=QZ[i];if(!qState.opt[i])qState.opt[i]=shuffle([0,1,2,3]);var h='<div class="q">'+esc(q[0])+'</div>';qState.opt[i].forEach(function(o){h+='<button class="opt" data-o="'+o+'">'+esc(q[1][o])+'</button>'});h+='<div id="qFb"></div>';box.innerHTML=h;box.querySelectorAll(".opt").forEach(function(b){b.addEventListener("click",function(){qAnswer(i,+b.dataset.o)})});if(qState.ans[i]!==undefined)qShow(i);$("qNext").disabled=qState.ans[i]===undefined;qSave()}
+function qShow(i){var a=qState.ans[i],q=QZ[i];$("qBox").querySelectorAll(".opt").forEach(function(b){var o=+b.dataset.o;b.disabled=true;if(o===q[2])b.classList.add("r");else if(o===a)b.classList.add("w")});var ok=a===q[2];$("qFb").innerHTML='<div class="fb '+(ok?"r":"w")+'"><b>'+(ok?"Richtig.":"Leider falsch. Richtig ist: "+esc(q[1][q[2]]))+'</b><br>'+esc(q[3])+'</div>'}
+function qAnswer(i,o){if(qState.ans[i]!==undefined)return;qState.ans[i]=o;qShow(i);$("qNext").disabled=false;qSave();var tot=qState.order.length,done=0,right=0;qState.order.forEach(function(k){if(qState.ans[k]!==undefined){done++;if(qState.ans[k]===QZ[k][2])right++}});$("qStat").textContent="Frage "+(qState.pos+1)+" von "+tot+" · beantwortet "+done+" · richtig "+right+" ("+Math.round(right/done*100)+" %)";$("qBar").style.width=(done/tot*100)+"%"}
+$("qNext").addEventListener("click",function(){qState.pos++;qRender()});
+$("qNew").addEventListener("click",function(){qState=qFresh(QZ.map(function(q,i){return i}));qRender()});
+$("qWrong").addEventListener("click",function(){var w=qState.order.filter(function(i){return qState.ans[i]!==undefined&&qState.ans[i]!==QZ[i][2]});if(!w.length){$("qBox").insertAdjacentHTML("afterbegin",'<div class="fb r" style="margin-bottom:10px">Keine falsch beantworteten Fragen vorhanden.</div>');return}qState=qFresh(w);qRender()});
+
+function tbl(head,rows){return'<div class="tw"><table><tr>'+head.map(function(h){return"<th>"+h+"</th>"}).join("")+"</tr>"+rows.map(function(r){return"<tr>"+r.map(function(c){return"<td>"+c+"</td>"}).join("")+"</tr>"}).join("")+"</table></div>"}
+function ri(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function zuord(o){return{title:o.title,points:o.n,make:function(){return{i:shuffle(o.pool.map(function(x,k){return k})).slice(0,o.n)}},render:function(p){return{intro:o.intro,given:o.head+"<br>"+p.i.map(function(k,j){return(j+1)+". "+esc(o.pool[k][0])}).join("<br>"),subs:[{t:o.task,pt:o.n}]}},solve:function(p){return{ans:p.i.map(function(k,j){return{l:(j+1)+". "+o.pool[k][0],u:"",sel:o.opts,v:o.pool[k][1]}}),steps:p.i.map(function(k){return esc(o.pool[k][0])+" → <b>"+esc(o.pool[k][1])+"</b>"+(o.pool[k][2]?": "+esc(o.pool[k][2]):"")}),note:o.note}}}}
+function cnt(a,x){return a.filter(function(y){return y===x}).length}
+function uniq(a){return a.filter(function(x,i){return a.indexOf(x)===i})}
+var KARD=[["Ein Kunde eröffnet beliebig viele Tickets, jedes Ticket gehört zu genau einem Kunden.","1:n"],["Artikel werden auf mehrere LKW verladen, ein LKW transportiert mehrere Artikel.","n:m"],["Jeder Mitarbeiter hat genau einen Dienstausweis, jeder Ausweis gehört genau einem Mitarbeiter.","1:1"],["Eine Walzanlage liefert viele Produktionsdatensätze, jeder Datensatz stammt von einer Anlage.","1:n"],["Teilnehmer besuchen mehrere Schulungen, eine Schulung hat viele Teilnehmer.","n:m"],["Jeder Mitarbeiter arbeitet in genau einer Abteilung, eine Abteilung hat mehrere Mitarbeiter.","1:n"],["Auf einem Server sind viele Programme installiert, ein Programm läuft auf vielen Servern.","n:m"],["Jedes Notebook hat genau eine Garantiekarte, jede Garantiekarte gilt für genau ein Notebook.","1:1"],["In einem Raum stehen mehrere Drucker, jeder Drucker steht in genau einem Raum.","1:n"],["Ein Mitarbeiter führt viele Tätigkeiten aus, jede Tätigkeit führt genau ein Mitarbeiter aus.","1:n"],["Ein Arzt behandelt viele Patienten, ein Patient wird von mehreren Ärzten behandelt.","n:m"],["Jedes Land hat genau eine Hauptstadt, jede Hauptstadt gehört zu genau einem Land.","1:1"],["Ein Lieferant liefert viele Bestellungen aus, jede Bestellung kommt von genau einem Lieferanten.","1:n"],["Mitarbeiter arbeiten an mehreren Projekten mit, an einem Projekt arbeiten mehrere Mitarbeiter.","n:m"]];
+var NMC=[{A:"Artikel",B:"LKW",v:"wird verladen auf",ka:"AID",kb:"LID",r:"Menge",an:["Kopierpapier","Monitor","Bürostuhl","Toner"],bn:["LKW 1","LKW 2","LKW 3","LKW 4"]},{A:"Mitarbeiter",B:"Projekt",v:"arbeitet mit an",ka:"PersNr",kb:"ProjNr",r:"Stunden",an:["Weber","Kaya","Schulz","Nowak"],bn:["Umzug","Tickets","WLAN","Migration"]},{A:"Teilnehmer",B:"Schulung",v:"besucht",ka:"TeilnehmerNr",kb:"SchulungsNr",r:"Note",an:["Becker","Yilmaz","Lange","Fischer"],bn:["Linux","Sicherheit","Netze","DSGVO"]},{A:"Server",B:"Software",v:"hat installiert",ka:"ServerID",kb:"SoftwareID",r:"Installationsdatum",an:["SRV-FILE","SRV-MAIL","SRV-DB","SRV-WEB"],bn:["Virenscanner","Backup","Monitoring","Webserver"]}];
+var FKP=[["Kunde","Ticket","1:n","Ein Kunde eröffnet beliebig viele Tickets. Jedes Ticket gehört zu genau einem Kunden.","KundenID"],["Abteilung","Mitarbeiter","1:n","Jeder Mitarbeiter arbeitet in genau einer Abteilung. Eine Abteilung hat mehrere Mitarbeiter.","AbteilungsNr"],["Walzanlage","Produktionsdaten","1:n","Eine Walzanlage erzeugt viele Produktionsdatensätze. Jeder Datensatz stammt von genau einer Walzanlage.","Maschinennummer"],["Raum","Drucker","1:n","In einem Raum stehen mehrere Drucker. Jeder Drucker steht in genau einem Raum.","Raumnummer"],["Lieferant","Bestellung","1:n","Ein Lieferant erhält viele Bestellungen. Jede Bestellung geht an genau einen Lieferanten.","LieferantenNr"],["Ticket","Tätigkeit","1:n","Ein Ticket wird in einer oder mehreren Tätigkeiten bearbeitet. Jede Tätigkeit gehört zu genau einem Ticket.","TicketID"],["Artikel","LKW","n:m","Artikel werden auf mehrere LKW verladen. Ein LKW lädt mehrere Artikel.","AID"],["Teilnehmer","Kurs","n:m","Ein Teilnehmer bucht mehrere Kurse. Ein Kurs wird von vielen Teilnehmern gebucht.","TeilnehmerNr"],["Software","Rechner","n:m","Eine Software ist auf vielen Rechnern installiert. Auf einem Rechner sind viele Programme installiert.","SoftwareID"],["Arzt","Patient","n:m","Ein Arzt behandelt viele Patienten. Ein Patient wird von mehreren Ärzten behandelt.","ArztID"]];
+var PKT=[{t:"Mitarbeiter",k:"PersNr",ks:function(){return ri(1001,1099)},c:[["Nachname",["Weber","Kaya","Schulz"]],["Vorname",["Anna","Murat","Lena"]],["Ort",["Dresden","Leipzig","Pirna"]]],f:["AbtNr",[10,20,30],"Abteilung"]},{t:"Gerät",k:"InventarNr",ks:function(){return"INV-"+ri(300,399)},c:[["Typ",["Notebook","Monitor","Drucker"]],["Hersteller",["Dell","HP","Lenovo"]],["Raum",["A101","A102","B201"]]],f:["PersNr",[1003,1017,1042],"Mitarbeiter"]},{t:"Ticket",k:"TicketNr",ks:function(){return ri(5001,5099)},c:[["Priorität",["hoch","mittel","niedrig"]],["Zustand",["offen","in Arbeit","erledigt"]],["Datum",["03.11.","04.11.","05.11."]]],f:["KundenID",[77,81,93],"Kunde"]}];
+var KUN=[["Müller","Dresden"],["Şahin","Leipzig"],["Krause","Görlitz"],["Berger","Meißen"],["Ivanova","Pirna"]];
+var ART=["Notebook","Monitor","Dockingstation","Headset","Tastatur","Maus","Drucker"];
+var ANO=["Änderungsanomalie","Einfügeanomalie","Löschanomalie"];
+var ERT=[{t:"Artikel werden auf mehrere LKW verladen, ein LKW lädt mehrere Artikel. In der Datenbank sollen eine Artikelnummer (AID), der Artikelname, das Einzelgewicht pro Artikel, eine Fahrzeugnummer (LID), das LKW-Kennzeichen, der LKW-Typ, die Verladezeit und die Menge pro Artikel gespeichert werden (vgl. IHK F 2026).",i:[["Artikel","Entitätstyp"],["LKW","Entitätstyp"],["AID","Primärschlüssel"],["LID","Primärschlüssel"],["Artikelname","Attribut"],["Einzelgewicht","Attribut"],["Kennzeichen","Attribut"],["LKW-Typ","Attribut"],["verladen","Beziehung"],["Verladezeit","Beziehungsattribut"],["Menge pro Artikel","Beziehungsattribut"]]},{t:"Eine Stadtbibliothek verwaltet Bücher und Leser. Jedes Buch hat eine eindeutige Inventarnummer, einen Titel und einen Autor. Jeder Leser hat eine Lesernummer, einen Namen und eine Adresse. Ein Leser leiht viele Bücher aus, ein Buch wird mit der Zeit von vielen Lesern ausgeliehen. Zu jeder Ausleihe werden Ausleihdatum und Rückgabedatum gespeichert.",i:[["Buch","Entitätstyp"],["Leser","Entitätstyp"],["Inventarnummer","Primärschlüssel"],["Lesernummer","Primärschlüssel"],["Titel","Attribut"],["Autor","Attribut"],["Adresse","Attribut"],["ausleihen","Beziehung"],["Ausleihdatum","Beziehungsattribut"],["Rückgabedatum","Beziehungsattribut"]]},{t:"Die IT-Abteilung verwaltet Geräte und Räume. Jedes Gerät hat eine eindeutige Inventarnummer, eine Bezeichnung und ein Kaufdatum. Jeder Raum hat eine eindeutige Raumnummer, ein Stockwerk und eine Anzahl Arbeitsplätze. Ein Gerät steht in genau einem Raum, in einem Raum stehen viele Geräte.",i:[["Gerät","Entitätstyp"],["Raum","Entitätstyp"],["Inventarnummer","Primärschlüssel"],["Raumnummer","Primärschlüssel"],["Bezeichnung","Attribut"],["Kaufdatum","Attribut"],["Stockwerk","Attribut"],["Anzahl Arbeitsplätze","Attribut"],["steht in","Beziehung"]]},{t:"Ein Schulungsanbieter speichert Kurse und Teilnehmer. Ein Kurs hat eine eindeutige Kursnummer, ein Thema und einen Preis. Ein Teilnehmer hat eine eindeutige Teilnehmernummer, einen Namen und eine E-Mail-Adresse. Teilnehmer buchen mehrere Kurse, ein Kurs wird von vielen Teilnehmern gebucht. Zu jeder Buchung werden Buchungsdatum und Prüfungsnote gespeichert.",i:[["Kurs","Entitätstyp"],["Teilnehmer","Entitätstyp"],["Kursnummer","Primärschlüssel"],["Teilnehmernummer","Primärschlüssel"],["Thema","Attribut"],["Preis","Attribut"],["E-Mail-Adresse","Attribut"],["buchen","Beziehung"],["Buchungsdatum","Beziehungsattribut"],["Prüfungsnote","Beziehungsattribut"]]},{t:"In der Produktionshalle gibt es mehrere Walzanlagen mit eindeutiger Maschinennummer, Bezeichnung und Baujahr. Für jede Walzanlage werden Produktionsdaten mit eindeutiger ProduktionsID, Breite, Länge, Dicke, Anzahl und Zeitstempel gespeichert (vgl. IHK H 2022).",i:[["Walzanlage","Entitätstyp"],["Produktionsdaten","Entitätstyp"],["Maschinennummer","Primärschlüssel"],["ProduktionsID","Primärschlüssel"],["Baujahr","Attribut"],["Bezeichnung","Attribut"],["Dicke","Attribut"],["Zeitstempel","Attribut"]]}];
+var EOPT=["Entitätstyp","Attribut","Primärschlüssel","Beziehung","Beziehungsattribut"];
+var CHEN=[["Rechteck","Entitätstyp"],["Ellipse","Attribut"],["Raute","Beziehung"],["Unterstrichenes Attribut","Primärschlüssel"],["Attribut mit nachgestelltem #","Fremdschlüssel"],["1, n oder m an der Linie","Kardinalität"],["Ellipse an einer Raute","Beziehungsattribut"]];
+var BEG=[["Andere Bezeichnung für eine Tabelle","Relation"],["Eine Zeile der Tabelle, ein einzelner Datensatz","Tupel"],["Eine Spalte, eine Eigenschaft wie Ort","Attribut"],["Identifiziert jeden Datensatz eindeutig, nie leer","Primärschlüssel"],["Verweist auf den Primärschlüssel einer anderen Tabelle","Fremdschlüssel"],["Gibt an, wie viele Datensätze miteinander in Beziehung stehen","Kardinalität"],["Dieselbe Information ist mehrfach gespeichert","Redundanz"],["Software, die Datenbanken verwaltet, z. B. MariaDB","DBMS"],["Löst eine n:m-Beziehung in zwei 1:n-Beziehungen auf","Zwischentabelle"],["Daten sind widerspruchsfrei","Konsistenz"]];
+var GEN={
+nmtab:{title:"n:m-Beziehung in Tabellen auflösen",points:7,make:function(){var c=ri(0,NMC.length-1),na=ri(3,4),nb=ri(3,4),m,ok;do{m=[];for(var i=0;i<na;i++){var r=[];for(var j=0;j<nb;j++)r.push(Math.random()<0.5?1:0);m.push(r)}var rs=m.map(function(r){return r.reduce(function(a,b){return a+b},0)}),cs=[];for(var j2=0;j2<nb;j2++)cs.push(m.reduce(function(a,r){return a+r[j2]},0));ok=rs.every(function(x){return x>0})&&cs.every(function(x){return x>0})&&rs.some(function(x){return x>1})&&cs.some(function(x){return x>1})}while(!ok);return{c:c,m:m}},
+render:function(p){var C=NMC[p.c],nb=p.m[0].length;return{intro:"Für eine Datenbank soll die Beziehung „"+C.A+" "+C.v+" "+C.B+"“ umgesetzt werden. Zu jeder Zuordnung wird zusätzlich das Attribut <b>"+C.r+"</b> gespeichert. Die Tabelle zeigt den aktuellen Datenbestand (✓ = Zuordnung vorhanden).",given:tbl([C.A+" \\ "+C.B].concat(C.bn.slice(0,nb)),p.m.map(function(r,i){return[C.an[i]].concat(r.map(function(x){return x?"✓":"–"}))})),subs:[{t:"a) Bestimmen Sie die Kardinalität der Beziehung.",pt:1},{t:"b) Wie viele Tabellen sind für die Umsetzung nötig?",pt:1},{t:"c) Wie viele Datensätze enthält jede Tabelle?",pt:3},{t:"d) Nennen Sie den Primärschlüssel der Zwischentabelle und wohin das Attribut "+C.r+" gehört.",pt:2}]}},
+solve:function(p){var C=NMC[p.c],na=p.m.length,nb=p.m[0].length,z=p.m.reduce(function(a,r){return a+r.reduce(function(s,x){return s+x},0)},0),pk="("+C.ka+", "+C.kb+")",rs=p.m.map(function(r){return r.reduce(function(a,b){return a+b},0)}),ia=rs.indexOf(Math.max.apply(null,rs)),cs=[];for(var j=0;j<nb;j++)cs.push(p.m.reduce(function(a,r){return a+r[j]},0));var ib=cs.indexOf(Math.max.apply(null,cs));return{ans:[{l:"a) Kardinalität",u:"",sel:["1:1","1:n","n:m"],v:"n:m"},{l:"b) Anzahl Tabellen",u:"",v:3,tol:0},{l:"c) Datensätze "+C.A,u:"",v:na,tol:0},{l:"c) Datensätze "+C.B,u:"",v:nb,tol:0},{l:"c) Datensätze Zwischentabelle",u:"",v:z,tol:0},{l:"d) Primärschlüssel Zwischentabelle",u:"",sel:[pk,C.ka+" allein",C.kb+" allein",C.r],v:pk},{l:"d) "+C.r+" gehört in",u:"",sel:["Tabelle "+C.A,"Tabelle "+C.B,"Zwischentabelle"],v:"Zwischentabelle"}],steps:["a) "+C.an[ia]+" ist "+rs[ia]+" "+C.B+"-Einträgen zugeordnet, "+C.bn[ib]+" hat "+cs[ib]+" "+C.A+"-Einträge → auf beiden Seiten viele → <b>n:m</b>","b) n:m wird über eine Zwischentabelle aufgelöst: "+C.A+", "+C.B+" und Zwischentabelle = <b>3 Tabellen</b>","c) "+C.A+": <b>"+na+"</b> Datensätze, "+C.B+": <b>"+nb+"</b> Datensätze","Zwischentabelle: ein Datensatz je ✓: "+rs.join(" + ")+" = <b>"+z+"</b>","d) Primärschlüssel aus beiden Fremdschlüsseln: <b>"+pk+"</b>",C.r+" hängt von "+C.A+" und "+C.B+" ab → <b>Zwischentabelle</b>","Kurzschreibweise: "+C.A+"(<u>"+C.ka+"</u>, …), "+C.B+"(<u>"+C.kb+"</u>, …), Zuordnung(<u>"+C.ka+"#</u>, <u>"+C.kb+"#</u>, "+C.r+")"],note:"Vgl. IHK F 2026 c: Verladezeit und Menge gehören an die n:m-Beziehung zwischen Artikel und LKW."}}},
+fkort:{title:"Kardinalität und Fremdschlüssel bestimmen",points:6,make:function(){return{i:shuffle(FKP.map(function(x,k){return k})).slice(0,3),s:[Math.random()<0.5,Math.random()<0.5,Math.random()<0.5]}},
+render:function(p){return{intro:"Für drei Beziehungen soll festgelegt werden, wie sie in Tabellen umgesetzt werden.",given:p.i.map(function(k,j){var f=FKP[k],x=p.s[j]?[f[1],f[0]]:[f[0],f[1]];return(j+1)+". <b>"+x[0]+"</b> und <b>"+x[1]+"</b>: "+f[3]}).join("<br>"),subs:[{t:"Bestimmen Sie jeweils die Kardinalität und geben Sie an, wo der Fremdschlüssel gespeichert wird.",pt:6}]}},
+solve:function(p){var a=[],s=[];p.i.forEach(function(k,j){var f=FKP[k],x=p.s[j]?[f[1],f[0]]:[f[0],f[1]],o=["Tabelle "+x[0],"Tabelle "+x[1],"neue Zwischentabelle"],v=f[2]==="n:m"?o[2]:"Tabelle "+f[1];a.push({l:(j+1)+". Kardinalität "+x[0]+" – "+x[1],u:"",sel:["1:1","1:n","n:m"],v:f[2]});a.push({l:(j+1)+". Fremdschlüssel in",u:"",sel:o,v:v});s.push((j+1)+". "+(f[2]==="n:m"?"Beide Richtungen „viele“ → <b>n:m</b> → <b>Zwischentabelle</b> mit "+f[4]+"# und dem Schlüssel von "+f[1]+" als gemeinsamem Primärschlüssel":"Ein "+f[0]+" hat viele "+f[1]+", ein "+f[1]+" gehört zu einem "+f[0]+" → <b>1:n</b> → "+f[4]+"# als Fremdschlüssel in die <b>Tabelle "+f[1]+"</b> (n-Seite)"))});return{ans:a,steps:s,note:"Bei 1:n steht der Fremdschlüssel immer auf der n-Seite, bei n:m in einer eigenen Zwischentabelle."}}},
+pk:{title:"Primärschlüssel und Fremdschlüssel erkennen",points:4,make:function(){var t=ri(0,PKT.length-1),T=PKT[t],n=ri(5,6),keys=[];while(keys.length<n){var k=T.ks();if(keys.indexOf(k)<0)keys.push(k)}var cols=T.c.map(function(c){var v=[];for(var i=0;i<n;i++)v.push(pick(c[1]));return v});var fk=[];for(var i2=0;i2<n;i2++)fk.push(pick(T.f[1]));return{t:t,keys:keys,cols:cols,fk:fk,o:shuffle([0,1,2,3,4])}},
+render:function(p){var T=PKT[p.t],names=[T.k].concat(T.c.map(function(c){return c[0]})).concat([T.f[0]]),data=[p.keys].concat(p.cols).concat([p.fk]),n=p.keys.length,rows=[];for(var i=0;i<n;i++)rows.push(p.o.map(function(c){return esc(data[c][i])}));return{intro:"Die Tabelle <b>"+T.t+"</b> wurde aus einer bestehenden Liste übernommen. Die Spalte "+T.f[0]+" verweist auf die Tabelle "+T.f[2]+".",given:tbl(p.o.map(function(c){return names[c]}),rows),subs:[{t:"a) Welche Spalte eignet sich als Primärschlüssel? Begründen Sie.",pt:2},{t:"b) Welche Spalte ist ein Fremdschlüssel?",pt:1},{t:"c) Auf wie viele verschiedene Datensätze der Tabelle "+T.f[2]+" wird verwiesen?",pt:1}]}},
+solve:function(p){var T=PKT[p.t],names=[T.k].concat(T.c.map(function(c){return c[0]})).concat([T.f[0]]),opts=p.o.map(function(c){return names[c]}),d=uniq(p.fk);return{ans:[{l:"a) Primärschlüssel",u:"",sel:opts,v:T.k},{l:"b) Fremdschlüssel",u:"",sel:opts,v:T.f[0]},{l:"c) verschiedene Verweise",u:"",v:d.length,tol:0}],steps:T.c.map(function(c,j){var v=p.cols[j],dup=v.filter(function(x,i){return v.indexOf(x)!==i});return c[0]+": „"+esc(dup[0])+"“ kommt mehrfach vor → nicht eindeutig"}).concat(["a) <b>"+T.k+"</b>: Alle "+p.keys.length+" Werte sind verschieden und nie leer. Als künstlicher Schlüssel ändert er sich nie.","b) <b>"+T.f[0]+"</b> verweist auf den Primärschlüssel der Tabelle "+T.f[2]+" und darf sich wiederholen.","c) Verschiedene Werte in "+T.f[0]+": "+d.join(", ")+" → <b>"+d.length+"</b>"]),note:"Ein Wert, der doppelt vorkommt, schließt eine Spalte als Primärschlüssel sofort aus."}}},
+anomalie:{title:"Redundanz und Anomalien",points:6,make:function(){var k=ri(3,4),ku=shuffle(KUN.map(function(x,i){return i})).slice(0,k),n=ri(7,9),r,ok;do{r=[];for(var i=0;i<n;i++)r.push(ku[ri(0,k-1)]);ok=ku.every(function(c){return r.indexOf(c)>=0})&&ku.some(function(c){return cnt(r,c)>=2})}while(!ok);var mult=ku.filter(function(c){return cnt(r,c)>=2}),one=ku.filter(function(c){return cnt(r,c)===1}),sz=one.length?ri(0,2):ri(0,1);return{r:r,b:ri(5001,5800),a:r.map(function(){return ri(0,ART.length-1)}),x:pick(mult),y:one.length?pick(one):-1,sz:sz,nr:ku.map(function(c){return c})}},
+render:function(p){var ks=p.nr,ss=["Bei der Adressänderung eines Kunden wird eine seiner Zeilen übersehen.","Ein neuer Interessent soll gespeichert werden, hat aber noch nichts bestellt.",p.y>=0?"Die einzige Bestellung von "+KUN[p.y][0]+" wird storniert und gelöscht.":""];return{intro:"Ein Onlinehändler speichert alle Bestellungen mit den Kundendaten in einer einzigen Tabelle (Ausschnitt).",given:tbl(["BestellNr","KundenNr","Name","Ort"],p.r.map(function(c,i){return[p.b+i,100+c,KUN[c][0],KUN[c][1]]})),subs:[{t:"a) Kunde "+KUN[p.x][0]+" zieht um. Wie viele Zeilen müssen geändert werden? Wie viele davon sind redundant?",pt:2},{t:"b) Die Tabelle wird in Kunde und Bestellung aufgeteilt. Wie viele Datensätze hat jede Tabelle?",pt:2},{t:"c) Welche Anomalie liegt vor? „"+ss[p.sz]+"“",pt:2}]}},
+solve:function(p){var c=cnt(p.r,p.x),k=uniq(p.r).length,an=ANO[p.sz],why=["Die gleiche Information steht mehrfach. Wird eine Zeile vergessen, widersprechen sich die Daten.","Kundendaten können nur zusammen mit einer Bestellung gespeichert werden.","Mit der Bestellzeile geht auch die einzige Speicherung von Name und Ort verloren."][p.sz];return{ans:[{l:"a) Zeilen ändern",u:"",v:c,tol:0},{l:"a) davon redundant",u:"",v:c-1,tol:0},{l:"b) Datensätze Kunde",u:"",v:k,tol:0},{l:"b) Datensätze Bestellung",u:"",v:p.r.length,tol:0},{l:"c) Anomalie",u:"",sel:ANO,v:an}],steps:["a) "+KUN[p.x][0]+" (KundenNr "+(100+p.x)+") steht in <b>"+c+"</b> Zeilen. Einmal wäre nötig, also sind <b>"+(c-1)+"</b> Speicherungen redundant.","b) Kunde: jede KundenNr einmal → "+uniq(p.r).map(function(x){return 100+x}).join(", ")+" → <b>"+k+"</b> Datensätze","Bestellung: jede Bestellung bleibt eine Zeile, Name und Ort entfallen, KundenNr# bleibt als Fremdschlüssel → <b>"+p.r.length+"</b> Datensätze","c) <b>"+an+"</b>: "+why],note:"Nach der Aufteilung steht jede Kundenadresse nur noch einmal in der Tabelle Kunde. Bestellung(BestellNr, KundenNr#, …)."}}},
+ertext:{title:"Aufgabentext in ER-Elemente zerlegen",points:6,make:function(){var t=ri(0,ERT.length-1);return{t:t,i:shuffle(ERT[t].i.map(function(x,k){return k})).slice(0,6)}},
+render:function(p){var T=ERT[p.t];return{intro:T.t,given:"Begriffe:<br>"+p.i.map(function(k,j){return(j+1)+". "+esc(T.i[k][0])}).join("<br>"),subs:[{t:"Ordnen Sie jeden Begriff dem passenden Element des ER-Diagramms zu.",pt:6}]}},
+solve:function(p){var T=ERT[p.t],ex={"Entitätstyp":"Substantiv mit eigenen Eigenschaften → Rechteck","Attribut":"einfacher Wert → Ellipse","Primärschlüssel":"eindeutige Nummer → unterstrichene Ellipse","Beziehung":"Verb → Raute","Beziehungsattribut":"hängt von beiden Seiten ab → Ellipse an der Raute"};return{ans:p.i.map(function(k,j){return{l:(j+1)+". "+T.i[k][0],u:"",sel:EOPT,v:T.i[k][1]}}),steps:p.i.map(function(k){return esc(T.i[k][0])+" → <b>"+T.i[k][1]+"</b> ("+ex[T.i[k][1]]+")"}),note:"Substantive werden Entitätstypen oder Attribute, Verben werden Beziehungen."}}},
+kard:zuord({title:"Kardinalitäten bestimmen",n:5,pool:KARD,opts:["1:1","1:n","n:m"],intro:"Für mehrere Datenbanken sollen die Beziehungen festgelegt werden.",head:"Sachverhalte:",task:"Bestimmen Sie jeweils die Kardinalität.",note:"Beide Richtungen prüfen: zweimal „viele“ ergibt n:m."}),
+chen:zuord({title:"Chen-Notation lesen",n:5,pool:CHEN,opts:["Entitätstyp","Attribut","Beziehung","Primärschlüssel","Fremdschlüssel","Kardinalität","Beziehungsattribut"],intro:"Ein ER-Diagramm in Chen-Notation soll erklärt werden (Notation wie im IHK-Hinweis H 2022).",head:"Darstellungen:",task:"Ordnen Sie jeder Darstellung ihre Bedeutung zu.",note:"Rechteck, Ellipse, Raute: Entität, Attribut, Beziehung."}),
+begriff:zuord({title:"Fachbegriffe der relationalen Datenbank",n:5,pool:BEG,opts:["Relation","Tupel","Attribut","Primärschlüssel","Fremdschlüssel","Kardinalität","Redundanz","DBMS","Zwischentabelle","Konsistenz"],intro:"Ein neuer Kollege soll die Begriffe der relationalen Datenbank lernen.",head:"Beschreibungen:",task:"Ordnen Sie jeder Beschreibung den Fachbegriff zu.",note:"Relation = Tabelle, Tupel = Zeile, Attribut = Spalte."})
+};
+var TXT=[
+{id:"t_f26",title:"ER-Diagramm Artikel und LKW",points:8,intro:"Die Versandinformationen sollen in einer Datenbank gespeichert werden. Artikel werden auf mehreren LKW verladen. Gespeichert werden sollen eine Artikelnummer (AID), der Artikelname, das Einzelgewicht pro Artikel, eine Fahrzeugnummer (LID), das LKW-Kennzeichen, der LKW-Typ, die Verladezeit und die Menge pro Artikel.",subs:[{t:"Erstellen Sie das ER-Diagramm für diese Anforderungen. Kennzeichnen Sie die Primärschlüssel.",pt:8}],sol:"Entitätstyp <b>Artikel</b> mit <u>AID</u>, Artikelname, Einzelgewicht (2 P). Entitätstyp <b>LKW</b> mit <u>LID</u>, Kennzeichen, Typ (2 P). Beziehung (Raute) <b>wird verladen auf</b> (1 P), Kardinalität Artikel <b>n</b> – LKW <b>m</b> (1 P), Beziehungsattribute <b>Verladezeit</b> und <b>Menge</b> an der Raute (2 P). Primärschlüssel unterstrichen (vgl. IHK F 2026 c, 8 P)."},
+{id:"t_h22",title:"ERM Walzanlage vervollständigen",points:6,intro:"In einer Produktionshalle stehen mehrere Walzanlagen. Gespeichert werden soll, für welche Dicken (Spezifikation) eine Anlage verwendet werden kann, außerdem Baujahr, Bezeichnung und eine eindeutige Maschinennummer. Für jede Walzanlage werden Produktionsdaten (Breite, Länge, Dicke, Anzahl) mit Zeitstempel gespeichert. Vorgegeben sind die Rechtecke Walzanlage und Produktionsdaten und eine Raute dazwischen.",subs:[{t:"Vervollständigen Sie das ERM mit allen Attributen und Kardinalitäten. Fremdschlüssel müssen nicht eingetragen werden.",pt:6}],sol:"<b>Walzanlage:</b> <u>Maschinennummer</u>, Bezeichnung, Baujahr, Spezifikation (2 P). <b>Produktionsdaten:</b> <u>ProduktionsID</u>, Zeitstempel, Breite, Länge, Dicke, Anzahl (2 P). Raute beschriften, z. B. „produziert“, Kardinalität Walzanlage <b>1</b> – Produktionsdaten <b>n</b> (2 P), weil eine Anlage viele Datensätze erzeugt und jeder Datensatz zu einer Anlage gehört (vgl. IHK H 2022 c)."},
+{id:"t_h23",title:"ERD Ticketsystem um Tätigkeiten ergänzen",points:5,intro:"Ein ERD mit Kunde 1 – eröffnet – n Ticket und Mitarbeiter 1 – erfasst – n Ticket ist gegeben. Neu: Ein Ticket wird in einer oder mehreren Tätigkeiten bearbeitet, die Mitarbeiter der Serviceabteilung durchführen. Zu jeder Tätigkeit werden Beschreibung, Ergebnis, Start und Ende gespeichert. Vorgegeben sind das Rechteck Tätigkeiten mit TätigkeitsID, TicketID(FK), Ergebnis, Beschreibung und drei leeren Ellipsen sowie die Rauten „führt zu“ (zu Ticket) und „führt aus“ (zu Mitarbeiter).",subs:[{t:"Ergänzen Sie das ERD um die fehlenden Elemente.",pt:5}],sol:"Leere Ellipsen: <b>Start</b>, <b>Ende</b>, <b>MitarbeiterID(FK)</b> (3 P). Kardinalitäten: Ticket <b>1</b> – führt zu – <b>n</b> Tätigkeiten (1 P), Mitarbeiter <b>1</b> – führt aus – <b>n</b> Tätigkeiten (1 P). Der Fremdschlüssel zum Mitarbeiter steht auf der n-Seite bei den Tätigkeiten (vgl. IHK H 2023 ca)."},
+{id:"t_phasen",title:"Phasen des Datenbankentwurfs ordnen",points:3,intro:"Nach der Anforderungsanalyse folgen diese Vorgänge: 1 Test und Validation, 2 Entwurf der Verteilung im Netz, 3 Logischer Entwurf, 4 Konzeptioneller Entwurf, 5 Anwendung und Wartung, 6 Physischer Entwurf/Implementierung.",subs:[{t:"Tragen Sie die Ziffern in der richtigen Reihenfolge ein.",pt:3}],sol:"Reihenfolge: <b>4 – 3 – 2 – 6 – 1 – 5</b>. Konzeptionell (ER-Modell) → logisch (Tabellen) → Verteilung im Netz → physisch/Implementierung → Test → Betrieb und Wartung. Hinweis: Die offizielle IHK-Lösung liegt nicht vor. Manche Lehrbücher setzen den Verteilungsentwurf vor den logischen Entwurf (4 – 2 – 3 – 6 – 1 – 5). Sicher ist die Folge konzeptionell → logisch → physisch → Test → Wartung (vgl. IHK H 2023 ab)."},
+{id:"t_bib",title:"ER-Diagramm Bibliothek",points:8,intro:"Eine Stadtbibliothek verwaltet Bücher und Leser. Jedes Buch hat eine eindeutige Inventarnummer, einen Titel, einen Autor und ein Erscheinungsjahr. Jeder Leser hat eine Lesernummer, einen Namen und eine Adresse. Ein Leser leiht viele Bücher aus, ein Buch wird mit der Zeit von vielen Lesern ausgeliehen. Zu jeder Ausleihe werden Ausleihdatum und Rückgabedatum gespeichert.",subs:[{t:"Erstellen Sie das ER-Diagramm in Chen-Notation mit Primärschlüsseln und Kardinalitäten.",pt:8}],sol:"<b>Buch</b>: <u>Inventarnummer</u>, Titel, Autor, Erscheinungsjahr (2 P). <b>Leser</b>: <u>Lesernummer</u>, Name, Adresse (2 P). Raute <b>leiht aus</b> (1 P), Leser <b>n</b> – Buch <b>m</b> (1 P), Ausleihdatum und Rückgabedatum an der Raute (2 P). In Tabellen: Ausleihe(<u>Lesernummer#</u>, <u>Inventarnummer#</u>, <u>Ausleihdatum</u>, Rückgabedatum). Das Ausleihdatum gehört zum Schlüssel, weil derselbe Leser dasselbe Buch später erneut ausleihen kann."},
+{id:"t_inv",title:"ER-Diagramm IT-Inventar",points:7,intro:"Die IT-Abteilung erfasst Geräte, Räume und Mitarbeiter. Jedes Gerät hat eine Inventarnummer, eine Bezeichnung und ein Kaufdatum und steht in genau einem Raum. Ein Raum hat eine Raumnummer und ein Stockwerk, in ihm stehen viele Geräte. Jedes Gerät ist genau einem Mitarbeiter zugeordnet, ein Mitarbeiter (Personalnummer, Name) kann mehrere Geräte haben.",subs:[{t:"Erstellen Sie das ER-Diagramm mit Attributen, Primärschlüsseln und Kardinalitäten.",pt:7}],sol:"<b>Gerät</b>: <u>Inventarnummer</u>, Bezeichnung, Kaufdatum (1 P). <b>Raum</b>: <u>Raumnummer</u>, Stockwerk (1 P). <b>Mitarbeiter</b>: <u>Personalnummer</u>, Name (1 P). Beziehung <b>steht in</b>: Raum <b>1</b> – Gerät <b>n</b> (2 P). Beziehung <b>ist zugeordnet</b>: Mitarbeiter <b>1</b> – Gerät <b>n</b> (2 P). In Tabellen bekommt Gerät die Fremdschlüssel Raumnummer# und Personalnummer#."},
+{id:"t_tab",title:"ER-Diagramm in Tabellen überführen",points:4,intro:"Gegeben ist das ERD aus F 2026: Artikel (AID, Artikelname, Einzelgewicht) n – wird verladen auf – m LKW (LID, Kennzeichen, Typ) mit Verladezeit und Menge an der Beziehung.",subs:[{t:"Geben Sie die Tabellen in Kurzschreibweise mit Primär- und Fremdschlüsseln an.",pt:4}],sol:"Artikel(<u>AID</u>, Artikelname, Einzelgewicht) (1 P)<br>LKW(<u>LID</u>, Kennzeichen, Typ) (1 P)<br>Verladung(<u>AID#</u>, <u>LID#</u>, Verladezeit, Menge) (2 P)<br>Die n:m-Beziehung wird zur Zwischentabelle. Beide Fremdschlüssel zusammen bilden den Primärschlüssel. Wird derselbe Artikel mehrmals auf denselben LKW geladen, gehört die Verladezeit mit in den Schlüssel."},
+{id:"t_nm",title:"n:m-Beziehung auflösen erklären",points:3,intro:"Ein Kollege fragt, warum für Teilnehmer und Kurse drei Tabellen nötig sind.",subs:[{t:"Erläutern Sie, wie eine n:m-Beziehung in einer relationalen Datenbank umgesetzt wird und warum.",pt:3}],sol:"Ein Feld darf nur einen Wert enthalten. Ein Fremdschlüssel in Teilnehmer könnte nur einen Kurs aufnehmen, einer in Kurs nur einen Teilnehmer (1 P). Deshalb entsteht eine Zwischentabelle Buchung mit TeilnehmerNr# und KursNr#, die zusammen den Primärschlüssel bilden (1 P). Die n:m-Beziehung wird so in zwei 1:n-Beziehungen aufgelöst. Attribute der Beziehung wie Buchungsdatum stehen in der Zwischentabelle (1 P)."},
+{id:"t_pkfk",title:"Primärschlüssel und Fremdschlüssel",points:4,intro:"In der Ticketdatenbank gibt es die Tabellen Kunde(KundenID, Name, Ort) und Ticket(TicketID, Problembeschreibung, Priorität, KundenID).",subs:[{t:"a) Erklären Sie Primärschlüssel und Fremdschlüssel an diesem Beispiel.",pt:2},{t:"b) Begründen Sie, warum der Name nicht als Primärschlüssel geeignet ist.",pt:2}],sol:"<b>a)</b> KundenID identifiziert jeden Kunden eindeutig, TicketID jedes Ticket: Primärschlüssel (1 P). KundenID in Ticket verweist auf den Primärschlüssel in Kunde und verknüpft jedes Ticket mit seinem Kunden: Fremdschlüssel (1 P).<br><b>b)</b> Namen können mehrfach vorkommen (zwei Kunden „Müller“), dann ist ein Datensatz nicht eindeutig. Namen können sich ändern, dann müssten alle Verweise geändert werden (je 1 P)."},
+{id:"t_anom",title:"Redundanz und Anomalien erläutern",points:4,intro:"Ein Händler speichert jede Bestellung mit Name und Adresse des Kunden in einer einzigen Tabelle.",subs:[{t:"a) Erläutern Sie das Problem dieser Speicherung.",pt:1},{t:"b) Beschreiben Sie zwei Anomalien mit einem Beispiel.",pt:2},{t:"c) Nennen Sie eine Lösung.",pt:1}],sol:"<b>a)</b> Name und Adresse stehen bei jeder Bestellung erneut: Redundanz, mehr Speicher, Gefahr widersprüchlicher Daten (1 P).<br><b>b)</b> je 1 P: Änderungsanomalie (Umzug muss in allen Zeilen geändert werden, sonst zwei Adressen), Einfügeanomalie (Kunde ohne Bestellung nicht speicherbar), Löschanomalie (wird die einzige Bestellung gelöscht, ist die Adresse weg).<br><b>c)</b> Aufteilen in Kunde(<u>KundenNr</u>, Name, Adresse) und Bestellung(<u>BestellNr</u>, Datum, KundenNr#) (Normalisierung) (1 P)."},
+{id:"t_vorteil",title:"Datenbank statt Tabellenkalkulation",points:3,intro:"Ein Betrieb verwaltet seine Kundendaten bisher in mehreren Excel-Dateien auf verschiedenen Rechnern.",subs:[{t:"Nennen Sie drei Vorteile einer relationalen Datenbank mit DBMS.",pt:3}],sol:"je 1 P: Daten nur einmal gespeichert, keine widersprüchlichen Kopien (Konsistenz); mehrere Benutzer gleichzeitig mit Sperrmechanismen; Zugriffsrechte je Benutzer oder Rolle; zentrale Datensicherung; Integritätsregeln wie Primär- und Fremdschlüssel verhindern fehlerhafte Einträge; Programme greifen unabhängig von der Speicherung zu."},
+{id:"t_schulung",title:"ER-Diagramm Schulungsanbieter",points:8,intro:"Ein Schulungsanbieter speichert Kurse, Teilnehmer und Trainer. Ein Kurs hat eine Kursnummer, ein Thema und einen Preis und wird von genau einem Trainer geleitet. Ein Trainer (Trainernummer, Name, Fachgebiet) leitet mehrere Kurse. Teilnehmer (Teilnehmernummer, Name, E-Mail) buchen mehrere Kurse, ein Kurs hat viele Teilnehmer. Zu jeder Buchung werden Buchungsdatum und Prüfungsnote gespeichert.",subs:[{t:"Erstellen Sie das ER-Diagramm mit Primärschlüsseln, Beziehungen und Kardinalitäten.",pt:8}],sol:"Entitätstypen mit Primärschlüsseln: <b>Kurs</b>(<u>Kursnummer</u>, Thema, Preis), <b>Trainer</b>(<u>Trainernummer</u>, Name, Fachgebiet), <b>Teilnehmer</b>(<u>Teilnehmernummer</u>, Name, E-Mail) (3 P). Beziehung <b>leitet</b>: Trainer <b>1</b> – Kurs <b>n</b> (2 P). Beziehung <b>bucht</b>: Teilnehmer <b>n</b> – Kurs <b>m</b> (2 P) mit Buchungsdatum und Prüfungsnote an der Raute (1 P)."}
+];
+var GORDER=["nmtab","fkort","pk","anomalie","ertext","kard","chen","begriff"];
+var pData=store.get("pData",{});
+var pIn=store.get("pIn",{});
+var pSelf=store.get("pSelf",{});
+var pOpen=store.get("pOpen",{});
+function pSave(){store.set("pData",pData);store.set("pIn",pIn);store.set("pSelf",pSelf);store.set("pOpen",pOpen)}
+function ensure(k){if(!pData[k])pData[k]=GEN[k].make()}
+function inputVal(key){return pIn[key]===undefined?"":pIn[key]}
+function selfSel(id,max){var v=pSelf[id];var h='<div class="self"><b>Selbstbewertung:</b><select data-self="'+id+'"><option value="">– Punkte –</option>';for(var i=0;i<=max;i+=0.5){h+='<option value="'+i+'"'+(v!==undefined&&+v===i?" selected":"")+'>'+fmt(i,1)+' von '+max+'</option>'}return h+'</select></div>'}
+function pRender(){var L=$("pList"),h="",nr=1;GORDER.forEach(function(k){ensure(k);var g=GEN[k],p=pData[k],r=g.render(p),s=g.solve(p);h+='<div class="task" id="task_'+k+'"><h3>'+nr+++'. '+esc(g.title)+'<span>'+g.points+' Punkte</span></h3><p>'+r.intro+'</p><div class="given">'+r.given+'</div>';r.subs.forEach(function(sb,j){h+='<div class="sub"><span class="pt">'+sb.pt+' P</span>'+sb.t+'</div>'});h+='<textarea data-in="'+k+'_weg" placeholder="Lösungsweg / Notizen">'+esc(inputVal(k+"_weg"))+'</textarea>';s.ans.forEach(function(a,j){var key=k+"_a"+j;h+='<div class="ans'+(a.txt||(a.sel&&a.sel.some(function(o){return o.length>22}))?" wide":"")+'"><label for="in_'+key+'">'+esc(a.l)+'</label>';if(a.sel){h+='<select id="in_'+key+'" data-in="'+key+'"><option value="">wählen</option>'+a.sel.map(function(o){return'<option'+(inputVal(key)===o?" selected":"")+'>'+esc(o)+'</option>'}).join("")+'</select>'}else{h+='<input id="in_'+key+'" data-in="'+key+'" '+(a.txt?'spellcheck="false" autocapitalize="off"':'inputmode="decimal"')+' autocomplete="off" value="'+esc(inputVal(key))+'">'}h+='<span class="u">'+esc(a.u)+'</span></div>'});h+='<div class="row" style="margin-top:8px"><button class="btn" data-check="'+k+'">Ergebnisse prüfen</button><button class="btn sec" data-new="'+k+'">Neue Variante</button></div><div data-res="'+k+'"></div><details data-det="'+k+'"'+(pOpen[k]?" open":"")+'><summary>Musterlösung mit Lösungsweg</summary><ol class="steps">'+s.steps.map(function(x){return"<li>"+x+"</li>"}).join("")+'</ol><p><b>Ergebnisse:</b> '+s.ans.map(function(a){return esc(a.l)+": <b>"+(a.sel||a.txt?esc(a.v):fmt(a.v,2))+" "+esc(a.u)+"</b>"}).join(" · ")+'</p><p class="stat">'+esc(s.note)+'</p></details>'+selfSel(k,g.points)+'</div>'});TXT.forEach(function(t){h+='<div class="task" id="task_'+t.id+'"><h3>'+nr+++'. '+esc(t.title)+'<span>'+t.points+' Punkte</span></h3><p>'+t.intro+'</p>';t.subs.forEach(function(sb,j){var key=t.id+"_"+j;h+='<div class="sub"><span class="pt">'+sb.pt+' P</span>'+esc(sb.t)+'</div><textarea data-in="'+key+'" placeholder="Ihre Antwort">'+esc(inputVal(key))+'</textarea>'});h+='<details data-det="'+t.id+'"'+(pOpen[t.id]?" open":"")+'><summary>Musterlösung und Bewertung</summary><p>'+t.sol+'</p></details>'+selfSel(t.id,t.points)+'</div>'});L.innerHTML=h;pSave();pSum()}
+function pCheck(k){var s=GEN[k].solve(pData[k]),ok=0;s.ans.forEach(function(a,j){var el=$("in_"+k+"_a"+j),val=el.value,good;if(a.chk){good=a.chk(val)}else if(a.sel){good=val===a.v}else{var n=parseNum(val);good=!isNaN(n)&&Math.abs(n-a.v)<=a.tol+1e-9}el.classList.remove("r","w");el.classList.add(good?"r":"w");if(good)ok++});document.querySelector('[data-res="'+k+'"]').innerHTML='<div class="fb '+(ok===s.ans.length?"r":"w")+'">'+ok+" von "+s.ans.length+" Ergebnissen richtig."+(ok===s.ans.length?" Prüfe noch deinen Lösungsweg in der Musterlösung.":" Vergleiche deinen Lösungsweg mit der Musterlösung.")+'</div>'}
+function pSum(){var max=0,got=0,rated=0,mr=0;GORDER.forEach(function(k){max+=GEN[k].points;if(pSelf[k]!==undefined&&pSelf[k]!==""){got+=+pSelf[k];rated++;mr+=GEN[k].points}});TXT.forEach(function(t){max+=t.points;if(pSelf[t.id]!==undefined&&pSelf[t.id]!==""){got+=+pSelf[t.id];rated++;mr+=t.points}});var tot=GORDER.length+TXT.length;$("pSum").innerHTML="Selbstbewertung: <b>"+fmt(got,1)+" von "+mr+" P</b> ("+rated+" von "+tot+" Aufgaben bewertet, gesamt "+max+" P)";if(!mr){$("pNote").textContent="";return}var pc=got/mr*100,n=pc>=92?1:pc>=81?2:pc>=67?3:pc>=50?4:pc>=30?5:6;$("pNote").innerHTML=fmt(pc,1)+" % → IHK-Note <b>"+n+"</b>"}
+$("pList").addEventListener("input",function(e){var k=e.target.dataset.in;if(k){pIn[k]=e.target.value;pSave()}});
+$("pList").addEventListener("change",function(e){var s=e.target.dataset.self;if(s!==undefined){pSelf[s]=e.target.value;pSave();pSum()}var k=e.target.dataset.in;if(k){pIn[k]=e.target.value;pSave()}});
+$("pList").addEventListener("toggle",function(e){var d=e.target.dataset&&e.target.dataset.det;if(d){pOpen[d]=e.target.open;pSave()}},true);
+$("pList").addEventListener("click",function(e){var c=e.target.dataset.check,n=e.target.dataset["new"];if(c)pCheck(c);if(n){pData[n]=GEN[n].make();Object.keys(pIn).forEach(function(x){if(x.indexOf(n+"_")===0)delete pIn[x]});delete pSelf[n];pOpen[n]=false;pSave();pRender();var el=$("task_"+n);if(el)el.scrollIntoView({block:"start"})}});
+$("pAllNew").addEventListener("click",function(){GORDER.forEach(function(k){pData[k]=GEN[k].make();Object.keys(pIn).forEach(function(x){if(x.indexOf(k+"_")===0)delete pIn[x]});delete pSelf[k];pOpen[k]=false});pSave();pRender()});
+$("pReset").addEventListener("click",function(){pIn={};pSelf={};pOpen={};pSave();pRender()});
+
+kRender();qRender();pRender();
+showTab(store.get("tab","zettel"));
+
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AP1 · 4.07 Programmierwerkzeuge + 4.06 Programmiersprachen</title>
+<style>
+:root{--bg:#f4f6f9;--card:#fff;--ink:#1d2430;--mut:#5b6575;--line:#dde2ea;--acc:#1f5fbf;--acc2:#e8f0fc;--ok:#1d8a4e;--okb:#e5f5ec;--bad:#c0392b;--badb:#fbeaea;--warn:#a86400;--warnb:#fff4e0}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;font-size:16px}
+header{background:#14213d;color:#fff;padding:14px 16px 0}
+header h1{margin:0;font-size:1.15rem;font-weight:650}
+header p{margin:2px 0 10px;color:#c8d1e0;font-size:.85rem}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav button{flex:1 1 0;white-space:nowrap;background:transparent;border:0;color:#c8d1e0;padding:10px 14px;font-size:.95rem;border-bottom:3px solid transparent;cursor:pointer;font-weight:600}
+nav button.on{color:#fff;border-bottom-color:#7fb0ff}
+main{max-width:920px;margin:0 auto;padding:16px}
+section.tab{display:none}
+section.tab.on{display:block}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+h2{font-size:1.15rem;margin:0 0 10px}
+h3{font-size:1rem;margin:16px 0 6px}
+table{border-collapse:collapse;width:100%;font-size:.9rem;margin:8px 0}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#eef2f7}
+.tw{overflow-x:auto}
+.merk{background:var(--acc2);border-left:4px solid var(--acc);padding:8px 12px;border-radius:6px;margin:8px 0}
+.err{background:var(--badb);border-left:4px solid var(--bad);padding:8px 12px;border-radius:6px;margin:8px 0}
+.bsp{background:#f7f9fc;border:1px dashed #b9c4d6;padding:8px 12px;border-radius:6px;margin:8px 0;font-size:.93rem}
+code,.mono{font-family:ui-monospace,Consolas,monospace;font-size:.9em}
+.toc{display:flex;flex-wrap:wrap;gap:6px}
+.toc a{background:var(--acc2);color:var(--acc);text-decoration:none;padding:4px 10px;border-radius:14px;font-size:.85rem}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:9px 14px;font-size:.92rem;cursor:pointer;font-weight:600}
+.btn.sec{background:#e4e9f1;color:var(--ink)}
+.btn.ok{background:var(--ok)}
+.btn.bad{background:var(--bad)}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.stat{font-size:.88rem;color:var(--mut)}
+.bar{height:8px;background:#e4e9f1;border-radius:4px;overflow:hidden;margin:8px 0}
+.bar>i{display:block;height:100%;background:var(--ok);width:0}
+.flip{perspective:1200px;margin:12px 0;cursor:pointer;user-select:none}
+.flip .in{position:relative;min-height:210px;transition:transform .45s;transform-style:preserve-3d}
+.flip.turn .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px;padding:20px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:1.05rem;border:1px solid var(--line)}
+.flip .f{background:#fff;font-weight:650}
+.flip .b{background:#fffdf3;transform:rotateY(180deg)}
+.hint{font-size:.8rem;color:var(--mut);text-align:center}
+.q{font-weight:650;margin-bottom:10px}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:6px 0;font-size:.95rem;cursor:pointer;color:var(--ink)}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt.r{background:var(--okb);border-color:var(--ok)}
+.opt.w{background:var(--badb);border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.fb{margin-top:10px;padding:10px 12px;border-radius:8px;font-size:.93rem}
+.fb.r{background:var(--okb)}
+.fb.w{background:var(--badb)}
+.task{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+.task h3{margin-top:0;display:flex;justify-content:space-between;gap:10px}
+.task h3 span{white-space:nowrap;color:var(--mut);font-weight:600}
+.given{background:#f7f9fc;border-radius:8px;padding:8px 12px;margin:8px 0;font-size:.93rem}
+.sub{margin:10px 0}
+.sub .pt{float:right;color:var(--mut);font-size:.85rem;margin-left:8px}
+textarea{width:100%;min-height:80px;border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit;font-size:.93rem;resize:vertical}
+.ans{display:grid;grid-template-columns:1fr 190px 40px;gap:6px;align-items:center;margin:4px 0;font-size:.92rem}
+.ans input,.ans select{padding:7px 8px;border:1px solid var(--line);border-radius:6px;font:inherit;width:100%}
+.ans input.r,.ans select.r{border-color:var(--ok);background:var(--okb)}
+.ans input.w,.ans select.w{border-color:var(--bad);background:var(--badb)}
+.ans .u{color:var(--mut);font-size:.85rem}
+.ans.wide{grid-template-columns:1fr 2fr 40px}
+.con{background:#0f172a;color:#e2e8f0;font-family:ui-monospace,Consolas,monospace;font-size:.72rem;white-space:pre-wrap;overflow-wrap:anywhere;padding:10px;border-radius:6px;margin:4px 0;line-height:1.4}
+.mono{font-family:ui-monospace,Consolas,monospace;word-break:break-all}
+details{margin-top:10px;border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:#fcfcfd}
+details summary{cursor:pointer;font-weight:650;color:var(--acc)}
+.steps{margin:8px 0;padding-left:20px;overflow-wrap:anywhere}
+.task details p{overflow-wrap:anywhere}
+.steps li{margin:4px 0}
+.self{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:.9rem}
+.self select{padding:6px;border-radius:6px;border:1px solid var(--line);font:inherit}
+.sumbox{position:sticky;bottom:0;background:#14213d;color:#fff;border-radius:10px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:10px}
+.pill{display:inline-block;padding:2px 8px;border-radius:10px;font-size:.78rem;font-weight:650;background:var(--warnb);color:var(--warn)}
+@media (max-width:560px){nav button{padding:10px 6px;font-size:.86rem}.sumbox{padding:8px 12px;font-size:.85rem}main{padding:10px}.box,.task{padding:12px}.ans{grid-template-columns:1fr 1fr;}.ans .u{grid-column:2}.ans.wide{grid-template-columns:1fr}.ans.wide .u{display:none}th,td{padding:5px}}
+</style>
+</head>
+<body>
+<header>
+<h1>AP1 · Kategorie 4.07 – Programmierwerkzeuge, mit 4.06 Programmiersprachen</h1>
+<p>Fragenkomplex 04 · 4.07 in 4 von 7 Prüfungen (37 P) · 4.06 in 2 Prüfungen (6 P) · Pseudocode, UML, Schreibtischtest, Fehler finden</p>
+<nav id="nav">
+<button data-t="zettel" class="on">Lernzettel</button>
+<button data-t="karten">Lernkarten</button>
+<button data-t="quiz">Quiz</button>
+<button data-t="pruef">Prüfungsaufgaben</button>
+</nav>
+</header>
+<main>
+
+<section class="tab on" id="zettel">
+<div class="box">
+<h2>Worum geht es?</h2>
+<p><b>Katalog 4.07:</b> Programmierwerkzeuge kennen und anwenden: Kontrollstrukturen mit Pseudocode abbilden, UML (Anwendungsfall-, Klassen-, Aktivitätsdiagramm), Entwurf von Bildschirmmasken (Softwareergonomie, Corporate Identity, Barrierefreiheit), Fehler in gegebenem Quellcode finden, Schreibtischtest durchführen.<br><b>Katalog 4.06:</b> Programmiersprachen kennen und einordnen: Compiler, Linker, Interpreter, prozedural und objektorientiert, Variablen, Datentypen und -strukturen, Kontrollstrukturen, Prozeduren und Funktionen, Klassen, Attribute, Objekte, Methoden, Sichtbarkeit, Bibliotheken, Frameworks, Skriptsprachen, Debugging, formale und inhaltliche Fehler.</p>
+<div class="tw"><table>
+<tr><th>Prüfung</th><th>Was gefragt wurde</th><th>Punkte</th></tr>
+<tr><td>Herbst 2021</td><td>Zwei Fehler in einem Skript (Speicherplatzwarnung) mithilfe eines englischen Manuals korrigieren</td><td>8</td></tr>
+<tr><td>Frühjahr 2023</td><td>UML-Klassenhierarchie mit Oberklasse „Versicherungsobjekt“ für KFZ und Immobilie</td><td>8</td></tr>
+<tr><td>Herbst 2023</td><td>UML-Anwendungsfalldiagramm für Störungsmeldungen ergänzen</td><td>6</td></tr>
+<tr><td>Frühjahr 2024</td><td>Unterschied ASCII-Datei und Binärdatei (4.06)</td><td>4</td></tr>
+<tr><td>Frühjahr 2026</td><td>Zwei Vorteile OOP (4.06), UML-Klasse ShippingCalculator ergänzen, Schreibtischtest Versandkosten</td><td>17</td></tr>
+</table></div>
+<div class="toc">
+<a href="#z-ueb">Compiler und Interpreter</a><a href="#z-para">Prozedural und OOP</a><a href="#z-typ">Datentypen</a><a href="#z-kontr">Kontrollstrukturen</a><a href="#z-fkt">Funktionen</a><a href="#z-oop">Klassen und Objekte</a><a href="#z-bib">Bibliotheken und Skripte</a><a href="#z-err">Fehler und Debugging</a><a href="#z-st">Schreibtischtest</a><a href="#z-find">Fehler finden</a><a href="#z-klasse">Klassendiagramm</a><a href="#z-uc">Anwendungsfalldiagramm</a><a href="#z-akt">Aktivitätsdiagramm</a><a href="#z-maske">Bildschirmmasken</a><a href="#z-fehler">Typische Fehler</a>
+</div>
+</div>
+
+<div class="box" id="z-ueb">
+<h2>1. Compiler, Linker, Interpreter</h2>
+<div class="tw"><table>
+<tr><th></th><th>Compiler</th><th>Interpreter</th></tr>
+<tr><td>Arbeitsweise</td><td>übersetzt den gesamten Quellcode vor der Ausführung in Maschinencode (ausführbare Datei)</td><td>liest den Quellcode zur Laufzeit Anweisung für Anweisung und führt sie direkt aus</td></tr>
+<tr><td>Geschwindigkeit</td><td>schnelle Ausführung</td><td>langsamer, da bei jeder Ausführung übersetzt wird</td></tr>
+<tr><td>Fehler</td><td>Syntaxfehler werden vor dem Start gemeldet</td><td>Fehler fallen erst auf, wenn die Zeile ausgeführt wird</td></tr>
+<tr><td>Plattform</td><td>Programm läuft nur auf der Zielplattform, für die übersetzt wurde</td><td>läuft überall, wo der Interpreter installiert ist</td></tr>
+<tr><td>Beispiele</td><td>C, C++, Go, Rust</td><td>Python, JavaScript, PHP, Shell-Skripte</td></tr>
+</table></div>
+<p><b>Linker:</b> verbindet die vom Compiler erzeugten Objektdateien und benötigte Bibliotheken zu einem ausführbaren Programm.</p>
+<p><b>Mischform:</b> Java und C# werden in einen Zwischencode (Bytecode) kompiliert, der von einer virtuellen Maschine ausgeführt wird (oft mit Just-in-time-Compiler).</p>
+<div class="merk"><b>Merksatz:</b> Compiler = Übersetzer eines ganzen Buches vorab. Interpreter = Dolmetscher, Satz für Satz.</div>
+</div>
+
+<div class="box" id="z-para">
+<h2>2. Prozedural und objektorientiert</h2>
+<div class="tw"><table>
+<tr><th></th><th>Prozedural</th><th>Objektorientiert (OOP)</th></tr>
+<tr><td>Aufbau</td><td>Programm = Folge von Anweisungen, gegliedert in Prozeduren/Funktionen; Daten und Funktionen getrennt</td><td>Programm = Objekte, die Daten (Attribute) und Verhalten (Methoden) bündeln</td></tr>
+<tr><td>Beispiele</td><td>C, Pascal</td><td>Java, C#, Python, C++</td></tr>
+</table></div>
+<p><b>Vorteile der OOP (F 2026 a):</b> Wiederverwendbarkeit durch Klassen und Vererbung, Kapselung (Daten nur über Methoden änderbar → weniger Fehler), bessere Wartbarkeit und Erweiterbarkeit, Abbildung realer Objekte erleichtert Verständnis, Arbeitsteilung im Team, Polymorphie.</p>
+</div>
+
+<div class="box" id="z-typ">
+<h2>3. Variablen, Datentypen und Datenstrukturen</h2>
+<p>Eine <b>Variable</b> ist ein benannter Speicherplatz für einen Wert, der sich ändern kann. Eine <b>Konstante</b> ändert sich nicht.</p>
+<div class="tw"><table>
+<tr><th>Datentyp</th><th>Inhalt</th><th>Beispiel</th></tr>
+<tr><td>Integer (int)</td><td>ganze Zahlen</td><td>Anzahl = 12</td></tr>
+<tr><td>Float/Double</td><td>Kommazahlen</td><td>Preis = 6.98</td></tr>
+<tr><td>Boolean</td><td>wahr oder falsch</td><td>isExpress = TRUE</td></tr>
+<tr><td>Char</td><td>ein einzelnes Zeichen</td><td>Kategorie = 'A'</td></tr>
+<tr><td>String</td><td>Zeichenkette</td><td>Name = "Meier", PLZ = "04109"</td></tr>
+</table></div>
+<div class="merk">Postleitzahlen, Telefonnummern und Hausnummern wie „12a“ sind <b>Strings</b>: Man rechnet nicht damit, und führende Nullen müssen erhalten bleiben.</div>
+<p><b>Datenstrukturen:</b> Array/Feld (feste Anzahl gleichartiger Elemente, Zugriff über Index, meist ab 0), Liste (veränderliche Länge), Dictionary/Map (Schlüssel-Wert-Paare, z. B. package["weight"]), Record/Struktur, Objekt.</p>
+<p><b>ASCII- und Binärdatei (F 2024 c):</b> Eine ASCII-Datei (Textdatei) speichert alles als lesbare Zeichen, jedes Zeichen als Code (z. B. „7“ = 55). Sie ist mit jedem Editor lesbar, aber größer und langsamer zu verarbeiten. Eine Binärdatei speichert Werte direkt in ihrer internen Darstellung (z. B. eine Zahl als 4-Byte-Float). Sie ist kompakter und schneller einzulesen, aber nur mit passendem Programm lesbar.</p>
+</div>
+
+<div class="box" id="z-kontr">
+<h2>4. Kontrollstrukturen in Pseudocode</h2>
+<div class="tw"><table>
+<tr><th>Struktur</th><th>Pseudocode</th></tr>
+<tr><td>Sequenz</td><td><code>a = 5<br>b = a * 2</code></td></tr>
+<tr><td>Einfache Verzweigung</td><td><code>IF gewicht &lt;= 10 THEN<br>&nbsp;&nbsp;preis = 6.98<br>ELSE<br>&nbsp;&nbsp;preis = 13.98<br>END IF</code></td></tr>
+<tr><td>Mehrfachverzweigung</td><td><code>SWITCH note<br>&nbsp;&nbsp;CASE 1: text = "sehr gut"<br>&nbsp;&nbsp;CASE 2: text = "gut"<br>&nbsp;&nbsp;DEFAULT: text = "sonstige"<br>END SWITCH</code></td></tr>
+<tr><td>Zählschleife</td><td><code>FOR i = 1 TO 10<br>&nbsp;&nbsp;summe = summe + i<br>END FOR</code></td></tr>
+<tr><td>Kopfgesteuerte Schleife (prüft vorher, evtl. 0 Durchläufe)</td><td><code>WHILE bestand &lt; 100 DO<br>&nbsp;&nbsp;bestand = bestand + 20<br>END WHILE</code></td></tr>
+<tr><td>Fußgesteuerte Schleife (mindestens 1 Durchlauf)</td><td><code>REPEAT<br>&nbsp;&nbsp;eingabe = lesen()<br>UNTIL eingabe &gt; 0</code></td></tr>
+<tr><td>Schleife über eine Liste</td><td><code>FOR EACH paket IN pakete<br>&nbsp;&nbsp;…<br>END FOR</code></td></tr>
+</table></div>
+<div class="merk">Pseudocode hat keine feste Norm. Wichtig sind eindeutige Schlüsselwörter, Einrückung und dass jede Struktur geschlossen wird (END IF, END FOR).</div>
+</div>
+
+<div class="box" id="z-fkt">
+<h2>5. Prozeduren und Funktionen</h2>
+<ul>
+<li><b>Funktion:</b> Unterprogramm mit Rückgabewert, z. B. <code>FUNCTION brutto(netto) RETURN netto * 1.19</code>.</li>
+<li><b>Prozedur:</b> Unterprogramm ohne Rückgabewert, z. B. eine Ausgabe.</li>
+<li><b>Parameter:</b> Werte, die beim Aufruf übergeben werden. <b>Lokale Variablen</b> gelten nur innerhalb der Funktion, <b>globale</b> im ganzen Programm.</li>
+<li>Vorteile: Wiederverwendung, Übersichtlichkeit, einzeln testbar, weniger doppelter Code.</li>
+</ul>
+</div>
+
+<div class="box" id="z-oop">
+<h2>6. Klassen, Objekte, Attribute, Methoden, Sichtbarkeit</h2>
+<div class="tw"><table>
+<tr><th>Begriff</th><th>Bedeutung</th><th>Beispiel</th></tr>
+<tr><td>Klasse</td><td>Bauplan für Objekte</td><td>Paket</td></tr>
+<tr><td>Objekt (Instanz)</td><td>konkretes Exemplar einer Klasse</td><td>paket1 mit 3,2 kg</td></tr>
+<tr><td>Attribut</td><td>Eigenschaft, Daten eines Objekts</td><td>gewicht, isExpress</td></tr>
+<tr><td>Methode</td><td>Fähigkeit, Funktion eines Objekts</td><td>calculateShippingCost()</td></tr>
+<tr><td>Konstruktor</td><td>spezielle Methode, die ein Objekt erzeugt und Attribute initialisiert</td><td>maxWeight = 31.5 setzen</td></tr>
+<tr><td>Vererbung</td><td>Unterklasse übernimmt Attribute und Methoden der Oberklasse und erweitert sie</td><td>KFZ erbt von Versicherungsobjekt</td></tr>
+<tr><td>Kapselung</td><td>Attribute privat, Zugriff nur über Methoden (Getter/Setter)</td><td>getLagebewertung()</td></tr>
+<tr><td>Polymorphie</td><td>gleiche Methode verhält sich je Klasse unterschiedlich (Überschreiben)</td><td>restwertBerechnen() bei KFZ und Immobilie</td></tr>
+</table></div>
+<div class="tw"><table>
+<tr><th>UML-Zeichen</th><th>Sichtbarkeit</th><th>Zugriff</th></tr>
+<tr><td><code>+</code></td><td>public</td><td>von überall</td></tr>
+<tr><td><code>-</code></td><td>private</td><td>nur innerhalb der Klasse</td></tr>
+<tr><td><code>#</code></td><td>protected</td><td>Klasse und Unterklassen</td></tr>
+<tr><td><code>~</code></td><td>package</td><td>innerhalb des Pakets</td></tr>
+</table></div>
+</div>
+
+<div class="box" id="z-bib">
+<h2>7. Bibliotheken, Frameworks, Skriptsprachen</h2>
+<ul>
+<li><b>Bibliothek:</b> Sammlung fertiger Funktionen, die das eigene Programm aufruft (z. B. für Datum, Mathematik, PDF-Erzeugung). Das eigene Programm hat die Kontrolle.</li>
+<li><b>Framework:</b> Rahmengerüst, das die Struktur der Anwendung vorgibt und den eigenen Code aufruft (z. B. für Webanwendungen). Das Framework hat die Kontrolle.</li>
+<li><b>Skriptsprachen:</b> meist interpretiert, für Automatisierung kleiner Aufgaben, z. B. Shell-Skript (Bash), PowerShell, Python. Beispiel: tägliche Sicherung, Benutzer anlegen, Speicherplatz prüfen.</li>
+</ul>
+</div>
+
+<div class="box" id="z-err">
+<h2>8. Fehlerarten und Debugging</h2>
+<div class="tw"><table>
+<tr><th>Fehlerart</th><th>Beschreibung</th><th>Beispiel</th></tr>
+<tr><td><b>Syntaxfehler</b> (formaler Fehler)</td><td>Verstoß gegen die Regeln der Sprache, Programm lässt sich nicht übersetzen/starten</td><td>fehlendes END IF, Tippfehler im Schlüsselwort, fehlende Klammer</td></tr>
+<tr><td><b>Laufzeitfehler</b></td><td>tritt erst beim Ausführen auf, Programm bricht ab</td><td>Division durch 0, Zugriff auf Index außerhalb des Arrays, Datei nicht vorhanden</td></tr>
+<tr><td><b>Logikfehler</b> (inhaltlicher Fehler)</td><td>Programm läuft, liefert aber falsche Ergebnisse</td><td>* 1000 statt * 100, &gt; statt &lt;, falsche Schleifengrenze</td></tr>
+</table></div>
+<p><b>Debugging:</b> Haltepunkte (Breakpoints) setzen, Programm im Einzelschritt ausführen, Variablenwerte beobachten, Testausgaben einbauen, Schreibtischtest, Testfälle mit bekannten Ergebnissen.</p>
+</div>
+
+<div class="box" id="z-st">
+<h2>9. Schreibtischtest</h2>
+<p>Beim Schreibtischtest führt man den Code „im Kopf“ aus und notiert in einer Tabelle nach jedem Schritt die Werte der Variablen.</p>
+<div class="bsp"><b>F 2026 (calculateShippingCost):</b> maxWeight = 31,5; expressSurcharge = 12,95; upTo10kg = 6,98; above10kg = 13,98; ab 40 € Rabatt: totalCost * 0,875.
+<div class="tw"><table>
+<tr><th>Paket</th><th>weight</th><th>isExpress</th><th>cost</th><th>totalCost</th></tr>
+<tr><td>1</td><td>3,2</td><td>TRUE</td><td>6,98 + 12,95 = 19,93</td><td>19,93</td></tr>
+<tr><td>2</td><td>8,0</td><td>FALSE</td><td>6,98</td><td>26,91</td></tr>
+<tr><td>3</td><td>12,0</td><td>TRUE</td><td>13,98 + 12,95 = 26,93</td><td>53,84</td></tr>
+</table></div>
+53,84 ≥ 40 → 53,84 · 0,875 = <b>47,11 €</b>.</div>
+<div class="merk">Für jede Variable eine Spalte, für jeden Durchlauf eine Zeile. Bedingungen genau lesen: &lt;= oder &lt;, &gt;= oder &gt;.</div>
+</div>
+
+<div class="box" id="z-find">
+<h2>10. Fehler in gegebenem Quellcode finden</h2>
+<div class="bsp"><b>H 2021 (Skript für Speicherplatzwarnung unter 15 %):</b><br>
+<code>$Prozent = ($Drive.SizeRemaining / $Drive.Size) * 1000</code> → Fehler: * 1000 ergibt keinen Prozentwert. Korrektur: <code>* 100</code>.<br>
+<code>if ($Prozent -gt 15)</code> → Fehler: Die Warnung kommt bei <b>mehr</b> als 15 %. Korrektur laut Manual: <code>if ($Prozent -lt 15)</code> (less than).</div>
+<ul>
+<li>Vorgehen: Aufgabe verstehen (was soll herauskommen?), mit einem einfachen Testwert durchrechnen (z. B. 50 % frei), Ergebnis mit dem erwarteten vergleichen, die Zeile finden, in der es abweicht.</li>
+<li>Typische Stellen: Vergleichsoperatoren, Schleifengrenzen (Start bei 0 oder 1, &lt; oder &lt;=), Initialisierung (summe = 0 vor der Schleife), Rechenfaktoren, vertauschte THEN/ELSE-Zweige.</li>
+</ul>
+<div class="tw"><table>
+<tr><th>PowerShell</th><th>Bedeutung</th></tr>
+<tr><td><code>-eq</code> / <code>-ne</code></td><td>gleich / ungleich</td></tr>
+<tr><td><code>-gt</code> / <code>-ge</code></td><td>größer / größer gleich</td></tr>
+<tr><td><code>-lt</code> / <code>-le</code></td><td>kleiner / kleiner gleich</td></tr>
+</table></div>
+</div>
+
+<div class="box" id="z-klasse">
+<h2>11. UML-Klassendiagramm</h2>
+<p>Eine Klasse ist ein Rechteck mit drei Teilen: <b>Klassenname</b>, <b>Attribute</b> (<code>- name: Datentyp</code>), <b>Methoden</b> (<code>+ name(parameter: Typ): Rückgabetyp</code>).</p>
+<div class="bsp"><b>F 2026 ba (Lösung):</b>
+<div class="tw"><table>
+<tr><th>ShippingCalculator</th></tr>
+<tr><td><code>- maxWeight: double<br>- expressSurcharge: double<br>- upTo10kg: double<br>- above10kg: double</code></td></tr>
+<tr><td><code>+ calculateShippingCost(packages: List&lt;Package&gt;): double</code></td></tr>
+</table></div></div>
+<div class="bsp"><b>F 2023 c (Vererbung, Lösungsidee):</b> Oberklasse <b>Versicherungsobjekt</b> mit den gemeinsamen Attributen Neupreis, Baujahr, Schadenshöhe und den Methoden restwertBerechnen(), auszahlen(). Unterklasse <b>KFZ</b> mit Hersteller, Typschlüssel, Laufleistung und eigener restwertBerechnen(). Unterklasse <b>Immobilie</b> mit Wohnfläche, Lagebewertung, getLagebewertung() und eigener restwertBerechnen(). Vererbungspfeile mit leerem Dreieck von den Unterklassen zur Oberklasse.</div>
+<div class="tw"><table>
+<tr><th>Beziehung</th><th>Darstellung</th><th>Bedeutung</th></tr>
+<tr><td>Vererbung (Generalisierung)</td><td>durchgezogene Linie, leeres Dreieck an der Oberklasse</td><td>„ist ein“</td></tr>
+<tr><td>Assoziation</td><td>Linie, ggf. mit Multiplizitäten (1, 0..*, 1..*)</td><td>„kennt“</td></tr>
+<tr><td>Aggregation</td><td>leere Raute am Ganzen</td><td>„hat“, Teile können allein existieren</td></tr>
+<tr><td>Komposition</td><td>gefüllte Raute am Ganzen</td><td>„besteht aus“, Teile existieren nicht ohne das Ganze</td></tr>
+</table></div>
+</div>
+
+<div class="box" id="z-uc">
+<h2>12. UML-Anwendungsfalldiagramm (Use Case)</h2>
+<ul>
+<li><b>Akteur</b> (Strichmännchen): Person, Rolle oder externes System außerhalb des Systems.</li>
+<li><b>Anwendungsfall</b> (Ellipse): was das System für den Akteur tut, als Verb-Formulierung („Störungsmeldung erfassen“).</li>
+<li><b>Systemgrenze</b> (Rechteck) umschließt die Anwendungsfälle.</li>
+<li><b>«include»</b>: Der Anwendungsfall enthält <b>immer</b> einen anderen (gestrichelter Pfeil zum eingebundenen Fall). <b>«extend»</b>: wird nur <b>unter Bedingungen</b> erweitert (Pfeil zum Basisfall).</li>
+</ul>
+<div class="bsp"><b>H 2023 a (Lösung):</b> Akteur <b>Kunde</b> – „Störungsmeldung senden“. Akteur <b>IT-Abteilung</b> – „Störungsmeldung erfassen“ und „Arbeitsplanung erstellen“, das per «include» „Arbeitsaufträge priorisieren“ enthält. Akteur Serviceteam – „Arbeitsauftrag bearbeiten“, das per «include» „Rückmeldung geben“ enthält. Signalwort im Text: „beinhaltet <b>immer</b>“ → «include».</div>
+</div>
+
+<div class="box" id="z-akt">
+<h2>13. UML-Aktivitätsdiagramm</h2>
+<div class="tw"><table>
+<tr><th>Element</th><th>Symbol</th></tr>
+<tr><td>Startknoten</td><td>gefüllter Kreis</td></tr>
+<tr><td>Aktion</td><td>Rechteck mit abgerundeten Ecken</td></tr>
+<tr><td>Kontrollfluss</td><td>Pfeil</td></tr>
+<tr><td>Verzweigung/Zusammenführung</td><td>Raute, Bedingungen in eckigen Klammern [Gewicht &gt; 10]</td></tr>
+<tr><td>Gabelung/Vereinigung (parallel)</td><td>dicker Balken</td></tr>
+<tr><td>Endknoten</td><td>Kreis mit gefülltem Kreis innen</td></tr>
+<tr><td>Partitionen (Swimlanes)</td><td>Spalten für die Beteiligten</td></tr>
+</table></div>
+<p>Das Aktivitätsdiagramm zeigt Abläufe, ähnlich einem Programmablaufplan, kann aber auch Geschäftsprozesse und parallele Abläufe darstellen.</p>
+</div>
+
+<div class="box" id="z-maske">
+<h2>14. Bildschirmmasken entwerfen</h2>
+<p><b>Softwareergonomie</b> (DIN EN ISO 9241-110, Grundsätze der Dialoggestaltung): Aufgabenangemessenheit, Selbstbeschreibungsfähigkeit, Erwartungskonformität, Erlernbarkeit (Lernförderlichkeit), Steuerbarkeit, Robustheit gegen Benutzungsfehler (Fehlertoleranz), Benutzerbindung bzw. Individualisierbarkeit.</p>
+<ul>
+<li>Felder logisch gruppieren, Reihenfolge wie im Arbeitsablauf, Tabulatorreihenfolge, Pflichtfelder kennzeichnen.</li>
+<li>Eingaben prüfen und verständliche Fehlermeldungen, Auswahllisten statt Freitext, sinnvolle Vorbelegungen.</li>
+<li>einheitliche Begriffe, Buttons an gewohnter Stelle, Rückgängig-Funktion.</li>
+</ul>
+<p><b>Corporate Identity:</b> Logo, Hausfarben, Schriftarten und Sprache des Unternehmens einheitlich verwenden.</p>
+<p><b>Barrierefreiheit</b> (BITV 2.0, WCAG): ausreichender Kontrast, Bedienung per Tastatur, skalierbare Schrift, Alternativtexte für Bilder, Information nicht nur über Farbe, Beschriftungen für Screenreader, verständliche Sprache.</p>
+</div>
+
+<div class="box" id="z-fehler">
+<h2>15. Typische Fehler und Prüfungstipps</h2>
+<div class="err">Beim Schreibtischtest die Grenze überlesen: „weight &lt;= 10“ schließt 10 kg mit ein.</div>
+<div class="err">Rabatt auf jedes Paket statt auf die Gesamtsumme rechnen oder vergessen, dass er erst ab der Grenze gilt.</div>
+<div class="err">Im Klassendiagramm Sichtbarkeit oder Datentyp vergessen: <code>- maxWeight: double</code>.</div>
+<div class="err">Bei Vererbung gemeinsame Attribute in beiden Unterklassen wiederholen: Gemeinsames gehört in die Oberklasse.</div>
+<div class="err">«include» und «extend» verwechseln: immer = include, manchmal = extend.</div>
+<div class="err">Compiler und Interpreter vertauschen.</div>
+<div class="merk">Ergebnisse mit Einheit und auf zwei Nachkommastellen angeben, Zwischenwerte notieren, damit es Teilpunkte gibt.</div>
+</div>
+</section>
+
+
+<section class="tab" id="karten">
+<div class="box">
+<div class="row" style="justify-content:space-between">
+<div class="stat" id="kStat"></div>
+<div class="row">
+<button class="btn sec" id="kMix">Mischen</button>
+<button class="btn sec" id="kWrong">Nur „nicht gewusst“</button>
+<button class="btn sec" id="kAll">Alle Karten</button>
+<button class="btn sec" id="kReset">Zurücksetzen</button>
+</div>
+</div>
+<div class="bar"><i id="kBar"></i></div>
+<div class="flip" id="kCard"><div class="in"><div class="f" id="kF"></div><div class="b" id="kB"></div></div></div>
+<p class="hint">Karte antippen zum Umdrehen</p>
+<div class="row" style="justify-content:center">
+<button class="btn sec" id="kPrev">◀</button>
+<button class="btn bad" id="kNo">Nicht gewusst</button>
+<button class="btn ok" id="kYes">Gewusst</button>
+<button class="btn sec" id="kNext">▶</button>
+</div>
+</div>
+</section>
+
+<section class="tab" id="quiz">
+<div class="box">
+<div class="row" style="justify-content:space-between">
+<div class="stat" id="qStat"></div>
+<div class="row">
+<button class="btn sec" id="qWrong">Falsche wiederholen</button>
+<button class="btn sec" id="qNew">Neu starten (gemischt)</button>
+</div>
+</div>
+<div class="bar"><i id="qBar"></i></div>
+<div id="qBox"></div>
+<div class="row" style="justify-content:flex-end;margin-top:10px"><button class="btn" id="qNext">Weiter</button></div>
+</div>
+</section>
+
+<section class="tab" id="pruef">
+<div class="box">
+<h2>Prüfungsaufgaben im IHK-Stil</h2>
+<p class="stat">Die Aufgaben 1 bis 9 bekommen bei jedem Klick auf „Neue Variante“ andere Zahlen und Fälle. Trage deine Ergebnisse ein, prüfe sie, klappe dann die Musterlösung auf und bewerte dich selbst. Alles wird im Browser gespeichert.</p>
+<div class="row"><button class="btn sec" id="pAllNew">Alle Aufgaben 1 bis 9 neu</button><button class="btn sec" id="pReset">Eingaben und Bewertung löschen</button></div>
+</div>
+<div id="pList"></div>
+<div class="sumbox"><div id="pSum"></div><div id="pNote"></div></div>
+</section>
+</main>
+
+<script>
+(function(){
+var store={get:function(k,d){try{var v=localStorage.getItem("ap1_407_"+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set:function(k,v){try{localStorage.setItem("ap1_407_"+k,JSON.stringify(v))}catch(e){}},del:function(k){try{localStorage.removeItem("ap1_407_"+k)}catch(e){}}};
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function rnd(x,d){var f=Math.pow(10,d);return Math.round((x+(x>=0?1:-1)*1e-9)*f)/f}
+function fmt(x,d){if(d===undefined)d=2;return Number(x).toLocaleString("de-DE",{minimumFractionDigits:0,maximumFractionDigits:d})}
+function fmtF(x,d){return Number(x).toLocaleString("de-DE",{minimumFractionDigits:d,maximumFractionDigits:d})}
+function parseNum(s){s=String(s).trim().replace(/\s/g,"").replace(/[^\d,.\-]/g,"");if(!s)return NaN;if(s.indexOf(",")>=0){s=s.replace(/\./g,"").replace(",",".")}else if(/^-?\d{1,3}(\.\d{3})+$/.test(s)){s=s.replace(/\./g,"")}return parseFloat(s)}
+
+var tabs=document.querySelectorAll("#nav button");
+function showTab(t){tabs.forEach(function(b){b.classList.toggle("on",b.dataset.t===t)});document.querySelectorAll("section.tab").forEach(function(s){s.classList.toggle("on",s.id===t)});store.set("tab",t);window.scrollTo(0,0)}
+tabs.forEach(function(b){b.addEventListener("click",function(){showTab(b.dataset.t)})});
+
+var CARDS=[
+["Compiler","Übersetzt den gesamten Quellcode vor der Ausführung in Maschinencode. Schnelle Ausführung, plattformabhängig."],
+["Interpreter","Führt den Quellcode zur Laufzeit Anweisung für Anweisung aus. Langsamer, plattformunabhängig, wo der Interpreter läuft."],
+["Linker","Verbindet Objektdateien und Bibliotheken zu einem ausführbaren Programm"],
+["Bytecode","Zwischencode (z. B. Java), der von einer virtuellen Maschine ausgeführt wird"],
+["Beispiele kompilierter Sprachen","C, C++, Go, Rust"],
+["Beispiele interpretierter Sprachen","Python, JavaScript, PHP, Shell-Skripte"],
+["Prozedurale Programmierung","Programm als Folge von Anweisungen in Prozeduren/Funktionen, Daten und Funktionen getrennt"],
+["Objektorientierte Programmierung","Programm aus Objekten, die Attribute und Methoden bündeln"],
+["Zwei Vorteile der OOP","Wiederverwendbarkeit (Vererbung), Kapselung, bessere Wartbarkeit und Erweiterbarkeit, Abbild realer Objekte"],
+["Variable","Benannter Speicherplatz für einen veränderlichen Wert"],
+["Integer","Ganze Zahl, z. B. Anzahl = 12"],
+["Double/Float","Kommazahl, z. B. Preis = 6.98"],
+["Boolean","Wahrheitswert TRUE oder FALSE"],
+["Char","Ein einzelnes Zeichen, z. B. 'A'"],
+["String","Zeichenkette, z. B. Name, PLZ \"04109\""],
+["Welcher Datentyp für Postleitzahlen?","String, wegen führender Nullen und weil man nicht damit rechnet"],
+["Array","Feste Anzahl gleichartiger Elemente, Zugriff über Index (meist ab 0)"],
+["Dictionary/Map","Schlüssel-Wert-Paare, z. B. package[\"weight\"]"],
+["ASCII-Datei vs. Binärdatei","ASCII: lesbarer Text, jedes Zeichen als Code, größer. Binär: interne Darstellung, kompakt, schnell, nur mit Programm lesbar"],
+["Sequenz","Anweisungen werden nacheinander ausgeführt"],
+["Verzweigung","IF Bedingung THEN … ELSE … END IF"],
+["Mehrfachverzweigung","SWITCH/CASE: je nach Wert einer Variablen ein anderer Zweig"],
+["Zählschleife","FOR i = 1 TO n … END FOR: feste Anzahl Durchläufe"],
+["Kopfgesteuerte Schleife","WHILE: Bedingung wird vorher geprüft, eventuell kein Durchlauf"],
+["Fußgesteuerte Schleife","REPEAT … UNTIL / DO … WHILE: mindestens ein Durchlauf"],
+["Funktion vs. Prozedur","Funktion liefert einen Rückgabewert, Prozedur nicht"],
+["Parameter","Werte, die einer Funktion beim Aufruf übergeben werden"],
+["Lokale Variable","Gilt nur innerhalb der Funktion, in der sie definiert ist"],
+["Klasse","Bauplan für Objekte mit Attributen und Methoden"],
+["Objekt","Konkrete Instanz einer Klasse"],
+["Attribut","Eigenschaft eines Objekts, z. B. gewicht"],
+["Methode","Funktion einer Klasse, z. B. calculateShippingCost()"],
+["Konstruktor","Spezielle Methode, die ein Objekt erzeugt und die Attribute initialisiert"],
+["Vererbung","Unterklasse übernimmt Attribute und Methoden der Oberklasse und erweitert sie (ist-ein)"],
+["Kapselung","Attribute privat, Zugriff nur über Methoden (Getter/Setter)"],
+["Polymorphie","Gleiche Methode verhält sich je nach Klasse unterschiedlich (Überschreiben)"],
+["UML-Sichtbarkeit + - # ~","public, private, protected, package"],
+["Bibliothek","Sammlung fertiger Funktionen, die das eigene Programm aufruft"],
+["Framework","Rahmengerüst, das die Struktur vorgibt und eigenen Code aufruft"],
+["Skriptsprache","Meist interpretiert, zur Automatisierung, z. B. Bash, PowerShell, Python"],
+["Syntaxfehler","Formaler Fehler: Verstoß gegen die Sprachregeln, Programm startet nicht"],
+["Laufzeitfehler","Tritt beim Ausführen auf, z. B. Division durch 0, Index außerhalb des Arrays"],
+["Logikfehler","Inhaltlicher Fehler: Programm läuft, Ergebnis falsch"],
+["Debugging-Werkzeuge","Haltepunkte, Einzelschritt, Variablen beobachten, Testausgaben"],
+["Schreibtischtest","Code im Kopf ausführen und Variablenwerte nach jedem Schritt in einer Tabelle notieren"],
+["F 2026: Preise der drei Pakete","19,93 € (6,98 + 12,95), 6,98 €, 26,93 € (13,98 + 12,95)"],
+["F 2026: Gesamtpreis","53,84 € ≥ 40 → · 0,875 = 47,11 €"],
+["H 2021: Fehler im Speicherplatz-Skript","* 1000 statt * 100 und -gt statt -lt"],
+["PowerShell -lt, -gt, -eq","kleiner als, größer als, gleich"],
+["Aufbau einer Klasse im UML-Klassendiagramm","Name, Attribute (- name: Typ), Methoden (+ name(param: Typ): Rückgabetyp)"],
+["Vererbung im Klassendiagramm","Durchgezogene Linie mit leerem Dreieck zur Oberklasse"],
+["Komposition vs. Aggregation","Komposition: gefüllte Raute, Teile existieren nicht allein. Aggregation: leere Raute, Teile existieren allein."],
+["Multiplizität 0..*","Keins bis beliebig viele"],
+["Akteur im Use-Case-Diagramm","Person, Rolle oder externes System außerhalb der Systemgrenze"],
+["Anwendungsfall","Ellipse mit Verb-Formulierung, was das System für den Akteur leistet"],
+["«include»","Anwendungsfall enthält immer einen anderen"],
+["«extend»","Anwendungsfall wird nur unter bestimmten Bedingungen erweitert"],
+["H 2023: Akteure im Use-Case","Kunde, IT-Abteilung, Serviceteam"],
+["Elemente Aktivitätsdiagramm","Startknoten, Aktion, Kontrollfluss, Verzweigung (Raute), Gabelung (Balken), Endknoten, Swimlanes"],
+["Grundsätze der Dialoggestaltung (ISO 9241-110)","Aufgabenangemessenheit, Selbstbeschreibungsfähigkeit, Erwartungskonformität, Erlernbarkeit, Steuerbarkeit, Robustheit gegen Benutzungsfehler, Benutzerbindung"],
+["Corporate Identity in Masken","Logo, Hausfarben, Schriften und Sprache des Unternehmens einheitlich verwenden"],
+["Barrierefreie Masken","Kontrast, Tastaturbedienung, skalierbare Schrift, Alternativtexte, nicht nur Farbe, Screenreader-Beschriftungen"]
+];
+var kDone=store.get("kDone",{});
+var kOrder=store.get("kOrder",null);
+var kPos=store.get("kPos",0);
+var kMode=store.get("kMode","all");
+function kInit(){var ids=CARDS.map(function(c,i){return i});if(kMode==="wrong"){ids=ids.filter(function(i){return kDone[i]==="n"})}if(!kOrder||kOrder.length!==ids.length||kOrder.some(function(i){return ids.indexOf(i)<0})){kOrder=ids}if(kPos>=kOrder.length)kPos=0}
+function kSave(){store.set("kDone",kDone);store.set("kOrder",kOrder);store.set("kPos",kPos);store.set("kMode",kMode)}
+function kRender(){kInit();var y=0,n=0;CARDS.forEach(function(c,i){if(kDone[i]==="y")y++;else if(kDone[i]==="n")n++});$("kStat").innerHTML=(kMode==="wrong"?"Modus: nur nicht gewusste · ":"")+"Karte "+(kOrder.length?kPos+1:0)+" von "+kOrder.length+" · gewusst "+y+" · nicht gewusst "+n+" · offen "+(CARDS.length-y-n);$("kBar").style.width=(y/CARDS.length*100)+"%";$("kCard").classList.remove("turn");if(!kOrder.length){$("kF").innerHTML="Keine Karten in diesem Modus. Super!";$("kB").innerHTML="Wechsle zu „Alle Karten“.";return}var c=CARDS[kOrder[kPos]];var st=kDone[kOrder[kPos]];setTimeout(function(){$("kF").innerHTML="<div>"+c[0]+(st?'<br><span class="pill" style="margin-top:8px">'+(st==="y"?"gewusst":"nicht gewusst")+"</span>":"")+"</div>";$("kB").innerHTML="<div>"+c[1]+"</div>"},kAnimating?200:0);kAnimating=false;kSave()}
+var kAnimating=false;
+$("kCard").addEventListener("click",function(){$("kCard").classList.toggle("turn")});
+function kMark(v){if(!kOrder.length)return;kDone[kOrder[kPos]]=v;if(kMode==="wrong"&&v==="y"){kOrder.splice(kPos,1);if(kPos>=kOrder.length)kPos=0}else{kPos=(kPos+1)%kOrder.length}kAnimating=$("kCard").classList.contains("turn");kRender()}
+$("kYes").addEventListener("click",function(){kMark("y")});
+$("kNo").addEventListener("click",function(){kMark("n")});
+$("kNext").addEventListener("click",function(){if(kOrder.length){kPos=(kPos+1)%kOrder.length;kAnimating=$("kCard").classList.contains("turn");kRender()}});
+$("kPrev").addEventListener("click",function(){if(kOrder.length){kPos=(kPos-1+kOrder.length)%kOrder.length;kAnimating=$("kCard").classList.contains("turn");kRender()}});
+$("kMix").addEventListener("click",function(){kInit();kOrder=shuffle(kOrder);kPos=0;kRender()});
+$("kWrong").addEventListener("click",function(){kMode="wrong";kOrder=null;kPos=0;kInit();kOrder=shuffle(kOrder);kRender()});
+$("kAll").addEventListener("click",function(){kMode="all";kOrder=null;kPos=0;kRender()});
+$("kReset").addEventListener("click",function(){kDone={};kMode="all";kOrder=null;kPos=0;kRender()});
+
+var QZ=[
+["Was macht ein Compiler?",["übersetzt den gesamten Quellcode vor der Ausführung in Maschinencode","führt den Code Zeile für Zeile aus","verbindet Objektdateien","sucht Fehler im Netzwerk"],0,"Ergebnis ist eine ausführbare Datei."],
+["Was macht ein Interpreter?",["führt den Quellcode zur Laufzeit Anweisung für Anweisung aus","erzeugt eine .exe-Datei","komprimiert Programme","verschlüsselt den Code"],0,"Beispiel Python."],
+["Was macht ein Linker?",["verbindet Objektdateien und Bibliotheken zu einem Programm","übersetzt Quellcode","prüft die Syntax","startet den Debugger"],0,"Schritt nach dem Kompilieren."],
+["Welche Sprache wird typischerweise interpretiert?",["Python","C","C++","Rust"],0,"Auch JavaScript, PHP, Shell."],
+["Was ist ein Vorteil kompilierter Programme?",["schnelle Ausführung","läuft ohne Übersetzung auf jeder Plattform","Fehler erst zur Laufzeit","kein Quellcode nötig zum Entwickeln"],0,"Der Maschinencode ist direkt ausführbar."],
+["Was ist ein Vorteil der objektorientierten Programmierung?",["Wiederverwendbarkeit durch Vererbung","Programme haben keine Variablen","keine Klassen nötig","immer schneller als C"],0,"F 2026 a."],
+["Was bedeutet Kapselung?",["Attribute sind privat und nur über Methoden zugänglich","Programm wird in eine Kapsel gepackt","Code wird verschlüsselt","Klassen werden gelöscht"],0,"Schützt vor ungewollten Änderungen."],
+["Welcher Datentyp passt für „isExpress = wahr“?",["Boolean","String","Integer","Char"],0,"Wahrheitswert."],
+["Welcher Datentyp passt für einen Preis von 6,98 €?",["Double/Float","Integer","Boolean","Char"],0,"Kommazahl."],
+["Welcher Datentyp passt für die Postleitzahl 04109?",["String","Integer","Double","Boolean"],0,"Führende Null muss erhalten bleiben."],
+["Welcher Datentyp passt für die Anzahl der Pakete?",["Integer","String","Boolean","Double"],0,"Ganze Zahl."],
+["Was ist ein Array?",["Feld gleichartiger Elemente mit Indexzugriff","ein einzelnes Zeichen","eine Schleife","ein Datentyp für wahr/falsch"],0,"Index meist ab 0."],
+["Welchen Index hat das erste Element eines Arrays in den meisten Sprachen?",["0","1","-1","10"],0,"Häufige Fehlerquelle bei Schleifengrenzen."],
+["Was unterscheidet eine Binärdatei von einer ASCII-Datei?",["Werte in interner Darstellung, kompakt, nicht direkt lesbar","Sie enthält nur Nullen und Einsen als Zeichen '0' und '1'","Sie ist immer größer","Sie kann nur Text speichern"],0,"F 2024 c."],
+["Welche Schleife läuft mindestens einmal?",["fußgesteuerte Schleife (REPEAT … UNTIL)","kopfgesteuerte Schleife (WHILE)","Zählschleife mit 0 Durchläufen","keine"],0,"Die Bedingung wird am Ende geprüft."],
+["Welche Kontrollstruktur ist „IF … THEN … ELSE … END IF“?",["Verzweigung","Schleife","Sequenz","Funktion"],0,"Zweiseitige Auswahl."],
+["Wie oft läuft „FOR i = 3 TO 7“?",["5-mal","4-mal","7-mal","3-mal"],0,"3, 4, 5, 6, 7."],
+["x = 10; WHILE x > 0: x = x - 3. Welchen Wert hat x am Ende?",["-2","0","1","-3"],0,"10 → 7 → 4 → 1 → -2."],
+["summe = 0; FOR i = 1 TO 4: summe = summe + i. Ergebnis?",["10","4","6","15"],0,"1+2+3+4."],
+["Was unterscheidet eine Funktion von einer Prozedur?",["Die Funktion liefert einen Rückgabewert","Die Prozedur ist immer schneller","Die Funktion hat keine Parameter","Es gibt keinen Unterschied"],0,"RETURN-Wert."],
+["Was ist ein Objekt?",["eine konkrete Instanz einer Klasse","ein Bauplan","eine Schleife","ein Datentyp"],0,"Die Klasse ist der Bauplan."],
+["Was ist ein Konstruktor?",["Methode, die ein Objekt erzeugt und Attribute initialisiert","ein Compiler","eine Klasse ohne Attribute","ein Fehler"],0,"F 2026 bb: Werte werden im Konstruktor gesetzt."],
+["Welches UML-Zeichen steht für private?",["-","+","#","~"],0,"+ public, # protected, ~ package."],
+["Welches UML-Zeichen steht für protected?",["#","-","+","*"],0,"Zugriff für Klasse und Unterklassen."],
+["Wie wird ein Attribut im Klassendiagramm korrekt notiert?",["- maxWeight: double","double maxWeight +","maxWeight(double)","+ double: maxWeight()"],0,"Sichtbarkeit Name: Typ."],
+["Was gehört bei Vererbung in die Oberklasse?",["gemeinsame Attribute und Methoden","nur die Methoden der Unterklasse","gar nichts","alle Attribute doppelt"],0,"F 2023 c: Neupreis, Baujahr, Schadenshöhe."],
+["Wie wird Vererbung im UML-Klassendiagramm dargestellt?",["Linie mit leerem Dreieck zur Oberklasse","gefüllte Raute","gestrichelter Pfeil mit «include»","Doppelpfeil"],0,"Generalisierung."],
+["Was bedeutet eine gefüllte Raute?",["Komposition","Aggregation","Vererbung","Assoziation ohne Richtung"],0,"Teile existieren nicht ohne das Ganze."],
+["Was bedeutet die Multiplizität 1..*?",["mindestens eins","genau null","höchstens eins","genau eins"],0,"Eins bis beliebig viele."],
+["Was ist Polymorphie?",["Gleiche Methode verhält sich je Klasse unterschiedlich","Eine Klasse hat viele Attribute","Ein Objekt wird kopiert","Ein Programm läuft auf vielen Rechnern"],0,"Z. B. restwertBerechnen() bei KFZ und Immobilie."],
+["Was ist ein Framework?",["Rahmengerüst, das die Struktur vorgibt und eigenen Code aufruft","eine einzelne Funktion","ein Compiler","ein Datentyp"],0,"Bei einer Bibliothek ruft das eigene Programm auf."],
+["Wofür nutzt man Shell-Skripte typischerweise?",["Automatisierung von Verwaltungsaufgaben","Grafikdesign","3D-Spiele","Hardwareeinbau"],0,"Z. B. Backups, Benutzer anlegen."],
+["Ein fehlendes END IF verhindert den Programmstart. Welche Fehlerart?",["Syntaxfehler","Logikfehler","Laufzeitfehler","Hardwarefehler"],0,"Formaler Fehler."],
+["Das Programm rechnet * 1000 statt * 100. Welche Fehlerart?",["Logikfehler","Syntaxfehler","Laufzeitfehler","Compilerfehler"],0,"Inhaltlicher Fehler: Programm läuft, Ergebnis falsch."],
+["Division durch 0 bricht das Programm ab. Welche Fehlerart?",["Laufzeitfehler","Syntaxfehler","Logikfehler","Designfehler"],0,"Tritt erst beim Ausführen auf."],
+["Was ist ein Breakpoint?",["Haltepunkt, an dem das Programm beim Debuggen anhält","Programmende","Syntaxfehler","Speicherleck"],0,"Dann Variablen ansehen, Einzelschritt."],
+["Was ist ein Schreibtischtest?",["Code gedanklich ausführen und Variablenwerte notieren","Test der Schreibtischhöhe","automatischer Unit-Test","Test der Tastatur"],0,"Typische AP1-Aufgabe."],
+["F 2026: Paket 3,2 kg, Express. Preis?",["19,93 €","6,98 €","12,95 €","26,93 €"],0,"6,98 + 12,95."],
+["F 2026: Paket 12,0 kg, Express. Preis?",["26,93 €","19,93 €","13,98 €","25,90 €"],0,"13,98 + 12,95."],
+["F 2026: Summe 53,84 €, ab 40 € · 0,875. Ergebnis?",["47,11 €","53,84 €","46,73 €","40,00 €"],0,"53,84 · 0,875 = 47,11."],
+["IF gewicht <= 10. Welcher Zweig gilt bei genau 10 kg?",["der THEN-Zweig","der ELSE-Zweig","keiner","beide"],0,"<= schließt 10 ein."],
+["Ein Skript soll warnen, wenn weniger als 15 % frei sind. Welche Bedingung ist richtig?",["$Prozent -lt 15","$Prozent -gt 15","$Prozent -eq 15","$Prozent -ge 15"],0,"H 2021: -lt = less than."],
+["Was bedeutet -ge in PowerShell?",["größer oder gleich","gleich","kleiner oder gleich","ungleich"],0,"greater or equal."],
+["Wie berechnet man einen Prozentwert aus frei/gesamt?",["frei / gesamt * 100","frei / gesamt * 1000","gesamt / frei * 100","frei * gesamt / 100"],0,"H 2021."],
+["Was stellt ein Akteur im Anwendungsfalldiagramm dar?",["Person, Rolle oder externes System","eine Klasse","eine Datenbank-Tabelle","einen Methodenaufruf"],0,"Steht außerhalb der Systemgrenze."],
+["„Die Arbeitsplanung beinhaltet immer eine Priorisierung.“ Welche Beziehung?",["«include»","«extend»","Vererbung","Komposition"],0,"H 2023: immer = include."],
+["„Bei Bedarf kann eine Ersatzteilbestellung ausgelöst werden.“ Welche Beziehung?",["«extend»","«include»","Aggregation","Assoziation mit 1..1"],0,"Nur unter Bedingung."],
+["Wie wird ein Anwendungsfall dargestellt?",["Ellipse","Rechteck mit drei Teilen","Raute","Strichmännchen"],0,"Mit Verb-Formulierung beschriftet."],
+["Welches Symbol ist im Aktivitätsdiagramm der Startknoten?",["gefüllter Kreis","Raute","Ellipse","Strichmännchen"],0,"Ende: Kreis mit gefülltem Kreis."],
+["Wofür steht die Raute im Aktivitätsdiagramm?",["Verzweigung oder Zusammenführung","Start","Aktion","Akteur"],0,"Mit Bedingungen in eckigen Klammern."],
+["Was stellt ein dicker Balken im Aktivitätsdiagramm dar?",["Gabelung oder Vereinigung paralleler Abläufe","Ende","Fehler","Datenbank"],0,"Fork/Join."],
+["Welcher Grundsatz der Dialoggestaltung bedeutet, dass Fehleingaben abgefangen werden?",["Robustheit gegen Benutzungsfehler (Fehlertoleranz)","Erwartungskonformität","Corporate Identity","Selbstbeschreibungsfähigkeit"],0,"ISO 9241-110."],
+["Was bedeutet Erwartungskonformität?",["Die Maske verhält sich so, wie der Nutzer es gewohnt ist","Die Maske ist bunt","Alle Felder sind Pflicht","Der Nutzer erwartet keine Fehlermeldung"],0,"Z. B. OK-Button an gewohnter Stelle."],
+["Was gehört zur Barrierefreiheit einer Maske?",["Bedienung per Tastatur und ausreichender Kontrast","Firmenlogo","viele Animationen","rote Schrift auf grünem Grund"],0,"BITV 2.0, WCAG."],
+["Was gehört zur Corporate Identity einer Maske?",["Hausfarben und Logo des Unternehmens","Tastaturkürzel","Screenreader","Pflichtfeldprüfung"],0,"Einheitliches Erscheinungsbild."],
+["Welche Kontrollstruktur passt, wenn je nach Versandart (Standard, Express, Abholung) verschieden gerechnet wird?",["Mehrfachverzweigung (SWITCH/CASE)","Zählschleife","fußgesteuerte Schleife","Sequenz"],0,"Mehrere Fälle einer Variablen."],
+["Welche Struktur nutzt du, um alle Pakete einer Liste zu bearbeiten?",["FOR EACH-Schleife","IF-Abfrage","SWITCH","RETURN"],0,"Durchläuft jedes Element."],
+["Was ist ein typischer Fehler bei Schleifengrenzen?",["Off-by-one: eine Wiederholung zu viel oder zu wenig","zu viele Kommentare","zu lange Variablennamen","fehlende Einrückung"],0,"Z. B. <= statt < bei Arrays ab Index 0."]
+];
+var qState=store.get("qState",null);
+function qFresh(ids){return{order:shuffle(ids),pos:0,ans:{},opt:{}}}
+if(!qState||!qState.order||qState.order.some(function(i){return i>=QZ.length}))qState=qFresh(QZ.map(function(q,i){return i}));
+function qSave(){store.set("qState",qState)}
+function qRender(){var tot=qState.order.length,done=0,right=0;qState.order.forEach(function(i){if(qState.ans[i]!==undefined){done++;if(qState.ans[i]===QZ[i][2])right++}});$("qStat").textContent="Frage "+Math.min(qState.pos+1,tot)+" von "+tot+" · beantwortet "+done+" · richtig "+right+(done?" ("+Math.round(right/done*100)+" %)":"");$("qBar").style.width=(done/tot*100)+"%";var box=$("qBox");if(qState.pos>=tot){var wrong=qState.order.filter(function(i){return qState.ans[i]!==QZ[i][2]}).length;box.innerHTML='<h2>Auswertung</h2><p>Du hast <b>'+right+' von '+tot+'</b> Fragen richtig beantwortet ('+Math.round(right/tot*100)+' %).</p><p>'+(wrong?'Mit „Falsche wiederholen“ übst du die '+wrong+' falsch beantworteten Fragen noch einmal.':'Alles richtig. Sehr gut!')+'</p>';$("qNext").style.display="none";var best=store.get("qBest",0);if(tot===QZ.length&&right>best)store.set("qBest",right);qSave();return}$("qNext").style.display="";var i=qState.order[qState.pos],q=QZ[i];if(!qState.opt[i])qState.opt[i]=shuffle([0,1,2,3]);var h='<div class="q">'+esc(q[0])+'</div>';qState.opt[i].forEach(function(o){h+='<button class="opt" data-o="'+o+'">'+esc(q[1][o])+'</button>'});h+='<div id="qFb"></div>';box.innerHTML=h;box.querySelectorAll(".opt").forEach(function(b){b.addEventListener("click",function(){qAnswer(i,+b.dataset.o)})});if(qState.ans[i]!==undefined)qShow(i);$("qNext").disabled=qState.ans[i]===undefined;qSave()}
+function qShow(i){var a=qState.ans[i],q=QZ[i];$("qBox").querySelectorAll(".opt").forEach(function(b){var o=+b.dataset.o;b.disabled=true;if(o===q[2])b.classList.add("r");else if(o===a)b.classList.add("w")});var ok=a===q[2];$("qFb").innerHTML='<div class="fb '+(ok?"r":"w")+'"><b>'+(ok?"Richtig.":"Leider falsch. Richtig ist: "+esc(q[1][q[2]]))+'</b><br>'+esc(q[3])+'</div>'}
+function qAnswer(i,o){if(qState.ans[i]!==undefined)return;qState.ans[i]=o;qShow(i);$("qNext").disabled=false;qSave();var tot=qState.order.length,done=0,right=0;qState.order.forEach(function(k){if(qState.ans[k]!==undefined){done++;if(qState.ans[k]===QZ[k][2])right++}});$("qStat").textContent="Frage "+(qState.pos+1)+" von "+tot+" · beantwortet "+done+" · richtig "+right+" ("+Math.round(right/done*100)+" %)";$("qBar").style.width=(done/tot*100)+"%"}
+$("qNext").addEventListener("click",function(){qState.pos++;qRender()});
+$("qNew").addEventListener("click",function(){qState=qFresh(QZ.map(function(q,i){return i}));qRender()});
+$("qWrong").addEventListener("click",function(){var w=qState.order.filter(function(i){return qState.ans[i]!==undefined&&qState.ans[i]!==QZ[i][2]});if(!w.length){$("qBox").insertAdjacentHTML("afterbegin",'<div class="fb r" style="margin-bottom:10px">Keine falsch beantworteten Fragen vorhanden.</div>');return}qState=qFresh(w);qRender()});
+
+function tbl(head,rows){return'<div class="tw"><table><tr>'+head.map(function(h){return"<th>"+h+"</th>"}).join("")+"</tr>"+rows.map(function(r){return"<tr>"+r.map(function(c){return"<td>"+c+"</td>"}).join("")+"</tr>"}).join("")+"</table></div>"}
+function ri(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function zuord(o){return{title:o.title,points:o.n,make:function(){return{i:shuffle(o.pool.map(function(x,k){return k})).slice(0,o.n)}},render:function(p){return{intro:o.intro,given:o.head+"<br>"+p.i.map(function(k,j){return(j+1)+". "+esc(o.pool[k][0])}).join("<br>"),subs:[{t:o.task,pt:o.n}]}},solve:function(p){return{ans:p.i.map(function(k,j){return{l:(j+1)+". "+o.pool[k][0],u:"",sel:o.opts,v:o.pool[k][1]}}),steps:p.i.map(function(k){return esc(o.pool[k][0])+" → <b>"+esc(o.pool[k][1])+"</b>"+(o.pool[k][2]?": "+esc(o.pool[k][2]):"")}),note:o.note}}}}
+function code(lines,num){return'<div class="con">'+lines.map(function(l,i){return(num?(i+1<10?" ":"")+(i+1)+"  ":"")+esc(l)}).join("\n")+"</div>"}
+function eur(c){return fmtF(c/100,2)+" €"}
+var VSET=[{mw:31.5,ex:1295,lo:698,hi:1398},{mw:30,ex:990,lo:549,hi:1199},{mw:25,ex:1450,lo:720,hi:1580},{mw:31.5,ex:1095,lo:649,hi:1249}];
+var VW=[0.8,1.5,2.4,3.2,4,5.5,6.7,8,9.3,10,10.5,12,14.8,18,22.5,24,27,30];
+var SCTX=[["Ein Lagerprogramm","Teilenummern"],["Ein Prüfskript","Messpunkte"],["Eine Zählroutine","Ticketnummern"]];
+var ACTX=[["Temperaturen im Serverraum","°C",[17,33],[22,27],"Messwerte über der Grenze gelten als kritisch."],["Antwortzeiten eines Webservers","ms",[20,95],[45,70],"Antworten über der Grenze gelten als langsam."],["Auslastung der CPU","%",[10,99],[60,85],"Werte über der Grenze lösen eine Meldung aus."]];
+var FT=[
+{t:"Das Skript soll den freien Speicher von Laufwerk D in Prozent berechnen und warnen, wenn weniger als 15 % frei sind.",c:["$Drive = Get-Volume -DriveLetter D","$Prozent = ($Drive.SizeRemaining / $Drive.Size) * 1000","if ($Prozent -lt 15) {","  Write-Warning \"Auf D sind weniger als 15 % frei!\"","}"],z:1,a:"Logikfehler",k:"$Prozent = ($Drive.SizeRemaining / $Drive.Size) * 100",w:"Der Anteil frei/gesamt liegt zwischen 0 und 1. Mal 1000 ergibt Promille, keinen Prozentwert. Das Skript läuft, rechnet aber falsch."},
+{t:"Das Skript soll den freien Speicher von Laufwerk D in Prozent berechnen und warnen, wenn weniger als 15 % frei sind.",c:["$Drive = Get-Volume -DriveLetter D","$Prozent = ($Drive.SizeRemaining / $Drive.Size) * 100","if ($Prozent -gt 15) {","  Write-Warning \"Auf D sind weniger als 15 % frei!\"","}"],z:2,a:"Logikfehler",k:"if ($Prozent -lt 15) {",w:"-gt bedeutet „greater than“. Die Warnung käme, wenn mehr als 15 % frei sind. Gewünscht ist „less than“."},
+{t:"Der Pseudocode soll die Summe der Zahlen von 1 bis 10 ausgeben. Erwartet wird 55.",c:["summe = 1","FOR i = 1 TO 10","  summe = summe + i","END FOR","PRINT summe"],z:0,a:"Logikfehler",k:"summe = 0",w:"Die Summe startet mit 1 statt 0, ausgegeben wird 56. Das Programm läuft fehlerfrei, das Ergebnis ist falsch."},
+{t:"Der Pseudocode soll alle Namen der Liste ausgeben. Die Indizes beginnen bei 0.",c:["namen = [\"Ali\", \"Bea\", \"Carl\", \"Dana\"]","FOR i = 0 TO laenge(namen)","  PRINT namen[i]","END FOR"],z:1,a:"Laufzeitfehler",k:"FOR i = 0 TO laenge(namen) - 1",w:"Die Liste hat 4 Einträge mit den Indizes 0 bis 3. Im letzten Durchlauf wird namen[4] gelesen, den es nicht gibt. Das Programm bricht während der Ausführung ab."},
+{t:"Der Pseudocode soll die Quadratzahlen von 1 bis 5 ausgeben.",c:["i = 1","WHILE i <= 5 DO","  PRINT i * i","  i = i + 1","END IF"],z:4,a:"Syntaxfehler",k:"END WHILE",w:"Die WHILE-Schleife wird mit END IF geschlossen. Die Struktur ist formal falsch, das Programm lässt sich nicht übersetzen."},
+{t:"Der Pseudocode soll eine Fehlermeldung ausgeben, wenn ein Paket zu schwer ist.",c:["gewicht = 35.0","IF gewicht > 31.5 THEN","  PRINT \"Error: Package exceeds the maximum weight.","END IF"],z:2,a:"Syntaxfehler",k:"  PRINT \"Error: Package exceeds the maximum weight.\"",w:"Die Zeichenkette wird nicht mit einem Anführungszeichen geschlossen. Das ist ein formaler Fehler."},
+{t:"Der Pseudocode soll von 10 bis 0 herunterzählen.",c:["zaehler = 10","WHILE zaehler >= 0 DO","  PRINT zaehler","  zaehler = zaehler + 1","END WHILE"],z:3,a:"Logikfehler",k:"  zaehler = zaehler - 1",w:"Der Zähler wird größer statt kleiner, die Bedingung bleibt immer wahr: Endlosschleife. Formal ist alles richtig."},
+{t:"Der Pseudocode soll den Durchschnitt aller Werte der Liste werte ausgeben.",c:["summe = 0","anzahl = 0","schnitt = summe / anzahl","FOR EACH w IN werte","  summe = summe + w","  anzahl = anzahl + 1","END FOR","PRINT schnitt"],z:2,a:"Laufzeitfehler",k:"schnitt = summe / anzahl  (nach END FOR, vor PRINT)",w:"Die Division steht vor der Schleife. anzahl ist dort noch 0, die Division durch 0 bricht das Programm bei der Ausführung ab."},
+{t:"Ab einem Bestellwert von 40 € gibt es 12,5 % Rabatt. Die Funktion soll den Endpreis liefern.",c:["FUNCTION endpreis(summe)","  IF summe >= 40 THEN","    summe = summe * 0.125","  END IF","  RETURN summe","END FUNCTION"],z:2,a:"Logikfehler",k:"    summe = summe * 0.875",w:"Mal 0,125 liefert nur den Rabattbetrag, nicht den Endpreis. Nach 12,5 % Rabatt bleiben 87,5 %."},
+{t:"Pakete bis einschließlich 10 kg kosten 6,98 €, schwerere Pakete 13,98 €.",c:["IF gewicht < 10 THEN","  kosten = 6.98","ELSE","  kosten = 13.98","END IF"],z:0,a:"Logikfehler",k:"IF gewicht <= 10 THEN",w:"„Bis einschließlich 10 kg“ heißt kleiner oder gleich. Ein Paket mit genau 10 kg würde sonst 13,98 € kosten."},
+{t:"Der Pseudocode soll prüfen, ob eine Person volljährig ist. Im verwendeten Pseudocode gehört zu jedem IF ein THEN.",c:["alter = 17","IF alter >= 18","  PRINT \"volljährig\"","ELSE","  PRINT \"minderjährig\"","END IF"],z:1,a:"Syntaxfehler",k:"IF alter >= 18 THEN",w:"Das Schlüsselwort THEN fehlt. Das ist ein formaler Fehler gegen die Regeln der Sprache."}];
+var FA=["Syntaxfehler","Laufzeitfehler","Logikfehler"];
+var DTYP=[["Anzahl der Mitarbeiter: 48","Integer"],["Lagerbestand in Stück","Integer"],["Gewicht eines Pakets: 3,2 kg","Double","Kommazahl"],["Nettopreis: 19,99 €","Double","Kommazahl"],["Durchschnittstemperatur: 22,5 °C","Double","Kommazahl"],["Postleitzahl 01067","String","führende 0 würde als Zahl verloren gehen, mit PLZ wird nicht gerechnet"],["Telefonnummer +49 351 123456","String","enthält + und Leerzeichen, keine Rechnung"],["Hausnummer 12a","String","enthält einen Buchstaben"],["Kundenname","String"],["Express-Versand ja oder nein","Boolean","nur zwei Zustände"],["Ist das Benutzerkonto gesperrt?","Boolean","nur wahr oder falsch"],["Ein einzelner Buchstabe für die Notenstufe, z. B. B","Char","genau ein Zeichen"],["Trennzeichen ; in einer CSV-Datei","Char","genau ein Zeichen"]];
+var UEB=[["Übersetzt den gesamten Quelltext vor der Ausführung in Maschinencode.","Compiler"],["Meldet Syntaxfehler, bevor das Programm überhaupt startet.","Compiler"],["Das übersetzte Programm läuft schnell, muss aber für jede Plattform neu übersetzt werden.","Compiler"],["Führt den Quelltext Anweisung für Anweisung direkt aus.","Interpreter"],["Ein Fehler in Zeile 50 fällt erst auf, wenn diese Zeile ausgeführt wird.","Interpreter"],["Typisch für Skriptsprachen wie PowerShell, Bash oder Python.","Interpreter"],["Auf dem Zielrechner wird neben dem Quelltext das ausführende Programm benötigt.","Interpreter"],["Verbindet Objektdateien und Bibliotheken zu einer ausführbaren Datei.","Linker"],["Löst Verweise auf Funktionen in externen Bibliotheken auf.","Linker"],["Bindet statische Bibliotheken in das fertige Programm ein.","Linker"]];
+var UMLP=[["Sichtbar für alle Klassen","+ public"],["Nur innerhalb der eigenen Klasse sichtbar","- private"],["In der eigenen Klasse und in Unterklassen sichtbar","# protected"],["Innerhalb desselben Pakets sichtbar","~ package"],["Durchgezogene Linie mit leerem Dreieck an der Oberklasse (ist ein)","Vererbung"],["Gefüllte Raute am Ganzen, Teile existieren nicht ohne das Ganze","Komposition"],["Leere Raute am Ganzen, Teile können allein existieren","Aggregation"],["Einfache Linie, ggf. mit Multiplizitäten wie 1 und 0..* (kennt)","Assoziation"],["Ein Anwendungsfall enthält immer einen anderen","«include»"],["Ein Anwendungsfall wird nur unter einer Bedingung erweitert","«extend»"]];
+var KTR=[["IF bestand < 10 THEN bestellen() ELSE nichts tun END IF","Verzweigung (IF … ELSE)"],["IF gewicht > maxWeight THEN PRINT \"Error\" END IF","Verzweigung (IF … ELSE)"],["SWITCH tag CASE 1: … CASE 2: … DEFAULT: … END SWITCH","Mehrfachverzweigung"],["Je nach Wert einer Variablen wird einer von mehreren Fällen ausgeführt.","Mehrfachverzweigung"],["FOR i = 1 TO 12 … END FOR","Zählschleife"],["Die Anzahl der Durchläufe steht vor dem Start fest.","Zählschleife"],["WHILE datei.hatNaechsteZeile() DO … END WHILE","Kopfgesteuerte Schleife"],["Die Bedingung wird vor dem ersten Durchlauf geprüft, eventuell läuft die Schleife nie.","Kopfgesteuerte Schleife"],["REPEAT pin = eingabe() UNTIL pinKorrekt","Fußgesteuerte Schleife"],["Der Schleifenkörper wird mindestens einmal ausgeführt.","Fußgesteuerte Schleife"]];
+var FART=[["Ein Semikolon fehlt, der Compiler bricht ab.","Syntaxfehler","formaler Fehler"],["Schlüsselwort falsch geschrieben: WHIEL statt WHILE","Syntaxfehler","formaler Fehler"],["Eine Klammer wird geöffnet, aber nicht geschlossen.","Syntaxfehler","formaler Fehler"],["Das Programm stürzt bei einer Division durch 0 ab.","Laufzeitfehler","tritt erst bei der Ausführung auf"],["Die Datei, die geöffnet werden soll, existiert nicht.","Laufzeitfehler","tritt erst bei der Ausführung auf"],["Zugriff auf das 11. Element eines Arrays mit 10 Elementen","Laufzeitfehler","Index außerhalb des Bereichs"],["Der Rabatt wird ab 30 € statt ab 40 € gewährt.","Logikfehler","inhaltlicher Fehler, das Programm läuft"],["Der Prozentwert wird mit * 1000 statt * 100 berechnet.","Logikfehler","inhaltlicher Fehler, das Programm läuft"],["Vergleich mit -gt statt -lt: Die Warnung kommt im falschen Fall.","Logikfehler","inhaltlicher Fehler, das Programm läuft"],["Eine Schleife zählt in die falsche Richtung und endet nie.","Logikfehler","Endlosschleife, formal korrekt"]];
+var GEN={
+versand:{title:"Schreibtischtest: Versandkosten berechnen",points:10,make:function(){var s=pick(VSET),n=pick([3,3,4]),ok=VW.filter(function(w){return w<=s.mw}),pk=[];for(var i=0;i<n;i++)pk.push({w:pick(ok),e:Math.random()<0.5});if(Math.random()<0.35)pk[ri(0,n-1)].w=pick([s.mw+0.5,s.mw+2,35.5]);return{s:s,pk:pk,g:pick([40,40,50]),f:pick([0.875,0.875,0.9])}},
+render:function(p){var s=p.s,L=["FUNCTION calculateShippingCost(packages)","  totalCost = 0","  FOR EACH package IN packages","    weight = package[\"weight\"]","    isExpress = package[\"isExpress\"]","    IF weight > maxWeight THEN","    PRINT \"Error: Package exceeds the maximum weight.\"","    ELSE","    IF weight <= 10 THEN","      cost = upTo10kg","    ELSE","      cost = above10kg","    END IF","    IF isExpress THEN","      cost = cost + expressSurcharge","    END IF","    totalCost = totalCost + cost","    END IF","  END FOR","  IF totalCost >= "+p.g+" THEN","    totalCost = totalCost * "+p.f,"  END IF","  RETURN totalCost","END FUNCTION"];return{intro:"Eine Versandsoftware berechnet die Kosten für Pakete. Im Konstruktor werden die Attribute so belegt: maxWeight = "+s.mw+", expressSurcharge = "+(s.ex/100).toFixed(2)+", upTo10kg = "+(s.lo/100).toFixed(2)+", above10kg = "+(s.hi/100).toFixed(2)+".",given:code(L)+"packages = [<br>"+p.pk.map(function(k,i){return"&nbsp;&nbsp;{\"weight\": "+(k.w%1?k.w:k.w.toFixed(1))+", \"isExpress\": "+(k.e?"TRUE":"FALSE")+"}  Paket "+(i+1)}).join("<br>")+"<br>]",subs:[{t:"Berechnen Sie mit einem Schreibtischtest die Preise der "+p.pk.length+" Pakete und den Rückgabewert der Funktion. Tragen Sie bei einem abgewiesenen Paket 0 ein.",pt:10}]}},
+solve:function(p){var s=p.s,t=0,rows=[],ans=[];p.pk.forEach(function(k,i){var c,txt;if(k.w>s.mw){c=0;txt="weight "+fmt(k.w)+" > "+fmt(s.mw)+" → Fehlermeldung, Paket wird nicht berechnet"}else{var b=k.w<=10?s.lo:s.hi;c=b+(k.e?s.ex:0);txt=(k.w<=10?fmt(k.w)+" ≤ 10 → upTo10kg ":fmt(k.w)+" > 10 → above10kg ")+eur(b)+(k.e?" + Express "+eur(s.ex)+" = "+eur(c):", kein Express")}t+=c;rows.push("Paket "+(i+1)+" ("+(k.e?"Express":"kein Express")+"): "+txt+" · totalCost = <b>"+eur(t)+"</b>");ans.push({l:"Preis Paket "+(i+1),u:"€",v:c/100,tol:0.005})});var r=t>=p.g*100,fin=r?t*p.f/100:t/100;ans.push({l:"totalCost vor Rabattprüfung",u:"€",v:t/100,tol:0.005});ans.push({l:"Rückgabewert",u:"€",v:fin,tol:0.01});return{ans:ans,steps:["Für jedes Paket die Variablen notieren, totalCost läuft mit."].concat(rows).concat(["totalCost = <b>"+eur(t)+"</b>",r?eur(t)+" ≥ "+p.g+" → "+fmtF(t/100,2)+" · "+fmt(p.f,3)+" = "+fmt(t*p.f/100,4)+" → <b>"+fmtF(fin,2)+" €</b>":eur(t)+" < "+p.g+" → kein Rabatt → <b>"+eur(t)+"</b>"]),note:"Vgl. IHK F 2026 bb (10 P): Paketpreise 19,93 €, 6,98 €, 26,93 €, Gesamtpreis 47,11 €. Grenzen genau lesen: weight <= 10 schließt 10 kg ein, ein zu schweres Paket zählt nicht."}}},
+schleife:{title:"Schreibtischtest: Schleife mit MOD",points:6,make:function(){var o;do{o={s:ri(1,6),d:pick([1,2,3]),m:pick([2,3,4,5]),r:pick([0,1]),c:ri(0,2)};o.e=o.s+ri(8,18);var h=0;for(var i=o.s;i<=o.e;i+=o.d)if(i%o.m===0)h++}while(h<1);return o},
+render:function(p){var L=["summe = 0","treffer = 0","i = "+p.s];if(p.r){L=L.concat(["REPEAT","  IF i MOD "+p.m+" = 0 THEN","    summe = summe + i","    treffer = treffer + 1","  END IF","  i = i + "+p.d,"UNTIL i > "+p.e])}else{L=L.concat(["WHILE i <= "+p.e+" DO","  IF i MOD "+p.m+" = 0 THEN","    summe = summe + i","    treffer = treffer + 1","  END IF","  i = i + "+p.d,"END WHILE"])}L.push("PRINT summe, treffer, i");return{intro:SCTX[p.c][0]+" verarbeitet "+SCTX[p.c][1]+" mit dem folgenden Pseudocode. MOD liefert den Rest einer ganzzahligen Division (z. B. 7 MOD 3 = 1).",given:code(L,1),subs:[{t:"Führen Sie einen Schreibtischtest durch und geben Sie die Werte von summe, treffer und i nach dem Ende der Schleife an. Wie oft wird der Schleifenkörper durchlaufen?",pt:6}]}},
+solve:function(p){var su=0,tr=0,n=0,rows=[],i=p.s;while(i<=p.e){n++;var h=i%p.m===0;if(h){su+=i;tr++}rows.push("Lauf "+n+": i = "+i+", "+i+" MOD "+p.m+" = "+(i%p.m)+(h?" → Treffer":"")+" · summe = "+su+", treffer = "+tr+", i wird "+(i+p.d));i+=p.d}return{ans:[{l:"summe",u:"",v:su,tol:0},{l:"treffer",u:"",v:tr,tol:0},{l:"i am Ende",u:"",v:i,tol:0},{l:"Durchläufe",u:"",v:n,tol:0}],steps:["Je Durchlauf eine Zeile notieren:"].concat(rows).concat([(p.r?"REPEAT läuft, bis i > "+p.e+" gilt":"WHILE läuft, solange i ≤ "+p.e+" gilt")+": i = "+i+" beendet die Schleife.","Ergebnis: summe = <b>"+su+"</b>, treffer = <b>"+tr+"</b>, i = <b>"+i+"</b>, <b>"+n+"</b> Durchläufe"]),note:p.r?"REPEAT … UNTIL ist fußgesteuert: Der Körper läuft mindestens einmal, die Abbruchbedingung steht am Ende.":"WHILE ist kopfgesteuert: Die Bedingung wird vor jedem Durchlauf geprüft."}}},
+array:{title:"Array auswerten",points:5,make:function(){var c=ri(0,ACTX.length-1),x=ACTX[c],n=ri(7,9),v,g,k;do{v=[];for(var i=0;i<n;i++)v.push(ri(x[2][0],x[2][1]));g=ri(x[3][0],x[3][1])}while(!v.some(function(z){return z>g})||v.every(function(z){return z>g}));k=ri(1,n-1);return{c:c,v:v,g:g,k:k}},
+render:function(p){var x=ACTX[p.c],n=p.v.length,L=["werte = ["+p.v.join(", ")+"]","grenze = "+p.g,"anzahl = 0","summe = 0","max = werte[0]","FOR i = 0 TO "+(n-1),"  IF werte[i] > grenze THEN","    anzahl = anzahl + 1","    summe = summe + werte[i]","  END IF","  IF werte[i] > max THEN","    max = werte[i]","  END IF","END FOR","schnitt = summe / anzahl"];return{intro:"Ein Programm wertet "+x[0]+" in "+x[1]+" aus. "+x[4]+" Der erste Eintrag eines Arrays hat den Index 0.",given:code(L,1),subs:[{t:"a) Welchen Wert hat werte["+p.k+"]?",pt:1},{t:"b) Geben Sie anzahl, summe, max und schnitt nach dem Durchlauf an.",pt:4}]}},
+solve:function(p){var a=p.v.filter(function(z){return z>p.g}),su=a.reduce(function(s,z){return s+z},0),mx=Math.max.apply(null,p.v),sc=su/a.length;return{ans:[{l:"a) werte["+p.k+"]",u:"",v:p.v[p.k],tol:0},{l:"anzahl",u:"",v:a.length,tol:0},{l:"summe",u:"",v:su,tol:0},{l:"max",u:"",v:mx,tol:0},{l:"schnitt",u:"",v:sc,tol:0.01}],steps:["a) Index zählt ab 0: "+p.v.map(function(z,i){return"["+i+"]="+z}).join(", ")+" → werte["+p.k+"] = <b>"+p.v[p.k]+"</b>","Werte größer als "+p.g+": "+a.join(", ")+" → anzahl = <b>"+a.length+"</b>","summe = "+a.join(" + ")+" = <b>"+su+"</b>","max: größter Wert im gesamten Array = <b>"+mx+"</b>","schnitt = "+su+" / "+a.length+" = <b>"+fmt(sc,2)+"</b>"],note:"Typische Fehler: Index ab 1 zählen, > und ≥ verwechseln, Werte genau auf der Grenze mitzählen."}}},
+fehler:{title:"Fehler im Quellcode finden",points:4,make:function(){return{f:ri(0,FT.length-1)}},
+render:function(p){var f=FT[p.f];return{intro:f.t,given:code(f.c,1),subs:[{t:"a) In welcher Zeile steckt der Fehler?",pt:1},{t:"b) Um welche Fehlerart handelt es sich?",pt:1},{t:"c) Begründen Sie und geben Sie die korrigierte Zeile an.",pt:2}]}},
+solve:function(p){var f=FT[p.f],o=f.c.map(function(x,i){return"Zeile "+(i+1)});return{ans:[{l:"a) Zeile",u:"",sel:o,v:o[f.z]},{l:"b) Fehlerart",u:"",sel:FA,v:f.a}],steps:["Mit einem einfachen Testwert gedanklich durchlaufen und mit dem gewünschten Ergebnis vergleichen.","Fehler in <b>Zeile "+(f.z+1)+"</b>: <code>"+esc(f.c[f.z].trim())+"</code>",f.w,"Fehlerart: <b>"+f.a+"</b>","Korrektur: <code>"+esc(f.k.trim())+"</code>"],note:"Syntaxfehler = formaler Fehler, Logikfehler = inhaltlicher Fehler, Laufzeitfehler tritt erst bei der Ausführung auf (vgl. IHK H 2021 e)."}}},
+datentyp:zuord({title:"Passenden Datentyp wählen",n:5,pool:DTYP,opts:["Integer","Double","Boolean","Char","String"],intro:"Für eine Kundenverwaltung sollen die Variablen mit passenden Datentypen angelegt werden.",head:"Daten:",task:"Ordnen Sie jedem Wert den passenden Datentyp zu.",note:"Mit Postleitzahl, Telefon- und Hausnummer wird nicht gerechnet, deshalb String."}),
+uebersetzer:zuord({title:"Compiler, Interpreter oder Linker",n:5,pool:UEB,opts:["Compiler","Interpreter","Linker"],intro:"Ein Auszubildender soll die Werkzeuge zur Programmübersetzung erklären.",head:"Aussagen:",task:"Ordnen Sie jede Aussage dem passenden Werkzeug zu.",note:"Compiler übersetzt vorab, Interpreter zur Laufzeit, Linker verbindet Objektdateien und Bibliotheken."}),
+uml:zuord({title:"UML-Notation deuten",n:6,pool:UMLP,opts:["+ public","- private","# protected","~ package","Vererbung","Komposition","Aggregation","Assoziation","«include»","«extend»"],intro:"Für die Dokumentation einer Software sollen UML-Zeichen erklärt werden.",head:"Beschreibungen:",task:"Ordnen Sie jeder Beschreibung die passende UML-Notation zu.",note:"Attribute sind meist private (-), Methoden public (+)."}),
+kontroll:zuord({title:"Kontrollstrukturen erkennen",n:6,pool:KTR,opts:["Verzweigung (IF … ELSE)","Mehrfachverzweigung","Zählschleife","Kopfgesteuerte Schleife","Fußgesteuerte Schleife"],intro:"In einem Pseudocode sollen die verwendeten Kontrollstrukturen benannt werden.",head:"Ausschnitte und Beschreibungen:",task:"Ordnen Sie jeden Ausschnitt der Kontrollstruktur zu.",note:"Kopfgesteuert prüft vorher, fußgesteuert läuft mindestens einmal."}),
+fehlerart:zuord({title:"Fehlerarten unterscheiden",n:5,pool:FART,opts:FA,intro:"Beim Test einer Software werden verschiedene Fehler gemeldet.",head:"Fehler:",task:"Ordnen Sie jeden Fehler der Fehlerart zu.",note:"Formale Fehler findet der Compiler, inhaltliche Fehler nur ein Test mit bekannten Ergebnissen."})
+};
+var TXT=[
+{id:"t_oop",title:"Vorteile objektorientierter Programmierung (4.06)",points:2,intro:"Eine neue Versandsoftware kann objektorientiert oder prozedural programmiert werden.",subs:[{t:"Nennen Sie zwei Vorteile objektorientierter Programmiersprachen gegenüber prozeduralen Programmiersprachen.",pt:2}],sol:"je 1 P: Wiederverwendbarkeit durch Klassen und Vererbung, Kapselung schützt Daten vor ungewolltem Zugriff, bessere Wartbarkeit und Erweiterbarkeit, Modellierung nah an der realen Welt (Objekte wie Paket, Kunde), Teamarbeit leichter, weil Klassen getrennt entwickelt und getestet werden können (vgl. IHK F 2026 a)."},
+{id:"t_klasse",title:"UML-Klassendiagramm erstellen",points:5,intro:"Für einen Webshop soll eine Klasse Kunde modelliert werden. Attribute: kundenNr (ganze Zahl), name (Text), email (Text), gesperrt (wahr/falsch). Alle Attribute sind private. Öffentliche Methoden: bestellen mit den Parametern artikelNr (ganze Zahl) und menge (ganze Zahl), Rückgabe wahr/falsch, sowie getName ohne Parameter mit Rückgabe Text.",subs:[{t:"Erstellen Sie das UML-Klassendiagramm mit Klassennamen, Attributen, Datentypen, Methoden und Sichtbarkeiten.",pt:5}],sol:"Klassenname (1 P), Attribute mit Sichtbarkeit und Typ (2 P), Methoden (2 P):<div class=\"tw\"><table><tr><th>Kunde</th></tr><tr><td><code>- kundenNr: int<br>- name: String<br>- email: String<br>- gesperrt: boolean</code></td></tr><tr><td><code>+ bestellen(artikelNr: int, menge: int): boolean<br>+ getName(): String</code></td></tr></table></div>Vgl. IHK F 2026 ba: Attribute mit - (private), Methode mit + (public), Datentyp nach dem Doppelpunkt."},
+{id:"t_vererb",title:"Klassenhierarchie mit Vererbung",points:8,intro:"Eine Fuhrparkverwaltung soll Fahrzeuge erfassen. Für alle Fahrzeuge werden Kennzeichen, Hersteller und Kilometerstand gespeichert, und es gibt eine Methode wartungFaellig(). Pkw haben zusätzlich die Anzahl der Sitzplätze. Lkw haben zusätzlich die Nutzlast in Tonnen und eine Methode mautBerechnen(). Bei Lkw wird die Wartung nach anderen Regeln geprüft.",subs:[{t:"Erstellen Sie ein UML-Klassendiagramm mit Oberklasse, Unterklassen, Attributen, Methoden und den Vererbungsbeziehungen.",pt:8}],sol:"Oberklasse <b>Fahrzeug</b> (2 P): <code>- kennzeichen: String, - hersteller: String, - kmStand: int, + wartungFaellig(): boolean</code>.<br>Unterklasse <b>Pkw</b> (2 P): <code>- sitzplaetze: int</code>.<br>Unterklasse <b>Lkw</b> (2 P): <code>- nutzlast: double, + mautBerechnen(): double, + wartungFaellig(): boolean</code> (überschrieben, Polymorphie).<br>Vererbung (2 P): durchgezogene Linie mit leerem Dreieck von Pkw und von Lkw zur Oberklasse Fahrzeug. Gemeinsame Attribute stehen nur in der Oberklasse. Statt private ist für Attribute der Oberklasse auch protected (#) richtig (vgl. IHK F 2023 c, Versicherungsobjekt mit KFZ und Immobilie)."},
+{id:"t_uc",title:"Anwendungsfalldiagramm erstellen",points:6,intro:"Eine Kfz-Werkstatt führt eine Online-Terminbuchung ein. Kunden können einen Termin buchen. Zur Buchung gehört immer die Angabe der Fahrzeugdaten. Wenn gewünscht, kann bei der Buchung zusätzlich ein Ersatzwagen reserviert werden. Kunden können Termine auch stornieren. Die Werkstattmitarbeiter verwalten die Termine.",subs:[{t:"Erstellen Sie ein UML-Anwendungsfalldiagramm mit Akteuren, Anwendungsfällen, Systemgrenze und Beziehungen.",pt:6}],sol:"Systemgrenze „Online-Terminbuchung“ (1 P). Akteure <b>Kunde</b> und <b>Werkstattmitarbeiter</b> außerhalb (1 P). Kunde – „Termin buchen“, „Termin stornieren“ (1 P). Werkstattmitarbeiter – „Termine verwalten“ (1 P). „Termin buchen“ <b>«include»</b> „Fahrzeugdaten angeben“, gestrichelter Pfeil zum eingebundenen Fall, weil es immer dazugehört (1 P). „Ersatzwagen reservieren“ <b>«extend»</b> „Termin buchen“, gestrichelter Pfeil zum Basisfall, weil nur bei Bedarf (1 P). Vgl. IHK H 2023 a: Signalwort „immer“ → «include»."},
+{id:"t_akt",title:"Aktivitätsdiagramm erstellen",points:6,intro:"Ein Benutzer meldet sich an einem Kundenportal an. Er gibt Benutzername und Passwort ein. Sind die Daten richtig, wird das Dashboard angezeigt. Sind sie falsch, erscheint eine Fehlermeldung und er kann es erneut versuchen. Nach dem dritten Fehlversuch wird das Konto gesperrt und der Administrator per E-Mail informiert.",subs:[{t:"Stellen Sie den Ablauf als UML-Aktivitätsdiagramm dar.",pt:6}],sol:"Startknoten (gefüllter Kreis) → Aktion „Zugangsdaten eingeben“ → Raute mit [Daten korrekt] → „Dashboard anzeigen“ → Endknoten (2 P).<br>[Daten falsch] → „Fehlversuche erhöhen“ → Raute: [Fehlversuche &lt; 3] → „Fehlermeldung anzeigen“ → zurück zu „Zugangsdaten eingeben“ (2 P).<br>[Fehlversuche = 3] → „Konto sperren“ → „Administrator per E-Mail informieren“ → Endknoten (2 P). Aktionen als Rechtecke mit abgerundeten Ecken, Bedingungen in eckigen Klammern an den Kanten."},
+{id:"t_skript",title:"Zwei Fehler im Skript finden",points:4,intro:"Ein PowerShell-Skript soll warnen, wenn Laufwerk C zu mehr als 90 % belegt ist.<div class=\"con\"> 1  $Drive = Get-Volume -DriveLetter C\n 2  $Belegt = $Drive.Size - $Drive.SizeRemaining\n 3  $Prozent = ($Belegt / $Drive.SizeRemaining) * 100\n 4  if ($Prozent -lt 90) {\n 5      Write-Warning \"Laufwerk C ist zu mehr als 90 % belegt!\"\n 6  }</div>",subs:[{t:"Das Skript enthält zwei Fehler. Nennen Sie die Zeilen, beschreiben Sie die Fehler und korrigieren Sie sie.",pt:4}],sol:"je 2 P: <b>Zeile 3:</b> Der belegte Platz wird durch den freien Platz statt durch die Gesamtgröße geteilt. Korrektur: <code>$Prozent = ($Belegt / $Drive.Size) * 100</code>.<br><b>Zeile 4:</b> -lt (less than) warnt bei weniger als 90 % Belegung. Korrektur: <code>if ($Prozent -gt 90) {</code>.<br>Beides sind Logikfehler: Das Skript läuft, liefert aber falsche Ergebnisse (vgl. IHK H 2021 e)."},
+{id:"t_pseudo",title:"Pseudocode schreiben",points:6,intro:"Eine Funktion erhält eine Liste von Temperaturwerten aus dem Serverraum. Sie soll zählen, wie viele Werte über 27 °C liegen. Liegen mehr als 3 Werte darüber, soll „Warnung: Klimaanlage prüfen“ ausgegeben werden. Die Funktion gibt die Anzahl zurück.",subs:[{t:"Schreiben Sie die Funktion in Pseudocode.",pt:6}],sol:"<code>FUNCTION pruefeTemperatur(werte)<br>&nbsp;&nbsp;anzahl = 0<br>&nbsp;&nbsp;FOR EACH t IN werte<br>&nbsp;&nbsp;&nbsp;&nbsp;IF t &gt; 27 THEN<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;anzahl = anzahl + 1<br>&nbsp;&nbsp;&nbsp;&nbsp;END IF<br>&nbsp;&nbsp;END FOR<br>&nbsp;&nbsp;IF anzahl &gt; 3 THEN<br>&nbsp;&nbsp;&nbsp;&nbsp;PRINT \"Warnung: Klimaanlage prüfen\"<br>&nbsp;&nbsp;END IF<br>&nbsp;&nbsp;RETURN anzahl<br>END FUNCTION</code><br>Bewertung: Initialisierung (1 P), Schleife über die Liste (1 P), Bedingung &gt; 27 mit Zählen (2 P), Warnung nach der Schleife (1 P), Rückgabe (1 P). Andere Schlüsselwörter sind richtig, wenn die Struktur eindeutig ist."},
+{id:"t_maske",title:"Bildschirmmaske gestalten",points:6,intro:"Für die neue Terminbuchung soll eine Eingabemaske entworfen werden. Die Maske soll ergonomisch, zum Unternehmen passend und barrierefrei sein.",subs:[{t:"a) Nennen Sie zwei Grundsätze der Dialoggestaltung nach DIN EN ISO 9241-110 und je ein Beispiel für die Maske.",pt:2},{t:"b) Erläutern Sie, wie die Corporate Identity berücksichtigt wird.",pt:2},{t:"c) Nennen Sie zwei Maßnahmen zur Barrierefreiheit.",pt:2}],sol:"<b>a)</b> je 1 P: Aufgabenangemessenheit (nur nötige Felder), Selbstbeschreibungsfähigkeit (klare Beschriftungen, Hinweise im Feld), Erwartungskonformität (gewohnte Anordnung, Datum im Format TT.MM.JJJJ), Fehlertoleranz (Pflichtfelder prüfen, verständliche Fehlermeldung), Steuerbarkeit (Zurück, Abbrechen), Individualisierbarkeit, Lernförderlichkeit.<br><b>b)</b> 2 P: Logo, Hausfarben und Schriften des Unternehmens verwenden, einheitliche Gestaltung wie auf Website und Briefpapier, damit Kunden das Unternehmen wiedererkennen.<br><b>c)</b> je 1 P: ausreichende Kontraste, skalierbare Schrift, Bedienung vollständig per Tastatur, Beschriftungen und Alternativtexte für Screenreader, Informationen nicht nur über Farbe (BITV 2.0, WCAG)."},
+{id:"t_comp",title:"Compiler und Interpreter unterscheiden (4.06)",points:4,intro:"Ein Kunde fragt, warum sein Skript langsamer läuft als ein Programm, das in C geschrieben wurde.",subs:[{t:"Erläutern Sie den Unterschied zwischen Compiler und Interpreter und nennen Sie je einen Vor- und Nachteil.",pt:4}],sol:"<b>Compiler</b> (2 P): übersetzt den gesamten Quelltext vor der Ausführung in Maschinencode. Vorteil: schnelle Ausführung, Syntaxfehler werden vorab gemeldet, Quelltext muss nicht weitergegeben werden. Nachteil: nach jeder Änderung neu übersetzen, für jede Plattform eigenes Programm.<br><b>Interpreter</b> (2 P): liest und führt den Quelltext zur Laufzeit Anweisung für Anweisung aus. Vorteil: sofort ausführbar, plattformunabhängig, wo der Interpreter installiert ist. Nachteil: langsamer, Fehler fallen erst bei der Ausführung der Zeile auf."},
+{id:"t_ascii",title:"ASCII- und Binärdatei (4.06)",points:4,intro:"Eine PLY-Datei mit 3D-Scandaten kann im ASCII-Format oder als Binärdatei gespeichert werden.",subs:[{t:"Erläutern Sie den Unterschied zwischen einer Datei im ASCII-Format und einer Datei im Binärformat.",pt:4}],sol:"<b>ASCII-Datei</b> (2 P): speichert alle Werte als lesbare Zeichen, jedes Zeichen mit seinem Zeichencode. Mit jedem Texteditor lesbar und bearbeitbar, aber größer und langsamer zu verarbeiten, weil Zahlen erst umgewandelt werden müssen.<br><b>Binärdatei</b> (2 P): speichert Werte direkt in ihrer internen Darstellung, z. B. eine Kommazahl als 4-Byte-Float. Kompakter und schneller einzulesen, aber nur mit einem passenden Programm lesbar (vgl. IHK F 2024 c)."},
+{id:"t_debug",title:"Fehlersuche mit dem Debugger",points:4,intro:"Ein Programm liefert bei einigen Bestellungen einen falschen Endpreis. Es stürzt nicht ab.",subs:[{t:"a) Um welche Fehlerart handelt es sich? Begründen Sie.",pt:1},{t:"b) Beschreiben Sie drei Funktionen eines Debuggers, die bei der Suche helfen.",pt:3}],sol:"<b>a)</b> Logikfehler (inhaltlicher Fehler): Das Programm läuft, die Syntax ist korrekt, aber das Ergebnis ist falsch (1 P).<br><b>b)</b> je 1 P: <b>Haltepunkt (Breakpoint)</b> setzen, um das Programm an einer bestimmten Zeile anzuhalten. <b>Einzelschritt</b> (Step over/into), um Anweisung für Anweisung weiterzugehen. <b>Variablen beobachten</b> (Watch), um die aktuellen Werte zu prüfen. Aufrufliste (Call Stack) anzeigen, um zu sehen, welche Funktion aufgerufen wurde."},
+{id:"t_bib",title:"Bibliothek und Framework",points:4,intro:"Für die Versandsoftware sollen fertige Bausteine genutzt werden.",subs:[{t:"Erläutern Sie den Unterschied zwischen einer Bibliothek und einem Framework und nennen Sie je ein Beispiel.",pt:4}],sol:"<b>Bibliothek</b> (2 P): Sammlung fertiger Funktionen oder Klassen, die das eigene Programm bei Bedarf aufruft. Das eigene Programm behält die Steuerung. Beispiel: Mathematik- oder PDF-Bibliothek, Python requests.<br><b>Framework</b> (2 P): Programmgerüst, das Aufbau und Ablauf vorgibt. Der eigene Code wird an festgelegten Stellen eingefügt und vom Framework aufgerufen (Umkehr der Steuerung). Beispiel: Angular, Django, Spring, .NET."},
+{id:"t_skriptspr",title:"Skriptsprache für die Administration",points:3,intro:"Ein Administrator möchte wiederkehrende Aufgaben wie das Anlegen von Benutzern und die Prüfung des Speicherplatzes automatisieren.",subs:[{t:"Nennen Sie eine geeignete Skriptsprache und zwei Vorteile von Skripten für diese Aufgabe.",pt:3}],sol:"Skriptsprache (1 P): PowerShell unter Windows, Bash unter Linux, auch Python.<br>Vorteile (je 1 P): kein Übersetzen nötig, Änderungen sofort testbar; Aufgaben laufen immer gleich ab und können per Aufgabenplanung oder cron automatisch starten; weniger Tippfehler als bei manueller Arbeit; direkter Zugriff auf Systembefehle und Verwaltungsfunktionen; Skript dient zugleich als Dokumentation."},
+{id:"t_schreib",title:"Schreibtischtest erklären",points:3,intro:"Vor der Implementierung soll ein Algorithmus zur Versandkostenberechnung geprüft werden.",subs:[{t:"Erklären Sie, was ein Schreibtischtest ist und wie Sie dabei vorgehen.",pt:3}],sol:"Beim Schreibtischtest wird ein Algorithmus ohne Computer gedanklich mit konkreten Testwerten ausgeführt (1 P). Man legt eine Tabelle an: für jede Variable eine Spalte, für jeden Schritt oder Schleifendurchlauf eine Zeile, und trägt nach jeder Anweisung die neuen Werte ein (1 P). Am Ende wird das Ergebnis mit dem erwarteten Wert verglichen. Grenzfälle wie genau 10 kg oder ein zu schweres Paket sollten mitgetestet werden (1 P) (vgl. IHK F 2026 bb)."}
+];
+var GORDER=["versand","schleife","array","fehler","datentyp","uebersetzer","uml","kontroll","fehlerart"];
+var pData=store.get("pData",{});
+var pIn=store.get("pIn",{});
+var pSelf=store.get("pSelf",{});
+var pOpen=store.get("pOpen",{});
+function pSave(){store.set("pData",pData);store.set("pIn",pIn);store.set("pSelf",pSelf);store.set("pOpen",pOpen)}
+function ensure(k){if(!pData[k])pData[k]=GEN[k].make()}
+function inputVal(key){return pIn[key]===undefined?"":pIn[key]}
+function selfSel(id,max){var v=pSelf[id];var h='<div class="self"><b>Selbstbewertung:</b><select data-self="'+id+'"><option value="">– Punkte –</option>';for(var i=0;i<=max;i+=0.5){h+='<option value="'+i+'"'+(v!==undefined&&+v===i?" selected":"")+'>'+fmt(i,1)+' von '+max+'</option>'}return h+'</select></div>'}
+function pRender(){var L=$("pList"),h="",nr=1;GORDER.forEach(function(k){ensure(k);var g=GEN[k],p=pData[k],r=g.render(p),s=g.solve(p);h+='<div class="task" id="task_'+k+'"><h3>'+nr+++'. '+esc(g.title)+'<span>'+g.points+' Punkte</span></h3><p>'+r.intro+'</p><div class="given">'+r.given+'</div>';r.subs.forEach(function(sb,j){h+='<div class="sub"><span class="pt">'+sb.pt+' P</span>'+sb.t+'</div>'});h+='<textarea data-in="'+k+'_weg" placeholder="Lösungsweg / Notizen">'+esc(inputVal(k+"_weg"))+'</textarea>';s.ans.forEach(function(a,j){var key=k+"_a"+j;h+='<div class="ans'+(a.txt||(a.sel&&a.sel.some(function(o){return o.length>22}))?" wide":"")+'"><label for="in_'+key+'">'+esc(a.l)+'</label>';if(a.sel){h+='<select id="in_'+key+'" data-in="'+key+'"><option value="">wählen</option>'+a.sel.map(function(o){return'<option'+(inputVal(key)===o?" selected":"")+'>'+esc(o)+'</option>'}).join("")+'</select>'}else{h+='<input id="in_'+key+'" data-in="'+key+'" '+(a.txt?'spellcheck="false" autocapitalize="off"':'inputmode="decimal"')+' autocomplete="off" value="'+esc(inputVal(key))+'">'}h+='<span class="u">'+esc(a.u)+'</span></div>'});h+='<div class="row" style="margin-top:8px"><button class="btn" data-check="'+k+'">Ergebnisse prüfen</button><button class="btn sec" data-new="'+k+'">Neue Variante</button></div><div data-res="'+k+'"></div><details data-det="'+k+'"'+(pOpen[k]?" open":"")+'><summary>Musterlösung mit Lösungsweg</summary><ol class="steps">'+s.steps.map(function(x){return"<li>"+x+"</li>"}).join("")+'</ol><p><b>Ergebnisse:</b> '+s.ans.map(function(a){return esc(a.l)+": <b>"+(a.sel||a.txt?esc(a.v):fmt(a.v,2))+" "+esc(a.u)+"</b>"}).join(" · ")+'</p><p class="stat">'+esc(s.note)+'</p></details>'+selfSel(k,g.points)+'</div>'});TXT.forEach(function(t){h+='<div class="task" id="task_'+t.id+'"><h3>'+nr+++'. '+esc(t.title)+'<span>'+t.points+' Punkte</span></h3><p>'+t.intro+'</p>';t.subs.forEach(function(sb,j){var key=t.id+"_"+j;h+='<div class="sub"><span class="pt">'+sb.pt+' P</span>'+esc(sb.t)+'</div><textarea data-in="'+key+'" placeholder="Ihre Antwort">'+esc(inputVal(key))+'</textarea>'});h+='<details data-det="'+t.id+'"'+(pOpen[t.id]?" open":"")+'><summary>Musterlösung und Bewertung</summary><p>'+t.sol+'</p></details>'+selfSel(t.id,t.points)+'</div>'});L.innerHTML=h;pSave();pSum()}
+function pCheck(k){var s=GEN[k].solve(pData[k]),ok=0;s.ans.forEach(function(a,j){var el=$("in_"+k+"_a"+j),val=el.value,good;if(a.chk){good=a.chk(val)}else if(a.sel){good=val===a.v}else{var n=parseNum(val);good=!isNaN(n)&&Math.abs(n-a.v)<=a.tol+1e-9}el.classList.remove("r","w");el.classList.add(good?"r":"w");if(good)ok++});document.querySelector('[data-res="'+k+'"]').innerHTML='<div class="fb '+(ok===s.ans.length?"r":"w")+'">'+ok+" von "+s.ans.length+" Ergebnissen richtig."+(ok===s.ans.length?" Prüfe noch deinen Lösungsweg in der Musterlösung.":" Vergleiche deinen Lösungsweg mit der Musterlösung.")+'</div>'}
+function pSum(){var max=0,got=0,rated=0,mr=0;GORDER.forEach(function(k){max+=GEN[k].points;if(pSelf[k]!==undefined&&pSelf[k]!==""){got+=+pSelf[k];rated++;mr+=GEN[k].points}});TXT.forEach(function(t){max+=t.points;if(pSelf[t.id]!==undefined&&pSelf[t.id]!==""){got+=+pSelf[t.id];rated++;mr+=t.points}});var tot=GORDER.length+TXT.length;$("pSum").innerHTML="Selbstbewertung: <b>"+fmt(got,1)+" von "+mr+" P</b> ("+rated+" von "+tot+" Aufgaben bewertet, gesamt "+max+" P)";if(!mr){$("pNote").textContent="";return}var pc=got/mr*100,n=pc>=92?1:pc>=81?2:pc>=67?3:pc>=50?4:pc>=30?5:6;$("pNote").innerHTML=fmt(pc,1)+" % → IHK-Note <b>"+n+"</b>"}
+$("pList").addEventListener("input",function(e){var k=e.target.dataset.in;if(k){pIn[k]=e.target.value;pSave()}});
+$("pList").addEventListener("change",function(e){var s=e.target.dataset.self;if(s!==undefined){pSelf[s]=e.target.value;pSave();pSum()}var k=e.target.dataset.in;if(k){pIn[k]=e.target.value;pSave()}});
+$("pList").addEventListener("toggle",function(e){var d=e.target.dataset&&e.target.dataset.det;if(d){pOpen[d]=e.target.open;pSave()}},true);
+$("pList").addEventListener("click",function(e){var c=e.target.dataset.check,n=e.target.dataset["new"];if(c)pCheck(c);if(n){pData[n]=GEN[n].make();Object.keys(pIn).forEach(function(x){if(x.indexOf(n+"_")===0)delete pIn[x]});delete pSelf[n];pOpen[n]=false;pSave();pRender();var el=$("task_"+n);if(el)el.scrollIntoView({block:"start"})}});
+$("pAllNew").addEventListener("click",function(){GORDER.forEach(function(k){pData[k]=GEN[k].make();Object.keys(pIn).forEach(function(x){if(x.indexOf(k+"_")===0)delete pIn[x]});delete pSelf[k];pOpen[k]=false});pSave();pRender()});
+$("pReset").addEventListener("click",function(){pIn={};pSelf={};pOpen={};pSave();pRender()});
+
+kRender();qRender();pRender();
+showTab(store.get("tab","zettel"));
+
+})();
+</script>
+</body>
+</html>

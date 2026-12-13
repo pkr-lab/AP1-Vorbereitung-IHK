@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AP1 · 3.02 IT-Systeme, Protokolle und OSI-Modell</title>
+<style>
+:root{--bg:#f4f6f9;--card:#fff;--ink:#1d2430;--mut:#5b6575;--line:#dde2ea;--acc:#1f5fbf;--acc2:#e8f0fc;--ok:#1d8a4e;--okb:#e5f5ec;--bad:#c0392b;--badb:#fbeaea;--warn:#a86400;--warnb:#fff4e0}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;font-size:16px}
+header{background:#14213d;color:#fff;padding:14px 16px 0}
+header h1{margin:0;font-size:1.15rem;font-weight:650}
+header p{margin:2px 0 10px;color:#c8d1e0;font-size:.85rem}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav button{flex:1 1 0;white-space:nowrap;background:transparent;border:0;color:#c8d1e0;padding:10px 14px;font-size:.95rem;border-bottom:3px solid transparent;cursor:pointer;font-weight:600}
+nav button.on{color:#fff;border-bottom-color:#7fb0ff}
+main{max-width:920px;margin:0 auto;padding:16px}
+section.tab{display:none}
+section.tab.on{display:block}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+h2{font-size:1.15rem;margin:0 0 10px}
+h3{font-size:1rem;margin:16px 0 6px}
+table{border-collapse:collapse;width:100%;font-size:.9rem;margin:8px 0}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#eef2f7}
+.tw{overflow-x:auto}
+.merk{background:var(--acc2);border-left:4px solid var(--acc);padding:8px 12px;border-radius:6px;margin:8px 0}
+.err{background:var(--badb);border-left:4px solid var(--bad);padding:8px 12px;border-radius:6px;margin:8px 0}
+.bsp{background:#f7f9fc;border:1px dashed #b9c4d6;padding:8px 12px;border-radius:6px;margin:8px 0;font-size:.93rem}
+code,.mono{font-family:ui-monospace,Consolas,monospace;font-size:.9em}
+.toc{display:flex;flex-wrap:wrap;gap:6px}
+.toc a{background:var(--acc2);color:var(--acc);text-decoration:none;padding:4px 10px;border-radius:14px;font-size:.85rem}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:9px 14px;font-size:.92rem;cursor:pointer;font-weight:600}
+.btn.sec{background:#e4e9f1;color:var(--ink)}
+.btn.ok{background:var(--ok)}
+.btn.bad{background:var(--bad)}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.stat{font-size:.88rem;color:var(--mut)}
+.bar{height:8px;background:#e4e9f1;border-radius:4px;overflow:hidden;margin:8px 0}
+.bar>i{display:block;height:100%;background:var(--ok);width:0}
+.flip{perspective:1200px;margin:12px 0;cursor:pointer;user-select:none}
+.flip .in{position:relative;min-height:210px;transition:transform .45s;transform-style:preserve-3d}
+.flip.turn .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px;padding:20px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:1.05rem;border:1px solid var(--line)}
+.flip .f{background:#fff;font-weight:650}
+.flip .b{background:#fffdf3;transform:rotateY(180deg)}
+.hint{font-size:.8rem;color:var(--mut);text-align:center}
+.q{font-weight:650;margin-bottom:10px}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:6px 0;font-size:.95rem;cursor:pointer;color:var(--ink)}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt.r{background:var(--okb);border-color:var(--ok)}
+.opt.w{background:var(--badb);border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.fb{margin-top:10px;padding:10px 12px;border-radius:8px;font-size:.93rem}
+.fb.r{background:var(--okb)}
+.fb.w{background:var(--badb)}
+.task{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+.task h3{margin-top:0;display:flex;justify-content:space-between;gap:10px}
+.task h3 span{white-space:nowrap;color:var(--mut);font-weight:600}
+.given{background:#f7f9fc;border-radius:8px;padding:8px 12px;margin:8px 0;font-size:.93rem}
+.sub{margin:10px 0}
+.sub .pt{float:right;color:var(--mut);font-size:.85rem;margin-left:8px}
+textarea{width:100%;min-height:80px;border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit;font-size:.93rem;resize:vertical}
+.ans{display:grid;grid-template-columns:1fr 190px 40px;gap:6px;align-items:center;margin:4px 0;font-size:.92rem}
+.ans input,.ans select{padding:7px 8px;border:1px solid var(--line);border-radius:6px;font:inherit;width:100%}
+.ans input.r,.ans select.r{border-color:var(--ok);background:var(--okb)}
+.ans input.w,.ans select.w{border-color:var(--bad);background:var(--badb)}
+.ans .u{color:var(--mut);font-size:.85rem}
+details{margin-top:10px;border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:#fcfcfd}
+details summary{cursor:pointer;font-weight:650;color:var(--acc)}
+.steps{margin:8px 0;padding-left:20px}
+.steps li{margin:4px 0}
+.self{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:.9rem}
+.self select{padding:6px;border-radius:6px;border:1px solid var(--line);font:inherit}
+.sumbox{position:sticky;bottom:0;background:#14213d;color:#fff;border-radius:10px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:10px}
+.pill{display:inline-block;padding:2px 8px;border-radius:10px;font-size:.78rem;font-weight:650;background:var(--warnb);color:var(--warn)}
+@media (max-width:560px){nav button{padding:10px 6px;font-size:.86rem}.sumbox{padding:8px 12px;font-size:.85rem}main{padding:10px}.box,.task{padding:12px}.ans{grid-template-columns:1fr 1fr;}.ans .u{grid-column:2}th,td{padding:5px}}
+</style>
+</head>
+<body>
+<header>
+<h1>AP1 · Kategorie 3.02 – Typische IT-Systeme, Netzwerkprotokolle und OSI-Modell</h1>
+<p>Fragenkomplex 03 · in 4 von 7 Prüfungen · 26 Punkte gesamt · OSI, IPv4/IPv6, ARP, Ports, Client-Server, Domäne</p>
+<nav id="nav">
+<button data-t="zettel" class="on">Lernzettel</button>
+<button data-t="karten">Lernkarten</button>
+<button data-t="quiz">Quiz</button>
+<button data-t="pruef">Prüfungsaufgaben</button>
+</nav>
+</header>
+<main>
+
+<section class="tab on" id="zettel">
+<div class="box">
+<h2>Worum geht es?</h2>
+<p>Katalog 3.02: Typische IT-Systeme und ihre Einsatzbereiche: Kommunikationssysteme (z. B. Videokonferenz), Social-Media-Systeme, Client-Server-Systeme, Einbindung in eine Domäne, mobile Geräte, Netzwerkprotokolle (z. B. Ethernet, IP, DNS) und das OSI-Modell.</p>
+<div class="tw"><table>
+<tr><th>Prüfung</th><th>Was gefragt wurde</th><th>Punkte</th></tr>
+<tr><td>Frühjahr 2022</td><td>OSI-Tabelle für die WLAN-Fehlersuche ergänzen: Schichtname, Protokoll, Adresse, möglicher Fehler</td><td>6</td></tr>
+<tr><td>Herbst 2022</td><td>Zwei Vorteile von IPv6 gegenüber IPv4 für IoT</td><td>2</td></tr>
+<tr><td>Frühjahr 2024</td><td>OSI-Schichten benennen und Begriffe zuordnen (Physische Adresse, DHCP, Link-Local-IPv6, Buchse mit LED); Aufgabe von ARP erläutern; IP- und MAC-Adressen aus ipconfig und arp -a zuordnen</td><td>11</td></tr>
+<tr><td>Frühjahr 2026</td><td>Zwei Unterschiede IPv4/IPv6; wie Video-Erfassung An- und Ablieferungen unterstützt</td><td>7</td></tr>
+</table></div>
+<p class="stat">Eng verwandt und oft in derselben Aufgabe: IP-Konfiguration und Subnetting (4.01), Troubleshooting mit ipconfig/ping (4.05). Die kommen auf den nächsten Seiten.</p>
+<div class="toc">
+<a href="#z-osi">OSI-Modell</a><a href="#z-kaps">Kapselung</a><a href="#z-ports">Protokolle und Ports</a><a href="#z-tcp">TCP und UDP</a><a href="#z-eth">Ethernet und MAC</a><a href="#z-ip">IPv4 und IPv6</a><a href="#z-arp">ARP</a><a href="#z-dns">DNS</a><a href="#z-dhcp">DHCP</a><a href="#z-cs">Client-Server</a><a href="#z-dom">Domäne</a><a href="#z-komm">Kommunikationssysteme</a><a href="#z-social">Social Media</a><a href="#z-mobil">Mobile Geräte</a><a href="#z-fehler">Typische Fehler</a>
+</div>
+</div>
+
+<div class="box" id="z-osi">
+<h2>1. Das OSI-Modell</h2>
+<div class="tw"><table>
+<tr><th>Nr.</th><th>Deutsch</th><th>Englisch</th><th>Aufgabe</th><th>Protokolle / Beispiele</th><th>Adresse</th><th>Geräte</th><th>PDU</th></tr>
+<tr><td>7</td><td>Anwendungsschicht</td><td>Application</td><td>Schnittstelle zu den Anwendungen, Netzwerkdienste</td><td>HTTP(S), DNS, DHCP, SMTP, IMAP, FTP, SSH</td><td>(URL, Name)</td><td>Proxy, Application-Firewall</td><td>Daten</td></tr>
+<tr><td>6</td><td>Darstellungsschicht</td><td>Presentation</td><td>Kodierung, Formatumwandlung, Kompression, Verschlüsselung</td><td>ASCII/UTF-8, JPEG, MPEG, TLS (Verschlüsselung)</td><td></td><td></td><td>Daten</td></tr>
+<tr><td>5</td><td>Sitzungsschicht</td><td>Session</td><td>Sitzungsaufbau, -steuerung, -abbau, Synchronisation</td><td>RPC, NetBIOS</td><td></td><td></td><td>Daten</td></tr>
+<tr><td>4</td><td>Transportschicht</td><td>Transport</td><td>Ende-zu-Ende-Transport, Segmentierung, Zuordnung zu Anwendungen</td><td>TCP, UDP</td><td>Port</td><td>(Firewall)</td><td>Segment / Datagramm</td></tr>
+<tr><td>3</td><td>Vermittlungsschicht</td><td>Network</td><td>logische Adressierung, Wegewahl (Routing) zwischen Netzen</td><td>IPv4, IPv6, ICMP</td><td>IP-Adresse</td><td>Router, Layer-3-Switch</td><td>Paket</td></tr>
+<tr><td>2</td><td>Sicherungsschicht</td><td>Data Link</td><td>physische Adressierung im lokalen Netz, Fehlererkennung, Medienzugriff</td><td>Ethernet (IEEE 802.3), WLAN (802.11)</td><td>MAC-Adresse</td><td>Switch, Bridge, Accesspoint</td><td>Frame (Rahmen)</td></tr>
+<tr><td>1</td><td>Bitübertragungsschicht</td><td>Physical</td><td>Übertragung der Bits als Signale über das Medium</td><td>Kabel, Stecker, Funk, Licht, 1000BASE-T</td><td>–</td><td>Hub, Repeater, Kabel, Buchse</td><td>Bit</td></tr>
+</table></div>
+<div class="merk"><b>Eselsbrücken:</b> von 7 nach 1: „<b>A</b>lle <b>d</b>eutschen <b>S</b>tudenten <b>t</b>rinken <b>v</b>erschiedene <b>S</b>orten <b>B</b>ier“ · von 1 nach 7 (englisch): „<b>P</b>lease <b>D</b>o <b>N</b>ot <b>T</b>hrow <b>S</b>alami <b>P</b>izza <b>A</b>way“</div>
+<div class="merk"><b>TCP/IP-Modell (4 Schichten):</b> Anwendung (OSI 5–7) · Transport (4) · Internet (3) · Netzzugang (1–2)</div>
+<h3>Fehlersuche nach OSI (IHK Frühjahr 2022)</h3>
+<div class="tw"><table>
+<tr><th>Schicht</th><th>Typischer Fehler</th><th>Prüfung</th></tr>
+<tr><td>7</td><td>Dienst/Server nicht erreichbar, falsche URL, DNS-Fehler</td><td>Browser, nslookup</td></tr>
+<tr><td>4</td><td>Port blockiert (Firewall), Segmentverlust</td><td>Firewall-Regeln, netstat</td></tr>
+<tr><td>3</td><td>falsche IP/Maske/Gateway, keine IP vom DHCP</td><td>ipconfig, ping, tracert</td></tr>
+<tr><td>2</td><td>falsches WLAN/SSID, falscher Schlüssel, VLAN, MAC-Filter</td><td>Switch-Port, arp -a</td></tr>
+<tr><td>1</td><td>Kabel defekt/abgezogen, schlechte Signalqualität, keine Link-LED</td><td>Link-LED, Kabeltester, Signalstärke</td></tr>
+</table></div>
+<div class="bsp"><b>IHK Frühjahr 2024, Zuordnung:</b> Buchse mit LED → Schicht 1 · Physische Adresse (MAC) → Schicht 2 · Verbindungslokale IPv6-Adresse → Schicht 3 · DHCP → Schicht 7</div>
+</div>
+
+<div class="box" id="z-kaps">
+<h2>2. Kapselung</h2>
+<p>Beim Senden fügt jede Schicht ihre Steuerinformationen (Header) hinzu, beim Empfangen entfernt die Gegenschicht sie wieder.</p>
+<div class="bsp">Daten (7–5) → + TCP-Header = <b>Segment</b> (4) → + IP-Header = <b>Paket</b> (3) → + Ethernet-Header und Prüfsumme (FCS) = <b>Frame</b> (2) → <b>Bits</b> auf dem Kabel (1)</div>
+<div class="merk">Ein <b>Switch</b> liest nur bis Schicht 2 (MAC), ein <b>Router</b> bis Schicht 3 (IP). Der Router tauscht beim Weiterleiten den Ethernet-Rahmen aus, die IP-Adressen bleiben gleich.</div>
+</div>
+
+<div class="box" id="z-ports">
+<h2>3. Wichtige Protokolle und Ports</h2>
+<div class="tw"><table>
+<tr><th>Protokoll</th><th>Port</th><th>Transport</th><th>Aufgabe</th></tr>
+<tr><td>HTTP / HTTPS</td><td>80 / 443</td><td>TCP</td><td>Webseiten übertragen / verschlüsselt mit TLS</td></tr>
+<tr><td>FTP</td><td>21 (Steuerung), 20 (Daten)</td><td>TCP</td><td>Dateien übertragen (unverschlüsselt)</td></tr>
+<tr><td>SSH</td><td>22</td><td>TCP</td><td>verschlüsselter Konsolen-Fernzugriff, SFTP</td></tr>
+<tr><td>Telnet</td><td>23</td><td>TCP</td><td>unverschlüsselter Konsolen-Fernzugriff (veraltet)</td></tr>
+<tr><td>SMTP</td><td>25 (587 Submission)</td><td>TCP</td><td>E-Mails versenden</td></tr>
+<tr><td>DNS</td><td>53</td><td>UDP (TCP)</td><td>Namen in IP-Adressen auflösen</td></tr>
+<tr><td>DHCP</td><td>67 Server / 68 Client</td><td>UDP</td><td>IP-Konfiguration automatisch vergeben</td></tr>
+<tr><td>TFTP</td><td>69</td><td>UDP</td><td>einfache Dateiübertragung (z. B. Netzwerkboot)</td></tr>
+<tr><td>POP3 / POP3S</td><td>110 / 995</td><td>TCP</td><td>E-Mails abrufen und lokal speichern</td></tr>
+<tr><td>NTP</td><td>123</td><td>UDP</td><td>Uhrzeit synchronisieren</td></tr>
+<tr><td>IMAP / IMAPS</td><td>143 / 993</td><td>TCP</td><td>E-Mails auf dem Server verwalten und abrufen</td></tr>
+<tr><td>SNMP</td><td>161</td><td>UDP</td><td>Netzwerkgeräte überwachen und verwalten</td></tr>
+<tr><td>LDAP / LDAPS</td><td>389 / 636</td><td>TCP</td><td>Verzeichnisdienst abfragen (z. B. Active Directory)</td></tr>
+<tr><td>SMB</td><td>445</td><td>TCP</td><td>Datei- und Druckerfreigaben im Windows-Netz</td></tr>
+<tr><td>RDP</td><td>3389</td><td>TCP (UDP)</td><td>grafischer Remote-Desktop</td></tr>
+<tr><td>SIP / RTP</td><td>5060 / dynamisch</td><td>UDP</td><td>VoIP: Verbindungsaufbau / Sprach- und Videodaten</td></tr>
+<tr><td>ICMP</td><td>– (kein Port)</td><td>direkt auf IP</td><td>Fehler- und Diagnosemeldungen, ping, tracert</td></tr>
+<tr><td>ARP</td><td>– (kein Port)</td><td>direkt im Ethernet</td><td>zu einer IPv4-Adresse die MAC-Adresse ermitteln</td></tr>
+</table></div>
+<div class="merk"><b>Portbereiche:</b> 0–1023 well-known (Systemdienste), 1024–49151 registriert, 49152–65535 dynamisch (Client-Ports). <b>Socket</b> = IP-Adresse + Port, z. B. 192.168.1.10:443.</div>
+</div>
+
+<div class="box" id="z-tcp">
+<h2>4. TCP und UDP</h2>
+<div class="tw"><table>
+<tr><th></th><th>TCP</th><th>UDP</th></tr>
+<tr><td>Verbindung</td><td>verbindungsorientiert (3-Wege-Handshake SYN, SYN-ACK, ACK)</td><td>verbindungslos</td></tr>
+<tr><td>Zuverlässigkeit</td><td>Bestätigung (ACK), erneutes Senden, richtige Reihenfolge, Flusskontrolle</td><td>keine Garantie, keine Bestätigung</td></tr>
+<tr><td>Geschwindigkeit</td><td>mehr Overhead, langsamer</td><td>wenig Overhead, schnell, geringe Verzögerung</td></tr>
+<tr><td>Einsatz</td><td>Web, E-Mail, Dateiübertragung, SSH, Datenbanken</td><td>DNS, DHCP, VoIP, Live-Video, Videokonferenz, NTP, SNMP, Online-Spiele</td></tr>
+</table></div>
+<div class="merk"><b>Faustregel:</b> Muss jedes Byte ankommen → TCP. Ist Echtzeit wichtiger als ein verlorenes Paket → UDP.</div>
+</div>
+
+<div class="box" id="z-eth">
+<h2>5. Ethernet und MAC-Adresse</h2>
+<ul>
+<li>Ethernet (IEEE 802.3) ist der Standard für kabelgebundene LANs, Schicht 1 und 2.</li>
+<li><b>MAC-Adresse</b>: 48 Bit = 6 Byte, hexadezimal geschrieben, z. B. <code>50-1A-C5-F2-38-B7</code>. Vom Hersteller in die Netzwerkkarte geschrieben („physische Adresse“).</li>
+<li>Die ersten 24 Bit sind die Herstellerkennung (<b>OUI</b>), die letzten 24 Bit die Gerätenummer.</li>
+<li>Broadcast-MAC: <code>FF-FF-FF-FF-FF-FF</code> (an alle im Netz).</li>
+<li>Ein Ethernet-Frame enthält Ziel-MAC, Quell-MAC, Typ, Nutzdaten und Prüfsumme (FCS).</li>
+<li>Der Switch lernt, welche MAC an welchem Port hängt (MAC-Tabelle), und leitet Frames gezielt weiter.</li>
+</ul>
+<div class="err"><b>Falle:</b> Die MAC-Adresse wird nicht vom DHCP-Server vergeben. Sie kommt vom Hersteller der Netzwerkkarte (IHK F 2022: „Herkunft der Adresse 50-1A-C5-F2-38-B7“).</div>
+</div>
+
+<div class="box" id="z-ip">
+<h2>6. IPv4 und IPv6</h2>
+<div class="tw"><table>
+<tr><th></th><th>IPv4</th><th>IPv6</th></tr>
+<tr><td>Länge</td><td>32 Bit (ca. 4,3 Mrd. Adressen)</td><td>128 Bit (ca. 3,4 · 10³⁸ Adressen)</td></tr>
+<tr><td>Schreibweise</td><td>4 Oktette dezimal, Punkte: 192.168.0.52</td><td>8 Blöcke à 16 Bit hexadezimal, Doppelpunkte: 2001:db8::1</td></tr>
+<tr><td>Konfiguration</td><td>manuell oder DHCP</td><td>zusätzlich automatisch (SLAAC), DHCPv6</td></tr>
+<tr><td>Adressknappheit</td><td>NAT mit privaten Adressen nötig</td><td>genug Adressen, jedes Gerät global erreichbar, NAT unnötig</td></tr>
+<tr><td>Broadcast</td><td>ja</td><td>nein, stattdessen Multicast</td></tr>
+<tr><td>MAC-Auflösung</td><td>ARP</td><td>Neighbor Discovery (NDP, über ICMPv6)</td></tr>
+<tr><td>Header</td><td>variabel (ab 20 Byte), mit Prüfsumme</td><td>feste 40 Byte, ohne Prüfsumme, Erweiterungsheader → schnellere Verarbeitung</td></tr>
+<tr><td>Sicherheit</td><td>IPsec optional</td><td>IPsec von Anfang an vorgesehen</td></tr>
+<tr><td>Link-lokal</td><td>169.254.0.0/16 (APIPA, Notlösung ohne DHCP)</td><td>fe80::/10, immer automatisch vorhanden</td></tr>
+<tr><td>Loopback</td><td>127.0.0.1</td><td>::1</td></tr>
+</table></div>
+<div class="merk"><b>Vorteile von IPv6 für IoT (IHK H 2022):</b> riesiger Adressraum für sehr viele Geräte, weltweite direkte Erreichbarkeit ohne NAT, Autokonfiguration, IPsec integriert, schlanker Header.</div>
+<div class="merk"><b>Private IPv4-Bereiche</b> (im Internet nicht geroutet, IHK F 2026): 10.0.0.0/8 · 172.16.0.0/12 · 192.168.0.0/16. Nach außen nur über NAT am Router erreichbar.</div>
+<div class="merk"><b>IPv4 und IPv6 gemeinsam betreiben:</b> Dual Stack (beide Protokolle parallel auf jedem Gerät), Tunneling (IPv6 in IPv4 verpackt), Übersetzung (NAT64/DNS64).</div>
+</div>
+
+<div class="box" id="z-arp">
+<h2>7. ARP (Address Resolution Protocol)</h2>
+<p>Im LAN werden Frames an MAC-Adressen geschickt. Ein PC kennt aber nur die IP-Adresse des Ziels. ARP ermittelt dazu die MAC-Adresse.</p>
+<ol>
+<li>PC A sendet eine <b>ARP-Anfrage als Broadcast</b>: „Wer hat 192.168.0.1? Sag es 192.168.0.52.“</li>
+<li>Nur das Gerät mit dieser IP antwortet per <b>Unicast</b> mit seiner MAC-Adresse.</li>
+<li>PC A speichert die Zuordnung im <b>ARP-Cache</b> (anzeigen mit <code>arp -a</code>) und schickt die Frames direkt an diese MAC.</li>
+</ol>
+<div class="bsp"><b>IHK Frühjahr 2024:</b> <code>ipconfig /all</code> zeigt die eigene IP 192.168.0.52 und die eigene physische Adresse. <code>arp -a</code> zeigt <code>192.168.0.1 14-3f-cb-8c-37-81 dynamisch</code> → das ist IP und MAC des <b>anderen</b> Geräts (hier Gateway). Eigene Adressen stehen nie in der eigenen ARP-Tabelle.</div>
+<div class="merk">Liegt das Ziel in einem fremden Netz, fragt der PC per ARP nach der MAC des <b>Standardgateways</b>, nicht des Zielrechners.</div>
+<div class="err">ARP wird je nach Lehrbuch Schicht 2 oder 3 zugeordnet (es verbindet beide). In einer Antwort lieber erklären: „ARP löst IP-Adressen (Schicht 3) in MAC-Adressen (Schicht 2) auf.“</div>
+</div>
+
+<div class="box" id="z-dns">
+<h2>8. DNS (Domain Name System)</h2>
+<p>DNS übersetzt Namen wie <code>www.beispiel.de</code> in IP-Adressen. Hierarchie: Root (.) → Top-Level-Domain (de) → Second-Level-Domain (beispiel) → Host (www).</p>
+<div class="tw"><table>
+<tr><th>Eintrag</th><th>Bedeutung</th></tr>
+<tr><td>A</td><td>Name → IPv4-Adresse</td></tr>
+<tr><td>AAAA</td><td>Name → IPv6-Adresse</td></tr>
+<tr><td>MX</td><td>Mailserver einer Domain</td></tr>
+<tr><td>CNAME</td><td>Aliasname, verweist auf einen anderen Namen</td></tr>
+<tr><td>PTR</td><td>Rückwärtsauflösung: IP-Adresse → Name</td></tr>
+<tr><td>NS</td><td>zuständiger Nameserver einer Zone</td></tr>
+<tr><td>TXT</td><td>Textinformationen, z. B. SPF gegen gefälschte Absender</td></tr>
+</table></div>
+<div class="bsp"><b>Ablauf:</b> Browser fragt den eingetragenen DNS-Server (Resolver). Kennt er den Namen nicht (Cache), fragt er der Reihe nach Root-Server, TLD-Server und den zuständigen Nameserver. Die Antwort wird zwischengespeichert. Prüfen mit <code>nslookup www.beispiel.de</code>.</div>
+<div class="merk">Funktioniert <code>ping 8.8.8.8</code>, aber <code>ping www.beispiel.de</code> nicht, liegt der Fehler bei der Namensauflösung (DNS).</div>
+</div>
+
+<div class="box" id="z-dhcp">
+<h2>9. DHCP (kurz)</h2>
+<p>DHCP vergibt automatisch IP-Adresse, Subnetzmaske, Standardgateway, DNS-Server und die Lease-Dauer. Ablauf <b>DORA</b>: Discover (Broadcast vom Client) → Offer (Server bietet an) → Request (Client fordert an) → Acknowledge (Server bestätigt). Mehr dazu auf der Seite 4.05.</p>
+</div>
+
+<div class="box" id="z-cs">
+<h2>10. Client-Server und Peer-to-Peer</h2>
+<div class="tw"><table>
+<tr><th></th><th>Client-Server</th><th>Peer-to-Peer</th></tr>
+<tr><td>Prinzip</td><td>Server stellt Dienste zentral bereit, Clients fordern an</td><td>alle Rechner gleichberechtigt, geben sich gegenseitig frei</td></tr>
+<tr><td>Vorteile</td><td>zentrale Verwaltung von Benutzern, Rechten und Daten, zentrale Datensicherung, höhere Sicherheit, skalierbar</td><td>günstig, kein Server nötig, schnell eingerichtet</td></tr>
+<tr><td>Nachteile</td><td>Server ist Single Point of Failure, Anschaffungs- und Administrationskosten</td><td>unübersichtlich, keine zentrale Sicherung, nur für kleine Netze</td></tr>
+</table></div>
+<p><b>Typische Server/Dienste:</b> Fileserver, Printserver, Mailserver, Webserver, Datenbankserver, Applikations- und Terminalserver, DHCP- und DNS-Server, Domain Controller, Backup-Server.</p>
+</div>
+
+<div class="box" id="z-dom">
+<h2>11. Einbindung in eine Domäne</h2>
+<div class="tw"><table>
+<tr><th></th><th>Arbeitsgruppe</th><th>Domäne (z. B. Active Directory)</th></tr>
+<tr><td>Verwaltung</td><td>jeder PC hat eigene lokale Benutzer</td><td>zentral auf dem Domain Controller</td></tr>
+<tr><td>Anmeldung</td><td>lokal an jedem PC</td><td>ein Konto für alle PCs (Single Sign-on)</td></tr>
+<tr><td>Richtlinien</td><td>auf jedem PC einzeln</td><td>zentral über Gruppenrichtlinien (GPO)</td></tr>
+<tr><td>Größe</td><td>kleine Netze</td><td>ab mittlerer Größe, Unternehmen</td></tr>
+</table></div>
+<div class="merk"><b>Vorteile der Domäne:</b> zentrale Benutzer- und Rechteverwaltung, einheitliche Sicherheitsrichtlinien, Software- und Druckerverteilung, Anmeldung an jedem PC mit demselben Konto, zentrale Protokollierung.</div>
+<div class="bsp"><b>PC in Domäne aufnehmen:</b> Netzwerkverbindung zum Domain Controller herstellen · als DNS-Server den Domain Controller eintragen · eindeutigen Computernamen vergeben · in den Systemeigenschaften „Domäne“ wählen und Domänennamen eingeben · mit einem berechtigten Domänenkonto bestätigen · neu starten · mit Domänenkonto anmelden.<br><b>Voraussetzung:</b> eine Windows-Edition mit Domänenfunktion (Pro, Enterprise, Education), nicht Home.</div>
+</div>
+
+<div class="box" id="z-komm">
+<h2>12. Kommunikationssysteme</h2>
+<div class="tw"><table>
+<tr><th>System</th><th>Einsatz</th><th>Wichtige Anforderungen</th></tr>
+<tr><td>Videokonferenzsystem</td><td>Besprechungen mit externen Standorten, Kunden, Homeoffice</td><td>ausreichende Bandbreite (vor allem Upload), geringe Latenz und Jitter, Kamera, Headset/Mikrofon mit Echounterdrückung, Bildschirmfreigabe, Verschlüsselung, DSGVO-konformer Anbieter</td></tr>
+<tr><td>VoIP-Telefonie</td><td>Telefonie über das Datennetz</td><td>SIP für Verbindungsaufbau, RTP für Sprache, QoS-Priorisierung, PoE für Telefone</td></tr>
+<tr><td>Unified Communications</td><td>Telefon, Video, Chat, Präsenzanzeige, Mail in einer Plattform</td><td>Integration in Kalender und Verzeichnis, mobile Nutzung</td></tr>
+<tr><td>Videoüberwachung (IP-Kameras)</td><td>Sicherheit, Prozessüberwachung (IHK F 2026: LKW-Verladung)</td><td>PoE, Bandbreite, Speicherplatz, Datenschutz/Hinweisschild</td></tr>
+</table></div>
+<div class="merk"><b>Vorteile Videokonferenz:</b> weniger Reisekosten und -zeit, schnellere Abstimmung, Umweltschutz (CO₂), flexible Zusammenarbeit. <b>Nachteile:</b> abhängig von Technik und Netz, weniger persönlicher Kontakt, Datenschutzfragen.</div>
+<div class="bsp"><b>IHK F 2026 – Video-Erfassung unterstützt die Logistik:</b> Kennzeichen- oder Fahrzeugerkennung meldet ankommende LKW automatisch, Torzuweisung und Verladung können vorbereitet werden, Wartezeiten und Staus auf dem Gelände sinken, Ankunfts- und Abfahrtszeiten werden dokumentiert.</div>
+</div>
+
+<div class="box" id="z-social">
+<h2>13. Social-Media-Systeme</h2>
+<div class="tw"><table>
+<tr><th>Einsatz im Unternehmen</th><th>Risiken</th><th>Maßnahmen</th></tr>
+<tr><td>Marketing und Werbung, Kundenservice, Recruiting (z. B. LinkedIn), Markt- und Meinungsbeobachtung; intern Enterprise Social Networks (Team-Chats, Wissensaustausch)</td><td>Datenschutzverstöße, Imageschaden („Shitstorm“), Weitergabe von Betriebsgeheimnissen, Social Engineering und Phishing, Zeitverlust</td><td>Social-Media-Richtlinie (Guideline), Schulung der Mitarbeiter, klare Zuständigkeiten, Freigabeprozesse, Monitoring</td></tr>
+</table></div>
+</div>
+
+<div class="box" id="z-mobil">
+<h2>14. Mobile Geräte</h2>
+<ul>
+<li><b>Smartphones und Tablets</b>: mobiler Zugriff auf Mail, Kalender, Apps, Außendienst, Lager (Scanner), Kundenpräsentationen.</li>
+<li><b>Mobile Device Management (MDM)</b>: zentrale Verwaltung: Apps und Konfigurationen verteilen, Richtlinien (PIN, Verschlüsselung), Updates erzwingen, Gerät orten, sperren und aus der Ferne löschen, dienstliche und private Daten in Containern trennen.</li>
+<li><b>BYOD</b> (Bring Your Own Device): private Geräte dienstlich → günstig, aber Datenschutz- und Sicherheitsrisiken. <b>COPE</b>: Firmengerät, private Nutzung erlaubt.</li>
+<li>Risiken: Verlust/Diebstahl, unsichere Apps, offene WLANs, fehlende Updates. Maßnahmen: MDM, Verschlüsselung, Bildschirmsperre, VPN, App-Freigaben.</li>
+</ul>
+</div>
+
+<div class="box" id="z-fehler">
+<h2>15. Typische Fehler und Prüfungstipps</h2>
+<div class="err">Schichten verwechselt: Switch ist Schicht 2, Router Schicht 3, Hub Schicht 1.</div>
+<div class="err">DHCP und DNS auf Schicht 3 eingeordnet: beide sind Anwendungsprotokolle (Schicht 7), auch wenn sie IP-Adressen „liefern“.</div>
+<div class="err">Bei „Unterschiede IPv4/IPv6“ nur „IPv6 ist neuer“ geschrieben. Gefragt sind technische Unterschiede: Adresslänge, Schreibweise, Autokonfiguration, kein Broadcast, Header.</div>
+<div class="err">ARP-Tabelle falsch gelesen: <code>arp -a</code> zeigt fremde Geräte, die eigene MAC steht unter „Physische Adresse“ in <code>ipconfig /all</code>.</div>
+<div class="err">TCP und UDP verwechselt: Videokonferenz und VoIP laufen über UDP, Dateiübertragung über TCP.</div>
+<div class="merk"><b>Operatoren:</b> „Nennen“ = Stichwort, „Beschreiben“ = Zusammenhang in eigenen Worten, „Erläutern“ = mit Begründung bzw. Beispiel. Bei „zwei Unterschiede“ immer beide Seiten nennen (IPv4: …, IPv6: …).</div>
+</div>
+</section>
+
+
+<section class="tab" id="karten">
+<div class="box">
+<div class="row" style="justify-content:space-between">
+<div class="stat" id="kStat"></div>
+<div class="row">
+<button class="btn sec" id="kMix">Mischen</button>
+<button class="btn sec" id="kWrong">Nur „nicht gewusst“</button>
+<button class="btn sec" id="kAll">Alle Karten</button>
+<button class="btn sec" id="kReset">Zurücksetzen</button>
+</div>
+</div>
+<div class="bar"><i id="kBar"></i></div>
+<div class="flip" id="kCard"><div class="in"><div class="f" id="kF"></div><div class="b" id="kB"></div></div></div>
+<p class="hint">Karte antippen zum Umdrehen</p>
+<div class="row" style="justify-content:center">
+<button class="btn sec" id="kPrev">◀</button>
+<button class="btn bad" id="kNo">Nicht gewusst</button>
+<button class="btn ok" id="kYes">Gewusst</button>
+<button class="btn sec" id="kNext">▶</button>
+</div>
+</div>
+</section>
+
+<section class="tab" id="quiz">
+<div class="box">
+<div class="row" style="justify-content:space-between">
+<div class="stat" id="qStat"></div>
+<div class="row">
+<button class="btn sec" id="qWrong">Falsche wiederholen</button>
+<button class="btn sec" id="qNew">Neu starten (gemischt)</button>
+</div>
+</div>
+<div class="bar"><i id="qBar"></i></div>
+<div id="qBox"></div>
+<div class="row" style="justify-content:flex-end;margin-top:10px"><button class="btn" id="qNext">Weiter</button></div>
+</div>
+</section>
+
+<section class="tab" id="pruef">
+<div class="box">
+<h2>Prüfungsaufgaben im IHK-Stil</h2>
+<p class="stat">Die Zuordnungsaufgaben bekommen bei jedem Klick auf „Neue Variante“ andere Begriffe. Wähle deine Antworten, prüfe sie, klappe dann die Musterlösung auf und bewerte dich selbst. Alles wird im Browser gespeichert.</p>
+<div class="row"><button class="btn sec" id="pAllNew">Alle Zuordnungsaufgaben neu mischen</button><button class="btn sec" id="pReset">Eingaben und Bewertung löschen</button></div>
+</div>
+<div id="pList"></div>
+<div class="sumbox"><div id="pSum"></div><div id="pNote"></div></div>
+</section>
+</main>
+
+<script>
+(function(){
+var store={get:function(k,d){try{var v=localStorage.getItem("ap1_302_"+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set:function(k,v){try{localStorage.setItem("ap1_302_"+k,JSON.stringify(v))}catch(e){}},del:function(k){try{localStorage.removeItem("ap1_302_"+k)}catch(e){}}};
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function rnd(x,d){var f=Math.pow(10,d);return Math.round((x+(x>=0?1:-1)*1e-9)*f)/f}
+function fmt(x,d){if(d===undefined)d=2;return Number(x).toLocaleString("de-DE",{minimumFractionDigits:0,maximumFractionDigits:d})}
+function fmtF(x,d){return Number(x).toLocaleString("de-DE",{minimumFractionDigits:d,maximumFractionDigits:d})}
+function parseNum(s){s=String(s).trim().replace(/\s/g,"").replace(/[^\d,.\-]/g,"");if(!s)return NaN;if(s.indexOf(",")>=0){s=s.replace(/\./g,"").replace(",",".")}else if(/^-?\d{1,3}(\.\d{3})+$/.test(s)){s=s.replace(/\./g,"")}return parseFloat(s)}
+
+var tabs=document.querySelectorAll("#nav button");
+function showTab(t){tabs.forEach(function(b){b.classList.toggle("on",b.dataset.t===t)});document.querySelectorAll("section.tab").forEach(function(s){s.classList.toggle("on",s.id===t)});store.set("tab",t);window.scrollTo(0,0)}
+tabs.forEach(function(b){b.addEventListener("click",function(){showTab(b.dataset.t)})});
+
+var CARDS=[
+["OSI-Schichten 7 bis 1 (deutsch)","7 Anwendung · 6 Darstellung · 5 Sitzung · 4 Transport · 3 Vermittlung · 2 Sicherung · 1 Bitübertragung"],
+["OSI-Schichten 1 bis 7 (englisch)","Physical · Data Link · Network · Transport · Session · Presentation · Application"],
+["Eselsbrücke OSI 7 → 1","„Alle deutschen Studenten trinken verschiedene Sorten Bier“"],
+["Schicht 1 Bitübertragung: Aufgabe","Bits als elektrische, optische oder Funksignale über das Medium übertragen<br>Kabel, Stecker, Hub, Repeater"],
+["Schicht 2 Sicherung: Aufgabe","Physische Adressierung im LAN (MAC), Fehlererkennung (Prüfsumme), Medienzugriff<br>Ethernet, Switch, Frame"],
+["Schicht 3 Vermittlung: Aufgabe","Logische Adressierung (IP) und Wegewahl (Routing) zwischen Netzen<br>Router, Paket"],
+["Schicht 4 Transport: Aufgabe","Ende-zu-Ende-Verbindung, Segmentierung, Zuordnung zu Anwendungen über Ports<br>TCP, UDP"],
+["Schicht 5 Sitzung: Aufgabe","Aufbau, Steuerung und Abbau von Sitzungen, Synchronisation"],
+["Schicht 6 Darstellung: Aufgabe","Datenformate umwandeln, Kodierung (UTF-8), Kompression, Verschlüsselung"],
+["Schicht 7 Anwendung: Aufgabe","Schnittstelle zu den Anwendungen, Netzwerkdienste<br>HTTP, DNS, DHCP, SMTP, FTP, SSH"],
+["PDU je Schicht","1 Bit · 2 Frame (Rahmen) · 3 Paket · 4 Segment (TCP) / Datagramm (UDP) · 5–7 Daten"],
+["Kapselung","Jede Schicht fügt beim Senden ihren Header hinzu (Daten → Segment → Paket → Frame → Bits), der Empfänger entfernt sie wieder"],
+["TCP/IP-Modell","4 Schichten: Anwendung (OSI 5–7), Transport (4), Internet (3), Netzzugang (1–2)"],
+["Auf welcher Schicht arbeitet ein Switch?","Schicht 2, leitet Frames anhand der MAC-Adresse weiter"],
+["Auf welcher Schicht arbeitet ein Router?","Schicht 3, verbindet Netze und leitet Pakete anhand der IP-Adresse"],
+["Hub","Schicht 1: verteilt jedes Signal an alle Ports, keine Adressauswertung"],
+["MAC-Adresse","48 Bit (6 Byte), hexadezimal, vom Hersteller fest in der Netzwerkkarte, Schicht 2"],
+["OUI","Organizationally Unique Identifier: die ersten 24 Bit der MAC-Adresse = Herstellerkennung"],
+["Broadcast-MAC-Adresse","FF-FF-FF-FF-FF-FF"],
+["Ethernet","IEEE 802.3, Standard für kabelgebundene LANs, Schicht 1 und 2"],
+["IPv4-Adresse","32 Bit, 4 Oktette dezimal mit Punkten, z. B. 192.168.0.52"],
+["IPv6-Adresse","128 Bit, 8 Blöcke à 16 Bit hexadezimal mit Doppelpunkten, z. B. 2001:db8::1"],
+["Vorteile IPv6","riesiger Adressraum, Ende-zu-Ende-Erreichbarkeit ohne NAT, Autokonfiguration (SLAAC), IPsec vorgesehen, schlanker Header, kein Broadcast"],
+["IPv6 ersetzt ARP durch …","Neighbor Discovery Protocol (NDP) über ICMPv6"],
+["Link-lokale IPv6-Adresse","fe80::/10, wird automatisch für jede Schnittstelle erzeugt, nur im eigenen Netzsegment gültig"],
+["APIPA","IPv4-Notadresse 169.254.x.x, wenn kein DHCP-Server antwortet"],
+["Loopback-Adressen","IPv4 127.0.0.1, IPv6 ::1 (eigener Rechner)"],
+["Private IPv4-Bereiche","10.0.0.0/8 · 172.16.0.0/12 · 192.168.0.0/16<br>im Internet nicht geroutet, NAT nötig"],
+["IPv4 und IPv6 gemeinsam betreiben","Dual Stack (beide parallel), Tunneling, Übersetzung (NAT64)"],
+["ARP","Address Resolution Protocol: ermittelt zu einer bekannten IPv4-Adresse die MAC-Adresse im LAN"],
+["Ablauf ARP","Anfrage als Broadcast „Wer hat IP x?“ → Antwort per Unicast mit MAC → Eintrag im ARP-Cache"],
+["ARP-Cache anzeigen","arp -a"],
+["ARP bei Ziel in fremdem Netz","Der PC fragt nach der MAC-Adresse des Standardgateways"],
+["TCP","verbindungsorientiert, 3-Wege-Handshake, Bestätigungen, Reihenfolge, Neuübertragung → zuverlässig"],
+["UDP","verbindungslos, keine Bestätigung, wenig Overhead → schnell, für Echtzeit"],
+["3-Wege-Handshake","SYN → SYN-ACK → ACK"],
+["Port","16-Bit-Nummer, ordnet Daten auf Schicht 4 der richtigen Anwendung zu"],
+["Socket","IP-Adresse + Port, z. B. 192.168.1.10:443"],
+["Well-known Ports","0 bis 1023, für Standarddienste"],
+["Ports HTTP / HTTPS","80 / 443"],
+["Ports SSH / Telnet / FTP","22 / 23 / 21 (Steuerung) und 20 (Daten)"],
+["Ports SMTP / POP3 / IMAP","25 / 110 / 143<br>verschlüsselt: POP3S 995, IMAPS 993"],
+["Ports DNS / DHCP","53 / 67 (Server) und 68 (Client)"],
+["Port RDP","3389"],
+["Ports NTP / SNMP","123 / 161"],
+["Port SMB","445 (Datei- und Druckerfreigaben)"],
+["ICMP","Fehler- und Diagnosemeldungen auf Schicht 3, genutzt von ping und tracert"],
+["DNS","Domain Name System: übersetzt Domainnamen in IP-Adressen (und umgekehrt)"],
+["DNS-Einträge A / AAAA","A: Name → IPv4<br>AAAA: Name → IPv6"],
+["DNS-Einträge MX / CNAME / PTR","MX: Mailserver der Domain<br>CNAME: Aliasname<br>PTR: IP → Name (Reverse)"],
+["DHCP vergibt …","IP-Adresse, Subnetzmaske, Standardgateway, DNS-Server, Lease-Dauer"],
+["DHCP-Ablauf (DORA)","Discover → Offer → Request → Acknowledge"],
+["Client-Server-Prinzip","Server stellt Dienste zentral bereit, Clients fordern sie an"],
+["Peer-to-Peer","alle Rechner gleichberechtigt, geben Ressourcen gegenseitig frei; nur für kleine Netze"],
+["Vorteile Client-Server","zentrale Verwaltung, zentrale Datensicherung, Sicherheit, Skalierbarkeit"],
+["Domäne","Zentral verwaltete Gruppe von Rechnern und Benutzern, gesteuert über einen Domain Controller (z. B. Active Directory)"],
+["Vorteile Domäne gegenüber Arbeitsgruppe","zentrale Benutzer- und Rechteverwaltung, Single Sign-on, Gruppenrichtlinien, zentrale Software- und Druckerverteilung"],
+["Voraussetzungen Domänenbeitritt","Verbindung zum Domain Controller, DNS-Server = Domain Controller, eindeutiger Computername, berechtigtes Konto, Windows Pro/Enterprise (nicht Home)"],
+["Gruppenrichtlinien (GPO)","zentral festgelegte Einstellungen für Benutzer und Computer einer Domäne, z. B. Passwortregeln, Laufwerkszuordnungen"],
+["Anforderungen Videokonferenz","Bandbreite (Upload), geringe Latenz/Jitter, Kamera, Headset mit Echounterdrückung, Verschlüsselung, DSGVO-konformer Anbieter"],
+["VoIP-Protokolle","SIP (Verbindungsauf- und -abbau, Port 5060) und RTP (Sprach-/Videodaten)"],
+["Unified Communications","Telefonie, Video, Chat, Präsenzanzeige und E-Mail in einer gemeinsamen Plattform"],
+["Social Media im Unternehmen","Marketing, Kundenservice, Recruiting, Marktbeobachtung, interne Zusammenarbeit"],
+["Risiken Social Media","Datenschutzverstöße, Imageschaden, Geheimnisverrat, Social Engineering/Phishing → Social-Media-Richtlinie"],
+["MDM","Mobile Device Management: zentrale Verwaltung mobiler Geräte (Apps, Richtlinien, Updates, Fernlöschung, Container)"],
+["BYOD","Bring Your Own Device: private Geräte werden dienstlich genutzt"]
+];
+
+var kDone=store.get("kDone",{});
+var kOrder=store.get("kOrder",null);
+var kPos=store.get("kPos",0);
+var kMode=store.get("kMode","all");
+function kInit(){var ids=CARDS.map(function(c,i){return i});if(kMode==="wrong"){ids=ids.filter(function(i){return kDone[i]==="n"})}if(!kOrder||kOrder.length!==ids.length||kOrder.some(function(i){return ids.indexOf(i)<0})){kOrder=ids}if(kPos>=kOrder.length)kPos=0}
+function kSave(){store.set("kDone",kDone);store.set("kOrder",kOrder);store.set("kPos",kPos);store.set("kMode",kMode)}
+function kRender(){kInit();var y=0,n=0;CARDS.forEach(function(c,i){if(kDone[i]==="y")y++;else if(kDone[i]==="n")n++});$("kStat").innerHTML=(kMode==="wrong"?"Modus: nur nicht gewusste · ":"")+"Karte "+(kOrder.length?kPos+1:0)+" von "+kOrder.length+" · gewusst "+y+" · nicht gewusst "+n+" · offen "+(CARDS.length-y-n);$("kBar").style.width=(y/CARDS.length*100)+"%";$("kCard").classList.remove("turn");if(!kOrder.length){$("kF").innerHTML="Keine Karten in diesem Modus. Super!";$("kB").innerHTML="Wechsle zu „Alle Karten“.";return}var c=CARDS[kOrder[kPos]];var st=kDone[kOrder[kPos]];setTimeout(function(){$("kF").innerHTML="<div>"+c[0]+(st?'<br><span class="pill" style="margin-top:8px">'+(st==="y"?"gewusst":"nicht gewusst")+"</span>":"")+"</div>";$("kB").innerHTML="<div>"+c[1]+"</div>"},kAnimating?200:0);kAnimating=false;kSave()}
+var kAnimating=false;
+$("kCard").addEventListener("click",function(){$("kCard").classList.toggle("turn")});
+function kMark(v){if(!kOrder.length)return;kDone[kOrder[kPos]]=v;if(kMode==="wrong"&&v==="y"){kOrder.splice(kPos,1);if(kPos>=kOrder.length)kPos=0}else{kPos=(kPos+1)%kOrder.length}kAnimating=$("kCard").classList.contains("turn");kRender()}
+$("kYes").addEventListener("click",function(){kMark("y")});
+$("kNo").addEventListener("click",function(){kMark("n")});
+$("kNext").addEventListener("click",function(){if(kOrder.length){kPos=(kPos+1)%kOrder.length;kAnimating=$("kCard").classList.contains("turn");kRender()}});
+$("kPrev").addEventListener("click",function(){if(kOrder.length){kPos=(kPos-1+kOrder.length)%kOrder.length;kAnimating=$("kCard").classList.contains("turn");kRender()}});
+$("kMix").addEventListener("click",function(){kInit();kOrder=shuffle(kOrder);kPos=0;kRender()});
+$("kWrong").addEventListener("click",function(){kMode="wrong";kOrder=null;kPos=0;kInit();kOrder=shuffle(kOrder);kRender()});
+$("kAll").addEventListener("click",function(){kMode="all";kOrder=null;kPos=0;kRender()});
+$("kReset").addEventListener("click",function(){kDone={};kMode="all";kOrder=null;kPos=0;kRender()});
+
+var QZ=[
+["Wie viele Schichten hat das OSI-Modell?",["7","4","5","8"],0,"Das OSI-Referenzmodell hat 7 Schichten, das TCP/IP-Modell 4."],
+["Wie heißt OSI-Schicht 3?",["Vermittlungsschicht (Network)","Sicherungsschicht (Data Link)","Transportschicht","Sitzungsschicht"],0,"Schicht 3 ist für logische Adressierung (IP) und Routing zuständig."],
+["Wie heißt OSI-Schicht 2?",["Sicherungsschicht (Data Link)","Bitübertragungsschicht","Vermittlungsschicht","Darstellungsschicht"],0,"Auf Schicht 2 arbeiten Ethernet, MAC-Adressen und Switches."],
+["Welche Schicht ist für Verschlüsselung und Kodierung zuständig?",["Schicht 6 Darstellung","Schicht 5 Sitzung","Schicht 4 Transport","Schicht 2 Sicherung"],0,"Die Darstellungsschicht wandelt Formate um, kodiert, komprimiert und verschlüsselt."],
+["Welche Schicht baut Sitzungen auf und ab?",["Schicht 5","Schicht 4","Schicht 6","Schicht 3"],0,"Die Sitzungsschicht steuert Dialoge und Synchronisation."],
+["Zu welcher Schicht gehört eine Netzwerkbuchse mit Link-LED?",["Schicht 1","Schicht 2","Schicht 3","Schicht 7"],0,"Stecker, Kabel und Signale gehören zur Bitübertragungsschicht (IHK F 2024)."],
+["Zu welcher Schicht gehört die physische Adresse (MAC)?",["Schicht 2","Schicht 1","Schicht 3","Schicht 4"],0,"Die MAC-Adresse ist die Adresse der Sicherungsschicht."],
+["Zu welcher Schicht gehört DHCP?",["Schicht 7","Schicht 3","Schicht 2","Schicht 4"],0,"DHCP ist ein Anwendungsprotokoll (über UDP 67/68), auch wenn es IP-Adressen verteilt."],
+["Zu welcher Schicht gehört eine verbindungslokale IPv6-Adresse?",["Schicht 3","Schicht 2","Schicht 7","Schicht 1"],0,"IP-Adressen, auch link-lokale, gehören zur Vermittlungsschicht."],
+["Welche Adresse wird auf Schicht 4 verwendet?",["Portnummer","MAC-Adresse","IP-Adresse","URL"],0,"TCP und UDP adressieren Anwendungen über Ports (IHK F 2022)."],
+["Wie heißt die Dateneinheit (PDU) auf Schicht 3?",["Paket","Frame","Segment","Bit"],0,"Schicht 2 Frame, Schicht 3 Paket, Schicht 4 Segment."],
+["Wie heißt die Dateneinheit auf Schicht 2?",["Frame (Rahmen)","Paket","Segment","Datagramm"],0,"Ein Ethernet-Frame enthält MAC-Adressen und Prüfsumme."],
+["Auf welcher Schicht arbeitet ein klassischer Switch?",["2","1","3","4"],0,"Er wertet MAC-Adressen aus und lernt sie in seiner MAC-Tabelle."],
+["Auf welcher Schicht arbeitet ein Hub?",["1","2","3","7"],0,"Ein Hub verteilt Signale an alle Ports ohne Adressauswertung."],
+["Welches Gerät verbindet unterschiedliche IP-Netze?",["Router","Switch","Hub","Repeater"],0,"Der Router arbeitet auf Schicht 3."],
+["Ein WLAN-Status zeigt eine schlechte Signalqualität. Welcher OSI-Schicht ist das zuzuordnen?",["Schicht 1","Schicht 3","Schicht 4","Schicht 7"],0,"Signalqualität und Übertragungsrate betreffen die Bitübertragung (IHK F 2022)."],
+["Welche Fehlerursache passt zu Schicht 3?",["falsches Standardgateway","Kabel abgezogen","Port durch Firewall blockiert","falsche URL"],0,"Gateway und IP-Konfiguration gehören zur Vermittlungsschicht."],
+["Wie lang ist eine MAC-Adresse?",["48 Bit","32 Bit","64 Bit","128 Bit"],0,"6 Byte = 48 Bit, hexadezimal geschrieben."],
+["Woher stammt die MAC-Adresse einer Netzwerkkarte?",["vom Hersteller der Netzwerkkarte","vom DHCP-Server","vom Router","vom DNS-Server"],0,"Sie ist in der Hardware hinterlegt; die ersten 24 Bit sind die Herstellerkennung (OUI)."],
+["Welche MAC-Adresse ist die Broadcast-Adresse?",["FF-FF-FF-FF-FF-FF","00-00-00-00-00-00","01-00-5E-00-00-01","FE-80-00-00-00-00"],0,"Alle Bits auf 1 = an alle Geräte im LAN."],
+["Was ist die Aufgabe von ARP?",["zu einer IPv4-Adresse die MAC-Adresse ermitteln","Namen in IP-Adressen auflösen","IP-Adressen vergeben","Pakete zwischen Netzen weiterleiten"],0,"ARP verbindet Schicht 3 (IP) mit Schicht 2 (MAC)."],
+["Wie wird eine ARP-Anfrage gesendet?",["als Broadcast","als Unicast an den Router","als Multicast an DNS-Server","gar nicht, ARP fragt nur den Cache"],0,"Die Anfrage geht an alle, nur das Zielgerät antwortet per Unicast."],
+["Mit welchem Befehl zeigst du den ARP-Cache unter Windows an?",["arp -a","ipconfig /flushdns","nslookup","tracert"],0,"arp -a listet IP- und MAC-Zuordnungen mit Typ (dynamisch/statisch)."],
+["In arp -a steht „192.168.0.1  14-3f-cb-8c-37-81  dynamisch“. Was ist 14-3f-cb-8c-37-81?",["MAC-Adresse des Geräts 192.168.0.1","eigene MAC-Adresse","IPv6-Adresse","MAC des DNS-Servers im Internet"],0,"Die ARP-Tabelle enthält die Adressen der anderen Geräte, nicht die eigenen."],
+["Ein PC will ein Paket an einen Server im Internet senden. Nach welcher MAC fragt er per ARP?",["nach der MAC des Standardgateways","nach der MAC des Servers","nach der MAC des DNS-Servers","nach keiner"],0,"MAC-Adressen gelten nur im eigenen LAN, das nächste Ziel ist der Router."],
+["Welches Protokoll ersetzt ARP bei IPv6?",["NDP (Neighbor Discovery)","RARP","DHCPv6","ICMPv4"],0,"Neighbor Discovery läuft über ICMPv6 und nutzt Multicast."],
+["Wie lang ist eine IPv6-Adresse?",["128 Bit","64 Bit","32 Bit","48 Bit"],0,"IPv4 32 Bit, MAC 48 Bit, IPv6 128 Bit."],
+["Welcher Unterschied zwischen IPv4 und IPv6 ist richtig?",["IPv6 kennt keinen Broadcast","IPv4 schreibt Adressen hexadezimal","IPv6 benötigt immer NAT","IPv4 hat 128 Bit"],0,"IPv6 nutzt Multicast statt Broadcast."],
+["Welcher Vorteil von IPv6 ist für IoT besonders wichtig?",["sehr großer Adressraum für viele Geräte","kürzere Adressen","Broadcast an alle Geräte","Pflicht zu NAT"],0,"Milliarden Sensoren brauchen eigene, global erreichbare Adressen."],
+["Woran erkennt man eine link-lokale IPv6-Adresse?",["sie beginnt mit fe80","sie beginnt mit 2001","sie endet mit ::1","sie beginnt mit 169.254"],0,"fe80::/10 ist link-lokal und wird automatisch erzeugt."],
+["Ein PC hat die Adresse 169.254.17.3. Was ist wahrscheinlich passiert?",["Er hat keine Antwort vom DHCP-Server erhalten","Er ist korrekt im Internet","Er nutzt IPv6","Er ist der DNS-Server"],0,"APIPA-Adressen vergibt Windows selbst, wenn kein DHCP-Server antwortet."],
+["Welche Adresse ist eine private IPv4-Adresse?",["192.168.178.100","8.8.8.8","130.83.1.1","1.1.1.1"],0,"192.168.0.0/16 ist privat und im Internet nicht erreichbar (IHK F 2026)."],
+["Wie können IPv4 und IPv6 gleichzeitig betrieben werden?",["Dual Stack","nur durch Abschalten von IPv4","per ARP","per Hub"],0,"Beim Dual Stack haben Geräte beide Adressen und nutzen beide Protokolle parallel."],
+["Welche Loopback-Adresse hat IPv6?",["::1","fe80::1","127.0.0.1","ff02::1"],0,"::1 entspricht 127.0.0.1 bei IPv4."],
+["Welches Protokoll ist verbindungsorientiert?",["TCP","UDP","IP","ICMP"],0,"TCP baut per 3-Wege-Handshake eine Verbindung auf."],
+["Welches Protokoll eignet sich für eine Videokonferenz?",["UDP","TCP","FTP","SMTP"],0,"Echtzeit ist wichtiger als die Wiederholung verlorener Pakete."],
+["Wie läuft der TCP-Handshake ab?",["SYN, SYN-ACK, ACK","ACK, SYN, FIN","SYN, ACK, FIN","Discover, Offer, Request"],0,"Discover/Offer/Request/Acknowledge ist DHCP."],
+["Welcher Port gehört zu HTTPS?",["443","80","8080","22"],0,"HTTP 80, HTTPS 443."],
+["Welcher Port gehört zu SSH?",["22","23","21","25"],0,"Telnet 23, FTP 21, SMTP 25."],
+["Welcher Port gehört zu DNS?",["53","67","110","161"],0,"DHCP 67, POP3 110, SNMP 161."],
+["Welcher Port gehört zu RDP?",["3389","445","5060","8443"],0,"Remote Desktop Protocol nutzt 3389."],
+["Welches Protokoll ruft E-Mails ab und lässt sie auf dem Server?",["IMAP","POP3","SMTP","SNMP"],0,"POP3 lädt meist herunter und löscht, SMTP versendet."],
+["Welches Protokoll versendet E-Mails?",["SMTP","IMAP","POP3","NTP"],0,"Simple Mail Transfer Protocol, Port 25 bzw. 587."],
+["Mit welchem Protokoll synchronisieren PCs ihre Uhrzeit?",["NTP","SNMP","SMB","SIP"],0,"Network Time Protocol, UDP 123."],
+["Welches Protokoll nutzt ping?",["ICMP","ARP","TCP","DNS"],0,"ICMP Echo Request und Echo Reply."],
+["Was ist ein Socket?",["Kombination aus IP-Adresse und Port","eine Netzwerkdose","eine MAC-Adresse","ein Switch-Port"],0,"z. B. 192.168.1.10:443."],
+["Was übersetzt DNS?",["Domainnamen in IP-Adressen","IP-Adressen in MAC-Adressen","private in öffentliche IP-Adressen","Ports in Dienste"],0,"IP → MAC ist ARP, privat → öffentlich ist NAT."],
+["Welcher DNS-Eintrag nennt den Mailserver einer Domain?",["MX","A","CNAME","PTR"],0,"Mail Exchanger."],
+["Welcher DNS-Eintrag ordnet einem Namen eine IPv6-Adresse zu?",["AAAA","A","MX","NS"],0,"A = IPv4, AAAA = IPv6."],
+["ping 8.8.8.8 funktioniert, ping www.beispiel.de nicht. Wo liegt der Fehler?",["Namensauflösung (DNS)","Netzwerkkabel","MAC-Adresse","Switch"],0,"Die IP-Verbindung steht, nur der Name wird nicht aufgelöst."],
+["Was vergibt ein DHCP-Server NICHT?",["die MAC-Adresse","die IP-Adresse","das Standardgateway","den DNS-Server"],0,"Die MAC-Adresse ist fest in der Netzwerkkarte."],
+["Was ist ein Vorteil des Client-Server-Modells gegenüber Peer-to-Peer?",["zentrale Verwaltung und Datensicherung","kein Server nötig","niedrigste Kosten","jeder PC verwaltet sich selbst"],0,"Daten und Rechte liegen zentral auf dem Server."],
+["Was ist ein Nachteil des Client-Server-Modells?",["Der Server ist ein Single Point of Failure","keine zentrale Verwaltung","unsicherer als Peer-to-Peer","nur für 3 Rechner geeignet"],0,"Fällt der Server aus, sind alle Clients betroffen, wenn keine Redundanz besteht."],
+["Was ist ein Vorteil einer Domäne gegenüber einer Arbeitsgruppe?",["zentrale Benutzerverwaltung mit Anmeldung an jedem PC","jeder PC hat eigene Benutzer","kein Server erforderlich","funktioniert ohne Netzwerk"],0,"Domänenkonten gelten an allen Rechnern der Domäne."],
+["Welcher Server verwaltet eine Active-Directory-Domäne?",["Domain Controller","DHCP-Server","Printserver","Proxyserver"],0,"Der Domain Controller speichert Konten, Gruppen und Richtlinien."],
+["Welche Windows-Edition kann keiner Domäne beitreten?",["Windows Home","Windows Pro","Windows Enterprise","Windows Education"],0,"Home hat keine Domänenfunktion."],
+["Welcher DNS-Server muss am Client eingetragen sein, damit der Domänenbeitritt klappt?",["der Domain Controller bzw. interne DNS-Server","ein öffentlicher DNS wie 8.8.8.8","keiner","der DHCP-Server des Internetanbieters"],0,"Der Client findet die Domäne über DNS-Einträge des internen DNS."],
+["Womit werden Einstellungen in einer Domäne zentral verteilt?",["Gruppenrichtlinien (GPO)","ARP","Hosts-Datei","Bildschirmschoner"],0,"Über GPOs lassen sich Passwortregeln, Laufwerke oder Software zentral steuern."],
+["Welche Anforderung ist für Videokonferenzen besonders wichtig?",["ausreichende Upload-Bandbreite und geringe Latenz","großer Festplattenspeicher","hohe Druckgeschwindigkeit","viele USB-Anschlüsse"],0,"Das eigene Bild muss hochgeladen werden, Verzögerung stört das Gespräch."],
+["Welche Protokolle nutzt VoIP typischerweise?",["SIP und RTP","SMTP und IMAP","FTP und SSH","ARP und RARP"],0,"SIP baut Gespräche auf, RTP überträgt Sprache."],
+["Was ist eine sinnvolle Maßnahme gegen Risiken durch Social Media im Unternehmen?",["Social-Media-Richtlinie und Schulung","alle Firewalls abschalten","Passwörter im Profil veröffentlichen","nur private Geräte nutzen"],0,"Klare Regeln und Sensibilisierung verringern Imageschäden und Datenabflüsse."],
+["Was ermöglicht ein Mobile Device Management?",["Geräte zentral konfigurieren und bei Verlust aus der Ferne löschen","WLAN-Reichweite erhöhen","Akkulaufzeit verdoppeln","IP-Adressen per ARP vergeben"],0,"MDM verteilt Richtlinien und Apps und kann Geräte sperren oder löschen."],
+["Was bedeutet BYOD?",["private Geräte werden dienstlich genutzt","Firmengeräte werden privat verkauft","Backup Your Own Data","alle Geräte bleiben im Büro"],0,"Bring Your Own Device: günstig, aber mit Sicherheits- und Datenschutzrisiken."]
+];
+
+var qState=store.get("qState",null);
+function qFresh(ids){return{order:shuffle(ids),pos:0,ans:{},opt:{}}}
+if(!qState||!qState.order||qState.order.some(function(i){return i>=QZ.length}))qState=qFresh(QZ.map(function(q,i){return i}));
+function qSave(){store.set("qState",qState)}
+function qRender(){var tot=qState.order.length,done=0,right=0;qState.order.forEach(function(i){if(qState.ans[i]!==undefined){done++;if(qState.ans[i]===QZ[i][2])right++}});$("qStat").textContent="Frage "+Math.min(qState.pos+1,tot)+" von "+tot+" · beantwortet "+done+" · richtig "+right+(done?" ("+Math.round(right/done*100)+" %)":"");$("qBar").style.width=(done/tot*100)+"%";var box=$("qBox");if(qState.pos>=tot){var wrong=qState.order.filter(function(i){return qState.ans[i]!==QZ[i][2]}).length;box.innerHTML='<h2>Auswertung</h2><p>Du hast <b>'+right+' von '+tot+'</b> Fragen richtig beantwortet ('+Math.round(right/tot*100)+' %).</p><p>'+(wrong?'Mit „Falsche wiederholen“ übst du die '+wrong+' falsch beantworteten Fragen noch einmal.':'Alles richtig. Sehr gut!')+'</p>';$("qNext").style.display="none";var best=store.get("qBest",0);if(tot===QZ.length&&right>best)store.set("qBest",right);qSave();return}$("qNext").style.display="";var i=qState.order[qState.pos],q=QZ[i];if(!qState.opt[i])qState.opt[i]=shuffle([0,1,2,3]);var h='<div class="q">'+esc(q[0])+'</div>';qState.opt[i].forEach(function(o){h+='<button class="opt" data-o="'+o+'">'+esc(q[1][o])+'</button>'});h+='<div id="qFb"></div>';box.innerHTML=h;box.querySelectorAll(".opt").forEach(function(b){b.addEventListener("click",function(){qAnswer(i,+b.dataset.o)})});if(qState.ans[i]!==undefined)qShow(i);$("qNext").disabled=qState.ans[i]===undefined;qSave()}
+function qShow(i){var a=qState.ans[i],q=QZ[i];$("qBox").querySelectorAll(".opt").forEach(function(b){var o=+b.dataset.o;b.disabled=true;if(o===q[2])b.classList.add("r");else if(o===a)b.classList.add("w")});var ok=a===q[2];$("qFb").innerHTML='<div class="fb '+(ok?"r":"w")+'"><b>'+(ok?"Richtig.":"Leider falsch. Richtig ist: "+esc(q[1][q[2]]))+'</b><br>'+esc(q[3])+'</div>'}
+function qAnswer(i,o){if(qState.ans[i]!==undefined)return;qState.ans[i]=o;qShow(i);$("qNext").disabled=false;qSave();var tot=qState.order.length,done=0,right=0;qState.order.forEach(function(k){if(qState.ans[k]!==undefined){done++;if(qState.ans[k]===QZ[k][2])right++}});$("qStat").textContent="Frage "+(qState.pos+1)+" von "+tot+" · beantwortet "+done+" · richtig "+right+" ("+Math.round(right/done*100)+" %)";$("qBar").style.width=(done/tot*100)+"%"}
+$("qNext").addEventListener("click",function(){qState.pos++;qRender()});
+$("qNew").addEventListener("click",function(){qState=qFresh(QZ.map(function(q,i){return i}));qRender()});
+$("qWrong").addEventListener("click",function(){var w=qState.order.filter(function(i){return qState.ans[i]!==undefined&&qState.ans[i]!==QZ[i][2]});if(!w.length){$("qBox").insertAdjacentHTML("afterbegin",'<div class="fb r" style="margin-bottom:10px">Keine falsch beantworteten Fragen vorhanden.</div>');return}qState=qFresh(w);qRender()});
+
+function tbl(head,rows){return'<div class="tw"><table><tr>'+head.map(function(h){return"<th>"+h+"</th>"}).join("")+"</tr>"+rows.map(function(r){return"<tr>"+r.map(function(c){return"<td>"+c+"</td>"}).join("")+"</tr>"}).join("")+"</table></div>"}
+var LAY=["1 Bitübertragung","2 Sicherung","3 Vermittlung","4 Transport","5 Sitzung","6 Darstellung","7 Anwendung"];
+function zuord(o){return{title:o.title,points:o.n,make:function(){return{i:shuffle(o.pool.map(function(x,k){return k})).slice(0,o.n)}},render:function(p){return{intro:o.intro,given:"Begriffe: "+p.i.map(function(k){return"<b>"+esc(o.pool[k][0])+"</b>"}).join(" · "),subs:[{t:o.task,pt:o.n}]}},solve:function(p){return{ans:p.i.map(function(k){return{l:o.pool[k][0],u:"",sel:o.opts,v:o.pool[k][1]}}),steps:p.i.map(function(k){return esc(o.pool[k][0])+" → <b>"+esc(o.pool[k][1])+"</b>"+(o.pool[k][2]?": "+esc(o.pool[k][2]):"")}),note:o.note}}}}
+var GEN={
+osi:zuord({title:"Begriffe den OSI-Schichten zuordnen",n:6,intro:"Bei der Fehlersuche an einem neuen Arbeitsplatz wollen Sie strukturiert nach dem OSI-Modell vorgehen. Dazu ordnen Sie die folgenden Begriffe den Schichten zu.",task:"Ordnen Sie jedem Begriff die passende OSI-Schicht zu.",opts:LAY,note:"Bewertung wie F 2024: je richtig zugeordnetem Begriff 1 Punkt.",pool:[
+["HTTP","7 Anwendung","Protokoll für Webseiten"],["DNS","7 Anwendung","Namensauflösung ist ein Anwendungsdienst"],["DHCP","7 Anwendung","Anwendungsprotokoll über UDP 67/68"],["SMTP","7 Anwendung","E-Mail-Versand"],["FTP","7 Anwendung","Dateiübertragung"],["SSH","7 Anwendung","Fernzugriff"],["IMAP","7 Anwendung","E-Mail-Abruf"],["SNMP","7 Anwendung","Netzwerküberwachung"],
+["Zeichenkodierung UTF-8","6 Darstellung","Darstellung/Kodierung der Daten"],["Datenkompression","6 Darstellung","Formatumwandlung"],["Bildformat JPEG","6 Darstellung","Datenformat"],
+["Sitzungsaufbau und -abbau","5 Sitzung","Dialogsteuerung"],["Synchronisationspunkte einer Sitzung","5 Sitzung","Sitzungssteuerung"],
+["TCP","4 Transport","verbindungsorientierter Transport"],["UDP","4 Transport","verbindungsloser Transport"],["Portnummer","4 Transport","adressiert die Anwendung"],["Segment","4 Transport","PDU von TCP"],["Bestätigung empfangener Daten (ACK)","4 Transport","Zuverlässigkeit von TCP"],
+["IPv4-Adresse","3 Vermittlung","logische Adresse"],["Verbindungslokale IPv6-Adresse","3 Vermittlung","auch link-lokale IP-Adressen sind Schicht 3"],["Router","3 Vermittlung","verbindet Netze"],["ICMP (ping)","3 Vermittlung","Diagnose auf IP-Ebene"],["Paket","3 Vermittlung","PDU von IP"],["Wegewahl (Routing)","3 Vermittlung","Aufgabe der Vermittlungsschicht"],["Subnetzmaske","3 Vermittlung","Teil der IP-Konfiguration"],
+["Physische Adresse (MAC)","2 Sicherung","Adresse der Sicherungsschicht"],["Switch","2 Sicherung","leitet anhand der MAC weiter"],["Frame (Rahmen)","2 Sicherung","PDU von Ethernet"],["Prüfsumme im Ethernet-Frame (FCS)","2 Sicherung","Fehlererkennung"],["Bridge","2 Sicherung","verbindet Segmente anhand von MAC-Adressen"],
+["Buchse mit Link-LED","1 Bitübertragung","physische Verbindung"],["Hub","1 Bitübertragung","verteilt nur Signale"],["Repeater","1 Bitübertragung","verstärkt Signale"],["Patchkabel","1 Bitübertragung","Übertragungsmedium"],["Lichtwellenleiter","1 Bitübertragung","Übertragungsmedium"],["Signalqualität im WLAN","1 Bitübertragung","Funksignal"],["Bit","1 Bitübertragung","PDU der Schicht 1"]]}),
+port:{title:"Protokolle und Standardports",points:6,make:function(){return{i:shuffle(PORTS.map(function(x,k){return k})).slice(0,6)}},render:function(p){return{intro:"Für die Konfiguration einer Firewall müssen Sie wissen, welche Ports die im Unternehmen genutzten Dienste verwenden.",given:"Dienste: "+p.i.map(function(k){return"<b>"+PORTS[k][0]+"</b>"}).join(" · "),subs:[{t:"Geben Sie für jeden Dienst den Standardport an.",pt:6}]}},solve:function(p){return{ans:p.i.map(function(k){return{l:PORTS[k][0],u:"",v:PORTS[k][1],tol:0}}),steps:p.i.map(function(k){return PORTS[k][0]+" → <b>"+PORTS[k][1]+"</b> ("+PORTS[k][2]+")"}),note:"Je richtigem Port 1 Punkt."}}},
+tcpudp:zuord({title:"TCP oder UDP?",n:5,intro:"Sie erklären einem Kunden, warum manche Dienste TCP und andere UDP nutzen.",task:"Ordnen Sie jedem Einsatz das typischerweise verwendete Transportprotokoll zu.",opts:["TCP","UDP"],note:"Je richtiger Zuordnung 1 Punkt. Merkhilfe: Vollständigkeit → TCP, Echtzeit/kurze Anfrage → UDP.",pool:[
+["Webseite im Browser abrufen","TCP","jede Datei muss vollständig ankommen"],["E-Mail versenden (SMTP)","TCP","zuverlässige Zustellung"],["Datei per FTP herunterladen","TCP","vollständige Datei nötig"],["Fernwartung per SSH","TCP","jede Eingabe muss ankommen"],["Online-Banking über HTTPS","TCP","zuverlässige, geordnete Übertragung"],["Datenbankabfrage einer Warenwirtschaft","TCP","Daten müssen korrekt sein"],
+["DNS-Anfrage nach einer IP-Adresse","UDP","kurze Anfrage, schnelle Antwort"],["IP-Adresse per DHCP beziehen","UDP","Client hat noch keine IP, Broadcast"],["Sprachdaten beim VoIP-Telefonat (RTP)","UDP","Echtzeit, Verzögerung stört mehr als Verlust"],["Live-Stream einer Überwachungskamera","UDP","Echtzeitübertragung"],["Bild und Ton einer Videokonferenz","UDP","geringe Latenz wichtig"],["Uhrzeit per NTP synchronisieren","UDP","kleine, zeitkritische Nachrichten"],["Netzwerkgeräte per SNMP abfragen","UDP","kurze Statusabfragen"],["Netzwerkboot per TFTP","UDP","einfaches Protokoll ohne Verbindungsaufbau"]]}),
+zweck:zuord({title:"Welches Protokoll wird gebraucht?",n:5,intro:"Bei der Einrichtung des Netzwerks eines Kunden tauchen verschiedene Anforderungen auf.",task:"Ordnen Sie jeder Anforderung das passende Protokoll zu.",opts:["ARP","DHCP","DNS","HTTPS","ICMP","IMAP","LDAP","NTP","POP3","RDP","SMB","SMTP","SNMP","SSH"],note:"Je richtiger Zuordnung 1 Punkt.",pool:[
+["IP-Adressen automatisch an Clients vergeben","DHCP",""],["Domainnamen in IP-Adressen auflösen","DNS",""],["zu einer IPv4-Adresse im LAN die MAC-Adresse ermitteln","ARP",""],["Erreichbarkeit eines Hosts mit ping testen","ICMP",""],["E-Mails an einen Mailserver senden","SMTP",""],["E-Mails auf dem Server verwalten und auf mehreren Geräten synchron lesen","IMAP",""],["E-Mails herunterladen und lokal speichern","POP3",""],["Linux-Server verschlüsselt über die Konsole fernwarten","SSH",""],["Uhrzeit aller Server synchronisieren","NTP",""],["Auslastung von Switches zentral überwachen","SNMP",""],["Webshop verschlüsselt aufrufen","HTTPS",""],["Dateifreigaben im Windows-Netz nutzen","SMB",""],["Benutzerkonten im Verzeichnisdienst abfragen","LDAP",""],["grafisch auf einen Windows-Desktop zugreifen","RDP",""]]}),
+dnsrec:zuord({title:"DNS-Einträge für die Firmendomain",n:4,intro:"Für die neue Domain eines Kunden müssen beim Provider DNS-Einträge angelegt werden.",task:"Ordnen Sie jeder Anforderung den passenden DNS-Eintragstyp zu.",opts:["A","AAAA","CNAME","MX","NS","PTR","TXT"],note:"Je richtiger Zuordnung 1 Punkt.",pool:[
+["www.firma.de soll auf 203.0.113.10 zeigen","A","Name → IPv4"],["www.firma.de soll auf 2001:db8::10 zeigen","AAAA","Name → IPv6"],["E-Mails an @firma.de sollen an mail.firma.de gehen","MX","Mail Exchanger"],["shop.firma.de soll ein anderer Name für www.firma.de sein","CNAME","Aliasname"],["Die IP 203.0.113.10 soll rückwärts in mail.firma.de aufgelöst werden","PTR","Reverse-Lookup"],["Die Zone firma.de wird von ns1.provider.de verwaltet","NS","zuständiger Nameserver"],["Ein SPF-Eintrag soll festlegen, welche Server Mails für firma.de senden dürfen","TXT","Textinformation"],["intranet.firma.de soll auf 10.0.0.5 zeigen","A","Name → IPv4"],["vpn.firma.de soll die IPv6-Adresse 2001:db8:1::1 bekommen","AAAA","Name → IPv6"]]}),
+pdu:{title:"Kapselung: Dateneinheiten je Schicht",points:5,make:function(){return{i:shuffle([0,1,2,3,4])}},render:function(p){return{intro:"Ein Auszubildender soll erklären, wie aus einer E-Mail Signale auf dem Kabel werden.",given:"Schichten: "+p.i.map(function(k){return"<b>"+PDU[k][0]+"</b>"}).join(" · "),subs:[{t:"Ordnen Sie jeder Schicht die Bezeichnung ihrer Dateneinheit (PDU) zu.",pt:5}]}},solve:function(p){return{ans:p.i.map(function(k){return{l:PDU[k][0],u:"",sel:["Bit","Frame","Paket","Segment","Daten"],v:PDU[k][1]}}),steps:["Beim Senden fügt jede Schicht einen Header hinzu (Kapselung)."].concat(p.i.map(function(k){return PDU[k][0]+" → <b>"+PDU[k][1]+"</b>"})),note:"Bei UDP heißt die Einheit auf Schicht 4 Datagramm."}}},
+arp:{title:"ipconfig und arp -a auswerten",points:4,make:function(){var n=pick([0,1,10,20,50,178]),h=function(){return 2+Math.floor(Math.random()*250)},a=h(),b;do{b=h()}while(b===a);return{n:n,own:a,oth:b,m1:rmac(),m2:rmac(),m3:rmac()}},
+render:function(p){var net="192.168."+p.n+".";return{intro:"Sie prüfen die Netzwerkkommunikation zwischen Ihrem PC und einem weiteren PC im selben LAN. Nach einem ping auf den weiteren PC erhalten Sie folgende Ausgaben.",given:'<div class="mono">ipconfig /all (Ausschnitt)<br>Physische Adresse . . . : '+p.m1+'<br>IPv4-Adresse . . . . . : '+net+p.own+'<br>Subnetzmaske . . . . . : 255.255.255.0<br>Standardgateway . . . . : '+net+'1<br><br>arp -a (Ausschnitt)<br>Internetadresse &nbsp; Physische Adresse &nbsp; Typ<br>'+net+'1 &nbsp; '+p.m3+' &nbsp; dynamisch<br>'+net+p.oth+' &nbsp; '+p.m2+' &nbsp; dynamisch</div>',subs:[{t:"Ordnen Sie Ihrem PC und dem weiteren PC jeweils die richtige IP-Adresse und physische Adresse zu.",pt:4}]}},
+solve:function(p){var net="192.168."+p.n+".",ips=[net+p.own,net+p.oth,net+"1"],macs=[p.m1,p.m2,p.m3];return{ans:[{l:"Eigener PC: IP-Adresse",u:"",sel:ips.slice().sort(),v:ips[0]},{l:"Eigener PC: Physische Adresse",u:"",sel:macs.slice().sort(),v:macs[0]},{l:"Weiterer PC: IP-Adresse",u:"",sel:ips.slice().sort(),v:ips[1]},{l:"Weiterer PC: Physische Adresse",u:"",sel:macs.slice().sort(),v:macs[1]}],steps:["Eigene Adressen stehen in <b>ipconfig /all</b>: IP "+ips[0]+", MAC "+macs[0],"<b>arp -a</b> zeigt nur fremde Geräte, die der PC per ARP angefragt hat.","Der Eintrag "+ips[2]+" ist das Standardgateway (Router) mit MAC "+macs[2]+".","Weiterer PC: IP "+ips[1]+", MAC "+macs[1]],note:"Wie F 2024 Aufgabe 2g: je richtiger Zuordnung 1 Punkt."}}}
+};
+var PORTS=[["HTTP",80,"TCP"],["HTTPS",443,"TCP"],["FTP (Steuerverbindung)",21,"TCP"],["SSH",22,"TCP"],["Telnet",23,"TCP"],["SMTP",25,"TCP"],["DNS",53,"UDP/TCP"],["DHCP-Server",67,"UDP"],["DHCP-Client",68,"UDP"],["TFTP",69,"UDP"],["POP3",110,"TCP"],["NTP",123,"UDP"],["IMAP",143,"TCP"],["SNMP",161,"UDP"],["LDAP",389,"TCP"],["SMB",445,"TCP"],["IMAPS",993,"TCP"],["POP3S",995,"TCP"],["RDP",3389,"TCP"],["SIP",5060,"UDP/TCP"]];
+var PDU=[["Schicht 1 Bitübertragung","Bit"],["Schicht 2 Sicherung","Frame"],["Schicht 3 Vermittlung","Paket"],["Schicht 4 Transport (TCP)","Segment"],["Schicht 7 Anwendung","Daten"]];
+function rmac(){var h="0123456789abcdef",s=[];for(var i=0;i<6;i++)s.push(h[Math.floor(Math.random()*16)]+h[Math.floor(Math.random()*16)]);return s.join("-")}
+
+var TXT=[
+{id:"t_ositab",title:"OSI-Tabelle für die WLAN-Fehlersuche",points:6,intro:"Ein Notebook kann sich nicht mit dem Firmen-WLAN verbinden. Sie bereiten eine Fehleranalyse anhand des OSI-Modells vor (vgl. IHK Frühjahr 2022).",subs:[{t:"Ergänzen Sie für die Schichten 7, 3, 2 und 1 jeweils den Namen der Schicht und ein Beispiel für ein Protokoll bzw. eine Adresse bzw. einen möglichen Fehler (je Feld ein Beispiel).",pt:6}],sol:tbl(["Nr.","Name","Protokoll","Adresse","Möglicher Fehler"],[["7","Anwendungsschicht","HTTP, DNS, DHCP","(URL/Name)","Dienst nicht erreichbar, DNS-Fehler"],["4","Transportschicht","TCP/UDP","Ports","Verlust eines Segments (vorgegeben)"],["3","Vermittlungsschicht","IP, ICMP","IP-Adresse","falsches Gateway, keine IP vom DHCP"],["2","Sicherungsschicht","Ethernet, WLAN 802.11","MAC-Adresse","falscher WLAN-Schlüssel, MAC-Filter"],["1","Bitübertragungsschicht","–","–","Medium getrennt, schwaches Signal"]])+"Je richtigem Feld 0,5 Punkte."},
+{id:"t_ipv6",title:"Unterschiede IPv4 und IPv6",points:4,intro:"Beim Kunden werden Netze mit IPv4 und IPv6 betrieben (vgl. IHK Frühjahr 2026).",subs:[{t:"Beschreiben Sie zwei Unterschiede zwischen den Protokollen IPv4 und IPv6.",pt:4}],sol:"Je Unterschied 2 P (beide Seiten nennen), z. B.:<br>• Adresslänge: IPv4 32 Bit (ca. 4,3 Mrd. Adressen), IPv6 128 Bit (praktisch unbegrenzt).<br>• Schreibweise: IPv4 vier Dezimalzahlen mit Punkten, IPv6 acht Hexadezimalblöcke mit Doppelpunkten, kürzbar mit ::.<br>• Konfiguration: IPv4 manuell oder DHCP, IPv6 zusätzlich automatische Konfiguration (SLAAC).<br>• Broadcast: IPv4 hat Broadcast, IPv6 nutzt Multicast.<br>• Adressauflösung: IPv4 ARP, IPv6 Neighbor Discovery.<br>• Header: IPv6 hat einen festen 40-Byte-Header ohne Prüfsumme.<br>• NAT: bei IPv4 wegen privater Adressen nötig, bei IPv6 nicht nötig."},
+{id:"t_iot",title:"IPv6 im IoT-Umfeld",points:2,intro:"In der Produktion sollen Sensoren und Steuerungen vernetzt werden. Es wird über IPv6 nachgedacht (vgl. IHK Herbst 2022).",subs:[{t:"Nennen Sie zwei technologische Vorteile von IPv6 gegenüber IPv4, die für IoT relevant sind.",pt:2}],sol:"Je 1 P, z. B.: nahezu unbegrenzte Anzahl von Adressen, weltweite direkte Erreichbarkeit einzelner Geräte ohne NAT, automatische Adresskonfiguration, IPsec von Anfang an vorgesehen, schlanker Header für schnellere Verarbeitung."},
+{id:"t_arp",title:"Aufgabe von ARP",points:3,intro:"In der ARP-Tabelle Ihres PCs steht: 192.168.0.1 · 14-3f-cb-8c-37-81 · dynamisch (vgl. IHK Frühjahr 2024).",subs:[{t:"Erläutern Sie anhand des Beispiels die grundlegende Aufgabe des Address Resolution Protocol bei der Kommunikation im LAN.",pt:3}],sol:"Im LAN werden Daten auf Schicht 2 an MAC-Adressen gesendet, der PC kennt aber nur die IP-Adresse des Ziels (1 P). ARP ermittelt zur IP-Adresse 192.168.0.1 die MAC-Adresse 14-3f-cb-8c-37-81, indem es eine Anfrage als Broadcast sendet und das Zielgerät mit seiner MAC antwortet (1 P). Die Zuordnung wird im ARP-Cache gespeichert (hier „dynamisch“ gelernt) und für weitere Frames verwendet (1 P)."},
+{id:"t_dom",title:"Arbeitsplätze in eine Domäne einbinden",points:5,intro:"Ein Kunde mit 35 Arbeitsplätzen arbeitet bisher in einer Arbeitsgruppe. Er möchte auf eine Active-Directory-Domäne umstellen.",subs:[{t:"a) Nennen Sie drei Vorteile einer Domäne gegenüber einer Arbeitsgruppe.",pt:3},{t:"b) Nennen Sie zwei Voraussetzungen, damit ein Windows-Client der Domäne beitreten kann.",pt:2}],sol:"<b>a)</b> je 1 P: zentrale Benutzer- und Rechteverwaltung, Anmeldung mit demselben Konto an jedem PC (Single Sign-on), zentrale Gruppenrichtlinien (z. B. Passwortregeln), zentrale Software- und Druckerverteilung, bessere Sicherheit und Protokollierung.<br><b>b)</b> je 1 P: Netzwerkverbindung zum Domain Controller, Domain Controller bzw. interner DNS als DNS-Server eingetragen, Windows-Edition mit Domänenfunktion (Pro/Enterprise, nicht Home), Konto mit Berechtigung zum Domänenbeitritt, eindeutiger Computername."},
+{id:"t_cs",title:"Client-Server oder Peer-to-Peer?",points:4,intro:"Eine Arztpraxis mit 6 PCs teilt Dateien bisher über Freigaben an einzelnen Rechnern. Der Inhaber überlegt, einen Server anzuschaffen.",subs:[{t:"Beschreiben Sie zwei Vorteile eines Client-Server-Netzes gegenüber dem bisherigen Peer-to-Peer-Netz.",pt:4}],sol:"Je 2 P, z. B.: Daten liegen zentral auf dem Server und können zentral gesichert werden; Benutzer und Zugriffsrechte werden an einer Stelle verwaltet; höhere Sicherheit, weil Patientendaten nicht auf allen PCs verteilt sind; Daten sind verfügbar, auch wenn ein Arbeitsplatz-PC ausgeschaltet ist; leichter erweiterbar."},
+{id:"t_video",title:"Videokonferenzsystem einführen",points:4,intro:"Ein Unternehmen mit drei Standorten möchte Besprechungen künftig per Videokonferenz abhalten.",subs:[{t:"a) Nennen Sie zwei technische Anforderungen an Arbeitsplatz oder Netzwerk.",pt:2},{t:"b) Nennen Sie zwei Vorteile für das Unternehmen.",pt:2}],sol:"<b>a)</b> je 1 P: ausreichende Bandbreite, vor allem Upload; geringe Latenz und wenig Jitter, ggf. QoS; Kamera; Headset oder Mikrofon mit Echounterdrückung; aktuelle Software/Client; Verschlüsselung und DSGVO-konformer Anbieter.<br><b>b)</b> je 1 P: geringere Reisekosten, Zeitersparnis, schnellere Abstimmung, weniger CO₂-Ausstoß, flexible Teilnahme aus dem Homeoffice."},
+{id:"t_mdm",title:"Smartphones für den Außendienst",points:4,intro:"20 Außendienstmitarbeiter erhalten Firmen-Smartphones mit Zugriff auf Mail und Kundendaten.",subs:[{t:"a) Nennen Sie zwei Risiken beim Einsatz der Geräte.",pt:2},{t:"b) Nennen Sie zwei Funktionen eines Mobile Device Managements, die diese Risiken verringern.",pt:2}],sol:"<b>a)</b> je 1 P: Verlust oder Diebstahl mit Zugriff auf Kundendaten, Schadsoftware durch unsichere Apps, unsichere öffentliche WLANs, fehlende Updates, Vermischung privater und dienstlicher Daten.<br><b>b)</b> je 1 P: Fernsperrung und Fernlöschung, Erzwingen von PIN und Verschlüsselung, zentrale App-Freigabe und -Verteilung, Update-Pflicht, Container zur Trennung von dienstlich und privat, VPN-Profil verteilen."},
+{id:"t_social",title:"Social Media im Unternehmen",points:4,intro:"Ihr Ausbildungsbetrieb möchte stärker auf Social-Media-Plattformen aktiv werden.",subs:[{t:"Nennen Sie zwei Einsatzmöglichkeiten und zwei Risiken von Social-Media-Systemen für das Unternehmen.",pt:4}],sol:"Einsatz je 1 P, z. B.: Marketing und Produktinformationen, Kundenservice und -kontakt, Recruiting von Fachkräften und Azubis, Marktbeobachtung, interne Zusammenarbeit (Enterprise Social Network).<br>Risiken je 1 P, z. B.: Imageschaden durch negative Kommentare, Datenschutzverstöße, Weitergabe vertraulicher Informationen, Social Engineering/Phishing, hoher Betreuungsaufwand."},
+{id:"t_logistik",title:"Video-Erfassung in der Logistik",points:3,intro:"Vor dem Haupttor eines Logistikzentrums erfassen Kameras die wartenden LKW (vgl. IHK Frühjahr 2026).",subs:[{t:"Erläutern Sie eine Möglichkeit, wie An- und Ablieferungen durch die Video-Erfassung unterstützt werden können.",pt:3}],sol:"z. B.: Die Kennzeichen werden automatisch erkannt und mit den angemeldeten Lieferungen abgeglichen (1 P). So kann das Lager rechtzeitig informiert, ein Verladetor zugewiesen und die Ware bereitgestellt werden (1 P). Dadurch sinken Wartezeiten und Ankunft/Abfahrt werden dokumentiert (1 P)."}
+];
+
+var GORDER=["osi","arp","pdu","tcpudp","port","zweck","dnsrec"];
+var pData=store.get("pData",{});
+var pIn=store.get("pIn",{});
+var pSelf=store.get("pSelf",{});
+var pOpen=store.get("pOpen",{});
+function pSave(){store.set("pData",pData);store.set("pIn",pIn);store.set("pSelf",pSelf);store.set("pOpen",pOpen)}
+function ensure(k){if(!pData[k])pData[k]=GEN[k].make()}
+function inputVal(key){return pIn[key]===undefined?"":pIn[key]}
+function selfSel(id,max){var v=pSelf[id];var h='<div class="self"><b>Selbstbewertung:</b><select data-self="'+id+'"><option value="">– Punkte –</option>';for(var i=0;i<=max;i+=0.5){h+='<option value="'+i+'"'+(v!==undefined&&+v===i?" selected":"")+'>'+fmt(i,1)+' von '+max+'</option>'}return h+'</select></div>'}
+function pRender(){var L=$("pList"),h="",nr=1;GORDER.forEach(function(k){ensure(k);var g=GEN[k],p=pData[k],r=g.render(p),s=g.solve(p);h+='<div class="task" id="task_'+k+'"><h3>'+nr+++'. '+esc(g.title)+'<span>'+g.points+' Punkte</span></h3><p>'+r.intro+'</p><div class="given">'+r.given+'</div>';r.subs.forEach(function(sb,j){h+='<div class="sub"><span class="pt">'+sb.pt+' P</span>'+sb.t+'</div>'});h+='<textarea data-in="'+k+'_weg" placeholder="Notizen">'+esc(inputVal(k+"_weg"))+'</textarea>';s.ans.forEach(function(a,j){var key=k+"_a"+j;h+='<div class="ans"><label for="in_'+key+'">'+esc(a.l)+'</label>';if(a.sel){h+='<select id="in_'+key+'" data-in="'+key+'"><option value="">wählen</option>'+a.sel.map(function(o){return'<option'+(inputVal(key)===o?" selected":"")+'>'+esc(o)+'</option>'}).join("")+'</select>'}else{h+='<input id="in_'+key+'" data-in="'+key+'" inputmode="decimal" autocomplete="off" value="'+esc(inputVal(key))+'">'}h+='<span class="u">'+esc(a.u)+'</span></div>'});h+='<div class="row" style="margin-top:8px"><button class="btn" data-check="'+k+'">Ergebnisse prüfen</button><button class="btn sec" data-new="'+k+'">Neue Variante</button></div><div data-res="'+k+'"></div><details data-det="'+k+'"'+(pOpen[k]?" open":"")+'><summary>Musterlösung mit Erklärung</summary><ol class="steps">'+s.steps.map(function(x){return"<li>"+x+"</li>"}).join("")+'</ol><p><b>Ergebnisse:</b> '+s.ans.map(function(a){return esc(a.l)+": <b>"+(a.sel?esc(a.v):fmt(a.v,2))+" "+esc(a.u)+"</b>"}).join(" · ")+'</p><p class="stat">'+esc(s.note)+'</p></details>'+selfSel(k,g.points)+'</div>'});TXT.forEach(function(t){h+='<div class="task" id="task_'+t.id+'"><h3>'+nr+++'. '+esc(t.title)+'<span>'+t.points+' Punkte</span></h3><p>'+t.intro+'</p>';t.subs.forEach(function(sb,j){var key=t.id+"_"+j;h+='<div class="sub"><span class="pt">'+sb.pt+' P</span>'+esc(sb.t)+'</div><textarea data-in="'+key+'" placeholder="Ihre Antwort">'+esc(inputVal(key))+'</textarea>'});h+='<details data-det="'+t.id+'"'+(pOpen[t.id]?" open":"")+'><summary>Musterlösung und Bewertung</summary><p>'+t.sol+'</p></details>'+selfSel(t.id,t.points)+'</div>'});L.innerHTML=h;pSave();pSum()}
+function pCheck(k){var s=GEN[k].solve(pData[k]),ok=0;s.ans.forEach(function(a,j){var el=$("in_"+k+"_a"+j),val=el.value,good;if(a.sel){good=val===a.v}else{var n=parseNum(val);good=!isNaN(n)&&Math.abs(n-a.v)<=a.tol+1e-9}el.classList.remove("r","w");el.classList.add(good?"r":"w");if(good)ok++});document.querySelector('[data-res="'+k+'"]').innerHTML='<div class="fb '+(ok===s.ans.length?"r":"w")+'">'+ok+" von "+s.ans.length+" Ergebnissen richtig."+(ok===s.ans.length?" Lies trotzdem die Erklärungen in der Musterlösung.":" Die Erklärungen stehen in der Musterlösung.")+'</div>'}
+function pSum(){var max=0,got=0,rated=0,mr=0;GORDER.forEach(function(k){max+=GEN[k].points;if(pSelf[k]!==undefined&&pSelf[k]!==""){got+=+pSelf[k];rated++;mr+=GEN[k].points}});TXT.forEach(function(t){max+=t.points;if(pSelf[t.id]!==undefined&&pSelf[t.id]!==""){got+=+pSelf[t.id];rated++;mr+=t.points}});var tot=GORDER.length+TXT.length;$("pSum").innerHTML="Selbstbewertung: <b>"+fmt(got,1)+" von "+mr+" P</b> ("+rated+" von "+tot+" Aufgaben bewertet, gesamt "+max+" P)";if(!mr){$("pNote").textContent="";return}var pc=got/mr*100,n=pc>=92?1:pc>=81?2:pc>=67?3:pc>=50?4:pc>=30?5:6;$("pNote").innerHTML=fmt(pc,1)+" % → IHK-Note <b>"+n+"</b>"}
+$("pList").addEventListener("input",function(e){var k=e.target.dataset.in;if(k){pIn[k]=e.target.value;pSave()}});
+$("pList").addEventListener("change",function(e){var s=e.target.dataset.self;if(s!==undefined){pSelf[s]=e.target.value;pSave();pSum()}var k=e.target.dataset.in;if(k){pIn[k]=e.target.value;pSave()}});
+$("pList").addEventListener("toggle",function(e){var d=e.target.dataset&&e.target.dataset.det;if(d){pOpen[d]=e.target.open;pSave()}},true);
+$("pList").addEventListener("click",function(e){var c=e.target.dataset.check,n=e.target.dataset["new"];if(c)pCheck(c);if(n){pData[n]=GEN[n].make();Object.keys(pIn).forEach(function(x){if(x.indexOf(n+"_")===0)delete pIn[x]});delete pSelf[n];pOpen[n]=false;pSave();pRender();var el=$("task_"+n);if(el)el.scrollIntoView({block:"start"})}});
+$("pAllNew").addEventListener("click",function(){GORDER.forEach(function(k){pData[k]=GEN[k].make();Object.keys(pIn).forEach(function(x){if(x.indexOf(k+"_")===0)delete pIn[x]});delete pSelf[k];pOpen[k]=false});pSave();pRender()});
+$("pReset").addEventListener("click",function(){pIn={};pSelf={};pOpen={};pSave();pRender()});
+
+kRender();qRender();pRender();
+showTab(store.get("tab","zettel"));
+
+})();
+</script>
+</body>
+</html>

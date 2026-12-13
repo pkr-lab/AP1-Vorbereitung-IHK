@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AP1 · 3.01 Marktgängige IT-Systeme + 4.02 Hardwareauswahl</title>
+<style>
+:root{--bg:#f4f6f9;--card:#fff;--ink:#1d2430;--mut:#5b6575;--line:#dde2ea;--acc:#1f5fbf;--acc2:#e8f0fc;--ok:#1d8a4e;--okb:#e5f5ec;--bad:#c0392b;--badb:#fbeaea;--warn:#a86400;--warnb:#fff4e0}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;font-size:16px}
+header{background:#14213d;color:#fff;padding:14px 16px 0}
+header h1{margin:0;font-size:1.15rem;font-weight:650}
+header p{margin:2px 0 10px;color:#c8d1e0;font-size:.85rem}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav button{flex:1 1 0;white-space:nowrap;background:transparent;border:0;color:#c8d1e0;padding:10px 14px;font-size:.95rem;border-bottom:3px solid transparent;cursor:pointer;font-weight:600}
+nav button.on{color:#fff;border-bottom-color:#7fb0ff}
+main{max-width:920px;margin:0 auto;padding:16px}
+section.tab{display:none}
+section.tab.on{display:block}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+h2{font-size:1.15rem;margin:0 0 10px}
+h3{font-size:1rem;margin:16px 0 6px}
+table{border-collapse:collapse;width:100%;font-size:.9rem;margin:8px 0}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#eef2f7}
+.tw{overflow-x:auto}
+.merk{background:var(--acc2);border-left:4px solid var(--acc);padding:8px 12px;border-radius:6px;margin:8px 0}
+.err{background:var(--badb);border-left:4px solid var(--bad);padding:8px 12px;border-radius:6px;margin:8px 0}
+.bsp{background:#f7f9fc;border:1px dashed #b9c4d6;padding:8px 12px;border-radius:6px;margin:8px 0;font-size:.93rem}
+code,.mono{font-family:ui-monospace,Consolas,monospace;font-size:.9em}
+.toc{display:flex;flex-wrap:wrap;gap:6px}
+.toc a{background:var(--acc2);color:var(--acc);text-decoration:none;padding:4px 10px;border-radius:14px;font-size:.85rem}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:9px 14px;font-size:.92rem;cursor:pointer;font-weight:600}
+.btn.sec{background:#e4e9f1;color:var(--ink)}
+.btn.ok{background:var(--ok)}
+.btn.bad{background:var(--bad)}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.stat{font-size:.88rem;color:var(--mut)}
+.bar{height:8px;background:#e4e9f1;border-radius:4px;overflow:hidden;margin:8px 0}
+.bar>i{display:block;height:100%;background:var(--ok);width:0}
+.flip{perspective:1200px;margin:12px 0;cursor:pointer;user-select:none}
+.flip .in{position:relative;min-height:210px;transition:transform .45s;transform-style:preserve-3d}
+.flip.turn .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px;padding:20px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:1.05rem;border:1px solid var(--line)}
+.flip .f{background:#fff;font-weight:650}
+.flip .b{background:#fffdf3;transform:rotateY(180deg)}
+.hint{font-size:.8rem;color:var(--mut);text-align:center}
+.q{font-weight:650;margin-bottom:10px}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:6px 0;font-size:.95rem;cursor:pointer;color:var(--ink)}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt.r{background:var(--okb);border-color:var(--ok)}
+.opt.w{background:var(--badb);border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.fb{margin-top:10px;padding:10px 12px;border-radius:8px;font-size:.93rem}
+.fb.r{background:var(--okb)}
+.fb.w{background:var(--badb)}
+.task{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+.task h3{margin-top:0;display:flex;justify-content:space-between;gap:10px}
+.task h3 span{white-space:nowrap;color:var(--mut);font-weight:600}
+.given{background:#f7f9fc;border-radius:8px;padding:8px 12px;margin:8px 0;font-size:.93rem}
+.sub{margin:10px 0}
+.sub .pt{float:right;color:var(--mut);font-size:.85rem;margin-left:8px}
+textarea{width:100%;min-height:80px;border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit;font-size:.93rem;resize:vertical}
+.ans{display:grid;grid-template-columns:1fr 190px 40px;gap:6px;align-items:center;margin:4px 0;font-size:.92rem}
+.ans input,.ans select{padding:7px 8px;border:1px solid var(--line);border-radius:6px;font:inherit;width:100%}
+.ans input.r,.ans select.r{border-color:var(--ok);background:var(--okb)}
+.ans input.w,.ans select.w{border-color:var(--bad);background:var(--badb)}
+.ans .u{color:var(--mut);font-size:.85rem}
+.ans.wide{grid-template-columns:1fr 2fr 40px}
+.con{background:#0f172a;color:#e2e8f0;font-family:ui-monospace,Consolas,monospace;font-size:.72rem;white-space:pre-wrap;overflow-wrap:anywhere;padding:10px;border-radius:6px;margin:4px 0;line-height:1.4}
+.mono{font-family:ui-monospace,Consolas,monospace;word-break:break-all}
+details{margin-top:10px;border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:#fcfcfd}
+details summary{cursor:pointer;font-weight:650;color:var(--acc)}
+.steps{margin:8px 0;padding-left:20px;overflow-wrap:anywhere}
+.task details p{overflow-wrap:anywhere}
+.steps li{margin:4px 0}
+.self{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:.9rem}
+.self select{padding:6px;border-radius:6px;border:1px solid var(--line);font:inherit}
+.sumbox{position:sticky;bottom:0;background:#14213d;color:#fff;border-radius:10px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:10px}
+.pill{display:inline-block;padding:2px 8px;border-radius:10px;font-size:.78rem;font-weight:650;background:var(--warnb);color:var(--warn)}
+@media (max-width:560px){nav button{padding:10px 6px;font-size:.86rem}.sumbox{padding:8px 12px;font-size:.85rem}main{padding:10px}.box,.task{padding:12px}.ans{grid-template-columns:1fr 1fr;}.ans .u{grid-column:2}.ans.wide{grid-template-columns:1fr}.ans.wide .u{display:none}th,td{padding:5px}}
+</style>
+</head>
+<body>
+<header>
+<h1>AP1 · Kategorie 3.01 – Marktgängige IT-Systeme, mit 4.02 Hardwareauswahl</h1>
+<p>Fragenkomplex 03/04 · 3.01 in 5 von 7 Prüfungen (37 P) · 4.02 in 3 von 7 Prüfungen (24 P) · Anschlüsse, Cloud, Software, Geräteklassen, Ergonomie</p>
+<nav id="nav">
+<button data-t="zettel" class="on">Lernzettel</button>
+<button data-t="karten">Lernkarten</button>
+<button data-t="quiz">Quiz</button>
+<button data-t="pruef">Prüfungsaufgaben</button>
+</nav>
+</header>
+<main>
+
+<section class="tab on" id="zettel">
+<div class="box">
+<h2>Worum geht es?</h2>
+<p><b>Katalog 3.01:</b> Marktgängige IT-Systeme kennen, unterscheiden und beurteilen: funktionale, ökonomische und ökologische Aspekte (Ergonomie, Leistungsparameter, Kosten, Nutzungsdauer, Energieverbrauch, Recycling), Hardware (CPU, Motherboard, Speicher, Netzteil, Grafikkarte, Peripherie, Sensoren), Netzwerkkomponenten (WLAN-Router, Switch, Gateway, Access Point), Software (Standard-, Branchen-, Systemsoftware, Entwicklungssysteme), Cloudlösungen (SaaS, DaaS), KI-Software, virtuelle Desktops.<br><b>Katalog 4.02:</b> Bedarfsgerechte Auswahl von Hardware: Geräteklassen (Desktop, Notebook, All-in-One, Thin Client, Tablet, Smartphone), mobile und stationäre Arbeitsplatzsysteme, Barrierefreiheit durch zusätzliche Hardware.</p>
+<div class="tw"><table>
+<tr><th>Prüfung</th><th>Was gefragt wurde</th><th>Punkte</th></tr>
+<tr><td>Frühjahr 2022</td><td>M.2 gegen SATA-SSD, Grafikkarten-Anschlüsse erkennen, USB BIOS Flashback, USB-C gegen USB 3, Cloud gegen on-premises</td><td>13</td></tr>
+<tr><td>Herbst 2022</td><td>Vor- und Nachteile von QR-Code und RFID</td><td>4</td></tr>
+<tr><td>Frühjahr 2023</td><td>Notebook, All-in-One, Thin Client, Desktop vergleichen und auswählen (4.02), Schichtenmodell um das Betriebssystem, KI-Chatbot wirtschaftlich und sozial</td><td>16</td></tr>
+<tr><td>Herbst 2023</td><td>Telearbeitsplatz ausstatten, warum kein Tablet, Notebook ergonomisch machen (4.02)</td><td>12</td></tr>
+<tr><td>Frühjahr 2024</td><td>Monitoranschlüsse HDMI, USB-C, DVI, DisplayPort zuordnen</td><td>4</td></tr>
+<tr><td>Frühjahr 2026</td><td>Kamera mit IR und Heizung, Daisy Chaining mit DisplayPort MST, Bildschirmarbeitsplatz ergonomischer machen (4.02)</td><td>12</td></tr>
+</table></div>
+<div class="merk">Rechnungen zu Leistung, Datenraten und Kosten stehen auf den Seiten 3.03 und 3.04. Hier geht es um Erkennen, Vergleichen und Begründen.</div>
+<div class="toc">
+<a href="#z-hw">Hardware</a><a href="#z-port">Anschlüsse</a><a href="#z-mst">Daisy Chaining</a><a href="#z-net">Netzkomponenten</a><a href="#z-sw">Softwarearten</a><a href="#z-schicht">Schichtenmodell</a><a href="#z-cloud">Cloud</a><a href="#z-vdi">Virtuelle Desktops</a><a href="#z-ki">KI-Software</a><a href="#z-code">Barcode, QR, RFID</a><a href="#z-geraet">Geräteklassen</a><a href="#z-tele">Telearbeit, Ergonomie</a><a href="#z-barr">Barrierefreiheit</a><a href="#z-oeko">Ökologie</a><a href="#z-fehler">Typische Fehler</a>
+</div>
+</div>
+
+<div class="box" id="z-hw">
+<h2>1. Hardwarekomponenten</h2>
+<div class="tw"><table>
+<tr><th>Komponente</th><th>Worauf achten?</th></tr>
+<tr><td>CPU</td><td>Kerne, Threads (logische Prozessoren), Takt, Cache, Sockel, TDP</td></tr>
+<tr><td>Motherboard</td><td>Sockel und Chipsatz passend zur CPU, RAM-Typ und Slots, M.2- und SATA-Anschlüsse, Formfaktor</td></tr>
+<tr><td>RAM</td><td>Typ (DDR4, DDR5), Größe, Takt; Dual Channel: zwei gleiche Riegel in Slots verschiedener Kanäle (A und B, laut Handbuch farbig markiert)</td></tr>
+<tr><td>Datenspeicher</td><td>HDD (günstig pro TB, mechanisch), SATA-SSD (max. ca. 600 MB/s), M.2-NVMe-SSD (über PCIe, mehrere GB/s)</td></tr>
+<tr><td>Netzteil</td><td>Leistung mit Reserve, Wirkungsgrad (80-PLUS-Siegel), passende Anschlüsse</td></tr>
+<tr><td>Grafikkarte</td><td>Onboard oder dediziert, Videospeicher, Anschlüsse, Anzahl Monitore</td></tr>
+<tr><td>Peripherie, Sensoren</td><td>Monitor, Tastatur, Maus, Headset, Kamera, Scanner; Sensoren für Temperatur, Bewegung, Licht (IoT)</td></tr>
+</table></div>
+<div class="bsp"><b>F 2022 d (2 P), M.2-SSD gegenüber SATA-SSD:</b> Vorteil: als NVMe über PCIe deutlich schneller, keine Kabel, wenig Platz. Nachteil: teurer pro GB, wird heißer, braucht freien M.2-Steckplatz (Mainboard muss NVMe unterstützen), weniger Steckplätze vorhanden.</div>
+</div>
+
+<div class="box" id="z-port">
+<h2>2. Anschlüsse erkennen</h2>
+<div class="tw"><table>
+<tr><th>Anschluss</th><th>Aussehen</th><th>Eigenschaften</th></tr>
+<tr><td>VGA (D-Sub)</td><td>blau, trapezförmig, 15 Pins in 3 Reihen, Schrauben</td><td>analog, veraltet</td></tr>
+<tr><td>DVI</td><td>breit, weiß, viele Pins im Raster, flacher Kontakt seitlich, Schrauben</td><td>digital (DVI-D), teils auch analog (DVI-I), kein Ton</td></tr>
+<tr><td>HDMI</td><td>flach, Trapez mit zwei abgeschrägten Ecken unten</td><td>Bild und Ton, TV und Monitor</td></tr>
+<tr><td>DisplayPort</td><td>flach, nur <b>eine</b> Ecke abgeschrägt, Rastnase</td><td>Bild und Ton, hohe Auflösungen, MST (Daisy Chaining)</td></tr>
+<tr><td>USB-C</td><td>klein, oval, verdrehsicher</td><td>Daten, Strom (Power Delivery), Bild (DP Alt Mode); mit Blitzsymbol: Thunderbolt</td></tr>
+<tr><td>USB-A</td><td>rechteckig, nur eine Richtung; blau oder „SS“ = USB 3</td><td>Standard für Peripherie</td></tr>
+<tr><td>RJ45</td><td>Netzwerkbuchse mit Rastnase, LEDs</td><td>Ethernet, z. B. 1 G oder 2,5 G</td></tr>
+</table></div>
+<div class="bsp"><b>F 2022 e (3 P):</b> A = DisplayPort, B = HDMI, C = DVI.<br><b>F 2022 fa (2 P):</b> Der umrahmte USB-Anschluss mit „BIOS Flashback“: Über ihn kann das BIOS/UEFI per USB-Stick und Knopfdruck aktualisiert werden, auch ohne eingebaute CPU, RAM oder Grafikausgabe.<br><b>F 2022 fb (2 P), Vorteile USB-C gegenüber USB-3-A:</b> verdrehsicher steckbar, höhere Ladeleistung (Power Delivery bis 100 W bzw. 240 W), Bildübertragung (DisplayPort Alt Mode), Thunderbolt-fähig, kleiner, ein Stecker für viele Geräte.<br><b>F 2024 c (4 P):</b> Monitoranschlüsse HDMI, USB-C, DVI, DisplayPort den Bildern zuordnen.</div>
+</div>
+
+<div class="box" id="z-mst">
+<h2>3. Daisy Chaining mit DisplayPort MST (F 2026 c, 6 P)</h2>
+<ul>
+<li><b>Prinzip:</b> Mehrere Monitore hängen in Reihe an einem einzigen Videoausgang. PC → Monitor 1 (DP In), Monitor 1 (DP Out) → Monitor 2 und so weiter.</li>
+<li><b>ca) Vorteil:</b> weniger Kabel und nur ein Anschluss am PC nötig, auch wenn die Grafikkarte wenige Ausgänge hat.</li>
+<li><b>cb) Voraussetzungen:</b> Grafikkarte bzw. Anschluss am PC unterstützt DisplayPort ab 1.2 mit Multi-Stream Transport (MST) oder Thunderbolt. Die Monitore haben DP-Eingang <b>und</b> DP-Ausgang und unterstützen MST (der letzte braucht keinen Ausgang). MST ist im Monitormenü aktiviert. Die Bandbreite muss für alle Monitore zusammen reichen.</li>
+<li><b>cc) Verkabelung:</b> Vom DisplayPort (oder dem Thunderbolt-/USB-C-Anschluss mit Blitz) des IO-Panels zu Monitor 1, dann von Monitor zu Monitor. HDMI kann kein MST.</li>
+</ul>
+<div class="tw"><table>
+<tr><th>Standard</th><th>Brutto</th><th>Nutzbare Datenrate</th></tr>
+<tr><td>DisplayPort 1.2 (HBR2)</td><td>21,6 Gbit/s</td><td>17,28 Gbit/s</td></tr>
+<tr><td>DisplayPort 1.4 (HBR3)</td><td>32,4 Gbit/s</td><td>25,92 Gbit/s</td></tr>
+</table></div>
+<div class="merk">Bedarf grob: Breite · Höhe · Bildrate · Farbtiefe. 1920 · 1080 · 60 · 24 bit ≈ 2,99 Gbit/s pro Monitor (ohne Austastlücken und ohne Kompression).</div>
+</div>
+
+<div class="box" id="z-net">
+<h2>4. Netzwerkkomponenten</h2>
+<div class="tw"><table>
+<tr><th>Gerät</th><th>OSI</th><th>Aufgabe</th></tr>
+<tr><td>Switch</td><td>2</td><td>verbindet Geräte im LAN, leitet Frames anhand der MAC-Adresse gezielt weiter; mit PoE auch Stromversorgung</td></tr>
+<tr><td>Router</td><td>3</td><td>verbindet verschiedene IP-Netze, leitet Pakete anhand der IP-Adresse weiter (Standardgateway)</td></tr>
+<tr><td>Access Point</td><td>2</td><td>bindet WLAN-Geräte in ein bestehendes kabelgebundenes LAN ein</td></tr>
+<tr><td>WLAN-Router</td><td>1–7</td><td>Kombigerät: Router, Switch, Access Point, oft Modem, DHCP, Firewall</td></tr>
+<tr><td>Gateway</td><td>bis 7</td><td>verbindet Netze mit unterschiedlichen Protokollen und übersetzt, z. B. IoT-Gateway, VoIP-Gateway; im IP-Sinn auch der Router ins Internet</td></tr>
+</table></div>
+</div>
+
+<div class="box" id="z-sw">
+<h2>5. Softwarearten</h2>
+<div class="tw"><table>
+<tr><th>Art</th><th>Beispiele</th></tr>
+<tr><td>Standardsoftware</td><td>Office-Pakete, Browser, Datenbankmanagementsysteme, E-Mail-Client: für viele Kunden gleich, günstig, sofort verfügbar</td></tr>
+<tr><td>Branchensoftware</td><td>ERP (Warenwirtschaft, Buchhaltung, Personal), SCM (Lieferkette), CRM (Kundenbeziehungen), Praxissoftware</td></tr>
+<tr><td>Individualsoftware</td><td>für einen Kunden entwickelt: passt genau, aber teuer und langsam</td></tr>
+<tr><td>Systemsoftware</td><td>Betriebssystem, Treiber, Firmware, Dienstprogramme</td></tr>
+<tr><td>Entwicklungssysteme</td><td>Compiler, Interpreter, virtuelle Maschinen (Java VM), Editoren, Debugger, IDE</td></tr>
+</table></div>
+<p><b>Open Source:</b> Quellcode offen, meist kostenlos, anpassbar (z. B. LibreOffice, Linux). <b>Proprietär:</b> Quellcode geschlossen, Lizenzkosten, Herstellersupport (z. B. Microsoft 365).</p>
+</div>
+
+<div class="box" id="z-schicht">
+<h2>6. Schichtenmodell eines PCs (F 2023 a, 4 P)</h2>
+<div class="tw"><table>
+<tr><th>Schicht (von oben)</th><th>Funktion</th></tr>
+<tr><td>Benutzer</td><td>bedient das System</td></tr>
+<tr><td>Anwendungssoftware</td><td>erledigt die Aufgaben des Benutzers, z. B. Textverarbeitung, Browser</td></tr>
+<tr><td>Betriebssystem</td><td>verwaltet Hardware, Prozesse, Speicher, Dateien, Benutzer und Rechte</td></tr>
+<tr><td>Firmware (BIOS/UEFI), Treiber</td><td>initialisiert die Hardware, startet das Betriebssystem, Treiber steuern Geräte</td></tr>
+<tr><td>Hardware</td><td>führt Befehle aus, speichert Daten, Ein- und Ausgabe</td></tr>
+</table></div>
+<div class="merk">Gefragt war eine Schicht <b>oberhalb</b> (Anwendungssoftware) und eine <b>unterhalb</b> (Hardware oder Firmware/Treiber) des Betriebssystems, jeweils mit Funktion.</div>
+</div>
+
+<div class="box" id="z-cloud">
+<h2>7. Cloudlösungen</h2>
+<div class="tw"><table>
+<tr><th>Modell</th><th>Anbieter stellt bereit</th><th>Beispiel</th></tr>
+<tr><td>IaaS</td><td>Infrastruktur: virtuelle Server, Speicher, Netz</td><td>VM in Azure, AWS EC2</td></tr>
+<tr><td>PaaS</td><td>Plattform: Laufzeitumgebung, Datenbank, Entwicklung</td><td>App-Hosting, Datenbank als Dienst</td></tr>
+<tr><td>SaaS</td><td>fertige Anwendung im Browser</td><td>Microsoft 365, CRM online, Ticketsystem</td></tr>
+<tr><td>DaaS</td><td>kompletter virtueller Desktop aus der Cloud</td><td>Windows 365, Azure Virtual Desktop</td></tr>
+</table></div>
+<div class="tw"><table>
+<tr><th></th><th>Cloud</th><th>On-premises (eigener Betrieb)</th></tr>
+<tr><td>Vorteile</td><td>keine eigene Hardware, schnell skalierbar, von überall erreichbar, Updates und Wartung durch den Anbieter, laufende statt hohe einmalige Kosten (Pay-per-Use)</td><td>volle Kontrolle über Daten und Konfiguration, unabhängig vom Internet, Datenschutz leichter nachweisbar, langfristig oft günstiger</td></tr>
+<tr><td>Nachteile</td><td>abhängig von Internet und Anbieter (Lock-in), Datenschutz (Serverstandort, DSGVO), laufende Kosten, weniger Anpassung</td><td>hohe Anschaffung, eigenes Personal für Betrieb, Updates und Sicherung, Skalierung langsam</td></tr>
+</table></div>
+<div class="bsp">F 2022 b (4 P): je zwei Vor- und Nachteile der Cloud. F 2024 ab: Wird on-premises verlangt, scheidet ein reiner SaaS-Anbieter aus, auch wenn er in der Nutzwertanalyse vorne liegt.</div>
+</div>
+
+<div class="box" id="z-vdi">
+<h2>8. Virtuelle Desktops und Thin Clients</h2>
+<p>Beim virtuellen Desktop (VDI) läuft das Betriebssystem auf einem Server (lokal im Rechenzentrum) oder in der Cloud (DaaS). Am Arbeitsplatz steht nur ein <b>Thin Client</b> oder ein beliebiges Gerät, das das Bild anzeigt und Eingaben weiterleitet.</p>
+<p><b>Vorteile:</b> zentrale Verwaltung und Updates, Daten bleiben im Rechenzentrum (sicher bei Verlust des Endgeräts), geringer Stromverbrauch und lange Nutzungsdauer der Thin Clients, Zugriff von überall. <b>Nachteile:</b> ohne Netz kein Arbeiten, leistungsstarke Server und Lizenzen nötig, Grafik- und Videoleistung begrenzt.</p>
+</div>
+
+<div class="box" id="z-ki">
+<h2>9. KI-Software (F 2023 a, 4 P)</h2>
+<div class="tw"><table>
+<tr><th>KI-Chatbot</th><th>Vorteile</th><th>Nachteile</th></tr>
+<tr><td>wirtschaftlich</td><td>rund um die Uhr erreichbar, weniger Personalkosten, schnelle Bearbeitung vieler Anfragen</td><td>hohe Einführungs- und Lizenzkosten, Training und Pflege nötig, Fehlentscheidungen kosten Geld</td></tr>
+<tr><td>sozial</td><td>keine Wartezeit, Mitarbeitende werden von Routine entlastet</td><td>Arbeitsplätze fallen weg, fehlende Empathie, ältere Kunden fühlen sich ausgeschlossen, Datenschutzbedenken</td></tr>
+</table></div>
+<p>Weitere Einsatzfelder: Texterstellung und Zusammenfassung, Übersetzung, Programmierhilfe, Bilderkennung, Prognosen. Risiken: falsche Antworten („Halluzinationen“), Datenschutz bei Eingabe vertraulicher Daten, Urheberrecht, Abhängigkeit vom Anbieter.</p>
+</div>
+
+<div class="box" id="z-code">
+<h2>10. Barcode, QR-Code, RFID (H 2022 e, 4 P)</h2>
+<div class="tw"><table>
+<tr><th></th><th>Vorteil</th><th>Nachteil</th></tr>
+<tr><td>Barcode</td><td>einfach zu erstellen, kostengünstig</td><td>bei Verschmutzung oder Sichtbehinderung nicht lesbar, wenig Daten</td></tr>
+<tr><td>QR-Code</td><td>einfach zu erstellen, kostengünstig, viele Daten möglich, Fehlerkorrektur</td><td>bei Verschmutzung oder Sichtbehinderung nicht lesbar, Sichtkontakt nötig</td></tr>
+<tr><td>RFID-Chip</td><td>Auslesen ohne direkten Sichtkontakt, viele Daten, mehrere gleichzeitig lesbar</td><td>aufwendig in der Herstellung, kostenintensiv</td></tr>
+</table></div>
+<p>(Inhalt laut IHK-Lösungshinweis H 2022.)</p>
+</div>
+
+<div class="box" id="z-geraet">
+<h2>11. Geräteklassen auswählen (4.02)</h2>
+<div class="tw"><table>
+<tr><th>Gerät</th><th>Vorteil</th><th>Nachteil</th></tr>
+<tr><td>Desktop-PC</td><td>leistungsstark, erweiterbar, reparierbar, günstig pro Leistung</td><td>nicht mobil, braucht Platz, eigener Monitor nötig</td></tr>
+<tr><td>Notebook</td><td>mobil, Akku, alles integriert, Homeoffice und Desk-Sharing</td><td>kleiner Bildschirm und Tastatur (Ergonomie), schlecht erweiterbar, teurer, Diebstahlrisiko</td></tr>
+<tr><td>All-in-One</td><td>wenig Platz, wenige Kabel, schickes Design</td><td>kaum aufrüstbar, bei Defekt fällt alles aus, nicht mobil</td></tr>
+<tr><td>Thin Client</td><td>günstig, stromsparend, zentral verwaltet, sicher, leise</td><td>nur mit Netz und Server nutzbar, wenig eigene Leistung</td></tr>
+<tr><td>Tablet</td><td>sehr mobil, Touch, lange Akkulaufzeit</td><td>keine echte Tastatur, kleiner Bildschirm, für Dauerarbeit ungeeignet</td></tr>
+<tr><td>Smartphone</td><td>immer dabei, Kommunikation, Kamera, 2FA</td><td>sehr kleiner Bildschirm, für Büroarbeit ungeeignet</td></tr>
+</table></div>
+<div class="bsp"><b>F 2023 c (4 P):</b> Für ein flexibles Büro mit wechselnden Plätzen (Desk-Sharing) passt das <b>Notebook</b> mit Dockingstation, externem Monitor, Tastatur und Maus: mobil, im Büro ergonomisch. Mit Begründung sind auch andere Entscheidungen vertretbar, z. B. Thin Client mit virtuellem Desktop.</div>
+<p><b>Stationär oder mobil:</b> Stationäre Arbeitsplätze sind per LAN angebunden (stabil, schnell). Mobile Arbeitsplätze nutzen WLAN, Mobilfunk und VPN und brauchen Akku, Verschlüsselung und Diebstahlschutz.</p>
+</div>
+
+<div class="box" id="z-tele">
+<h2>12. Telearbeit und ergonomischer Bildschirmarbeitsplatz (4.02)</h2>
+<div class="bsp"><b>H 2023 a (4 P), zusätzlich zum PC am Telearbeitsplatz:</b> sichere Internetverbindung und VPN (Zugriff auf Firmendaten), Headset und Webcam (Besprechungen, Hotline), Monitor, Tastatur, Maus (Ergonomie), Softphone bzw. Telefonanlage, ergonomischer Stuhl und Tisch, Drucker oder Scanner, Sicherheitsmaßnahmen wie Festplattenverschlüsselung und abschließbarer Schrank.</div>
+<div class="bsp"><b>H 2023 b (4 P), warum kein Tablet:</b> Bildschirm zu klein und spiegelnd, nicht neig- und höhenverstellbar. Keine vom Bildschirm getrennte Tastatur, Bildschirmtastatur verdeckt Inhalt. Haltung: Kopf nach unten geneigt, Belastung von Nacken und Rücken. Für langes Arbeiten mit mehreren Fenstern ungeeignet.</div>
+<div class="bsp"><b>H 2023 c (4 P), Notebook ergonomisch:</b> Dockingstation mit externem, höhenverstellbarem Monitor. Externe Tastatur und Maus. Notebookständer, damit die Bildschirmoberkante auf Augenhöhe ist. Entspiegelter Bildschirm, ausreichende Helligkeit, Schriftgröße anpassen.</div>
+<p><b>Anforderungen an Bildschirmarbeitsplätze</b> (Arbeitsstättenverordnung, Anhang 6): Bildschirm frei dreh- und neigbar, flimmerfrei, reflexionsarm, Zeichengröße ausreichend. Tastatur vom Bildschirm getrennt, neigbar, matte Oberfläche. Ausreichend Platz, Tageslicht ohne Blendung, Bildschirm im rechten Winkel zum Fenster. Höhenverstellbarer Stuhl, ausreichend große Arbeitsfläche.</p>
+<div class="bsp"><b>F 2026 ec (4 P), Arbeitsplatz ergonomischer machen:</b> Monitor auf Augenhöhe und in Armlänge Abstand, zweiter oder größerer Monitor, externe Tastatur und Maus, höhenverstellbarer Schreibtisch, ergonomischer Bürostuhl, Fußstütze, blendfreie Beleuchtung, Kabel ordnen.</div>
+</div>
+
+<div class="box" id="z-barr">
+<h2>13. Barrierefreiheit durch zusätzliche Hardware</h2>
+<div class="tw"><table>
+<tr><th>Einschränkung</th><th>Hilfsmittel</th></tr>
+<tr><td>Sehschwäche</td><td>größerer Monitor, Bildschirmlupe, Großschrifttastatur, kontraststarke Einstellungen</td></tr>
+<tr><td>Blindheit</td><td>Screenreader mit Lautsprecher oder Headset, Braillezeile</td></tr>
+<tr><td>Hörschwäche</td><td>Headset mit Verstärkung, Untertitel, optische Signale</td></tr>
+<tr><td>Motorische Einschränkung</td><td>breitere oder einhändige Tastatur, Trackball, Spracheingabe per Mikrofon, große Tasten</td></tr>
+<tr><td>Rollstuhl</td><td>höhenunterfahrbarer, höhenverstellbarer Tisch</td></tr>
+</table></div>
+</div>
+
+<div class="box" id="z-oeko">
+<h2>14. Ökonomische und ökologische Aspekte</h2>
+<ul>
+<li><b>Ökonomisch:</b> Anschaffung und laufende Kosten (Strom, Wartung, Lizenzen), Nutzungsdauer, Preis-Leistungs-Verhältnis.</li>
+<li><b>Ökologisch:</b> Energieverbrauch (Energy Star, EU-Energielabel, 80 PLUS), Recyclingfähigkeit, Reparierbarkeit, langlebige Bauteile, Rücknahme (ElektroG), Siegel wie Blauer Engel und TCO Certified.</li>
+<li><b>F 2026 ab (2 P):</b> Die Kamera gibt es mit IR (Infrarot-LEDs für Aufnahmen bei Dunkelheit) und mit Heizung (gegen Beschlag, Eis und Kälte im Außenbereich). So wählt man nur, was am Einsatzort nötig ist, und plant passend dazu Leistungsaufnahme und PoE-Standard.</li>
+</ul>
+</div>
+
+<div class="box" id="z-fehler">
+<h2>15. Typische Fehler und Prüfungstipps</h2>
+<div class="err">HDMI und DisplayPort verwechseln: DisplayPort hat nur eine abgeschrägte Ecke.</div>
+<div class="err">Daisy Chaining über HDMI vorschlagen: Das geht nur mit DisplayPort MST oder Thunderbolt.</div>
+<div class="err">SaaS und DaaS verwechseln: SaaS = eine Anwendung, DaaS = ganzer Desktop.</div>
+<div class="err">Bei Vor- und Nachteilen nur Stichworte ohne Bezug zur Situation nennen.</div>
+<div class="err">Beim Tablet „zu teuer“ schreiben: Gefragt war, warum es die Anforderungen an einen Bildschirmarbeitsplatz nicht erfüllt.</div>
+<div class="merk">Bei Auswahlfragen immer die Situation aus dem Aufgabentext aufgreifen (Desk-Sharing, Homeoffice, CAD, Hotline) und damit begründen.</div>
+</div>
+</section>
+
+
+<section class="tab" id="karten">
+<div class="box">
+<div class="row" style="justify-content:space-between">
+<div class="stat" id="kStat"></div>
+<div class="row">
+<button class="btn sec" id="kMix">Mischen</button>
+<button class="btn sec" id="kWrong">Nur „nicht gewusst“</button>
+<button class="btn sec" id="kAll">Alle Karten</button>
+<button class="btn sec" id="kReset">Zurücksetzen</button>
+</div>
+</div>
+<div class="bar"><i id="kBar"></i></div>
+<div class="flip" id="kCard"><div class="in"><div class="f" id="kF"></div><div class="b" id="kB"></div></div></div>
+<p class="hint">Karte antippen zum Umdrehen</p>
+<div class="row" style="justify-content:center">
+<button class="btn sec" id="kPrev">◀</button>
+<button class="btn bad" id="kNo">Nicht gewusst</button>
+<button class="btn ok" id="kYes">Gewusst</button>
+<button class="btn sec" id="kNext">▶</button>
+</div>
+</div>
+</section>
+
+<section class="tab" id="quiz">
+<div class="box">
+<div class="row" style="justify-content:space-between">
+<div class="stat" id="qStat"></div>
+<div class="row">
+<button class="btn sec" id="qWrong">Falsche wiederholen</button>
+<button class="btn sec" id="qNew">Neu starten (gemischt)</button>
+</div>
+</div>
+<div class="bar"><i id="qBar"></i></div>
+<div id="qBox"></div>
+<div class="row" style="justify-content:flex-end;margin-top:10px"><button class="btn" id="qNext">Weiter</button></div>
+</div>
+</section>
+
+<section class="tab" id="pruef">
+<div class="box">
+<h2>Prüfungsaufgaben im IHK-Stil</h2>
+<p class="stat">Die Aufgaben 1 bis 9 bekommen bei jedem Klick auf „Neue Variante“ andere Daten und Fälle. Trage deine Ergebnisse ein, prüfe sie, klappe dann die Musterlösung auf und bewerte dich selbst. Alles wird im Browser gespeichert.</p>
+<div class="row"><button class="btn sec" id="pAllNew">Alle Aufgaben 1 bis 9 neu</button><button class="btn sec" id="pReset">Eingaben und Bewertung löschen</button></div>
+</div>
+<div id="pList"></div>
+<div class="sumbox"><div id="pSum"></div><div id="pNote"></div></div>
+</section>
+</main>
+
+<script>
+(function(){
+var store={get:function(k,d){try{var v=localStorage.getItem("ap1_301_"+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set:function(k,v){try{localStorage.setItem("ap1_301_"+k,JSON.stringify(v))}catch(e){}},del:function(k){try{localStorage.removeItem("ap1_301_"+k)}catch(e){}}};
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function rnd(x,d){var f=Math.pow(10,d);return Math.round((x+(x>=0?1:-1)*1e-9)*f)/f}
+function fmt(x,d){if(d===undefined)d=2;return Number(x).toLocaleString("de-DE",{minimumFractionDigits:0,maximumFractionDigits:d})}
+function fmtF(x,d){return Number(x).toLocaleString("de-DE",{minimumFractionDigits:d,maximumFractionDigits:d})}
+function parseNum(s){s=String(s).trim().replace(/\s/g,"").replace(/[^\d,.\-]/g,"");if(!s)return NaN;if(s.indexOf(",")>=0){s=s.replace(/\./g,"").replace(",",".")}else if(/^-?\d{1,3}(\.\d{3})+$/.test(s)){s=s.replace(/\./g,"")}return parseFloat(s)}
+
+var tabs=document.querySelectorAll("#nav button");
+function showTab(t){tabs.forEach(function(b){b.classList.toggle("on",b.dataset.t===t)});document.querySelectorAll("section.tab").forEach(function(s){s.classList.toggle("on",s.id===t)});store.set("tab",t);window.scrollTo(0,0)}
+tabs.forEach(function(b){b.addEventListener("click",function(){showTab(b.dataset.t)})});
+
+var CARDS=[
+["M.2-NVMe-SSD gegenüber SATA-SSD: Vorteil","Deutlich schneller (PCIe statt SATA mit max. ca. 600 MB/s), keine Kabel, wenig Platz"],
+["M.2-SSD gegenüber SATA-SSD: Nachteil","Teurer pro GB, wärmer, braucht passenden M.2-Steckplatz mit NVMe-Unterstützung"],
+["Dual Channel","Zwei gleiche RAM-Riegel in Slots verschiedener Kanäle (A und B) laut Handbuch, verdoppelt die Speicherbandbreite"],
+["VGA","Blauer Trapezstecker mit 15 Pins in drei Reihen, analog, veraltet"],
+["DVI","Breiter weißer Stecker mit Pinraster und Schrauben, digital (DVI-D) oder digital und analog (DVI-I), kein Ton"],
+["HDMI","Flacher Stecker, Trapez mit zwei abgeschrägten Ecken, Bild und Ton"],
+["DisplayPort","Flacher Stecker mit nur einer abgeschrägten Ecke und Rastnase, Bild und Ton, MST möglich"],
+["USB-C","Kleiner ovaler, verdrehsicherer Stecker für Daten, Strom und Bild"],
+["Thunderbolt","USB-C-Anschluss mit Blitzsymbol, sehr hohe Datenrate, Bild, Daisy Chaining"],
+["Vorteile USB-C gegenüber USB-3-A","Verdrehsicher, Power Delivery mit hoher Ladeleistung, Bildausgabe (DP Alt Mode), Thunderbolt-fähig, kleiner"],
+["USB BIOS Flashback","USB-Port mit Taste, über den das BIOS/UEFI per USB-Stick aktualisiert werden kann, auch ohne CPU und RAM"],
+["Daisy Chaining","Mehrere Monitore in Reihe an einem Videoausgang: PC → Monitor 1 → Monitor 2 …"],
+["Voraussetzung Daisy Chaining","DisplayPort ab 1.2 mit MST oder Thunderbolt an PC und Grafikkarte, Monitore mit DP-In und DP-Out und MST-Unterstützung"],
+["Vorteil Daisy Chaining","Weniger Kabel, nur ein Ausgang am PC nötig"],
+["MST","Multi-Stream Transport: mehrere Bildsignale über einen DisplayPort-Ausgang"],
+["Nutzbare Datenrate DP 1.2","17,28 Gbit/s (brutto 21,6 Gbit/s)"],
+["Nutzbare Datenrate DP 1.4","25,92 Gbit/s (brutto 32,4 Gbit/s)"],
+["Switch","Verbindet Geräte im LAN und leitet Frames anhand der MAC-Adresse weiter (Schicht 2)"],
+["Router","Verbindet verschiedene IP-Netze und leitet Pakete anhand der IP-Adresse weiter (Schicht 3)"],
+["Access Point","Bindet WLAN-Geräte in ein kabelgebundenes LAN ein"],
+["Gateway","Verbindet Netze mit unterschiedlichen Protokollen und übersetzt zwischen ihnen"],
+["WLAN-Router","Kombigerät aus Router, Switch, Access Point, oft mit Modem, DHCP und Firewall"],
+["Standardsoftware","Für viele Kunden gleich, günstig, sofort verfügbar, z. B. Office, Browser, DBMS"],
+["Branchensoftware","Für eine Branche oder Unternehmensbereiche, z. B. ERP, SCM, CRM, Praxissoftware"],
+["ERP","Enterprise Resource Planning: Warenwirtschaft, Buchhaltung, Personal in einem System"],
+["CRM","Customer Relationship Management: Verwaltung der Kundenbeziehungen"],
+["SCM","Supply Chain Management: Steuerung der Lieferkette"],
+["Individualsoftware","Für einen Kunden entwickelt: passt genau, aber teuer und zeitaufwendig"],
+["Systemsoftware","Betriebssystem, Treiber, Firmware, Dienstprogramme"],
+["Entwicklungssysteme","Compiler, Interpreter, virtuelle Maschinen, Editoren, Debugger, IDE"],
+["Open Source","Quellcode offen, meist kostenlos, anpassbar, z. B. Linux, LibreOffice"],
+["Proprietäre Software","Quellcode geschlossen, Lizenzkosten, Herstellersupport"],
+["Schicht oberhalb des Betriebssystems","Anwendungssoftware: erledigt die Aufgaben des Benutzers"],
+["Schicht unterhalb des Betriebssystems","Hardware bzw. Firmware/Treiber: führt Befehle aus, initialisiert Geräte"],
+["Aufgaben des Betriebssystems","Hardware, Prozesse, Speicher, Dateien, Benutzer und Rechte verwalten"],
+["IaaS","Infrastructure as a Service: virtuelle Server, Speicher, Netz aus der Cloud"],
+["PaaS","Platform as a Service: Laufzeit- und Entwicklungsumgebung aus der Cloud"],
+["SaaS","Software as a Service: fertige Anwendung im Browser, z. B. Microsoft 365"],
+["DaaS","Desktop as a Service: kompletter virtueller Desktop aus der Cloud"],
+["Vorteile Cloud","Keine eigene Hardware, skalierbar, ortsunabhängig, Wartung durch Anbieter, Pay-per-Use"],
+["Nachteile Cloud","Internet- und Anbieterabhängigkeit, Datenschutz und Serverstandort, laufende Kosten"],
+["On-premises","Software läuft auf eigener Hardware im Unternehmen, volle Kontrolle, hohe Anschaffung"],
+["Virtueller Desktop (VDI)","Betriebssystem läuft auf einem Server oder in der Cloud, das Endgerät zeigt nur das Bild an"],
+["Thin Client","Schlankes, stromsparendes Endgerät für virtuelle Desktops, zentral verwaltet"],
+["KI-Chatbot: wirtschaftlicher Vorteil","24/7 erreichbar, geringere Personalkosten, viele Anfragen gleichzeitig"],
+["KI-Chatbot: sozialer Nachteil","Arbeitsplätze fallen weg, fehlende Empathie, manche Kunden fühlen sich ausgeschlossen"],
+["Risiken von KI-Software","Falsche Antworten, Datenschutz, Urheberrecht, Anbieterabhängigkeit"],
+["Barcode","Einfach und günstig, aber bei Verschmutzung nicht lesbar und wenig Daten"],
+["QR-Code","Einfach, günstig, viele Daten, aber Sichtkontakt nötig"],
+["RFID","Auslesen ohne Sichtkontakt, viele Daten, aber aufwendig und teuer"],
+["Desktop-PC","Leistungsstark und erweiterbar, aber nicht mobil"],
+["Notebook","Mobil mit Akku, aber kleiner Bildschirm und eingeschränkte Ergonomie"],
+["All-in-One-PC","Platzsparend, wenige Kabel, aber kaum aufrüstbar"],
+["Tablet am Bildschirmarbeitsplatz","Ungeeignet: kleiner, spiegelnder, nicht verstellbarer Bildschirm, keine getrennte Tastatur, schlechte Haltung"],
+["Notebook ergonomisch machen","Dockingstation, externer Monitor, externe Tastatur und Maus, Notebookständer"],
+["Telearbeitsplatz zusätzlich zum PC","VPN und Internet, Headset und Webcam, Monitor, Tastatur, Maus, ergonomische Möbel"],
+["Anforderungen Bildschirm (ArbStättV)","Dreh- und neigbar, flimmerfrei, reflexionsarm, ausreichende Zeichengröße"],
+["Hilfsmittel bei Sehschwäche","Größerer Monitor, Bildschirmlupe, Großschrifttastatur, hoher Kontrast"],
+["Hilfsmittel bei Blindheit","Screenreader mit Lautsprecher oder Headset, Braillezeile"],
+["Hilfsmittel bei motorischer Einschränkung","Breitere oder einhändige Tastatur, Trackball, Spracheingabe"],
+["Ökologische Kriterien","Energieverbrauch, Recyclingfähigkeit, Reparierbarkeit, Siegel wie Blauer Engel, TCO Certified, Energy Star"],
+["F 2026: Kamera mit IR und Heizung","IR für Nachtsicht, Heizung gegen Beschlag und Frost; Auswahl je nach Einsatzort und Strombedarf"],
+["Mobiler Arbeitsplatz braucht","WLAN oder Mobilfunk, VPN, Akku, Verschlüsselung, Diebstahlschutz"]
+];
+var kDone=store.get("kDone",{});
+var kOrder=store.get("kOrder",null);
+var kPos=store.get("kPos",0);
+var kMode=store.get("kMode","all");
+function kInit(){var ids=CARDS.map(function(c,i){return i});if(kMode==="wrong"){ids=ids.filter(function(i){return kDone[i]==="n"})}if(!kOrder||kOrder.length!==ids.length||kOrder.some(function(i){return ids.indexOf(i)<0})){kOrder=ids}if(kPos>=kOrder.length)kPos=0}
+function kSave(){store.set("kDone",kDone);store.set("kOrder",kOrder);store.set("kPos",kPos);store.set("kMode",kMode)}
+function kRender(){kInit();var y=0,n=0;CARDS.forEach(function(c,i){if(kDone[i]==="y")y++;else if(kDone[i]==="n")n++});$("kStat").innerHTML=(kMode==="wrong"?"Modus: nur nicht gewusste · ":"")+"Karte "+(kOrder.length?kPos+1:0)+" von "+kOrder.length+" · gewusst "+y+" · nicht gewusst "+n+" · offen "+(CARDS.length-y-n);$("kBar").style.width=(y/CARDS.length*100)+"%";$("kCard").classList.remove("turn");if(!kOrder.length){$("kF").innerHTML="Keine Karten in diesem Modus. Super!";$("kB").innerHTML="Wechsle zu „Alle Karten“.";return}var c=CARDS[kOrder[kPos]];var st=kDone[kOrder[kPos]];setTimeout(function(){$("kF").innerHTML="<div>"+c[0]+(st?'<br><span class="pill" style="margin-top:8px">'+(st==="y"?"gewusst":"nicht gewusst")+"</span>":"")+"</div>";$("kB").innerHTML="<div>"+c[1]+"</div>"},kAnimating?200:0);kAnimating=false;kSave()}
+var kAnimating=false;
+$("kCard").addEventListener("click",function(){$("kCard").classList.toggle("turn")});
+function kMark(v){if(!kOrder.length)return;kDone[kOrder[kPos]]=v;if(kMode==="wrong"&&v==="y"){kOrder.splice(kPos,1);if(kPos>=kOrder.length)kPos=0}else{kPos=(kPos+1)%kOrder.length}kAnimating=$("kCard").classList.contains("turn");kRender()}
+$("kYes").addEventListener("click",function(){kMark("y")});
+$("kNo").addEventListener("click",function(){kMark("n")});
+$("kNext").addEventListener("click",function(){if(kOrder.length){kPos=(kPos+1)%kOrder.length;kAnimating=$("kCard").classList.contains("turn");kRender()}});
+$("kPrev").addEventListener("click",function(){if(kOrder.length){kPos=(kPos-1+kOrder.length)%kOrder.length;kAnimating=$("kCard").classList.contains("turn");kRender()}});
+$("kMix").addEventListener("click",function(){kInit();kOrder=shuffle(kOrder);kPos=0;kRender()});
+$("kWrong").addEventListener("click",function(){kMode="wrong";kOrder=null;kPos=0;kInit();kOrder=shuffle(kOrder);kRender()});
+$("kAll").addEventListener("click",function(){kMode="all";kOrder=null;kPos=0;kRender()});
+$("kReset").addEventListener("click",function(){kDone={};kMode="all";kOrder=null;kPos=0;kRender()});
+
+var QZ=[
+["Welcher Vorteil gehört zu einer M.2-NVMe-SSD gegenüber einer SATA-SSD?",["höhere Übertragungsrate über PCIe","geringerer Preis pro GB","passt in jeden 2,5-Zoll-Schacht","braucht kein Mainboard"],0,"SATA ist auf ca. 600 MB/s begrenzt."],
+["Was muss man für Dual Channel beachten?",["zwei gleiche Riegel in Slots unterschiedlicher Kanäle stecken","beide Riegel in denselben Kanal","nur einen Riegel nutzen","Riegel unterschiedlicher Größe wählen"],0,"Laut Handbuch, meist farbig markiert."],
+["Welcher Anschluss hat nur eine abgeschrägte Ecke?",["DisplayPort","HDMI","VGA","DVI"],0,"HDMI hat zwei abgeschrägte Ecken."],
+["Welcher Anschluss ist breit, weiß, mit Pinraster und Schrauben?",["DVI","HDMI","USB-C","RJ45"],0,"F 2022: Anschluss C."],
+["Welcher Videoanschluss überträgt nur analog?",["VGA","HDMI","DisplayPort","USB-C"],0,"Veraltet."],
+["Was zeigt ein Blitzsymbol neben einem USB-C-Anschluss?",["Thunderbolt","Ladeanschluss ohne Daten","USB 1.1","Netzwerkanschluss"],0,"Hohe Datenrate, Bildausgabe."],
+["Welcher Vorteil gehört zu USB-C gegenüber USB-3-A?",["verdrehsicher steckbar","nur für Mäuse geeignet","kein Strom möglich","nur USB 2.0"],0,"Außerdem Power Delivery und Bildausgabe."],
+["Wofür dient ein USB-Port mit „BIOS Flashback“?",["BIOS-Update per USB-Stick auch ohne CPU und RAM","schnelleres Laden von Handys","BIOS-Passwort zurücksetzen","Windows installieren"],0,"F 2022 fa."],
+["Was ist Daisy Chaining?",["mehrere Monitore in Reihe an einem Ausgang","zwei Netzteile parallel","RAID über USB","WLAN-Repeater-Kette"],0,"PC → Monitor 1 → Monitor 2."],
+["Mit welchem Anschluss ist Daisy Chaining möglich?",["DisplayPort mit MST","HDMI","VGA","DVI-I"],0,"Oder Thunderbolt."],
+["Was brauchen die Monitore für Daisy Chaining?",["DP-Eingang und DP-Ausgang mit MST-Unterstützung","nur einen HDMI-Eingang","einen VGA-Ausgang","eine eigene IP-Adresse"],0,"Der letzte braucht keinen Ausgang."],
+["Wie hoch ist die nutzbare Datenrate von DisplayPort 1.2?",["17,28 Gbit/s","1 Gbit/s","48 Gbit/s","600 MB/s"],0,"Brutto 21,6 Gbit/s."],
+["Welches Gerät leitet Frames anhand der MAC-Adresse weiter?",["Switch","Router","Modem","Gateway"],0,"Schicht 2."],
+["Welches Gerät verbindet verschiedene IP-Netze?",["Router","Switch","Access Point","Hub"],0,"Schicht 3."],
+["Welches Gerät bindet WLAN-Geräte in ein kabelgebundenes LAN ein?",["Access Point","Switch","Router ohne WLAN","Patchfeld"],0,"Er ist die Funkschnittstelle."],
+["Was zeichnet ein Gateway aus?",["verbindet Netze mit unterschiedlichen Protokollen und übersetzt","verstärkt nur das Signal","teilt IP-Adressen nur per DHCP zu","ist ein Patchkabel"],0,"Z. B. IoT-Gateway."],
+["Was ist ein Office-Paket?",["Standardsoftware","Systemsoftware","Branchensoftware","Firmware"],0,"Für viele Kunden gleich."],
+["Was ist ein ERP-System?",["Branchensoftware zur Planung der Unternehmensressourcen","ein Betriebssystem","ein Compiler","ein Grafiktreiber"],0,"Warenwirtschaft, Buchhaltung, Personal."],
+["Wofür steht CRM?",["Customer Relationship Management","Central Resource Monitor","Cloud Remote Machine","Computer Repair Manual"],0,"Kundenbeziehungen verwalten."],
+["Wozu gehört ein Druckertreiber?",["Systemsoftware","Standardsoftware","Branchensoftware","Individualsoftware"],0,"Steuert die Hardware."],
+["Was gehört zu den Entwicklungssystemen?",["Debugger","Tabellenkalkulation","CRM","Browser"],0,"Auch Compiler, Interpreter, IDE."],
+["Nachteil von Individualsoftware?",["hohe Kosten und lange Entwicklungszeit","passt nicht zu den Abläufen","keine Anpassung möglich","nur als SaaS erhältlich"],0,"Dafür passt sie genau."],
+["Was kennzeichnet Open-Source-Software?",["offener Quellcode, meist kostenlos, anpassbar","nur gegen hohe Lizenzgebühr","Quellcode geheim","nur für Linux"],0,"Z. B. LibreOffice."],
+["Welche Schicht liegt direkt oberhalb des Betriebssystems?",["Anwendungssoftware","Hardware","Firmware","CPU"],0,"F 2023 a."],
+["Welche Schicht liegt unterhalb des Betriebssystems?",["Hardware bzw. Firmware und Treiber","Anwendungssoftware","Benutzer","Browser"],0,"Initialisiert und steuert die Geräte."],
+["Was stellt SaaS bereit?",["eine fertige Anwendung, nutzbar im Browser","nur virtuelle Server","nur Speicher","einen kompletten Desktop"],0,"Z. B. Microsoft 365."],
+["Was stellt DaaS bereit?",["einen kompletten virtuellen Desktop","nur eine Datenbank","nur Rechenleistung","eine Hardware-Firewall"],0,"Desktop as a Service."],
+["Was stellt IaaS bereit?",["virtuelle Server, Speicher und Netz","nur eine Office-Anwendung","nur Lizenzen","einen Thin Client"],0,"Infrastruktur."],
+["Welcher Vorteil gehört zur Cloud gegenüber on-premises?",["schnell skalierbar ohne eigene Hardware","volle Kontrolle über den Serverstandort","funktioniert ohne Internet","keine laufenden Kosten"],0,"Pay-per-Use."],
+["Welcher Nachteil gehört zur Cloud?",["Abhängigkeit von Internet und Anbieter","hohe Anschaffungskosten für Server","eigenes Personal für Updates nötig","keine Skalierung möglich"],0,"Außerdem Datenschutzfragen."],
+["Nur eine on-premise-Lösung kommt in Frage. Welcher Anbieter scheidet aus?",["der reine SaaS-Anbieter","der Anbieter mit eigener Installation","der günstigste Anbieter","alle"],0,"F 2024 ab."],
+["Was ist ein Thin Client?",["schlankes Endgerät, das einen virtuellen Desktop anzeigt","ein besonders dünnes Notebook","ein Server","ein Smartphone"],0,"Rechenleistung liegt auf dem Server."],
+["Vorteil virtueller Desktops?",["zentrale Verwaltung, Daten bleiben im Rechenzentrum","funktionieren ohne Netzwerk","brauchen keine Server","beste 3D-Leistung"],0,"Sicher bei Verlust des Endgeräts."],
+["Nachteil eines Thin Clients?",["ohne Netz und Server nicht nutzbar","hoher Stromverbrauch","schwer zu verwalten","sehr laut"],0,"Er hat wenig eigene Leistung."],
+["Wirtschaftlicher Vorteil eines KI-Chatbots?",["rund um die Uhr erreichbar bei geringeren Personalkosten","keine Einführungskosten","nie fehlerhaft","braucht keine Pflege"],0,"F 2023 a."],
+["Sozialer Nachteil eines KI-Chatbots?",["fehlende Empathie, Arbeitsplätze fallen weg","zu hohe Stromkosten","zu schnelle Antworten","zu viele Sprachen"],0,"Auch: Ausschluss weniger technikaffiner Kunden."],
+["Welches Risiko besteht bei KI-Software?",["falsche, aber überzeugend formulierte Antworten","keine Antwort in Deutsch","zu wenig Speicher auf dem Client","Kabelbruch"],0,"„Halluzinationen“."],
+["Vorteil von RFID gegenüber Barcode?",["Auslesen ohne direkten Sichtkontakt","billiger in der Herstellung","funktioniert nur bei Sicht","kann keine Daten speichern"],0,"H 2022 e."],
+["Nachteil von RFID?",["aufwendig und kostenintensiv","braucht Sichtkontakt","speichert kaum Daten","nicht maschinenlesbar"],0,"Laut IHK-Lösung."],
+["Nachteil von QR-Code und Barcode?",["bei Verschmutzung oder Sichtbehinderung nicht lesbar","sehr teuer","braucht Strom","nur per Funk lesbar"],0,"Optische Verfahren."],
+["Welches Gerät passt zum Desk-Sharing mit Homeoffice am besten?",["Notebook mit Dockingstation","Desktop-PC","All-in-One-PC","Smartphone"],0,"Mobil und im Büro ergonomisch."],
+["Nachteil eines All-in-One-PCs?",["kaum aufrüstbar, bei Defekt fällt alles aus","braucht viel Platz","viele Kabel","nicht mit Monitor"],0,"Monitor und PC in einem."],
+["Vorteil eines Desktop-PCs?",["leistungsstark und gut erweiterbar","sehr mobil","eingebauter Akku","kein Monitor nötig"],0,"Gut für CAD."],
+["Warum erfüllt ein Tablet die Anforderungen an einen Bildschirmarbeitsplatz nicht?",["Bildschirm klein und nicht verstellbar, keine getrennte Tastatur","weil es zu schwer ist","weil es kein WLAN hat","weil es zu laut ist"],0,"H 2023 b."],
+["Wie wird ein Notebook ergonomischer?",["Notebookständer mit externer Tastatur und Maus","Helligkeit auf Minimum","auf den Schoß stellen","Bildschirm stark neigen"],0,"Oder Dockingstation mit externem Monitor."],
+["Was braucht ein Telearbeitsplatz für den Zugriff auf Firmendaten?",["sichere Internetverbindung mit VPN","nur einen USB-Stick","eine Faxleitung","einen zweiten Drucker"],0,"H 2023 a."],
+["Welche Anforderung gilt laut ArbStättV für den Bildschirm?",["frei dreh- und neigbar, reflexionsarm","immer genau 24 Zoll","glänzende Oberfläche","fest an die Wand montiert"],0,"Anhang 6."],
+["Wie wird der Bildschirm zum Fenster aufgestellt?",["im rechten Winkel zum Fenster","mit dem Rücken zum Fenster","direkt vor dem Fenster","egal"],0,"Vermeidet Blendung und Spiegelung."],
+["Welches Hilfsmittel unterstützt Menschen mit Sehschwäche?",["größerer Monitor und Bildschirmlupe","Trackball","Fußstütze","Headset"],0,"Barrierefreiheit (4.02)."],
+["Welches Hilfsmittel hilft blinden Nutzern?",["Screenreader mit Braillezeile","größere Maus","heller Monitor","Fußschalter"],0,"Ausgabe als Sprache oder Blindenschrift."],
+["Welches Hilfsmittel hilft bei motorischer Einschränkung?",["Spracheingabe per Mikrofon","Bildschirmlupe","Braillezeile","Blaulichtfilter"],0,"Auch Trackball, große Tasten."],
+["Wozu dient bei der Überwachungskamera die IR-Variante?",["Aufnahmen bei Dunkelheit","höhere Bildrate","WLAN-Verbindung","Akkubetrieb"],0,"F 2026 ab."],
+["Wozu dient die Heizung in der Außenkamera?",["gegen Beschlag, Eis und Kälte","für schnelleren Autofokus","für mehr Farben","gegen Hacker"],0,"Erhöht die Leistungsaufnahme auf 24 W."],
+["Welches Siegel steht für umweltfreundliche IT?",["Blauer Engel","CE allein","Wi-Fi Certified","HDMI Licensed"],0,"Auch TCO Certified, Energy Star."],
+["Was gehört zu den ökonomischen Aspekten beim Kauf?",["laufende Kosten und Nutzungsdauer","Recyclingfähigkeit","Siegel","Lautstärke"],0,"Plus Anschaffung."],
+["Was gehört zu den ökologischen Aspekten?",["Energieverbrauch und Recyclingfähigkeit","Lizenzkosten","Leasingrate","Supportzeiten"],0,"Auch Reparierbarkeit."],
+["Was bietet ein Mainboard-Chipsatz unter anderem?",["Anschlüsse wie SATA, USB, PCIe","den Arbeitsspeicher selbst","die Stromversorgung des Hauses","das Betriebssystem"],0,"Muss zur CPU passen."],
+["Was beschreibt der Formfaktor eines Mainboards?",["Größe und Befestigung, z. B. ATX, Micro-ATX","die Taktfrequenz","den RAM-Typ","die Anzahl der Kerne"],0,"Muss zum Gehäuse passen."]
+];
+var qState=store.get("qState",null);
+function qFresh(ids){return{order:shuffle(ids),pos:0,ans:{},opt:{}}}
+if(!qState||!qState.order||qState.order.some(function(i){return i>=QZ.length}))qState=qFresh(QZ.map(function(q,i){return i}));
+function qSave(){store.set("qState",qState)}
+function qRender(){var tot=qState.order.length,done=0,right=0;qState.order.forEach(function(i){if(qState.ans[i]!==undefined){done++;if(qState.ans[i]===QZ[i][2])right++}});$("qStat").textContent="Frage "+Math.min(qState.pos+1,tot)+" von "+tot+" · beantwortet "+done+" · richtig "+right+(done?" ("+Math.round(right/done*100)+" %)":"");$("qBar").style.width=(done/tot*100)+"%";var box=$("qBox");if(qState.pos>=tot){var wrong=qState.order.filter(function(i){return qState.ans[i]!==QZ[i][2]}).length;box.innerHTML='<h2>Auswertung</h2><p>Du hast <b>'+right+' von '+tot+'</b> Fragen richtig beantwortet ('+Math.round(right/tot*100)+' %).</p><p>'+(wrong?'Mit „Falsche wiederholen“ übst du die '+wrong+' falsch beantworteten Fragen noch einmal.':'Alles richtig. Sehr gut!')+'</p>';$("qNext").style.display="none";var best=store.get("qBest",0);if(tot===QZ.length&&right>best)store.set("qBest",right);qSave();return}$("qNext").style.display="";var i=qState.order[qState.pos],q=QZ[i];if(!qState.opt[i])qState.opt[i]=shuffle([0,1,2,3]);var h='<div class="q">'+esc(q[0])+'</div>';qState.opt[i].forEach(function(o){h+='<button class="opt" data-o="'+o+'">'+esc(q[1][o])+'</button>'});h+='<div id="qFb"></div>';box.innerHTML=h;box.querySelectorAll(".opt").forEach(function(b){b.addEventListener("click",function(){qAnswer(i,+b.dataset.o)})});if(qState.ans[i]!==undefined)qShow(i);$("qNext").disabled=qState.ans[i]===undefined;qSave()}
+function qShow(i){var a=qState.ans[i],q=QZ[i];$("qBox").querySelectorAll(".opt").forEach(function(b){var o=+b.dataset.o;b.disabled=true;if(o===q[2])b.classList.add("r");else if(o===a)b.classList.add("w")});var ok=a===q[2];$("qFb").innerHTML='<div class="fb '+(ok?"r":"w")+'"><b>'+(ok?"Richtig.":"Leider falsch. Richtig ist: "+esc(q[1][q[2]]))+'</b><br>'+esc(q[3])+'</div>'}
+function qAnswer(i,o){if(qState.ans[i]!==undefined)return;qState.ans[i]=o;qShow(i);$("qNext").disabled=false;qSave();var tot=qState.order.length,done=0,right=0;qState.order.forEach(function(k){if(qState.ans[k]!==undefined){done++;if(qState.ans[k]===QZ[k][2])right++}});$("qStat").textContent="Frage "+(qState.pos+1)+" von "+tot+" · beantwortet "+done+" · richtig "+right+" ("+Math.round(right/done*100)+" %)";$("qBar").style.width=(done/tot*100)+"%"}
+$("qNext").addEventListener("click",function(){qState.pos++;qRender()});
+$("qNew").addEventListener("click",function(){qState=qFresh(QZ.map(function(q,i){return i}));qRender()});
+$("qWrong").addEventListener("click",function(){var w=qState.order.filter(function(i){return qState.ans[i]!==undefined&&qState.ans[i]!==QZ[i][2]});if(!w.length){$("qBox").insertAdjacentHTML("afterbegin",'<div class="fb r" style="margin-bottom:10px">Keine falsch beantworteten Fragen vorhanden.</div>');return}qState=qFresh(w);qRender()});
+
+function tbl(head,rows){return'<div class="tw"><table><tr>'+head.map(function(h){return"<th>"+h+"</th>"}).join("")+"</tr>"+rows.map(function(r){return"<tr>"+r.map(function(c){return"<td>"+c+"</td>"}).join("")+"</tr>"}).join("")+"</table></div>"}
+function ri(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function zuord(o){return{title:o.title,points:o.n,make:function(){return{i:shuffle(o.pool.map(function(x,k){return k})).slice(0,o.n)}},render:function(p){return{intro:o.intro,given:o.head+"<br>"+p.i.map(function(k,j){return(j+1)+". "+esc(o.pool[k][0])}).join("<br>"),subs:[{t:o.task,pt:o.n}]}},solve:function(p){return{ans:p.i.map(function(k,j){return{l:(j+1)+". "+o.pool[k][0],u:"",sel:o.opts,v:o.pool[k][1]}}),steps:p.i.map(function(k){return esc(o.pool[k][0])+" → <b>"+esc(o.pool[k][1])+"</b>"+(o.pool[k][2]?": "+esc(o.pool[k][2]):"")}),note:o.note}}}}
+var RES=[[1920,1080],[1920,1200],[2560,1440],[3440,1440],[3840,2160]];
+var DPO=["DisplayPort 1.2 reicht","erst DisplayPort 1.4 reicht","auch DisplayPort 1.4 reicht nicht"];
+var SCH=["Benutzer","Anwendungssoftware","Betriebssystem","Firmware (BIOS/UEFI) und Treiber","Hardware"];
+var SCHF=["bedient das System über die Oberfläche","erledigt die Aufgaben des Benutzers, z. B. Textverarbeitung","verwaltet Prozesse, Speicher, Dateien, Benutzer und Rechte","initialisiert die Geräte beim Start und steuert sie","führt Befehle aus, speichert Daten, Ein- und Ausgabe"];
+var ANS=[["Blauer Trapezstecker mit 15 Pins in drei Reihen, nur analog","VGA"],["Analoges Monitorsignal an einem alten Beamer","VGA"],["Breiter weißer Stecker mit Pinraster und Schrauben, ohne Tonübertragung","DVI"],["Flacher Stecker mit zwei abgeschrägten Ecken, Standard am Fernseher","HDMI"],["Bild und Ton an einen Fernseher, kein Daisy Chaining möglich","HDMI"],["Flacher Stecker mit nur einer abgeschrägten Ecke und Rastnase","DisplayPort"],["Monitore in Reihe schalten über Multi-Stream Transport (MST)","DisplayPort"],["Kleiner ovaler, verdrehsicherer Stecker für Daten, Strom und Bild","USB-C"],["Notebook über ein Kabel laden und gleichzeitig einen Monitor betreiben","USB-C"],["Ovaler Anschluss mit Blitzsymbol, sehr hohe Datenrate","Thunderbolt"],["Netzwerkbuchse mit Rastnase und Status-LEDs","RJ45"]];
+var GER=[["CAD-Arbeitsplatz mit hoher Grafikleistung, später aufrüstbar","Desktop-PC"],["Videoschnitt mit leistungsstarker Grafikkarte und mehreren Festplatten","Desktop-PC"],["Außendienst mit Präsentationen beim Kunden und Arbeit im Zug","Notebook"],["Desk-Sharing im Büro und zwei Homeoffice-Tage pro Woche","Notebook"],["Empfangstresen mit sehr wenig Platz und möglichst wenigen Kabeln","All-in-One-PC"],["Callcenter mit 80 gleichen Plätzen und zentral verwalteten virtuellen Desktops","Thin Client"],["Schulungsraum mit stromsparenden Geräten ohne lokale Datenspeicherung","Thin Client"],["Servicetechniker zeigt dem Kunden vor Ort Pläne auf einem großen Touchscreen, ohne Tastatur","Tablet"],["Bestätigung per Authenticator-App und telefonische Erreichbarkeit unterwegs","Smartphone"]];
+var CLD=[["Die Firma mietet virtuelle Server und verwaltet Betriebssystem und Software selbst.","IaaS"],["Speicher und Rechenleistung werden stundenweise nach Bedarf gemietet.","IaaS"],["Entwickler laden ihre Web-App hoch, Laufzeitumgebung und Datenbank stellt der Anbieter.","PaaS"],["Die Mitarbeitenden nutzen das Ticketsystem im Browser, der Anbieter kümmert sich um Betrieb und Updates.","SaaS"],["Word und Excel werden als Abo über den Browser genutzt.","SaaS"],["Jeder Mitarbeitende bekommt einen kompletten Windows-Desktop aus dem Rechenzentrum des Anbieters.","DaaS"],["Der Mailserver läuft im eigenen Serverraum und wird von der eigenen IT gewartet.","On-premises"],["Die Software wird auf eigenen Servern installiert, weil die Daten das Haus nicht verlassen dürfen.","On-premises"]];
+var SWT=[["Office-Paket mit Textverarbeitung und Tabellenkalkulation","Standardsoftware"],["Webbrowser","Standardsoftware"],["Datenbankmanagementsystem","Standardsoftware"],["ERP-System für Warenwirtschaft und Buchhaltung","Branchensoftware"],["CRM-System zur Kundenverwaltung","Branchensoftware"],["Praxisverwaltung für Arztpraxen","Branchensoftware"],["Eigens für eine Spedition programmierte Tourenplanung","Individualsoftware"],["Betriebssystem","Systemsoftware"],["Grafikkartentreiber","Systemsoftware"],["Compiler","Entwicklungssystem"],["Debugger","Entwicklungssystem"],["Integrierte Entwicklungsumgebung (IDE)","Entwicklungssystem"]];
+var NET=[["Leitet Frames anhand der MAC-Adresstabelle an den richtigen Port.","Switch"],["Versorgt Kameras per PoE und verbindet sie im LAN.","Switch"],["Verbindet das Netz 192.168.10.0/24 mit dem Netz 192.168.20.0/24.","Router"],["Leitet Pakete anhand der Ziel-IP-Adresse ins Internet weiter.","Router"],["Bindet Notebooks per Funk in das kabelgebundene LAN ein.","Access Point"],["Bringt WLAN in die Lagerhalle, per Kabel am Switch angeschlossen.","Access Point"],["Übersetzt Daten von Funksensoren mit eigenem Protokoll in IP-Pakete.","Gateway"],["Verbindet eine alte ISDN-Telefonanlage mit dem VoIP-Netz.","Gateway"]];
+var KEN=[["Lesbar ohne Sichtkontakt, z. B. durch die Verpackung","RFID"],["Mehrere Etiketten werden im Vorbeifahren gleichzeitig erfasst","RFID"],["Chip und Antenne machen die Herstellung aufwendig und teuer","RFID"],["Zweidimensionale Punktmatrix, speichert z. B. eine ganze URL","QR-Code"],["Mit jeder Smartphone-Kamera lesbar, eingebaute Fehlerkorrektur","QR-Code"],["Eindimensionale Striche, enthält meist nur eine Artikelnummer","Barcode"],["Klassische EAN-Kennzeichnung an der Supermarktkasse","Barcode"]];
+var ERG=[["Die Bildschirmoberkante des Notebooks liegt weit unter Augenhöhe.","Notebookständer"],["Nach dem Hochstellen des Notebooks fehlt eine bequeme Eingabemöglichkeit.","Externe Tastatur und Maus"],["Monitor, Netzwerk, Tastatur und Strom sollen mit einem Handgriff verbunden werden.","Dockingstation"],["Der 13-Zoll-Bildschirm ist für Tabellen mit vielen Spalten zu klein.","Externer Monitor"],["Hotline-Mitarbeitende telefonieren über den PC und brauchen beide Hände frei.","Headset"],["Eine Mitarbeiterin mit starker Sehschwäche kann normale Schriftgrößen nicht lesen.","Bildschirmlupe"],["Ein blinder Kollege möchte Texte in Blindenschrift lesen.","Braillezeile"],["Ein Kollege kann nach einem Unfall die Tastatur kaum bedienen.","Spracheingabe"],["Wechsel zwischen Sitzen und Stehen, auch für Rollstuhlfahrende geeignet.","Höhenverstellbarer Tisch"]];
+var GEN={
+mst:{title:"Daisy Chaining: Reicht die Bandbreite?",points:6,make:function(){var o,t;do{var r=pick(RES);o={n:ri(2,4),w:r[0],h:r[1],f:pick([60,60,75,144]),b:pick([24,24,30])};t=o.n*o.w*o.h*o.f*o.b/1e9}while(Math.abs(t-17.28)<0.15||Math.abs(t-25.92)<0.15||o.w*o.h*o.f*o.b/1e9>25.92);return o},
+render:function(p){return{intro:"Am Leitstand sollen <b>"+p.n+" Monitore</b> per Daisy Chaining (DisplayPort MST) an einem einzigen Ausgang betrieben werden. Jeder Monitor läuft mit <b>"+p.w+" × "+p.h+" Pixeln</b> bei <b>"+p.f+" Hz</b> und <b>"+p.b+" bit</b> Farbtiefe. Austastlücken und Kompression (DSC) werden nicht berücksichtigt. Rechnen Sie mit 1 Gbit = 10<sup>9</sup> bit.",given:tbl(["Standard","Nutzbare Datenrate"],[["DisplayPort 1.2","17,28 Gbit/s"],["DisplayPort 1.4","25,92 Gbit/s"]]),subs:[{t:"a) Berechnen Sie die Datenrate für einen Monitor und für alle Monitore zusammen in Gbit/s.",pt:3},{t:"b) Welcher Standard reicht mindestens aus?",pt:1},{t:"c) Wie viele dieser Monitore könnten an DisplayPort 1.4 höchstens betrieben werden?",pt:2}]}},
+solve:function(p){var e=p.w*p.h*p.f*p.b/1e9,t=e*p.n,k=t<=17.28?0:t<=25.92?1:2,m=Math.floor(25.92/e+1e-9);return{ans:[{l:"a) ein Monitor",u:"Gbit/s",v:e,tol:0.01},{l:"a) alle Monitore",u:"Gbit/s",v:t,tol:0.02},{l:"b) Ergebnis",u:"",sel:DPO,v:DPO[k]},{l:"c) max. Monitore an DP 1.4",u:"",v:m,tol:0}],steps:["Ein Monitor: "+p.w+" · "+p.h+" · "+p.f+" Hz · "+p.b+" bit = "+fmt(p.w*p.h*p.f*p.b,0)+" bit/s = <b>"+fmt(e,3)+" Gbit/s</b>","Alle: "+p.n+" · "+fmt(e,3)+" = <b>"+fmt(t,3)+" Gbit/s</b>","Vergleich: "+fmt(t,2)+(t<=17.28?" ≤ 17,28 → DisplayPort 1.2 reicht":t<=25.92?" > 17,28 und ≤ 25,92 → erst DisplayPort 1.4 reicht":" > 25,92 → auch DisplayPort 1.4 reicht nicht, Monitore auf mehrere Ausgänge verteilen oder Auflösung/Bildrate senken")+" → <b>"+DPO[k]+"</b>","c) 25,92 / "+fmt(e,3)+" = "+fmt(25.92/e,2)+" → abrunden → <b>"+m+" Monitor"+(m===1?"":"e")+"</b>"],note:"Vgl. IHK F 2026 c: Daisy Chaining braucht DisplayPort MST oder Thunderbolt, Monitore mit DP-Ein- und Ausgang. In der Praxis kommen Austastlücken hinzu, DSC-Kompression senkt den Bedarf."}}},
+schicht:{title:"Schichtenmodell eines PCs",points:5,make:function(){return{o:shuffle([0,1,2,3,4])}},
+render:function(p){return{intro:"Zur Einordnung der Funktionsebenen eines PCs wird ein Schichtenmodell verwendet (vgl. IHK F 2023 a).",given:"Schichten (ungeordnet):<br>"+p.o.map(function(k,j){return(j+1)+". "+SCH[k]}).join("<br>"),subs:[{t:"Ordnen Sie die Schichten von oben (1) nach unten (5).",pt:5}]}},
+solve:function(p){var o=["1 (oben)","2","3","4","5 (unten)"];return{ans:p.o.map(function(k){return{l:SCH[k],u:"",sel:o,v:o[k]}}),steps:SCH.map(function(s,i){return(i+1)+". <b>"+s+"</b>: "+SCHF[i]}),note:"In der Prüfung war je eine Schicht oberhalb und unterhalb des Betriebssystems mit Funktion gefragt (4 P)."}}},
+anschluss:zuord({title:"Anschlüsse erkennen",n:5,pool:ANS,opts:["VGA","DVI","HDMI","DisplayPort","USB-C","Thunderbolt","RJ45"],intro:"Beim Einrichten neuer Monitore und PCs sollen die Anschlüsse bestimmt werden (vgl. IHK F 2022 e, F 2024 c).",head:"Beschreibungen:",task:"Ordnen Sie jeder Beschreibung den Anschluss zu.",note:"HDMI: zwei abgeschrägte Ecken. DisplayPort: eine abgeschrägte Ecke."}),
+geraet:zuord({title:"Passende Geräteklasse wählen",n:5,pool:GER,opts:["Desktop-PC","Notebook","All-in-One-PC","Thin Client","Tablet","Smartphone"],intro:"Für verschiedene Arbeitsplätze soll die passende Geräteklasse ausgewählt werden (4.02).",head:"Einsatzbereiche:",task:"Ordnen Sie jedem Einsatzbereich die am besten passende Geräteklasse zu.",note:"Immer mit der Situation begründen: Mobilität, Leistung, Platz, zentrale Verwaltung."}),
+cloud:zuord({title:"Cloudmodelle unterscheiden",n:5,pool:CLD,opts:["IaaS","PaaS","SaaS","DaaS","On-premises"],intro:"Ein Unternehmen prüft verschiedene Betriebsmodelle für seine IT.",head:"Beschreibungen:",task:"Ordnen Sie jedes Szenario dem Betriebsmodell zu.",note:"SaaS = eine Anwendung, DaaS = ganzer Desktop, IaaS = Infrastruktur."}),
+software:zuord({title:"Softwarearten unterscheiden",n:6,pool:SWT,opts:["Standardsoftware","Branchensoftware","Individualsoftware","Systemsoftware","Entwicklungssystem"],intro:"Für eine Softwareübersicht sollen Programme eingeordnet werden (Katalog 3.01).",head:"Software:",task:"Ordnen Sie jedes Programm der Softwareart zu.",note:"Der Prüfungskatalog nennt ERP, SCM und CRM als Beispiele für Branchensoftware."}),
+netz:zuord({title:"Netzwerkkomponenten unterscheiden",n:5,pool:NET,opts:["Switch","Router","Access Point","Gateway"],intro:"Für ein Lager mit Büro werden Netzwerkkomponenten geplant.",head:"Aufgaben:",task:"Ordnen Sie jeder Aufgabe die passende Netzwerkkomponente zu.",note:"Switch = Schicht 2 (MAC), Router = Schicht 3 (IP), Gateway übersetzt zwischen Protokollen."}),
+kennz:zuord({title:"Barcode, QR-Code oder RFID",n:5,pool:KEN,opts:["Barcode","QR-Code","RFID"],intro:"Für die Kennzeichnung von Kartonrollen werden Verfahren verglichen (vgl. IHK H 2022 e).",head:"Eigenschaften:",task:"Ordnen Sie jede Eigenschaft dem Verfahren zu.",note:"RFID braucht keinen Sichtkontakt, Barcode und QR-Code schon."}),
+ergo:zuord({title:"Arbeitsplatz ergonomisch und barrierefrei ausstatten",n:5,pool:ERG,opts:["Externer Monitor","Notebookständer","Externe Tastatur und Maus","Dockingstation","Headset","Bildschirmlupe","Braillezeile","Spracheingabe","Höhenverstellbarer Tisch"],intro:"Mehrere Arbeitsplätze sollen ergonomischer und barrierefrei gestaltet werden (4.02).",head:"Situationen:",task:"Ordnen Sie jeder Situation das passende Hilfsmittel zu.",note:"Vgl. IHK H 2023 c und F 2026 ec."})
+};
+var TXT=[
+{id:"t_m2",title:"M.2-SSD oder SATA-SSD",points:2,intro:"Als Datenspeicher soll eine SSD eingebaut werden. Zur Wahl stehen eine SATA-SSD und eine M.2-SSD.",subs:[{t:"Nennen Sie einen Vorteil und einen Nachteil einer M.2-SSD gegenüber einer SATA-SSD.",pt:2}],sol:"Vorteil (1 P): als NVMe über PCIe deutlich höhere Übertragungsraten (mehrere GB/s statt ca. 600 MB/s), keine Kabel, platzsparend. Nachteil (1 P): teurer pro GB, höhere Wärmeentwicklung, benötigt einen freien M.2-Steckplatz mit NVMe-Unterstützung, weniger Steckplätze (vgl. IHK F 2022 d)."},
+{id:"t_gpu",title:"Anschlüsse an der Grafikkarte",points:3,intro:"An der Grafikkarte sehen Sie: A zwei flache Buchsen mit nur einer abgeschrägten Ecke, B zwei flache Buchsen mit zwei abgeschrägten Ecken, C eine breite weiße Buchse mit Pinraster und zwei Schrauben.",subs:[{t:"Nennen Sie die Bezeichnungen der Anschlüsse A, B und C.",pt:3}],sol:"je 1 P: <b>A</b> DisplayPort, <b>B</b> HDMI, <b>C</b> DVI (DVI-D) (vgl. IHK F 2022 e)."},
+{id:"t_usb",title:"USB BIOS Flashback und USB-C",points:4,intro:"An der Rückseite des PCs ist ein USB-Anschluss umrahmt und mit „BIOS“ beschriftet, daneben eine Taste „BIOS FLBK“. Außerdem gibt es USB-3-A- und USB-C-Anschlüsse.",subs:[{t:"a) Beschreiben Sie die Besonderheit des umrahmten USB-Anschlusses.",pt:2},{t:"b) Nennen Sie zwei Vorteile des USB-C-Anschlusses gegenüber dem USB-3-Anschluss.",pt:2}],sol:"<b>a)</b> Über diesen Anschluss kann das BIOS/UEFI mit einer Datei auf einem USB-Stick per Knopfdruck aktualisiert oder wiederhergestellt werden (BIOS Flashback), auch ohne eingebaute CPU, RAM oder Grafikausgabe, z. B. damit eine neue CPU unterstützt wird (2 P).<br><b>b)</b> je 1 P: verdrehsicher steckbar, höhere Ladeleistung über Power Delivery, Bildübertragung (DisplayPort Alt Mode), Thunderbolt möglich, höhere Datenraten, kleiner Stecker für viele Gerätearten (vgl. IHK F 2022 f)."},
+{id:"t_cloud",title:"Cloud oder on-premises",points:4,intro:"Eine Workspace-Management-Software wird cloudbasiert oder on-premises angeboten.",subs:[{t:"Nennen Sie zwei Vor- und zwei Nachteile einer cloudbasierten Software gegenüber on-premises.",pt:4}],sol:"Vorteile (je 1 P): keine eigene Serverhardware, schnell skalierbar, Wartung, Updates und Sicherung durch den Anbieter, ortsunabhängiger Zugriff, planbare laufende Kosten statt hoher Anschaffung.<br>Nachteile (je 1 P): abhängig von Internetverbindung und Anbieter, Datenschutz und Serverstandort (DSGVO) müssen geprüft werden, laufende Kosten können langfristig höher sein, weniger Anpassungsmöglichkeiten, Wechsel zu einem anderen Anbieter schwierig (vgl. IHK F 2022 b)."},
+{id:"t_rfid",title:"QR-Code und RFID vergleichen",points:4,intro:"Kartonrollen sollen maschinenlesbar gekennzeichnet werden. Für den Barcode ist vorgegeben: Vorteil einfach und kostengünstig, Nachteil bei Verschmutzung nicht lesbar.",subs:[{t:"Nennen Sie je einen Vor- und Nachteil von QR-Code und RFID-Chip.",pt:4}],sol:"je 1 P laut Lösungshinweis: <b>QR-Code</b> Vorteil: einfach zu erstellen, kostengünstig, umfangreiche Datenmenge möglich. Nachteil: bei Verschmutzung oder Sichtbehinderung nicht lesbar.<br><b>RFID-Chip</b> Vorteil: Auslesen ohne direkten Sichtkontakt, umfangreiche Datenmenge möglich. Nachteil: relativ aufwendig in der Herstellung, kostenintensiv (vgl. IHK H 2022 e)."},
+{id:"t_geraet",title:"Geräteklassen vergleichen",points:4,intro:"Ein Großraumbüro mit festen Plätzen soll durch eine flexible Struktur ersetzt werden. Zur Auswahl stehen Notebook, All-in-One-PC, Thin Client und Desktop-Rechner.",subs:[{t:"Nennen Sie für jedes Modell einen Vor- und einen Nachteil.",pt:4}],sol:"je Zeile 1 P: <b>Notebook</b> mobil, Akku / kleiner Bildschirm, weniger ergonomisch, teurer. <b>All-in-One</b> platzsparend, wenige Kabel / kaum aufrüstbar, bei Defekt fällt alles aus. <b>Thin Client</b> günstig, stromsparend, zentral verwaltet / nur mit Netz und Server nutzbar. <b>Desktop</b> leistungsstark, erweiterbar, günstig / nicht mobil, braucht Platz (vgl. IHK F 2023 a)."},
+{id:"t_wahl",title:"Gerät für flexible Arbeitsplätze wählen",points:4,intro:"Mitarbeitende sollen künftig ohne festen Platz (Desk-Sharing) und teilweise im Homeoffice arbeiten.",subs:[{t:"Entscheiden Sie sich für eine Geräteklasse und begründen Sie Ihre Entscheidung.",pt:4}],sol:"z. B. <b>Notebook</b> (1 P): Es kann an jeden freien Platz und ins Homeoffice mitgenommen werden, Daten und Programme sind immer dabei (1 P). Mit Dockingstation, externem Monitor, Tastatur und Maus wird jeder Platz ergonomisch (1 P). Mit Festplattenverschlüsselung und VPN bleibt es sicher (1 P). Mit schlüssiger Begründung ist auch ein Thin Client mit virtuellem Desktop richtig (vgl. IHK F 2023 c)."},
+{id:"t_schicht",title:"Schichten um das Betriebssystem",points:4,intro:"Zur Einordnung der Funktionsebenen eines PCs wird ein Schichtenmodell verwendet. In der Mitte steht das Betriebssystem.",subs:[{t:"Benennen Sie eine Schicht oberhalb und eine Schicht unterhalb des Betriebssystems und beschreiben Sie je eine Funktion.",pt:4}],sol:"<b>Oberhalb:</b> Anwendungssoftware (1 P), erledigt die Aufgaben des Benutzers, z. B. Textverarbeitung oder Browser (1 P).<br><b>Unterhalb:</b> Hardware (1 P), führt Befehle aus und speichert Daten; oder Firmware (BIOS/UEFI) bzw. Treiber, initialisiert und steuert die Hardware (1 P) (vgl. IHK F 2023 a)."},
+{id:"t_ki",title:"KI-Chatbot bewerten",points:4,intro:"Eine Versicherung möchte Schadensfälle über einen Chatbot mit künstlicher Intelligenz regulieren.",subs:[{t:"Geben Sie je einen Vor- und Nachteil unter wirtschaftlichen und sozialen Aspekten an.",pt:4}],sol:"je Feld 1 P: <b>wirtschaftlich</b> Vorteil: rund um die Uhr erreichbar, geringere Personalkosten, schnellere Bearbeitung. Nachteil: hohe Kosten für Einführung, Lizenzen, Training und Pflege, Fehlentscheidungen verursachen Kosten.<br><b>sozial</b> Vorteil: keine Wartezeiten für Kunden, Mitarbeitende werden von Routine entlastet. Nachteil: Wegfall von Arbeitsplätzen, fehlende Empathie, Kunden ohne Technikaffinität fühlen sich ausgeschlossen, Datenschutzbedenken (vgl. IHK F 2023 a)."},
+{id:"t_tele",title:"Telearbeitsplatz ausstatten",points:4,intro:"Für einen 24/7-Service sollen Mitarbeitende im Homeoffice arbeiten. Der Teamleiter möchte dort PCs einsetzen.",subs:[{t:"Nennen und begründen Sie zwei weitere Anschaffungen oder Maßnahmen.",pt:4}],sol:"je 2 P: VPN-Zugang und stabile Internetverbindung, damit sicher auf Firmendaten zugegriffen werden kann. Headset und Webcam für Hotline und Besprechungen. Externer Monitor, Tastatur und Maus bzw. ergonomischer Stuhl und Tisch, weil auch zu Hause die Anforderungen an Bildschirmarbeitsplätze gelten. Softphone oder Telefonanbindung für die Hotline. Abschließbarer Schrank und Festplattenverschlüsselung für den Datenschutz (vgl. IHK H 2023 a)."},
+{id:"t_tablet",title:"Warum kein Tablet im Homeoffice?",points:4,intro:"Ein Kollege schlägt vor, für das Homeoffice Tablets anzuschaffen.",subs:[{t:"Erläutern Sie anhand von zwei Aspekten, warum die Anforderungen an einen Bildschirmarbeitsplatz durch ein Tablet nicht erfüllt werden.",pt:4}],sol:"je 2 P: <b>Bildschirm:</b> zu klein, oft spiegelnd, nicht frei dreh-, neig- und höhenverstellbar, Bildschirmoberkante nicht auf Augenhöhe. <b>Tastatur:</b> keine vom Bildschirm getrennte Tastatur, Bildschirmtastatur verdeckt Inhalte, keine Handauflage. <b>Haltung:</b> Kopf und Nacken nach unten gebeugt, auf Dauer Verspannungen. <b>Arbeitsweise:</b> mehrere Fenster nebeneinander kaum möglich (vgl. IHK H 2023 b)."},
+{id:"t_nbergo",title:"Notebook ergonomischer machen",points:4,intro:"Als Kompromiss werden Notebooks eingesetzt.",subs:[{t:"Beschreiben Sie zwei Möglichkeiten bzw. Ergänzungen, um die Arbeit mit den Notebooks ergonomischer zu gestalten.",pt:4}],sol:"je 2 P: <b>Dockingstation mit externem Monitor</b>: großer, höhenverstellbarer Bildschirm auf Augenhöhe, alle Geräte mit einem Handgriff verbunden. <b>Externe Tastatur und Maus</b>: Hände und Arme in entspannter Haltung, Abstand zum Bildschirm frei wählbar. <b>Notebookständer</b>: Bildschirmoberkante auf Augenhöhe, aufrechte Kopfhaltung. Entspiegelter Bildschirm und passende Schriftgröße (vgl. IHK H 2023 c)."},
+{id:"t_mon",title:"Monitoranschlüsse zuordnen",points:4,intro:"Die gelieferten Monitore haben vier verschiedene Anschlüsse: HDMI, USB-C, DVI und DisplayPort.",subs:[{t:"Beschreiben Sie für jeden Anschluss ein Erkennungsmerkmal.",pt:4}],sol:"je 1 P: <b>HDMI</b> flach, zwei abgeschrägte Ecken. <b>USB-C</b> klein, oval, verdrehsicher. <b>DVI</b> breit, meist weiß, viele Pins im Raster, Schrauben. <b>DisplayPort</b> flach, nur eine abgeschrägte Ecke, Rastnase (vgl. IHK F 2024 c, dort mit Bildern)."},
+{id:"t_ir",title:"Kamera mit IR und Heizung",points:2,intro:"Eine Überwachungskamera wird mit drei Leistungsangaben angeboten: typisch 5 W, mit IR 13 W, mit IR und Heizung 24 W.",subs:[{t:"Nennen Sie den Zweck der Varianten mit „IR“ bzw. „heater“.",pt:2}],sol:"je 1 P: <b>IR</b> (Infrarot-LEDs): Aufnahmen auch bei Dunkelheit (Nachtsicht). <b>Heater</b> (Heizung): Betrieb im Außenbereich bei Kälte, verhindert Beschlag, Eis und Kondenswasser. Je nach Einsatzort wird gewählt, was nötig ist, und danach Leistungsbedarf und PoE-Standard geplant (vgl. IHK F 2026 ab)."},
+{id:"t_daisy",title:"Monitore per Daisy Chaining anschließen",points:6,intro:"Vier Kamerabilder sollen auf vier Monitoren angezeigt werden. Das IO-Panel des PCs hat DisplayPort, HDMI, mehrere USB-A, RJ45 und einen USB-C-Anschluss mit Blitzsymbol. Laut Recherche brauchen Daisy Chains Monitore mit DisplayPort / Thunderbolt Multi-Stream Transport (MST).",subs:[{t:"a) Nennen Sie einen Vorteil dieser Verbindungsart.",pt:1},{t:"b) Erläutern Sie die technische Voraussetzung.",pt:3},{t:"c) Beschreiben Sie, wie die vier Monitore anzuschließen sind.",pt:2}],sol:"<b>a)</b> Nur ein Videoausgang am PC und weniger Kabel nötig (1 P).<br><b>b)</b> Der Ausgang am PC bzw. die Grafikkarte unterstützt DisplayPort ab Version 1.2 mit MST oder Thunderbolt. Die Monitore unterstützen MST und haben einen DP-Eingang und einen DP-Ausgang (der letzte Monitor braucht keinen Ausgang). MST muss im Monitormenü aktiviert sein, und die Bandbreite muss für alle Monitore reichen (3 P).<br><b>c)</b> Kabel vom DisplayPort (oder vom Thunderbolt-Anschluss) des IO-Panels zum DP-Eingang von Monitor 1, dann jeweils vom DP-Ausgang eines Monitors zum DP-Eingang des nächsten, bis Monitor 4. HDMI eignet sich nicht (2 P) (vgl. IHK F 2026 c)."},
+{id:"t_ergo",title:"Bildschirmarbeitsplatz ergonomischer machen",points:4,intro:"Einige Bildschirmarbeitsplätze haben einen kleinen Monitor direkt auf dem Tisch, Notebooks ohne externe Geräte und einfache Stühle. Das Arbeiten soll erleichtert werden.",subs:[{t:"Nennen Sie vier Maßnahmen, um den Arbeitsplatz ergonomischer zu gestalten.",pt:4}],sol:"je 1 P: Monitor auf Augenhöhe und in etwa Armlänge Abstand aufstellen bzw. Monitorarm, größerer oder zweiter Monitor, externe Tastatur und Maus, Notebookständer oder Dockingstation, höhenverstellbarer Schreibtisch, ergonomischer, einstellbarer Bürostuhl, Fußstütze, blendfreie Beleuchtung, Bildschirm im rechten Winkel zum Fenster (vgl. IHK F 2026 ec)."}
+];
+var GORDER=["mst","schicht","anschluss","geraet","cloud","software","netz","kennz","ergo"];
+var pData=store.get("pData",{});
+var pIn=store.get("pIn",{});
+var pSelf=store.get("pSelf",{});
+var pOpen=store.get("pOpen",{});
+function pSave(){store.set("pData",pData);store.set("pIn",pIn);store.set("pSelf",pSelf);store.set("pOpen",pOpen)}
+function ensure(k){if(!pData[k])pData[k]=GEN[k].make()}
+function inputVal(key){return pIn[key]===undefined?"":pIn[key]}
+function selfSel(id,max){var v=pSelf[id];var h='<div class="self"><b>Selbstbewertung:</b><select data-self="'+id+'"><option value="">– Punkte –</option>';for(var i=0;i<=max;i+=0.5){h+='<option value="'+i+'"'+(v!==undefined&&+v===i?" selected":"")+'>'+fmt(i,1)+' von '+max+'</option>'}return h+'</select></div>'}
+function pRender(){var L=$("pList"),h="",nr=1;GORDER.forEach(function(k){ensure(k);var g=GEN[k],p=pData[k],r=g.render(p),s=g.solve(p);h+='<div class="task" id="task_'+k+'"><h3>'+nr+++'. '+esc(g.title)+'<span>'+g.points+' Punkte</span></h3><p>'+r.intro+'</p><div class="given">'+r.given+'</div>';r.subs.forEach(function(sb,j){h+='<div class="sub"><span class="pt">'+sb.pt+' P</span>'+sb.t+'</div>'});h+='<textarea data-in="'+k+'_weg" placeholder="Lösungsweg / Notizen">'+esc(inputVal(k+"_weg"))+'</textarea>';s.ans.forEach(function(a,j){var key=k+"_a"+j;h+='<div class="ans'+(a.txt||(a.sel&&a.sel.some(function(o){return o.length>22}))?" wide":"")+'"><label for="in_'+key+'">'+esc(a.l)+'</label>';if(a.sel){h+='<select id="in_'+key+'" data-in="'+key+'"><option value="">wählen</option>'+a.sel.map(function(o){return'<option'+(inputVal(key)===o?" selected":"")+'>'+esc(o)+'</option>'}).join("")+'</select>'}else{h+='<input id="in_'+key+'" data-in="'+key+'" '+(a.txt?'spellcheck="false" autocapitalize="off"':'inputmode="decimal"')+' autocomplete="off" value="'+esc(inputVal(key))+'">'}h+='<span class="u">'+esc(a.u)+'</span></div>'});h+='<div class="row" style="margin-top:8px"><button class="btn" data-check="'+k+'">Ergebnisse prüfen</button><button class="btn sec" data-new="'+k+'">Neue Variante</button></div><div data-res="'+k+'"></div><details data-det="'+k+'"'+(pOpen[k]?" open":"")+'><summary>Musterlösung mit Lösungsweg</summary><ol class="steps">'+s.steps.map(function(x){return"<li>"+x+"</li>"}).join("")+'</ol><p><b>Ergebnisse:</b> '+s.ans.map(function(a){return esc(a.l)+": <b>"+(a.sel||a.txt?esc(a.v):fmt(a.v,2))+" "+esc(a.u)+"</b>"}).join(" · ")+'</p><p class="stat">'+esc(s.note)+'</p></details>'+selfSel(k,g.points)+'</div>'});TXT.forEach(function(t){h+='<div class="task" id="task_'+t.id+'"><h3>'+nr+++'. '+esc(t.title)+'<span>'+t.points+' Punkte</span></h3><p>'+t.intro+'</p>';t.subs.forEach(function(sb,j){var key=t.id+"_"+j;h+='<div class="sub"><span class="pt">'+sb.pt+' P</span>'+esc(sb.t)+'</div><textarea data-in="'+key+'" placeholder="Ihre Antwort">'+esc(inputVal(key))+'</textarea>'});h+='<details data-det="'+t.id+'"'+(pOpen[t.id]?" open":"")+'><summary>Musterlösung und Bewertung</summary><p>'+t.sol+'</p></details>'+selfSel(t.id,t.points)+'</div>'});L.innerHTML=h;pSave();pSum()}
+function pCheck(k){var s=GEN[k].solve(pData[k]),ok=0;s.ans.forEach(function(a,j){var el=$("in_"+k+"_a"+j),val=el.value,good;if(a.chk){good=a.chk(val)}else if(a.sel){good=val===a.v}else{var n=parseNum(val);good=!isNaN(n)&&Math.abs(n-a.v)<=a.tol+1e-9}el.classList.remove("r","w");el.classList.add(good?"r":"w");if(good)ok++});document.querySelector('[data-res="'+k+'"]').innerHTML='<div class="fb '+(ok===s.ans.length?"r":"w")+'">'+ok+" von "+s.ans.length+" Ergebnissen richtig."+(ok===s.ans.length?" Prüfe noch deinen Lösungsweg in der Musterlösung.":" Vergleiche deinen Lösungsweg mit der Musterlösung.")+'</div>'}
+function pSum(){var max=0,got=0,rated=0,mr=0;GORDER.forEach(function(k){max+=GEN[k].points;if(pSelf[k]!==undefined&&pSelf[k]!==""){got+=+pSelf[k];rated++;mr+=GEN[k].points}});TXT.forEach(function(t){max+=t.points;if(pSelf[t.id]!==undefined&&pSelf[t.id]!==""){got+=+pSelf[t.id];rated++;mr+=t.points}});var tot=GORDER.length+TXT.length;$("pSum").innerHTML="Selbstbewertung: <b>"+fmt(got,1)+" von "+mr+" P</b> ("+rated+" von "+tot+" Aufgaben bewertet, gesamt "+max+" P)";if(!mr){$("pNote").textContent="";return}var pc=got/mr*100,n=pc>=92?1:pc>=81?2:pc>=67?3:pc>=50?4:pc>=30?5:6;$("pNote").innerHTML=fmt(pc,1)+" % → IHK-Note <b>"+n+"</b>"}
+$("pList").addEventListener("input",function(e){var k=e.target.dataset.in;if(k){pIn[k]=e.target.value;pSave()}});
+$("pList").addEventListener("change",function(e){var s=e.target.dataset.self;if(s!==undefined){pSelf[s]=e.target.value;pSave();pSum()}var k=e.target.dataset.in;if(k){pIn[k]=e.target.value;pSave()}});
+$("pList").addEventListener("toggle",function(e){var d=e.target.dataset&&e.target.dataset.det;if(d){pOpen[d]=e.target.open;pSave()}},true);
+$("pList").addEventListener("click",function(e){var c=e.target.dataset.check,n=e.target.dataset["new"];if(c)pCheck(c);if(n){pData[n]=GEN[n].make();Object.keys(pIn).forEach(function(x){if(x.indexOf(n+"_")===0)delete pIn[x]});delete pSelf[n];pOpen[n]=false;pSave();pRender();var el=$("task_"+n);if(el)el.scrollIntoView({block:"start"})}});
+$("pAllNew").addEventListener("click",function(){GORDER.forEach(function(k){pData[k]=GEN[k].make();Object.keys(pIn).forEach(function(x){if(x.indexOf(k+"_")===0)delete pIn[x]});delete pSelf[k];pOpen[k]=false});pSave();pRender()});
+$("pReset").addEventListener("click",function(){pIn={};pSelf={};pOpen={};pSave();pRender()});
+
+kRender();qRender();pRender();
+showTab(store.get("tab","zettel"));
+
+})();
+</script>
+</body>
+</html>

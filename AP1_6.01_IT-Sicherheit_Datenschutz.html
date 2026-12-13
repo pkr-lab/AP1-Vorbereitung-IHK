@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AP1 · 6.01 IT-Sicherheit und Datenschutz</title>
+<style>
+:root{--bg:#f4f6f9;--card:#fff;--ink:#1d2430;--mut:#5b6575;--line:#dde2ea;--acc:#1f5fbf;--acc2:#e8f0fc;--ok:#1d8a4e;--okb:#e5f5ec;--bad:#c0392b;--badb:#fbeaea;--warn:#a86400;--warnb:#fff4e0}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;font-size:16px}
+header{background:#14213d;color:#fff;padding:14px 16px 0}
+header h1{margin:0;font-size:1.15rem;font-weight:650}
+header p{margin:2px 0 10px;color:#c8d1e0;font-size:.85rem}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav button{flex:1 1 0;white-space:nowrap;background:transparent;border:0;color:#c8d1e0;padding:10px 14px;font-size:.95rem;border-bottom:3px solid transparent;cursor:pointer;font-weight:600}
+nav button.on{color:#fff;border-bottom-color:#7fb0ff}
+main{max-width:920px;margin:0 auto;padding:16px}
+section.tab{display:none}
+section.tab.on{display:block}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+h2{font-size:1.15rem;margin:0 0 10px}
+h3{font-size:1rem;margin:16px 0 6px}
+table{border-collapse:collapse;width:100%;font-size:.9rem;margin:8px 0}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#eef2f7}
+.tw{overflow-x:auto}
+.merk{background:var(--acc2);border-left:4px solid var(--acc);padding:8px 12px;border-radius:6px;margin:8px 0}
+.err{background:var(--badb);border-left:4px solid var(--bad);padding:8px 12px;border-radius:6px;margin:8px 0}
+.bsp{background:#f7f9fc;border:1px dashed #b9c4d6;padding:8px 12px;border-radius:6px;margin:8px 0;font-size:.93rem}
+code,.mono{font-family:ui-monospace,Consolas,monospace;font-size:.9em}
+.toc{display:flex;flex-wrap:wrap;gap:6px}
+.toc a{background:var(--acc2);color:var(--acc);text-decoration:none;padding:4px 10px;border-radius:14px;font-size:.85rem}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:9px 14px;font-size:.92rem;cursor:pointer;font-weight:600}
+.btn.sec{background:#e4e9f1;color:var(--ink)}
+.btn.ok{background:var(--ok)}
+.btn.bad{background:var(--bad)}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.stat{font-size:.88rem;color:var(--mut)}
+.bar{height:8px;background:#e4e9f1;border-radius:4px;overflow:hidden;margin:8px 0}
+.bar>i{display:block;height:100%;background:var(--ok);width:0}
+.flip{perspective:1200px;margin:12px 0;cursor:pointer;user-select:none}
+.flip .in{position:relative;min-height:210px;transition:transform .45s;transform-style:preserve-3d}
+.flip.turn .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px;padding:20px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:1.05rem;border:1px solid var(--line)}
+.flip .f{background:#fff;font-weight:650}
+.flip .b{background:#fffdf3;transform:rotateY(180deg)}
+.hint{font-size:.8rem;color:var(--mut);text-align:center}
+.q{font-weight:650;margin-bottom:10px}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:6px 0;font-size:.95rem;cursor:pointer;color:var(--ink)}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt.r{background:var(--okb);border-color:var(--ok)}
+.opt.w{background:var(--badb);border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.fb{margin-top:10px;padding:10px 12px;border-radius:8px;font-size:.93rem}
+.fb.r{background:var(--okb)}
+.fb.w{background:var(--badb)}
+.task{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+.task h3{margin-top:0;display:flex;justify-content:space-between;gap:10px}
+.task h3 span{white-space:nowrap;color:var(--mut);font-weight:600}
+.given{background:#f7f9fc;border-radius:8px;padding:8px 12px;margin:8px 0;font-size:.93rem}
+.sub{margin:10px 0}
+.sub .pt{float:right;color:var(--mut);font-size:.85rem;margin-left:8px}
+textarea{width:100%;min-height:80px;border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit;font-size:.93rem;resize:vertical}
+.ans{display:grid;grid-template-columns:1fr 190px 40px;gap:6px;align-items:center;margin:4px 0;font-size:.92rem}
+.ans input,.ans select{padding:7px 8px;border:1px solid var(--line);border-radius:6px;font:inherit;width:100%}
+.ans input.r,.ans select.r{border-color:var(--ok);background:var(--okb)}
+.ans input.w,.ans select.w{border-color:var(--bad);background:var(--badb)}
+.ans .u{color:var(--mut);font-size:.85rem}
+.ans.wide{grid-template-columns:1fr 2fr 40px}
+.con{background:#0f172a;color:#e2e8f0;font-family:ui-monospace,Consolas,monospace;font-size:.72rem;white-space:pre-wrap;overflow-wrap:anywhere;padding:10px;border-radius:6px;margin:4px 0;line-height:1.4}
+.mono{font-family:ui-monospace,Consolas,monospace;word-break:break-all}
+details{margin-top:10px;border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:#fcfcfd}
+details summary{cursor:pointer;font-weight:650;color:var(--acc)}
+.steps{margin:8px 0;padding-left:20px;overflow-wrap:anywhere}
+.task details p{overflow-wrap:anywhere}
+.steps li{margin:4px 0}
+.self{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:.9rem}
+.self select{padding:6px;border-radius:6px;border:1px solid var(--line);font:inherit}
+.sumbox{position:sticky;bottom:0;background:#14213d;color:#fff;border-radius:10px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:10px}
+.pill{display:inline-block;padding:2px 8px;border-radius:10px;font-size:.78rem;font-weight:650;background:var(--warnb);color:var(--warn)}
+@media (max-width:560px){nav button{padding:10px 6px;font-size:.86rem}.sumbox{padding:8px 12px;font-size:.85rem}main{padding:10px}.box,.task{padding:12px}.ans{grid-template-columns:1fr 1fr;}.ans .u{grid-column:2}.ans.wide{grid-template-columns:1fr}.ans.wide .u{display:none}th,td{padding:5px}}
+</style>
+</head>
+<body>
+<header>
+<h1>AP1 · Kategorie 6.01 – IT-Sicherheit und Datenschutz auf Grundschutzniveau</h1>
+<p>Fragenkomplex 06 · in 5 von 7 Prüfungen · 43 Punkte gesamt · Schutzziele, TOM, Verschlüsselung, Malware, DSGVO</p>
+<nav id="nav">
+<button data-t="zettel" class="on">Lernzettel</button>
+<button data-t="karten">Lernkarten</button>
+<button data-t="quiz">Quiz</button>
+<button data-t="pruef">Prüfungsaufgaben</button>
+</nav>
+</header>
+<main>
+
+<section class="tab on" id="zettel">
+<div class="box">
+<h2>Worum geht es?</h2>
+<p>Katalog 6.01: Regelungen zur IT-Sicherheit auf Grundschutzniveau im eigenen Arbeitsbereich analysieren, anwenden und ihre Einhaltung überprüfen: Verfügbarkeit, Vertraulichkeit und Integrität, technisch-organisatorische Maßnahmen (TOM), IT-Sicherheitsbeauftragter und Datenschutzbeauftragter, Passwort-Policy, Virenschutz und Personal Firewall, Verschlüsselung (symmetrisch, asymmetrisch, hybrid), personelle Maßnahmen und Sicherheitsbewusstsein, Auszüge aus dem BSI IT-Grundschutz-Kompendium, Datenschutzgesetze (DSGVO, BDSG): personenbezogene Daten, Rechte der Betroffenen, Einwilligung, Anonymisierung und Pseudonymisierung.</p>
+<div class="tw"><table>
+<tr><th>Prüfung</th><th>Was gefragt wurde</th><th>Punkte</th></tr>
+<tr><td>Herbst 2021</td><td>Sicherheitsmaßnahmen den Schutzzielen zuordnen und begründen, Maßnahmen zu BSI-Basis-Anforderungen (Autoupdate, Rollentrennung), besonders geschützte Daten mit Rechtsgrundlage</td><td>10</td></tr>
+<tr><td>Frühjahr 2023</td><td>Zwei Aufgaben des BSI, Datenschutzanforderungen bei der Protokollierung</td><td>6</td></tr>
+<tr><td>Herbst 2023</td><td>Zwei Datenschutzgesetze, TOM für die Telearbeit, Vertraulichkeit und Integrität bei SSD-Verschlüsselung</td><td>10</td></tr>
+<tr><td>Frühjahr 2024</td><td>Geheimhaltung unterwegs (Maßnahme und Folge), Malware-Arten mit Merkmal, Schutz vor Malware</td><td>15</td></tr>
+<tr><td>Frühjahr 2026</td><td>Rechtliche Verpflichtung bei Kameras mit Aufnahmen</td><td>2</td></tr>
+</table></div>
+<div class="toc">
+<a href="#z-ziele">Schutzziele</a><a href="#z-tom">Maßnahmen und TOM</a><a href="#z-rollen">ISB und DSB</a><a href="#z-pw">Passwort-Policy</a><a href="#z-tech">Technische Maßnahmen</a><a href="#z-mal">Malware</a><a href="#z-krypto">Verschlüsselung</a><a href="#z-pers">Personelle Maßnahmen</a><a href="#z-bsi">BSI und Grundschutz</a><a href="#z-gesetz">Datenschutzgesetze</a><a href="#z-pbd">Personenbezogene Daten</a><a href="#z-grund">Grundsätze und Einwilligung</a><a href="#z-rechte">Betroffenenrechte</a><a href="#z-anon">Anonymisierung</a><a href="#z-pflicht">Pflichten im Betrieb</a><a href="#z-fehler">Typische Fehler</a>
+</div>
+</div>
+
+<div class="box" id="z-ziele">
+<h2>1. Schutzziele der Informationssicherheit</h2>
+<div class="tw"><table>
+<tr><th>Schutzziel</th><th>Bedeutung</th><th>Typische Maßnahmen</th></tr>
+<tr><td><b>Vertraulichkeit</b></td><td>Nur Berechtigte können Informationen lesen.</td><td>Verschlüsselung, Zugriffsrechte, sichere Passwörter, Blickschutzfolie, Bildschirmsperre</td></tr>
+<tr><td><b>Integrität</b></td><td>Daten sind vollständig und unverändert, Änderungen werden erkannt.</td><td>Hashwerte, digitale Signaturen, Prüfsummen, Schreibrechte begrenzen, Protokollierung von Änderungen</td></tr>
+<tr><td><b>Verfügbarkeit</b></td><td>Systeme und Daten sind nutzbar, wenn sie gebraucht werden.</td><td>Datensicherung, USV, redundante Hardware, Virenschutz, Wartungsverträge</td></tr>
+</table></div>
+<p>Weitere Ziele: <b>Authentizität</b> (Echtheit, der Absender ist der, der er vorgibt zu sein) und <b>Verbindlichkeit/Nichtabstreitbarkeit</b> (eine Handlung kann nicht geleugnet werden), beides z. B. durch digitale Signaturen.</p>
+<div class="bsp"><b>H 2021 (Arztpraxis):</b> Sichere Passwörter → Vertraulichkeit (Fremde kommen nicht an die Benutzerdaten). Regelmäßige Datensicherung der Patientendaten → Verfügbarkeit (Daten lassen sich nach Verlust wiederherstellen). Festplattenverschlüsselung → Vertraulichkeit (bei Diebstahl nicht lesbar). Hashwertprüfung bei Softwareinstallation → Integrität (Software wurde nicht verändert).</div>
+<div class="bsp"><b>H 2023 (SSD-Verschlüsselung):</b> Vertraulichkeit = ohne Passwort bzw. Schlüssel kann niemand die Daten auf der SSD lesen. Integrität = unbefugte Veränderungen der verschlüsselten Daten werden erkannt.</div>
+<div class="merk"><b>Merkwort CIA:</b> Confidentiality, Integrity, Availability.</div>
+</div>
+
+<div class="box" id="z-tom">
+<h2>2. Maßnahmen und TOM</h2>
+<div class="tw"><table>
+<tr><th>Art</th><th>Beispiele</th></tr>
+<tr><td>Technisch (auch infrastrukturell)</td><td>Virenschutz, Firewall, Verschlüsselung, Backup, Zwei-Faktor-Anmeldung, Updates, Zutrittskontrollsystem, USV, abschließbarer Serverraum</td></tr>
+<tr><td>Organisatorisch</td><td>Sicherheitsrichtlinien, Passwort-Policy, Rechte- und Rollenkonzept, Vier-Augen-Prinzip, Notfallplan, Besucherregelung, Clean-Desk-Policy</td></tr>
+<tr><td>Personell</td><td>Schulungen, Sensibilisierung, Verpflichtung auf Vertraulichkeit, Regelungen beim Ein- und Austritt von Mitarbeitern, Vertretungsregeln</td></tr>
+</table></div>
+<p><b>TOM</b> = technische und organisatorische Maßnahmen nach Art. 32 DSGVO. Gefordert sind u. a. Pseudonymisierung und Verschlüsselung, die dauerhafte Vertraulichkeit, Integrität, Verfügbarkeit und Belastbarkeit der Systeme, die rasche Wiederherstellung nach einem Zwischenfall und die regelmäßige Überprüfung der Maßnahmen.</p>
+<div class="tw"><table>
+<tr><th>Kontrolle</th><th>Frage</th><th>Beispiel</th></tr>
+<tr><td>Zutrittskontrolle</td><td>Wer darf in den <b>Raum</b>?</td><td>Schlüssel, Chipkarte, abschließbares Büro</td></tr>
+<tr><td>Zugangskontrolle</td><td>Wer darf das <b>System</b> benutzen?</td><td>Benutzername und Passwort, Zwei-Faktor, Bildschirmsperre</td></tr>
+<tr><td>Zugriffskontrolle</td><td>Wer darf welche <b>Daten</b> lesen oder ändern?</td><td>Berechtigungskonzept, Dateirechte, Rollen</td></tr>
+<tr><td>Weitergabekontrolle</td><td>Wie werden Daten sicher übertragen oder transportiert?</td><td>VPN, verschlüsselte E-Mail, verschlüsselte Datenträger</td></tr>
+<tr><td>Eingabekontrolle</td><td>Wer hat wann was eingegeben oder geändert?</td><td>Protokollierung</td></tr>
+<tr><td>Verfügbarkeitskontrolle</td><td>Sind die Daten gegen Verlust geschützt?</td><td>Backup, USV, Virenschutz</td></tr>
+</table></div>
+<div class="bsp"><b>H 2023 (Telearbeit):</b> Zugriffsschutz auf mobile Datenträger → Verschlüsselung der lokalen SSD. Zutrittsschutz Telearbeitsplatz → abschließbarer Raum oder Schrank. Sichere Anmeldung am Laptop → starkes Passwort, Zwei-Faktor, automatische Bildschirmsperre. Sichere Datenkommunikation → VPN. Transport von Datenträgern → verschlüsselte Datenträger, nicht unbeaufsichtigt lassen.</div>
+<div class="merk"><b>Merksatz:</b> Zu<b>tritt</b> mit den Füßen (Raum), Zu<b>gang</b> zum Gerät (Anmeldung), Zu<b>griff</b> mit der Hand auf die Daten (Rechte).</div>
+</div>
+
+<div class="box" id="z-rollen">
+<h2>3. IT-Sicherheitsbeauftragter und Datenschutzbeauftragter</h2>
+<div class="tw"><table>
+<tr><th></th><th>Informationssicherheitsbeauftragter (ISB)</th><th>Datenschutzbeauftragter (DSB)</th></tr>
+<tr><td>Schützt</td><td>alle Informationen und IT-Systeme des Unternehmens</td><td>personenbezogene Daten und die Rechte der betroffenen Personen</td></tr>
+<tr><td>Grundlage</td><td>Unternehmensentscheidung, BSI-Standards (gesetzlich nur in bestimmten Bereichen, z. B. KRITIS)</td><td>gesetzlich vorgeschrieben: Art. 37 DSGVO, § 38 BDSG</td></tr>
+<tr><td>Aufgaben</td><td>Sicherheitskonzept erstellen und umsetzen, Sicherheitsvorfälle bearbeiten, Risiken bewerten, Schulungen, berichtet an die Geschäftsleitung</td><td>überwacht die Einhaltung der Datenschutzgesetze, berät und schult, Ansprechpartner für Betroffene und Aufsichtsbehörde, ist weisungsfrei</td></tr>
+</table></div>
+<p><b>Pflicht zum DSB (§ 38 BDSG):</b> wenn in der Regel mindestens 20 Personen ständig mit der automatisierten Verarbeitung personenbezogener Daten beschäftigt sind. Unabhängig davon z. B. dann, wenn die Kerntätigkeit in der umfangreichen Verarbeitung besonderer Kategorien von Daten liegt. Der DSB kann intern oder extern sein.</p>
+<div class="merk">Beide Rollen sollten wegen möglicher Interessenkonflikte nicht von derselben Person und nicht von der IT-Leitung oder Geschäftsführung wahrgenommen werden.</div>
+</div>
+
+<div class="box" id="z-pw">
+<h2>4. Passwort-Policy</h2>
+<ul>
+<li><b>Länge:</b> je länger, desto mehr Kombinationen. Das BSI empfiehlt lange Passwörter bzw. Passphrasen statt kurzer, komplizierter Passwörter.</li>
+<li><b>Zeichenvorrat:</b> Groß- und Kleinbuchstaben, Ziffern, Sonderzeichen.</li>
+<li>keine Namen, Geburtsdaten, Wörter aus dem Wörterbuch, keine Muster wie 123456 oder qwertz.</li>
+<li>für jeden Dienst ein eigenes Passwort (Passwortmanager), nicht weitergeben, nicht aufschreiben.</li>
+<li>sofort ändern bei Verdacht auf Kompromittierung, Standardpasswörter immer ändern.</li>
+<li>Sperre nach mehreren Fehlversuchen, zusätzlich Zwei-Faktor-Authentifizierung.</li>
+</ul>
+<div class="bsp"><b>Warum hilft das? (H 2021 e)</b> Mehr Länge und größerer Zeichenvorrat → die Zahl möglicher Kombinationen steigt stark → Brute-Force-Angriffe (Durchprobieren) dauern unpraktikabel lange. Keine echten Wörter → Wörterbuchangriffe laufen ins Leere.</div>
+<div class="tw"><table>
+<tr><th>Zeichenvorrat</th><th>Anzahl Zeichen</th></tr>
+<tr><td>nur Ziffern</td><td>10</td></tr>
+<tr><td>Kleinbuchstaben (ohne Umlaute)</td><td>26</td></tr>
+<tr><td>Kleinbuchstaben + Ziffern</td><td>36</td></tr>
+<tr><td>Groß- und Kleinbuchstaben</td><td>52</td></tr>
+<tr><td>Groß-, Kleinbuchstaben + Ziffern</td><td>62</td></tr>
+</table></div>
+<div class="bsp"><b>Rechnung:</b> Kombinationen = Zeichenvorrat<sup>Länge</sup>. Dauer im ungünstigsten Fall = Kombinationen / Versuche pro Sekunde.<br>8 Zeichen aus 62: 62<sup>8</sup> = 218.340.105.584.896 ≈ 2,18 · 10<sup>14</sup>. Bei 10<sup>10</sup> Versuchen/s: 21.834 s ≈ 6,1 Stunden.<br>12 Zeichen aus 62: 62<sup>12</sup> ≈ 3,23 · 10<sup>21</sup> → ≈ 3,23 · 10<sup>11</sup> s ≈ 10.230 Jahre.</div>
+<div class="merk">Jedes zusätzliche Zeichen multipliziert die Kombinationen mit dem Zeichenvorrat. Die Länge wirkt stärker als ein etwas größerer Zeichenvorrat.</div>
+</div>
+
+<div class="box" id="z-tech">
+<h2>5. Technische Maßnahmen</h2>
+<ul>
+<li><b>Virenschutz (Antivirensoftware):</b> erkennt Schadsoftware über Signaturen und Verhaltensanalyse, Echtzeitschutz, regelmäßige Updates der Signaturen.</li>
+<li><b>Personal Firewall:</b> Firewall auf dem einzelnen Rechner, kontrolliert ein- und ausgehende Verbindungen, kann einzelnen Programmen den Internetzugriff sperren.</li>
+<li>Updates und Patches automatisch einspielen (Autoupdate).</li>
+<li>Benutzer ohne Administratorrechte, getrennte Admin-Konten (Rollentrennung).</li>
+<li>Festplattenverschlüsselung (z. B. mit TPM als Schlüsselspeicher), automatische Bildschirmsperre.</li>
+<li>Datensicherung, Protokollierung, Zwei-Faktor-Authentifizierung, VPN.</li>
+</ul>
+<div class="bsp"><b>H 2021 b (BSI-Basis-Anforderungen Client):</b> Autoupdate aktivieren → automatische Updates für Betriebssystem und Anwendungen einschalten, z. B. über Windows Update/Gruppenrichtlinie. Rollentrennung → Standardbenutzerkonten für die tägliche Arbeit, Administratorkonto nur für Verwaltungsaufgaben.</div>
+<div class="bsp"><b>F 2024 e (Schutz vor Malware neben Antivirus):</b> Updates zeitnah einspielen, keine Anhänge oder Links unbekannter Absender öffnen, Software nur aus vertrauenswürdigen Quellen, Arbeiten ohne Adminrechte, Personal Firewall aktivieren, regelmäßige Datensicherung, Schulung der Mitarbeiter, keine fremden USB-Sticks.</div>
+</div>
+
+<div class="box" id="z-mal">
+<h2>6. Malware (Schadsoftware)</h2>
+<div class="tw"><table>
+<tr><th>Art</th><th>Typisches Merkmal</th></tr>
+<tr><td>Virus</td><td>hängt sich an ein Wirtsprogramm oder eine Datei, verbreitet sich, wenn diese ausgeführt wird</td></tr>
+<tr><td>Wurm</td><td>verbreitet sich selbstständig über Netzwerke, ohne Wirtsdatei</td></tr>
+<tr><td>Trojaner</td><td>tarnt sich als nützliches Programm, führt im Hintergrund schädliche Funktionen aus (z. B. Hintertür)</td></tr>
+<tr><td>Ransomware</td><td>verschlüsselt Daten und fordert Lösegeld</td></tr>
+<tr><td>Spyware</td><td>spioniert Nutzer und Daten unbemerkt aus</td></tr>
+<tr><td>Keylogger</td><td>zeichnet Tastatureingaben auf, z. B. Passwörter</td></tr>
+<tr><td>Rootkit</td><td>versteckt sich und andere Schadsoftware tief im System</td></tr>
+<tr><td>Bot</td><td>macht den Rechner fernsteuerbar, Teil eines Botnetzes (z. B. für DDoS-Angriffe)</td></tr>
+<tr><td>Adware</td><td>blendet unerwünschte Werbung ein</td></tr>
+</table></div>
+<div class="merk">Phishing ist keine Malware, sondern ein Angriff mit gefälschten Nachrichten oder Webseiten, um Zugangsdaten zu erbeuten (Social Engineering).</div>
+</div>
+
+<div class="box" id="z-krypto">
+<h2>7. Verschlüsselung</h2>
+<div class="tw"><table>
+<tr><th></th><th>Symmetrisch</th><th>Asymmetrisch</th><th>Hybrid</th></tr>
+<tr><td>Schlüssel</td><td>ein gemeinsamer geheimer Schlüssel zum Ver- und Entschlüsseln</td><td>Schlüsselpaar: öffentlicher Schlüssel (Public Key) und privater Schlüssel (Private Key)</td><td>Kombination beider</td></tr>
+<tr><td>Ablauf</td><td>Sender und Empfänger nutzen denselben Schlüssel</td><td>Verschlüsseln mit dem öffentlichen Schlüssel des Empfängers, entschlüsseln nur mit dessen privatem Schlüssel</td><td>Daten symmetrisch mit zufälligem Sitzungsschlüssel verschlüsseln, den Sitzungsschlüssel asymmetrisch mit dem Public Key des Empfängers</td></tr>
+<tr><td>Vorteil</td><td>schnell, auch für große Datenmengen</td><td>kein geheimer Schlüsselaustausch nötig</td><td>schnell und sicherer Schlüsselaustausch</td></tr>
+<tr><td>Nachteil</td><td>Schlüssel muss sicher ausgetauscht werden, viele Schlüssel bei vielen Partnern</td><td>langsam, Echtheit des öffentlichen Schlüssels muss gesichert sein (Zertifikat)</td><td>aufwendiger</td></tr>
+<tr><td>Beispiele</td><td>AES</td><td>RSA, Verfahren mit elliptischen Kurven</td><td>TLS (HTTPS), S/MIME, PGP</td></tr>
+</table></div>
+<div class="bsp"><b>Anzahl Schlüssel bei n Teilnehmern, die alle vertraulich miteinander kommunizieren:</b><br>symmetrisch: n · (n − 1) / 2 → bei 10 Personen 10 · 9 / 2 = <b>45</b> Schlüssel<br>asymmetrisch: 2 · n → bei 10 Personen <b>20</b> Schlüssel (10 Paare)</div>
+<div class="merk"><b>Merksatz:</b> „Öffentlich verschließen, privat aufschließen.“ Beim Signieren ist es umgekehrt: mit dem privaten Schlüssel signieren, mit dem öffentlichen prüfen.</div>
+</div>
+
+<div class="box" id="z-pers">
+<h2>8. Personelle Maßnahmen und Sicherheitsbewusstsein</h2>
+<ul>
+<li>Schulungen und Awareness-Kampagnen (z. B. Phishing-Tests), klare Regeln, die jeder kennt.</li>
+<li>Verpflichtung auf Vertraulichkeit und Datenschutz bei Einstellung.</li>
+<li>Rechte bei Abteilungswechsel anpassen, beim Austritt Konten sperren und Geräte zurücknehmen.</li>
+<li>Social Engineering erkennen: Druck, Zeitnot, Autorität („Anruf vom Chef“), ungewöhnliche Anfragen.</li>
+<li>Clean-Desk-Policy, Bildschirm sperren (Windows: Windows-Taste + L), Besucher begleiten.</li>
+</ul>
+<div class="bsp"><b>F 2024 a (Arbeiten unterwegs):</b>
+<div class="tw"><table>
+<tr><th>Maßnahme/Verhalten</th><th>Folge bei Nichtbeachtung</th></tr>
+<tr><td>Blickschutzfolie nutzen</td><td>Bildschirminhalt kann von Unberechtigten gelesen werden</td></tr>
+<tr><td>keine vertraulichen Telefonate in Bus und Bahn</td><td>Mitreisende hören Kunden- oder Betriebsgeheimnisse mit</td></tr>
+<tr><td>Laptop nie unbeaufsichtigt lassen, Bildschirm sperren</td><td>Diebstahl oder unbefugter Zugriff auf Daten</td></tr>
+<tr><td>kein offenes WLAN ohne VPN</td><td>Daten können mitgelesen oder manipuliert werden</td></tr>
+<tr><td>keine fremden USB-Sticks oder Ladebuchsen nutzen</td><td>Infektion mit Schadsoftware</td></tr>
+</table></div></div>
+</div>
+
+<div class="box" id="z-bsi">
+<h2>9. BSI und IT-Grundschutz</h2>
+<p>Das <b>Bundesamt für Sicherheit in der Informationstechnik (BSI)</b> ist die Cyber-Sicherheitsbehörde des Bundes.</p>
+<ul>
+<li><b>Aufgaben (F 2023):</b> Schutz der IT des Bundes, Warnungen vor Sicherheitslücken und Schadsoftware, Beratung von Behörden, Unternehmen und Bürgern, Herausgabe von Standards und des IT-Grundschutz-Kompendiums, Prüfung und Zertifizierung von IT-Produkten, Lagebericht zur IT-Sicherheit, Aufsicht über Kritische Infrastrukturen.</li>
+<li><b>BSI-Standards:</b> 200-1 Managementsysteme für Informationssicherheit (ISMS), 200-2 IT-Grundschutz-Methodik, 200-3 Risikoanalyse, 200-4 Business Continuity Management.</li>
+<li><b>IT-Grundschutz-Kompendium:</b> Sammlung von <b>Bausteinen</b> (z. B. SYS.2.1 Allgemeiner Client, OPS.1.1.4 Schutz vor Schadprogrammen, CON.3 Datensicherungskonzept, INF.8 Häuslicher Arbeitsplatz). Jeder Baustein beschreibt Gefährdungen und Anforderungen in drei Stufen: <b>Basis</b>-Anforderungen (MUSS, vorrangig), <b>Standard</b>-Anforderungen (SOLLTE) und Anforderungen bei <b>erhöhtem Schutzbedarf</b>.</li>
+</ul>
+<div class="merk">Das BSI hat z. B. mit SiSyPHuS Win10 Empfehlungen zur Härtung von Windows als Gruppenrichtlinien veröffentlicht (F 2023). Härtung und Gruppenrichtlinien selbst gehören zur Kategorie 6.04.</div>
+</div>
+
+<div class="box" id="z-gesetz">
+<h2>10. Datenschutzgesetze</h2>
+<div class="tw"><table>
+<tr><th>Gesetz</th><th>Ebene</th><th>Inhalt</th></tr>
+<tr><td><b>DSGVO</b> (Datenschutz-Grundverordnung)</td><td>EU, gilt seit 25.05.2018 unmittelbar</td><td>Grundsätze, Rechtmäßigkeit, Betroffenenrechte, Pflichten der Verantwortlichen, Bußgelder</td></tr>
+<tr><td><b>BDSG</b> (Bundesdatenschutzgesetz)</td><td>national</td><td>ergänzt die DSGVO, z. B. Datenschutzbeauftragter (§ 38), Beschäftigtendaten (§ 26), Videoüberwachung öffentlich zugänglicher Räume (§ 4)</td></tr>
+<tr><td>Landesdatenschutzgesetze</td><td>Bundesländer</td><td>für Behörden der Länder</td></tr>
+<tr><td>TDDDG (früher TTDSG)</td><td>national</td><td>Datenschutz bei Telekommunikation und digitalen Diensten, z. B. Cookies</td></tr>
+</table></div>
+<div class="bsp"><b>H 2023 a:</b> Zwei für den Datenschutz relevante Grundlagen in Deutschland: DSGVO und BDSG.</div>
+<div class="merk">DSGVO = EU-Verordnung, gilt direkt in jedem Mitgliedstaat. BDSG = deutsches Gesetz, regelt die Öffnungsklauseln der DSGVO.</div>
+</div>
+
+<div class="box" id="z-pbd">
+<h2>11. Personenbezogene Daten</h2>
+<p><b>Definition (Art. 4 Nr. 1 DSGVO):</b> alle Informationen, die sich auf eine identifizierte oder identifizierbare <b>natürliche Person</b> beziehen. Identifizierbar heißt: direkt oder indirekt, z. B. über Name, Kennnummer, Standortdaten, Online-Kennung.</p>
+<div class="tw"><table>
+<tr><th>Personenbezogen</th><th>Nicht personenbezogen</th></tr>
+<tr><td>Name, Anschrift, Geburtsdatum, E-Mail-Adresse, Telefonnummer, Personalnummer, Kfz-Kennzeichen, IP-Adresse, Foto, Standortdaten, Kontonummer</td><td>Daten über Unternehmen (juristische Personen), anonymisierte Statistiken, Wetterdaten, Maschinendaten ohne Personenbezug</td></tr>
+</table></div>
+<p><b>Besondere Kategorien (Art. 9 DSGVO)</b> sind besonders geschützt, ihre Verarbeitung ist grundsätzlich verboten, außer z. B. mit ausdrücklicher Einwilligung: rassische und ethnische Herkunft, politische Meinungen, religiöse oder weltanschauliche Überzeugungen, Gewerkschaftszugehörigkeit, genetische Daten, biometrische Daten zur eindeutigen Identifizierung, <b>Gesundheitsdaten</b>, Sexualleben und sexuelle Orientierung.</p>
+<div class="bsp"><b>H 2021 d (Arztpraxis):</b> Besonders geschützt sind Gesundheitsdaten (Patientendaten) als besondere Kategorie personenbezogener Daten. Rechtliche Grundlage: Art. 9 DSGVO (zusätzlich BDSG, ärztliche Schweigepflicht).</div>
+</div>
+
+<div class="box" id="z-grund">
+<h2>12. Grundsätze, Rechtmäßigkeit und Einwilligung</h2>
+<div class="tw"><table>
+<tr><th>Grundsatz (Art. 5 DSGVO)</th><th>Bedeutung</th></tr>
+<tr><td>Rechtmäßigkeit, Treu und Glauben, Transparenz</td><td>Verarbeitung nur mit Rechtsgrundlage, für Betroffene nachvollziehbar</td></tr>
+<tr><td>Zweckbindung</td><td>nur für festgelegte, eindeutige Zwecke</td></tr>
+<tr><td>Datenminimierung</td><td>nur so viele Daten wie nötig</td></tr>
+<tr><td>Richtigkeit</td><td>Daten müssen sachlich richtig und aktuell sein</td></tr>
+<tr><td>Speicherbegrenzung</td><td>löschen, sobald nicht mehr erforderlich</td></tr>
+<tr><td>Integrität und Vertraulichkeit</td><td>angemessene Sicherheit durch TOM</td></tr>
+<tr><td>Rechenschaftspflicht</td><td>Verantwortlicher muss die Einhaltung nachweisen</td></tr>
+</table></div>
+<p><b>Rechtsgrundlagen (Art. 6):</b> Einwilligung, Vertragserfüllung, rechtliche Verpflichtung, lebenswichtige Interessen, öffentliche Aufgabe, berechtigtes Interesse.</p>
+<p><b>Einwilligung (Art. 7):</b> freiwillig, für einen bestimmten Zweck, informiert, eindeutig (aktiv, z. B. Häkchen selbst setzen), nachweisbar. Sie kann <b>jederzeit widerrufen</b> werden. Der Widerruf wirkt für die Zukunft: Die bisherige Verarbeitung bleibt rechtmäßig, ab dem Widerruf dürfen die Daten nicht mehr auf dieser Grundlage verarbeitet werden.</p>
+<div class="merk">Konsequenz der Einwilligung für Betroffene: Sie erlauben die Verarbeitung für den genannten Zweck, behalten aber alle Rechte (Auskunft, Widerruf, Löschung).</div>
+</div>
+
+<div class="box" id="z-rechte">
+<h2>13. Rechte der Betroffenen</h2>
+<div class="tw"><table>
+<tr><th>Recht</th><th>Artikel</th><th>Inhalt</th></tr>
+<tr><td>Information</td><td>Art. 13/14</td><td>bei Erhebung über Zweck, Verantwortlichen, Dauer usw. informiert werden</td></tr>
+<tr><td>Auskunft</td><td>Art. 15</td><td>erfahren, welche Daten gespeichert sind, wozu und an wen sie gehen, Kopie erhalten</td></tr>
+<tr><td>Berichtigung</td><td>Art. 16</td><td>falsche Daten korrigieren lassen</td></tr>
+<tr><td>Löschung („Recht auf Vergessenwerden“)</td><td>Art. 17</td><td>Daten löschen lassen, z. B. wenn der Zweck entfallen ist oder die Einwilligung widerrufen wurde</td></tr>
+<tr><td>Einschränkung der Verarbeitung</td><td>Art. 18</td><td>Daten sperren lassen, z. B. während die Richtigkeit geprüft wird</td></tr>
+<tr><td>Datenübertragbarkeit</td><td>Art. 20</td><td>Daten in gängigem, maschinenlesbarem Format erhalten oder an einen anderen Anbieter übertragen lassen</td></tr>
+<tr><td>Widerspruch</td><td>Art. 21</td><td>der Verarbeitung widersprechen, z. B. für Direktwerbung</td></tr>
+<tr><td>Keine rein automatisierte Entscheidung</td><td>Art. 22</td><td>nicht ausschließlich einer automatisierten Entscheidung unterworfen werden</td></tr>
+<tr><td>Beschwerde</td><td>Art. 77</td><td>bei einer Aufsichtsbehörde beschweren</td></tr>
+</table></div>
+</div>
+
+<div class="box" id="z-anon">
+<h2>14. Anonymisierung und Pseudonymisierung</h2>
+<div class="tw"><table>
+<tr><th></th><th>Anonymisierung</th><th>Pseudonymisierung</th></tr>
+<tr><td>Vorgehen</td><td>Personenbezug wird dauerhaft entfernt, z. B. Namen löschen, Daten zusammenfassen (Statistik)</td><td>identifizierende Merkmale werden durch ein Kennzeichen (Pseudonym) ersetzt, die Zuordnungstabelle wird getrennt und geschützt aufbewahrt</td></tr>
+<tr><td>Rückführbar?</td><td>nein (bzw. nur mit unverhältnismäßigem Aufwand)</td><td>ja, mit der getrennt gespeicherten Zusatzinformation</td></tr>
+<tr><td>DSGVO gilt?</td><td>nein, es sind keine personenbezogenen Daten mehr</td><td>ja, es bleiben personenbezogene Daten (aber geringeres Risiko)</td></tr>
+<tr><td>Beispiel</td><td>„In Abteilung A arbeiten 12 Personen, Durchschnittsalter 38“</td><td>Patient „P-4711“ statt „Max Müller“, Liste P-4711 = Max Müller liegt beim Arzt</td></tr>
+</table></div>
+<div class="merk">Verschlüsselung ist keine Anonymisierung: Wer den Schlüssel hat, sieht wieder die Klardaten.</div>
+</div>
+
+<div class="box" id="z-pflicht">
+<h2>15. Weitere Pflichten im Betrieb</h2>
+<ul>
+<li><b>Datenpanne:</b> Meldung an die Aufsichtsbehörde möglichst innerhalb von <b>72 Stunden</b> (Art. 33), bei hohem Risiko auch Benachrichtigung der Betroffenen (Art. 34).</li>
+<li><b>Verzeichnis von Verarbeitungstätigkeiten</b> führen (Art. 30).</li>
+<li><b>Auftragsverarbeitung</b> (z. B. Cloud-Anbieter, externer IT-Dienstleister): Vertrag nach Art. 28 schließen.</li>
+<li><b>Datenschutz durch Technikgestaltung und datenschutzfreundliche Voreinstellungen</b> (Privacy by Design/Default, Art. 25).</li>
+<li><b>Bußgelder:</b> bis 20 Mio. € oder 4 % des weltweiten Jahresumsatzes (Art. 83).</li>
+</ul>
+<div class="bsp"><b>F 2026 a (Kameras mit Aufnahmen):</b> Verpflichtungen z. B.: Betroffene durch gut sichtbare Hinweisschilder über die Videoüberwachung und den Verantwortlichen informieren (Transparenz), Aufnahmen nur für einen festgelegten Zweck nutzen und löschen, sobald sie nicht mehr erforderlich sind, Interessen der Gefilmten abwägen, Aufnahmen vor unbefugtem Zugriff schützen, bei Beschäftigten den Betriebsrat beteiligen.</div>
+<div class="bsp"><b>F 2023 c (Protokollierung):</b> Logdateien enthalten personenbezogene Daten (Benutzername, IP-Adresse, Zeitpunkte). Anforderungen: Zweckbindung (nur für Sicherheit, nicht zur Leistungskontrolle), Datenminimierung, festgelegte Speicherdauer und Löschung, Zugriff nur für Berechtigte, Schutz vor Manipulation, Information der Mitarbeiter, Beteiligung von Betriebsrat und Datenschutzbeauftragtem.</div>
+</div>
+
+<div class="box" id="z-fehler">
+<h2>16. Typische Fehler und Prüfungstipps</h2>
+<div class="err">Integrität mit Vertraulichkeit verwechselt: Integrität = unverändert, Vertraulichkeit = geheim.</div>
+<div class="err">Zutritt, Zugang und Zugriff vertauscht: Raum, System, Daten.</div>
+<div class="err">Bei asymmetrischer Verschlüsselung mit dem eigenen privaten Schlüssel verschlüsseln: verschlüsselt wird mit dem öffentlichen Schlüssel des Empfängers.</div>
+<div class="err">Pseudonymisierte Daten für anonym halten: Sie bleiben personenbezogen.</div>
+<div class="err">Daten von Firmen als personenbezogen einstufen: Die DSGVO schützt natürliche Personen.</div>
+<div class="err">Nur „DSGVO“ schreiben, wenn eine Begründung verlangt ist: Maßnahme, Schutzziel und Wirkung nennen.</div>
+<div class="merk">Bei Zuordnungstabellen mit Begründung (H 2021) gibt es die Punkte meist erst für Kreuz <b>und</b> passende Begründung.</div>
+</div>
+</section>
+
+
+<section class="tab" id="karten">
+<div class="box">
+<div class="row" style="justify-content:space-between">
+<div class="stat" id="kStat"></div>
+<div class="row">
+<button class="btn sec" id="kMix">Mischen</button>
+<button class="btn sec" id="kWrong">Nur „nicht gewusst“</button>
+<button class="btn sec" id="kAll">Alle Karten</button>
+<button class="btn sec" id="kReset">Zurücksetzen</button>
+</div>
+</div>
+<div class="bar"><i id="kBar"></i></div>
+<div class="flip" id="kCard"><div class="in"><div class="f" id="kF"></div><div class="b" id="kB"></div></div></div>
+<p class="hint">Karte antippen zum Umdrehen</p>
+<div class="row" style="justify-content:center">
+<button class="btn sec" id="kPrev">◀</button>
+<button class="btn bad" id="kNo">Nicht gewusst</button>
+<button class="btn ok" id="kYes">Gewusst</button>
+<button class="btn sec" id="kNext">▶</button>
+</div>
+</div>
+</section>
+
+<section class="tab" id="quiz">
+<div class="box">
+<div class="row" style="justify-content:space-between">
+<div class="stat" id="qStat"></div>
+<div class="row">
+<button class="btn sec" id="qWrong">Falsche wiederholen</button>
+<button class="btn sec" id="qNew">Neu starten (gemischt)</button>
+</div>
+</div>
+<div class="bar"><i id="qBar"></i></div>
+<div id="qBox"></div>
+<div class="row" style="justify-content:flex-end;margin-top:10px"><button class="btn" id="qNext">Weiter</button></div>
+</div>
+</section>
+
+<section class="tab" id="pruef">
+<div class="box">
+<h2>Prüfungsaufgaben im IHK-Stil</h2>
+<p class="stat">Die Aufgaben 1 bis 10 bekommen bei jedem Klick auf „Neue Variante“ andere Zahlen und Fälle. Trage deine Ergebnisse ein, prüfe sie, klappe dann die Musterlösung auf und bewerte dich selbst. Alles wird im Browser gespeichert.</p>
+<div class="row"><button class="btn sec" id="pAllNew">Alle Aufgaben 1 bis 10 neu</button><button class="btn sec" id="pReset">Eingaben und Bewertung löschen</button></div>
+</div>
+<div id="pList"></div>
+<div class="sumbox"><div id="pSum"></div><div id="pNote"></div></div>
+</section>
+</main>
+
+<script>
+(function(){
+var store={get:function(k,d){try{var v=localStorage.getItem("ap1_601_"+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set:function(k,v){try{localStorage.setItem("ap1_601_"+k,JSON.stringify(v))}catch(e){}},del:function(k){try{localStorage.removeItem("ap1_601_"+k)}catch(e){}}};
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function rnd(x,d){var f=Math.pow(10,d);return Math.round((x+(x>=0?1:-1)*1e-9)*f)/f}
+function fmt(x,d){if(d===undefined)d=2;return Number(x).toLocaleString("de-DE",{minimumFractionDigits:0,maximumFractionDigits:d})}
+function fmtF(x,d){return Number(x).toLocaleString("de-DE",{minimumFractionDigits:d,maximumFractionDigits:d})}
+function parseNum(s){s=String(s).trim().replace(/\s/g,"").replace(/[^\d,.\-]/g,"");if(!s)return NaN;if(s.indexOf(",")>=0){s=s.replace(/\./g,"").replace(",",".")}else if(/^-?\d{1,3}(\.\d{3})+$/.test(s)){s=s.replace(/\./g,"")}return parseFloat(s)}
+
+var tabs=document.querySelectorAll("#nav button");
+function showTab(t){tabs.forEach(function(b){b.classList.toggle("on",b.dataset.t===t)});document.querySelectorAll("section.tab").forEach(function(s){s.classList.toggle("on",s.id===t)});store.set("tab",t);window.scrollTo(0,0)}
+tabs.forEach(function(b){b.addEventListener("click",function(){showTab(b.dataset.t)})});
+
+var CARDS=[
+["Drei Schutzziele der Informationssicherheit","Vertraulichkeit, Integrität, Verfügbarkeit (CIA)"],
+["Vertraulichkeit","Nur Berechtigte können Informationen lesen"],
+["Integrität","Daten sind vollständig und unverändert, Änderungen werden erkannt"],
+["Verfügbarkeit","Systeme und Daten sind nutzbar, wenn sie gebraucht werden"],
+["Authentizität","Echtheit: Absender oder Daten sind wirklich die, für die sie sich ausgeben"],
+["Verbindlichkeit (Nichtabstreitbarkeit)","Eine Handlung, z. B. das Senden einer Nachricht, kann nicht abgestritten werden"],
+["Datensicherung dient vor allem welchem Schutzziel?","Verfügbarkeit"],
+["Festplattenverschlüsselung dient vor allem welchem Schutzziel?","Vertraulichkeit"],
+["Hashwertprüfung dient vor allem welchem Schutzziel?","Integrität"],
+["Was bedeutet TOM?","Technische und organisatorische Maßnahmen zum Schutz personenbezogener Daten (Art. 32 DSGVO)"],
+["Beispiele technischer Maßnahmen","Virenschutz, Firewall, Verschlüsselung, Backup, Zwei-Faktor, Updates, Zutrittskontrollsystem, USV"],
+["Beispiele organisatorischer Maßnahmen","Sicherheitsrichtlinien, Passwort-Policy, Rollenkonzept, Vier-Augen-Prinzip, Notfallplan, Besucherregelung"],
+["Beispiele personeller Maßnahmen","Schulung und Sensibilisierung, Verpflichtung auf Vertraulichkeit, Regeln bei Ein- und Austritt"],
+["Zutrittskontrolle","Wer darf den Raum betreten? z. B. Schlüssel, Chipkarte"],
+["Zugangskontrolle","Wer darf das System benutzen? z. B. Anmeldung mit Passwort, Zwei-Faktor"],
+["Zugriffskontrolle","Wer darf welche Daten lesen oder ändern? z. B. Berechtigungskonzept"],
+["Weitergabekontrolle","Sichere Übertragung und Transport von Daten, z. B. VPN, verschlüsselte E-Mail"],
+["Eingabekontrolle","Nachvollziehen, wer wann was eingegeben oder geändert hat: Protokollierung"],
+["Aufgabe des Informationssicherheitsbeauftragten","Sicherheitskonzept erstellen und umsetzen, Vorfälle bearbeiten, Risiken bewerten, Schulungen; schützt alle Informationen"],
+["Aufgabe des Datenschutzbeauftragten","Einhaltung des Datenschutzes überwachen, beraten, schulen, Ansprechpartner für Betroffene und Aufsichtsbehörde; weisungsfrei"],
+["Wann ist ein Datenschutzbeauftragter Pflicht (BDSG)?","Wenn in der Regel mindestens 20 Personen ständig mit automatisierter Verarbeitung personenbezogener Daten beschäftigt sind (§ 38 BDSG), außerdem z. B. bei Kerntätigkeit mit besonderen Daten"],
+["Kriterien eines sicheren Passworts","Lang, großer Zeichenvorrat (Groß, klein, Ziffern, Sonderzeichen), keine Wörter oder persönlichen Daten, für jeden Dienst eigenes Passwort"],
+["Warum macht Länge ein Passwort sicherer?","Jedes Zeichen multipliziert die Kombinationen mit dem Zeichenvorrat, Brute-Force dauert dadurch viel länger"],
+["Anzahl Kombinationen eines Passworts","Zeichenvorrat hoch Länge, z. B. 62^8 ≈ 2,18 · 10^14"],
+["Brute-Force-Angriff","Systematisches Durchprobieren aller möglichen Kombinationen"],
+["Wörterbuchangriff","Ausprobieren von Wörtern und bekannten Passwörtern aus Listen"],
+["Personal Firewall","Firewall auf dem einzelnen Rechner, kontrolliert ein- und ausgehende Verbindungen, z. B. Internetzugriff für ein Programm sperren"],
+["Virenschutz","Erkennt und entfernt Schadsoftware über Signaturen und Verhaltensanalyse, Echtzeitschutz, Updates nötig"],
+["Virus","Hängt sich an eine Wirtsdatei und verbreitet sich, wenn diese ausgeführt wird"],
+["Wurm","Verbreitet sich selbstständig über Netzwerke ohne Wirtsdatei"],
+["Trojaner","Tarnt sich als nützliches Programm und führt heimlich Schadfunktionen aus"],
+["Ransomware","Verschlüsselt Daten und erpresst Lösegeld"],
+["Spyware und Keylogger","Spionieren Nutzer aus, Keylogger zeichnet Tastatureingaben auf"],
+["Rootkit","Versteckt sich und andere Schadsoftware tief im System"],
+["Schutz vor Malware neben Antivirus","Updates, keine unbekannten Anhänge/Links, keine Adminrechte im Alltag, Firewall, Backups, Schulungen, keine fremden USB-Sticks"],
+["Symmetrische Verschlüsselung","Ein gemeinsamer geheimer Schlüssel zum Ver- und Entschlüsseln. Schnell, aber Schlüsselaustausch ist ein Problem. Beispiel AES"],
+["Asymmetrische Verschlüsselung","Schlüsselpaar aus öffentlichem und privatem Schlüssel. Kein geheimer Austausch nötig, aber langsam. Beispiel RSA"],
+["Hybride Verschlüsselung","Daten symmetrisch mit Sitzungsschlüssel verschlüsseln, Sitzungsschlüssel asymmetrisch mit Public Key des Empfängers. Beispiel TLS"],
+["Mit welchem Schlüssel verschlüsselt man eine Nachricht an Anna (asymmetrisch)?","Mit Annas öffentlichem Schlüssel. Nur Annas privater Schlüssel kann entschlüsseln."],
+["Schlüsselanzahl symmetrisch bei n Teilnehmern","n · (n − 1) / 2"],
+["Schlüsselanzahl asymmetrisch bei n Teilnehmern","2 · n (n Schlüsselpaare)"],
+["Social Engineering","Manipulation von Menschen, um an Informationen oder Zugang zu kommen, z. B. Phishing, falscher Anruf vom Support"],
+["Phishing","Gefälschte E-Mails oder Webseiten, die Zugangsdaten abgreifen sollen"],
+["Maßnahmen beim mobilen Arbeiten in Bus und Bahn","Blickschutzfolie, keine vertraulichen Telefonate, Gerät nie unbeaufsichtigt, Bildschirmsperre, VPN statt offenem WLAN"],
+["Aufgaben des BSI","IT des Bundes schützen, warnen, beraten, Standards und Grundschutz-Kompendium herausgeben, Produkte zertifizieren, Lagebericht"],
+["BSI-Standards 200-1 bis 200-4","ISMS, IT-Grundschutz-Methodik, Risikoanalyse, Business Continuity Management"],
+["IT-Grundschutz-Kompendium","Sammlung von Bausteinen mit Gefährdungen und Anforderungen (Basis, Standard, erhöhter Schutzbedarf)"],
+["Basis-, Standard-Anforderungen","Basis: MUSS, vorrangig umzusetzen. Standard: SOLLTE, für normalen Schutzbedarf"],
+["DSGVO","EU-Datenschutz-Grundverordnung, gilt seit 25.05.2018 unmittelbar in allen EU-Staaten"],
+["BDSG","Bundesdatenschutzgesetz, ergänzt die DSGVO in Deutschland, z. B. § 38 Datenschutzbeauftragter"],
+["Personenbezogene Daten","Alle Informationen über eine identifizierte oder identifizierbare natürliche Person (Art. 4 DSGVO)"],
+["Besondere Kategorien personenbezogener Daten","Herkunft, politische Meinung, Religion, Gewerkschaft, genetische und biometrische Daten, Gesundheit, Sexualleben (Art. 9 DSGVO)"],
+["Ist eine IP-Adresse personenbezogen?","Ja, sie kann einer Person zugeordnet werden (Online-Kennung)"],
+["Sind Daten einer GmbH personenbezogen?","Nein, die DSGVO schützt nur natürliche Personen"],
+["Grundsatz Zweckbindung","Daten nur für festgelegte, eindeutige Zwecke verarbeiten"],
+["Grundsatz Datenminimierung","Nur so viele Daten erheben wie für den Zweck nötig"],
+["Grundsatz Speicherbegrenzung","Daten löschen, sobald sie nicht mehr erforderlich sind"],
+["Anforderungen an eine Einwilligung","Freiwillig, zweckbezogen, informiert, eindeutig (aktive Handlung), nachweisbar, jederzeit widerrufbar"],
+["Folge eines Widerrufs der Einwilligung","Wirkt für die Zukunft: bisherige Verarbeitung bleibt rechtmäßig, danach keine Verarbeitung mehr auf dieser Grundlage"],
+["Auskunftsrecht","Art. 15: erfahren, welche Daten gespeichert sind, zu welchem Zweck, an wen weitergegeben, Kopie erhalten"],
+["Recht auf Löschung","Art. 17: Daten löschen lassen, z. B. wenn Zweck entfallen oder Einwilligung widerrufen"],
+["Recht auf Datenübertragbarkeit","Art. 20: Daten in maschinenlesbarem Format erhalten oder übertragen lassen"],
+["Widerspruchsrecht","Art. 21: der Verarbeitung widersprechen, z. B. bei Direktwerbung"],
+["Anonymisierung","Personenbezug dauerhaft entfernen, keine Rückführung möglich, DSGVO gilt nicht mehr"],
+["Pseudonymisierung","Identifizierende Merkmale durch Kennzeichen ersetzen, Zuordnung getrennt gespeichert, Daten bleiben personenbezogen"],
+["Frist für die Meldung einer Datenpanne","Möglichst innerhalb von 72 Stunden an die Aufsichtsbehörde (Art. 33)"],
+["Höhe der Bußgelder nach DSGVO","Bis 20 Mio. € oder 4 % des weltweiten Jahresumsatzes"],
+["Pflichten bei Videoüberwachung","Hinweisschilder (Transparenz), Zweckbindung, Aufnahmen löschen, wenn nicht mehr nötig, Zugriff schützen, Betriebsrat beteiligen"],
+["Datenschutz bei Protokollierung","Zweckbindung, Datenminimierung, Speicherdauer festlegen und löschen, Zugriff beschränken, Mitarbeiter informieren"],
+["Auftragsverarbeitung","Ein Dienstleister verarbeitet Daten im Auftrag, z. B. Cloud. Vertrag nach Art. 28 DSGVO nötig."]
+];
+var kDone=store.get("kDone",{});
+var kOrder=store.get("kOrder",null);
+var kPos=store.get("kPos",0);
+var kMode=store.get("kMode","all");
+function kInit(){var ids=CARDS.map(function(c,i){return i});if(kMode==="wrong"){ids=ids.filter(function(i){return kDone[i]==="n"})}if(!kOrder||kOrder.length!==ids.length||kOrder.some(function(i){return ids.indexOf(i)<0})){kOrder=ids}if(kPos>=kOrder.length)kPos=0}
+function kSave(){store.set("kDone",kDone);store.set("kOrder",kOrder);store.set("kPos",kPos);store.set("kMode",kMode)}
+function kRender(){kInit();var y=0,n=0;CARDS.forEach(function(c,i){if(kDone[i]==="y")y++;else if(kDone[i]==="n")n++});$("kStat").innerHTML=(kMode==="wrong"?"Modus: nur nicht gewusste · ":"")+"Karte "+(kOrder.length?kPos+1:0)+" von "+kOrder.length+" · gewusst "+y+" · nicht gewusst "+n+" · offen "+(CARDS.length-y-n);$("kBar").style.width=(y/CARDS.length*100)+"%";$("kCard").classList.remove("turn");if(!kOrder.length){$("kF").innerHTML="Keine Karten in diesem Modus. Super!";$("kB").innerHTML="Wechsle zu „Alle Karten“.";return}var c=CARDS[kOrder[kPos]];var st=kDone[kOrder[kPos]];setTimeout(function(){$("kF").innerHTML="<div>"+c[0]+(st?'<br><span class="pill" style="margin-top:8px">'+(st==="y"?"gewusst":"nicht gewusst")+"</span>":"")+"</div>";$("kB").innerHTML="<div>"+c[1]+"</div>"},kAnimating?200:0);kAnimating=false;kSave()}
+var kAnimating=false;
+$("kCard").addEventListener("click",function(){$("kCard").classList.toggle("turn")});
+function kMark(v){if(!kOrder.length)return;kDone[kOrder[kPos]]=v;if(kMode==="wrong"&&v==="y"){kOrder.splice(kPos,1);if(kPos>=kOrder.length)kPos=0}else{kPos=(kPos+1)%kOrder.length}kAnimating=$("kCard").classList.contains("turn");kRender()}
+$("kYes").addEventListener("click",function(){kMark("y")});
+$("kNo").addEventListener("click",function(){kMark("n")});
+$("kNext").addEventListener("click",function(){if(kOrder.length){kPos=(kPos+1)%kOrder.length;kAnimating=$("kCard").classList.contains("turn");kRender()}});
+$("kPrev").addEventListener("click",function(){if(kOrder.length){kPos=(kPos-1+kOrder.length)%kOrder.length;kAnimating=$("kCard").classList.contains("turn");kRender()}});
+$("kMix").addEventListener("click",function(){kInit();kOrder=shuffle(kOrder);kPos=0;kRender()});
+$("kWrong").addEventListener("click",function(){kMode="wrong";kOrder=null;kPos=0;kInit();kOrder=shuffle(kOrder);kRender()});
+$("kAll").addEventListener("click",function(){kMode="all";kOrder=null;kPos=0;kRender()});
+$("kReset").addEventListener("click",function(){kDone={};kMode="all";kOrder=null;kPos=0;kRender()});
+
+var QZ=[
+["Welches Schutzziel wird durch eine regelmäßige Datensicherung vor allem unterstützt?",["Verfügbarkeit","Vertraulichkeit","Integrität","Authentizität"],0,"Nach Datenverlust lassen sich die Daten wiederherstellen."],
+["Welches Schutzziel unterstützt die Verschlüsselung einer Festplatte vor allem?",["Vertraulichkeit","Verfügbarkeit","Integrität","Verbindlichkeit"],0,"Ohne Schlüssel kann niemand die Daten lesen."],
+["Welches Schutzziel prüft man mit einem Hashwert bei der Softwareinstallation?",["Integrität","Verfügbarkeit","Vertraulichkeit","Anonymität"],0,"Ein abweichender Hashwert zeigt eine Veränderung."],
+["Eine USV schützt vor allem welches Schutzziel?",["Verfügbarkeit","Vertraulichkeit","Integrität","Authentizität"],0,"Bei Stromausfall laufen die Systeme weiter."],
+["Was bedeutet Integrität?",["Daten sind unverändert und vollständig","Daten sind geheim","Daten sind immer erreichbar","Daten sind anonym"],0,"Unbemerkte Änderungen werden verhindert oder erkannt."],
+["Welches Ziel wird durch eine digitale Signatur zusätzlich erreicht?",["Authentizität und Verbindlichkeit","Verfügbarkeit","Anonymisierung","Datenminimierung"],0,"Der Absender ist nachweisbar."],
+["Ein Mitarbeiter braucht eine Chipkarte, um den Serverraum zu betreten. Welche Kontrolle ist das?",["Zutrittskontrolle","Zugangskontrolle","Zugriffskontrolle","Eingabekontrolle"],0,"Zutritt betrifft Räume."],
+["Die Anmeldung am PC mit Passwort und Token ist ein Beispiel für …",["Zugangskontrolle","Zutrittskontrolle","Weitergabekontrolle","Verfügbarkeitskontrolle"],0,"Zugang betrifft die Benutzung des Systems."],
+["Nur die Buchhaltung darf die Gehaltsdaten öffnen. Welche Kontrolle?",["Zugriffskontrolle","Zutrittskontrolle","Zugangskontrolle","Trennungskontrolle"],0,"Zugriff betrifft Daten und Rechte."],
+["Welche Maßnahme ist organisatorisch?",["Passwort-Policy","Virenschutz","Festplattenverschlüsselung","USV"],0,"Regeln und Richtlinien sind organisatorisch."],
+["Welche Maßnahme ist personell?",["Schulung der Mitarbeiter zu Phishing","Firewall-Regeln","Backup auf NAS","Hinweisschild"],0,"Personelle Maßnahmen richten sich an Menschen."],
+["Was regelt Art. 32 DSGVO?",["Sicherheit der Verarbeitung (TOM)","Recht auf Löschung","Bußgelder","Einwilligung"],0,"Art. 32 fordert geeignete technische und organisatorische Maßnahmen."],
+["Wer überwacht die Einhaltung der Datenschutzgesetze im Unternehmen?",["Datenschutzbeauftragter","Informationssicherheitsbeauftragter","Betriebsrat","Administrator"],0,"Der DSB ist weisungsfrei."],
+["Ab wie vielen Personen, die ständig personenbezogene Daten automatisiert verarbeiten, ist ein DSB Pflicht?",["20","10","50","250"],0,"§ 38 BDSG: in der Regel mindestens 20 Personen."],
+["Was ist eine typische Aufgabe des Informationssicherheitsbeauftragten?",["Sicherheitskonzept erstellen und Sicherheitsvorfälle bearbeiten","Betroffenen Auskunft über ihre Daten geben","Gehälter abrechnen","Verträge mit Kunden schließen"],0,"Der ISB kümmert sich um alle Informationen und IT-Systeme."],
+["Warum sollten ISB und DSB nicht dieselbe Person sein?",["wegen möglicher Interessenkonflikte","weil es verboten ist, zwei Aufgaben zu haben","weil der DSB extern sein muss","weil der ISB im Betriebsrat sein muss"],0,"Sicherheitsinteressen (z. B. umfangreiche Protokollierung) können mit Datenschutzinteressen kollidieren."],
+["Wie viele Kombinationen hat ein Passwort aus 8 Zeichen mit 62 möglichen Zeichen?",["62^8","8^62","62 · 8","62 + 8"],0,"Zeichenvorrat hoch Länge."],
+["Welche Maßnahme erhöht die Passwortsicherheit am stärksten?",["größere Länge","jeden Monat ein ähnliches Passwort","Passwort auf Zettel am Monitor","Geburtsdatum am Ende"],0,"Länge erhöht die Kombinationen exponentiell."],
+["Was ist ein Brute-Force-Angriff?",["systematisches Ausprobieren aller Kombinationen","Abhören von WLAN","Fälschen einer E-Mail","Überlasten eines Servers"],0,"Lange Passwörter machen ihn unpraktikabel."],
+["Was kann eine Personal Firewall?",["einem Programm den Internetzugriff sperren","Viren aus Dateien entfernen","Backups erstellen","Festplatten verschlüsseln"],0,"Sie kontrolliert Verbindungen auf dem einzelnen Rechner."],
+["Welche Malware verbreitet sich selbstständig über das Netzwerk?",["Wurm","Virus","Trojaner","Adware"],0,"Der Virus braucht eine Wirtsdatei."],
+["Welche Malware tarnt sich als nützliches Programm?",["Trojaner","Wurm","Rootkit","Ransomware"],0,"Wie das Trojanische Pferd."],
+["Welche Malware verschlüsselt Daten und fordert Lösegeld?",["Ransomware","Spyware","Keylogger","Adware"],0,"Ransom = Lösegeld."],
+["Was zeichnet ein Keylogger auf?",["Tastatureingaben","Netzwerkverkehr des Routers","Bildschirmhelligkeit","Druckaufträge"],0,"So werden z. B. Passwörter gestohlen."],
+["Was ist kein Schutz gegen Malware?",["dauerhaft mit Administratorrechten arbeiten","Updates einspielen","Anhänge unbekannter Absender nicht öffnen","regelmäßige Backups"],0,"Adminrechte erleichtern Schadsoftware die Arbeit."],
+["Was ist Phishing?",["Gefälschte Nachrichten oder Seiten, um Zugangsdaten zu erbeuten","Ein Virus, der Dateien löscht","Ein Backup-Verfahren","Ein Verschlüsselungsverfahren"],0,"Ein Social-Engineering-Angriff."],
+["Was kennzeichnet symmetrische Verschlüsselung?",["ein gemeinsamer geheimer Schlüssel","ein Schlüsselpaar","keine Schlüssel","nur Hashwerte"],0,"Beispiel AES."],
+["Was ist der Hauptnachteil symmetrischer Verschlüsselung?",["Der Schlüssel muss sicher ausgetauscht werden","Sie ist sehr langsam","Sie ist nicht umkehrbar","Sie braucht ein Zertifikat"],0,"Wer den Schlüssel abfängt, kann alles lesen."],
+["Womit verschlüsselt Ben eine Nachricht an Anna asymmetrisch?",["mit Annas öffentlichem Schlüssel","mit Annas privatem Schlüssel","mit Bens privatem Schlüssel","mit einem gemeinsamen Schlüssel"],0,"Nur Annas privater Schlüssel kann sie entschlüsseln."],
+["Was ist der Nachteil asymmetrischer Verfahren?",["Sie sind langsam","Der private Schlüssel muss verschickt werden","Sie sind unsicher","Sie funktionieren nur offline"],0,"Deshalb kombiniert man sie mit symmetrischen Verfahren."],
+["Wie funktioniert hybride Verschlüsselung?",["Daten symmetrisch, Sitzungsschlüssel asymmetrisch verschlüsseln","Daten zweimal symmetrisch verschlüsseln","Daten asymmetrisch, Schlüssel per E-Mail","nur Hashwerte übertragen"],0,"So arbeitet z. B. TLS bei HTTPS."],
+["Wie viele symmetrische Schlüssel brauchen 10 Personen, damit jeder mit jedem vertraulich kommunizieren kann?",["45","20","10","90"],0,"10 · 9 / 2 = 45."],
+["Wie viele Schlüssel brauchen 10 Personen asymmetrisch?",["20","45","10","100"],0,"Jeder hat ein Schlüsselpaar: 2 · 10."],
+["Welches Verfahren ist symmetrisch?",["AES","RSA","Diffie-Hellman mit Zertifikat","ECC-Signatur"],0,"RSA und ECC sind asymmetrisch."],
+["Welche Maßnahme schützt beim Arbeiten im Zug vor Mitlesen am Bildschirm?",["Blickschutzfolie","VPN","Backup","Virenschutz"],0,"F 2024: Beispiel aus der Aufgabe."],
+["Warum sollte man im Café kein offenes WLAN ohne VPN nutzen?",["Daten können mitgelesen oder manipuliert werden","Der Akku wird schneller leer","Das WLAN ist zu langsam","Updates sind dort verboten"],0,"Ein VPN verschlüsselt die Verbindung."],
+["Was ist eine Aufgabe des BSI?",["Warnungen vor Sicherheitslücken herausgeben","Bußgelder nach DSGVO verhängen","Arbeitsverträge prüfen","Domains vergeben"],0,"Bußgelder verhängen die Datenschutzaufsichtsbehörden."],
+["Was enthält das IT-Grundschutz-Kompendium?",["Bausteine mit Gefährdungen und Anforderungen","Gesetzestexte der DSGVO","Preise für Hardware","Lizenzbedingungen"],0,"Z. B. SYS.2.1 Allgemeiner Client."],
+["Was bedeutet MUSS bei einer Basis-Anforderung im Grundschutz?",["Sie ist vorrangig und verpflichtend umzusetzen","Sie ist optional","Sie gilt nur bei sehr hohem Schutzbedarf","Sie ist veraltet"],0,"Standard-Anforderungen sind mit SOLLTE formuliert."],
+["Welcher BSI-Standard beschreibt die IT-Grundschutz-Methodik?",["200-2","200-1","200-3","200-4"],0,"200-1 ISMS, 200-3 Risikoanalyse, 200-4 BCM."],
+["Welche zwei Gesetze sind in Deutschland für den Datenschutz zentral?",["DSGVO und BDSG","HGB und BGB","UrhG und TMG","StGB und AO"],0,"H 2023 a."],
+["Seit wann gilt die DSGVO?",["25. Mai 2018","1. Januar 2000","25. Mai 2020","1. Januar 2016"],0,"Sie gilt unmittelbar in allen EU-Staaten."],
+["Welche Angabe ist kein personenbezogenes Datum?",["Jahresumsatz einer GmbH","IP-Adresse eines Kunden","Kfz-Kennzeichen","Personalnummer"],0,"Juristische Personen fallen nicht unter die DSGVO."],
+["Welche Daten gehören zu den besonderen Kategorien nach Art. 9 DSGVO?",["Gesundheitsdaten","Telefonnummer","Postanschrift","E-Mail-Adresse"],0,"Ebenso Religion, Gewerkschaft, biometrische Daten u. a."],
+["Welche Rechtsgrundlage nennt man für den besonderen Schutz von Patientendaten?",["Art. 9 DSGVO","§ 433 BGB","Art. 20 GG","§ 38 HGB"],0,"Gesundheitsdaten sind besondere Kategorien."],
+["Welcher Grundsatz verlangt, nur so viele Daten wie nötig zu erheben?",["Datenminimierung","Zweckbindung","Speicherbegrenzung","Transparenz"],0,"Art. 5 DSGVO."],
+["Daten dürfen nur für den bei der Erhebung festgelegten Zweck genutzt werden. Welcher Grundsatz?",["Zweckbindung","Richtigkeit","Integrität","Datenübertragbarkeit"],0,"Art. 5 Abs. 1 b DSGVO."],
+["Welche Aussage zur Einwilligung ist richtig?",["Sie kann jederzeit widerrufen werden","Sie gilt für immer","Ein vorangekreuztes Kästchen reicht","Sie muss nicht freiwillig sein"],0,"Art. 7 Abs. 3 DSGVO."],
+["Ein Kunde widerruft seine Einwilligung. Was gilt?",["Ab jetzt darf nicht mehr auf dieser Grundlage verarbeitet werden","Alle bisherigen Verarbeitungen werden rechtswidrig","Nichts ändert sich","Er muss eine Gebühr zahlen"],0,"Der Widerruf wirkt für die Zukunft."],
+["Eine Kundin will wissen, welche Daten über sie gespeichert sind. Welches Recht?",["Auskunftsrecht","Widerspruchsrecht","Recht auf Datenübertragbarkeit","Recht auf Einschränkung"],0,"Art. 15 DSGVO."],
+["Ein Kunde möchte seine Daten zu einem anderen Anbieter mitnehmen. Welches Recht?",["Datenübertragbarkeit","Berichtigung","Auskunft","Beschwerde"],0,"Art. 20 DSGVO."],
+["Falsche Anschrift soll korrigiert werden. Welches Recht?",["Berichtigung","Löschung","Widerspruch","Einschränkung"],0,"Art. 16 DSGVO."],
+["Was unterscheidet Pseudonymisierung von Anonymisierung?",["Pseudonymisierte Daten lassen sich mit Zusatzinformation wieder zuordnen","Anonymisierte Daten sind verschlüsselt","Pseudonymisierte Daten fallen nicht unter die DSGVO","Es gibt keinen Unterschied"],0,"Pseudonymisierte Daten bleiben personenbezogen."],
+["Welches Beispiel ist eine Anonymisierung?",["Durchschnittsalter der Abteilung ohne Namen","Name durch Kundennummer ersetzen","Datei mit AES verschlüsseln","Name in Großbuchstaben schreiben"],0,"Kein Rückschluss auf Einzelpersonen möglich."],
+["Innerhalb welcher Frist ist eine Datenpanne der Aufsichtsbehörde zu melden?",["möglichst 72 Stunden","2 Wochen","24 Tage","1 Jahr"],0,"Art. 33 DSGVO."],
+["Was muss bei Kameras mit Aufnahmen auf dem Firmenparkplatz beachtet werden?",["Hinweisschilder und Löschung, wenn die Aufnahmen nicht mehr nötig sind","Aufnahmen unbegrenzt speichern","Kameras verstecken","Aufnahmen im Internet veröffentlichen"],0,"F 2026: Transparenz und Speicherbegrenzung."],
+["Was ist bei der Protokollierung von Benutzeraktivitäten aus Datenschutzsicht wichtig?",["Zweckbindung und festgelegte Löschfristen","möglichst alles unbegrenzt speichern","Logs für Leistungskontrollen nutzen","Logs für alle Mitarbeiter freigeben"],0,"F 2023: Logdaten sind personenbezogen."],
+["Ein externer Cloud-Anbieter speichert Kundendaten. Was ist nötig?",["Vertrag zur Auftragsverarbeitung","nichts","Einwilligung des BSI","eine Domain"],0,"Art. 28 DSGVO."],
+["Wie hoch können Bußgelder nach DSGVO maximal sein?",["20 Mio. € oder 4 % des weltweiten Jahresumsatzes","1.000 €","50.000 €","1 % des Gewinns"],0,"Art. 83 DSGVO, jeweils der höhere Betrag."]
+];
+var qState=store.get("qState",null);
+function qFresh(ids){return{order:shuffle(ids),pos:0,ans:{},opt:{}}}
+if(!qState||!qState.order||qState.order.some(function(i){return i>=QZ.length}))qState=qFresh(QZ.map(function(q,i){return i}));
+function qSave(){store.set("qState",qState)}
+function qRender(){var tot=qState.order.length,done=0,right=0;qState.order.forEach(function(i){if(qState.ans[i]!==undefined){done++;if(qState.ans[i]===QZ[i][2])right++}});$("qStat").textContent="Frage "+Math.min(qState.pos+1,tot)+" von "+tot+" · beantwortet "+done+" · richtig "+right+(done?" ("+Math.round(right/done*100)+" %)":"");$("qBar").style.width=(done/tot*100)+"%";var box=$("qBox");if(qState.pos>=tot){var wrong=qState.order.filter(function(i){return qState.ans[i]!==QZ[i][2]}).length;box.innerHTML='<h2>Auswertung</h2><p>Du hast <b>'+right+' von '+tot+'</b> Fragen richtig beantwortet ('+Math.round(right/tot*100)+' %).</p><p>'+(wrong?'Mit „Falsche wiederholen“ übst du die '+wrong+' falsch beantworteten Fragen noch einmal.':'Alles richtig. Sehr gut!')+'</p>';$("qNext").style.display="none";var best=store.get("qBest",0);if(tot===QZ.length&&right>best)store.set("qBest",right);qSave();return}$("qNext").style.display="";var i=qState.order[qState.pos],q=QZ[i];if(!qState.opt[i])qState.opt[i]=shuffle([0,1,2,3]);var h='<div class="q">'+esc(q[0])+'</div>';qState.opt[i].forEach(function(o){h+='<button class="opt" data-o="'+o+'">'+esc(q[1][o])+'</button>'});h+='<div id="qFb"></div>';box.innerHTML=h;box.querySelectorAll(".opt").forEach(function(b){b.addEventListener("click",function(){qAnswer(i,+b.dataset.o)})});if(qState.ans[i]!==undefined)qShow(i);$("qNext").disabled=qState.ans[i]===undefined;qSave()}
+function qShow(i){var a=qState.ans[i],q=QZ[i];$("qBox").querySelectorAll(".opt").forEach(function(b){var o=+b.dataset.o;b.disabled=true;if(o===q[2])b.classList.add("r");else if(o===a)b.classList.add("w")});var ok=a===q[2];$("qFb").innerHTML='<div class="fb '+(ok?"r":"w")+'"><b>'+(ok?"Richtig.":"Leider falsch. Richtig ist: "+esc(q[1][q[2]]))+'</b><br>'+esc(q[3])+'</div>'}
+function qAnswer(i,o){if(qState.ans[i]!==undefined)return;qState.ans[i]=o;qShow(i);$("qNext").disabled=false;qSave();var tot=qState.order.length,done=0,right=0;qState.order.forEach(function(k){if(qState.ans[k]!==undefined){done++;if(qState.ans[k]===QZ[k][2])right++}});$("qStat").textContent="Frage "+(qState.pos+1)+" von "+tot+" · beantwortet "+done+" · richtig "+right+" ("+Math.round(right/done*100)+" %)";$("qBar").style.width=(done/tot*100)+"%"}
+$("qNext").addEventListener("click",function(){qState.pos++;qRender()});
+$("qNew").addEventListener("click",function(){qState=qFresh(QZ.map(function(q,i){return i}));qRender()});
+$("qWrong").addEventListener("click",function(){var w=qState.order.filter(function(i){return qState.ans[i]!==undefined&&qState.ans[i]!==QZ[i][2]});if(!w.length){$("qBox").insertAdjacentHTML("afterbegin",'<div class="fb r" style="margin-bottom:10px">Keine falsch beantworteten Fragen vorhanden.</div>');return}qState=qFresh(w);qRender()});
+
+function tbl(head,rows){return'<div class="tw"><table><tr>'+head.map(function(h){return"<th>"+h+"</th>"}).join("")+"</tr>"+rows.map(function(r){return"<tr>"+r.map(function(c){return"<td>"+c+"</td>"}).join("")+"</tr>"}).join("")+"</table></div>"}
+function ri(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function zuord(o){return{title:o.title,points:o.n,make:function(){return{i:shuffle(o.pool.map(function(x,k){return k})).slice(0,o.n)}},render:function(p){return{intro:o.intro,given:o.head+"<br>"+p.i.map(function(k,j){return(j+1)+". "+esc(o.pool[k][0])}).join("<br>"),subs:[{t:o.task,pt:o.n}]}},solve:function(p){return{ans:p.i.map(function(k,j){return{l:(j+1)+". "+o.pool[k][0],u:"",sel:o.opts,v:o.pool[k][1]}}),steps:p.i.map(function(k){return esc(o.pool[k][0])+" → <b>"+esc(o.pool[k][1])+"</b>"+(o.pool[k][2]?": "+esc(o.pool[k][2]):"")}),note:o.note}}}}
+function bigNum(x){x=String(x).replace(/\s/g,"");var m=x.match(/^(\d+(?:[.,]\d+)?)(?:e\+?|[x·*]10\^\+?)(-?\d+)$/i);if(m)return parseFloat(m[1].replace(",","."))*Math.pow(10,+m[2]);return parseNum(x)}
+function relChk(v,r,a){return function(x){var n=bigNum(x);return!isNaN(n)&&Math.abs(n-v)<=Math.max(Math.abs(v)*r,a||0)}}
+function sci(v){if(v<1e6)return fmt(v,4);var e=Math.floor(Math.log10(v)),m=v/Math.pow(10,e);if(m>=9.995){m/=10;e++}return fmt(m,2)+" · 10<sup>"+e+"</sup>"}
+var VE="Vertraulichkeit",IN="Integrität",VF="Verfügbarkeit";
+var ZIEL=[
+["Die Festplatte des Laptops wird verschlüsselt.",VE,"bei Diebstahl kann niemand die Daten lesen"],
+["Am Notebook wird eine Blickschutzfolie angebracht.",VE,"Unbefugte können den Bildschirm nicht mitlesen"],
+["Auf den Ordner mit Personalakten erhält nur die Personalabteilung Leserechte.",VE,"nur Berechtigte sehen die Daten"],
+["E-Mails mit Kundendaten werden verschlüsselt versendet.",VE,"Unterwegs kann niemand den Inhalt lesen"],
+["Der Hashwert einer heruntergeladenen Installationsdatei wird mit dem Wert des Herstellers verglichen.",IN,"Veränderungen an der Datei werden erkannt"],
+["Arztbriefe werden digital signiert.",IN,"nachträgliche Änderungen werden erkannt"],
+["Bei der Übermittlung der Versicherungsnummer wird eine Prüfziffer berechnet.",IN,"Übertragungsfehler werden erkannt (vgl. H 2021)"],
+["Änderungen an Buchungsdaten werden mit Benutzer und Zeitpunkt protokolliert.",IN,"unberechtigte Änderungen werden nachvollziehbar"],
+["Die Patientendaten werden täglich auf ein NAS gesichert.",VF,"nach einem Ausfall lassen sich die Daten wiederherstellen"],
+["Der Server erhält eine USV.",VF,"bei Stromausfall läuft der Server weiter"],
+["Der Server erhält ein zweites, redundantes Netzteil.",VF,"fällt ein Netzteil aus, läuft der Server weiter"],
+["Mit dem Hardwarelieferanten wird ein Wartungsvertrag mit vier Stunden Reaktionszeit geschlossen.",VF,"Ausfallzeiten werden kurz gehalten"]];
+var KON=[
+["Der Serverraum hat einen Chipkartenleser.","Zutrittskontrolle"],
+["Besucher werden am Empfang registriert und begleitet.","Zutrittskontrolle"],
+["Das Büro wird beim Verlassen abgeschlossen.","Zutrittskontrolle"],
+["Anmeldung am PC mit Passwort und zweitem Faktor.","Zugangskontrolle"],
+["Automatische Bildschirmsperre nach 5 Minuten.","Zugangskontrolle"],
+["Das Benutzerkonto wird nach 5 Fehlversuchen gesperrt.","Zugangskontrolle"],
+["Nur die Personalabteilung darf Gehaltsdaten lesen.","Zugriffskontrolle"],
+["Ein Berechtigungskonzept legt Lese- und Schreibrechte je Rolle fest.","Zugriffskontrolle"],
+["Die Verbindung vom Homeoffice ins Firmennetz läuft über VPN.","Weitergabekontrolle"],
+["USB-Sticks für den Datentransport werden verschlüsselt.","Weitergabekontrolle"],
+["Ein Protokoll zeigt, wer wann einen Kundendatensatz geändert hat.","Eingabekontrolle"]];
+var ART=[
+["Auf allen PCs wird ein Virenschutz installiert.","technisch"],
+["Die Festplatten der Notebooks werden verschlüsselt.","technisch"],
+["Eine Personal Firewall wird aktiviert.","technisch"],
+["Der Server wird an eine USV angeschlossen.","technisch"],
+["Die Geschäftsleitung erlässt eine Passwort-Richtlinie.","organisatorisch"],
+["Überweisungen ab 5.000 € werden nach dem Vier-Augen-Prinzip freigegeben.","organisatorisch"],
+["Ein Notfallplan legt fest, wer bei einem Angriff was tut.","organisatorisch"],
+["Es gilt eine Clean-Desk-Regel: keine Unterlagen offen liegen lassen.","organisatorisch"],
+["Alle Mitarbeiter nehmen an einer Schulung zu Phishing teil.","personell"],
+["Neue Mitarbeiter werden schriftlich auf Vertraulichkeit verpflichtet.","personell"],
+["Eine Sensibilisierungskampagne mit Phishing-Test wird durchgeführt.","personell"]];
+var PB="personenbezogen",BK="besondere Kategorie (Art. 9)",NP="nicht personenbezogen";
+var PBD=[
+["Name und Anschrift einer Kundin",PB],["E-Mail-Adresse max.mueller@firma.de",PB],["IP-Adresse eines Webseitenbesuchers",PB],["Kfz-Kennzeichen eines Mitarbeiters",PB],["Personalnummer 4711",PB],["Foto eines Mitarbeiters auf der Webseite",PB],
+["Diagnose in einer Krankmeldung",BK],["Religionszugehörigkeit auf der Lohnabrechnung",BK],["Fingerabdruck zur Anmeldung am Zeiterfassungsterminal",BK],["Mitgliedschaft in einer Gewerkschaft",BK],["Ethnische Herkunft einer Bewerberin",BK],
+["Jahresumsatz der Muster GmbH",NP],["Durchschnittliche Raumtemperatur im Serverraum",NP],["Anonyme Statistik: 43 % der Kunden bestellen online",NP],["Seriennummer eines Druckers im Lager",NP]];
+var RE=["Auskunft (Art. 15)","Berichtigung (Art. 16)","Löschung (Art. 17)","Einschränkung (Art. 18)","Datenübertragbarkeit (Art. 20)","Widerspruch (Art. 21)"];
+var RECHT=[
+["Eine Kundin möchte wissen, welche Daten der Onlineshop über sie gespeichert hat.",RE[0]],
+["Ein Bewerber fragt, an wen seine Daten weitergegeben wurden.",RE[0]],
+["Ein Kunde ist umgezogen und seine alte Adresse steht noch im System.",RE[1]],
+["Das Geburtsdatum einer Mitarbeiterin ist falsch erfasst.",RE[1]],
+["Ein ehemaliger Kunde möchte, dass sein Kundenkonto mit allen Daten entfernt wird.",RE[2]],
+["Ein Newsletter-Abonnent widerruft seine Einwilligung und will, dass seine Adresse entfernt wird.",RE[2]],
+["Ein Kunde bestreitet die Richtigkeit seiner Daten. Bis zur Klärung sollen sie nicht weiter genutzt werden.",RE[3]],
+["Eine Nutzerin wechselt den Fitness-Tracker-Anbieter und will ihre Trainingsdaten maschinenlesbar mitnehmen.",RE[4]],
+["Ein Kunde möchte seinen Datenbestand als Datei, um ihn einem neuen Stromanbieter zu geben.",RE[4]],
+["Ein Kunde will keine Werbebriefe mehr und widerspricht der Nutzung seiner Daten für Werbung.",RE[5]]];
+var MAL=[
+["hängt sich an ein Programm und verbreitet sich, wenn dieses ausgeführt wird","Virus"],
+["verbreitet sich selbstständig über das Netzwerk, ohne Wirtsdatei","Wurm"],
+["kommt als nützliches Tool getarnt und öffnet heimlich eine Hintertür","Trojaner"],
+["verschlüsselt alle Dateien und verlangt eine Zahlung in Kryptowährung","Ransomware"],
+["sammelt unbemerkt Daten über das Surfverhalten und sendet sie an Dritte","Spyware"],
+["zeichnet jede Tastatureingabe auf, auch Passwörter","Keylogger"],
+["versteckt sich tief im Betriebssystem und tarnt andere Schadsoftware","Rootkit"],
+["macht den PC fernsteuerbar und nutzt ihn für DDoS-Angriffe","Bot"]];
+var SY="symmetrisch",AS="asymmetrisch",HY="hybrid";
+var KRY=[
+["Sender und Empfänger verwenden denselben geheimen Schlüssel.",SY],
+["Der Schlüssel muss vorab auf sicherem Weg ausgetauscht werden.",SY],
+["Sehr schnell, geeignet für große Datenmengen, z. B. AES.",SY],
+["Jeder Teilnehmer besitzt einen öffentlichen und einen privaten Schlüssel.",AS],
+["Verschlüsselt wird mit dem öffentlichen Schlüssel des Empfängers.",AS],
+["Rechenaufwendig und langsam, z. B. RSA.",AS],
+["Ein zufälliger Sitzungsschlüssel wird mit dem öffentlichen Schlüssel des Empfängers verschlüsselt.",HY],
+["Verbindet schnellen Datentransfer mit sicherem Schlüsselaustausch, z. B. bei HTTPS (TLS).",HY]];
+var AN="Anonymisierung",PS="Pseudonymisierung";
+var ANON=[
+["In einer Studie werden Namen durch Probanden-IDs ersetzt, die Zuordnungsliste liegt verschlossen beim Studienleiter.",PS],
+["Veröffentlicht werden nur Durchschnittswerte je Abteilung mit mindestens 20 Personen, Einzeldaten werden gelöscht.",AN],
+["Im Ticketsystem steht nur die Kundennummer, der Name steht getrennt im CRM.",PS],
+["Eine Umfrage wird ohne Namen und IP-Adressen erhoben und nur als Gesamtergebnis ausgewertet.",AN],
+["Proben gehen mit dem Code P-4711 ans Labor, die Zuordnung zum Patienten kennt nur die Arztpraxis.",PS],
+["Aus den Verkaufsdaten wird nur die Aussage „43 % der Kunden bestellen online“ behalten.",AN],
+["Mitarbeiterkürzel statt Namen in der Schichtauswertung, die Kürzelliste hat die Personalabteilung.",PS]];
+var GEN={
+schutzziel:zuord({title:"Sicherheitsmaßnahmen den Schutzzielen zuordnen",n:5,pool:ZIEL,opts:[VE,IN,VF],intro:"Eine Arztpraxis lässt ihre IT absichern. Für den Bericht sollen Sie jeder Maßnahme das Schutzziel zuordnen, das sie vor allem unterstützt (vgl. IHK Herbst 2021).",head:"Maßnahmen:",task:"Ordnen Sie jeder Maßnahme das Schutzziel zu. In der Prüfung gehört zu jedem Kreuz eine Begründung, sie steht in der Musterlösung.",note:"H 2021 a): 6 Punkte für Kreuz und Begründung bei fünf Maßnahmen."}),
+kontrolle:zuord({title:"Zutritt, Zugang, Zugriff: Kontrollen unterscheiden",n:5,pool:KON,opts:["Zutrittskontrolle","Zugangskontrolle","Zugriffskontrolle","Weitergabekontrolle","Eingabekontrolle"],intro:"Für das Datenschutzkonzept eines Steuerbüros sollen die geplanten Maßnahmen den Kontrollzielen zugeordnet werden.",head:"Maßnahmen:",task:"Ordnen Sie jeder Maßnahme die passende Kontrolle zu.",note:"Merksatz: Zutritt = Raum, Zugang = System, Zugriff = Daten."}),
+art:zuord({title:"Technische, organisatorische und personelle Maßnahmen",n:5,pool:ART,opts:["technisch","organisatorisch","personell"],intro:"Ein Handwerksbetrieb erstellt eine Liste seiner Sicherheitsmaßnahmen.",head:"Maßnahmen:",task:"Ordnen Sie jede Maßnahme der passenden Art zu.",note:"Regeln = organisatorisch, Menschen schulen/verpflichten = personell, Geräte und Software = technisch."}),
+passwort:{title:"Passwort-Policy bewerten: Kombinationen und Dauer",points:6,make:function(){var sets=[[26,"nur Kleinbuchstaben"],[36,"Kleinbuchstaben und Ziffern"],[52,"Groß- und Kleinbuchstaben"],[62,"Groß-, Kleinbuchstaben und Ziffern"]],a=pick(sets);return{la:ri(7,9),za:a[0],ta:a[1],lb:ri(11,14),rate:pick([1e9,1e10,1e11])}},
+render:function(p){var rt={1e9:"1 Milliarde",1e10:"10 Milliarden",1e11:"100 Milliarden"}[p.rate];return{intro:"Die bisherige Passwortrichtlinie eines Kunden soll mit einem Vorschlag verglichen werden. Ein Angreifer kann offline "+rt+" Passwörter pro Sekunde ausprobieren. Rechnen Sie mit dem ungünstigsten Fall (alle Kombinationen) und mit 365 Tagen pro Jahr.",given:tbl(["","Länge","Zeichenvorrat"],[["Bisherige Richtlinie",p.la+" Zeichen",p.ta+" ("+p.za+")"],["Vorschlag",p.lb+" Zeichen","Groß-, Kleinbuchstaben und Ziffern (62)"]]),subs:[{t:"a) Berechnen Sie die Anzahl möglicher Passwörter für beide Richtlinien.",pt:2},{t:"b) Berechnen Sie die maximale Dauer eines Brute-Force-Angriffs: bisherige Richtlinie in Sekunden, Vorschlag in Jahren.",pt:2},{t:"c) Beurteilen Sie, welche Richtlinie Sie empfehlen.",pt:2}]}},
+solve:function(p){var ka=Math.pow(p.za,p.la),kb=Math.pow(62,p.lb),sa=ka/p.rate,yb=kb/p.rate/31536000,best="Vorschlag";return{ans:[{l:"Kombinationen bisher",u:"",v:ka,tol:0,chk:relChk(ka,0.005)},{l:"Kombinationen Vorschlag",u:"",v:kb,tol:0,chk:relChk(kb,0.005)},{l:"Dauer bisher",u:"s",v:sa,tol:0,chk:relChk(sa,0.02,0.01)},{l:"Dauer Vorschlag",u:"Jahre",v:yb,tol:0,chk:relChk(yb,0.02,0.01)},{l:"Empfehlung",u:"",sel:["bisherige Richtlinie","Vorschlag"],v:best}],steps:["Kombinationen = Zeichenvorrat<sup>Länge</sup>","Bisher: "+p.za+"<sup>"+p.la+"</sup> = <b>"+fmt(ka,0)+"</b> ≈ "+sci(ka),"Vorschlag: 62<sup>"+p.lb+"</sup> "+(kb<1e15?"= "+fmt(kb,0)+" ":"")+"≈ <b>"+sci(kb)+"</b>","Dauer bisher = "+sci(ka)+" / "+sci(p.rate)+" pro s = <b>"+fmt(sa,2)+" s</b>"+(sa>=3600?" ≈ "+fmt(sa/3600,1)+" h":""),"Dauer Vorschlag = "+sci(kb)+" / "+sci(p.rate)+" = "+sci(kb/p.rate)+" s; / (365 · 24 · 3600 = 31.536.000 s) = <b>"+fmt(yb,2)+" Jahre</b>","Empfehlung: <b>Vorschlag</b>, weil die Länge die Zahl der Kombinationen vervielfacht. Die bisherige Richtlinie ist in sehr kurzer Zeit knackbar. Ergänzend: keine Wörterbuchwörter, Sperre nach Fehlversuchen, Zwei-Faktor-Authentifizierung."],note:"Große Zahlen dürfen auch als 2,18e14 oder 2,18·10^14 eingegeben werden. Toleranz ±0,5 % bzw. ±2 % bei der Dauer."}}},
+schluessel:{title:"Schlüsselanzahl symmetrisch und asymmetrisch",points:4,make:function(){return{n:ri(5,60),k:ri(2,15)}},
+render:function(p){return{intro:"In einem Unternehmen sollen <b>"+p.n+"</b> Mitarbeiter vertraulich paarweise miteinander kommunizieren können. Jedes Paar soll dabei einen eigenen Schlüssel bzw. jeder Teilnehmer ein eigenes Schlüsselpaar nutzen.",given:"Teilnehmer: <b>"+p.n+"</b> · später kommen <b>"+p.k+"</b> neue Mitarbeiter hinzu",subs:[{t:"a) Berechnen Sie die Anzahl der benötigten Schlüssel bei symmetrischer Verschlüsselung.",pt:2},{t:"b) Berechnen Sie die Anzahl der Schlüssel bei asymmetrischer Verschlüsselung.",pt:1},{t:"c) Wie viele symmetrische Schlüssel kommen durch die neuen Mitarbeiter hinzu?",pt:1}]}},
+solve:function(p){var s=p.n*(p.n-1)/2,a=2*p.n,m=p.n+p.k,s2=m*(m-1)/2;return{ans:[{l:"a) symmetrisch",u:"Schlüssel",v:s,tol:0},{l:"b) asymmetrisch",u:"Schlüssel",v:a,tol:0},{l:"c) zusätzlich",u:"Schlüssel",v:s2-s,tol:0}],steps:["Symmetrisch braucht jedes Paar einen eigenen geheimen Schlüssel: n · (n − 1) / 2","a) "+p.n+" · "+(p.n-1)+" / 2 = <b>"+fmt(s,0)+"</b>","b) Asymmetrisch hat jeder ein Schlüsselpaar: 2 · "+p.n+" = <b>"+a+"</b> ("+p.n+" öffentliche + "+p.n+" private)","c) Neu: "+m+" · "+(m-1)+" / 2 = "+fmt(s2,0)+" → zusätzlich "+fmt(s2,0)+" − "+fmt(s,0)+" = <b>"+fmt(s2-s,0)+"</b>","Folgerung: Symmetrische Schlüssel wachsen quadratisch, asymmetrische linear. Deshalb nutzt man in der Praxis hybride Verfahren."],note:"Schlüsselpaare zählen als zwei Schlüssel."}}},
+pbd:zuord({title:"Personenbezogene Daten erkennen",n:6,pool:PBD,opts:[PB,BK,NP],intro:"Für das Verzeichnis der Verarbeitungstätigkeiten soll geprüft werden, welche Daten im Betrieb unter die DSGVO fallen (vgl. IHK Herbst 2021 d).",head:"Daten:",task:"Ordnen Sie jede Angabe zu.",note:"Besondere Kategorien nach Art. 9 DSGVO sind besonders geschützt."}),
+rechte:zuord({title:"Rechte der Betroffenen",n:5,pool:RECHT,opts:RE,intro:"Beim Datenschutzbeauftragten eines Onlinehändlers gehen verschiedene Anfragen ein.",head:"Anfragen:",task:"Ordnen Sie jeder Anfrage das passende Betroffenenrecht zu.",note:"Rechte der Betroffenen: Art. 12 bis 22 DSGVO."}),
+malware:zuord({title:"Malware-Arten erkennen",n:5,pool:MAL,opts:["Virus","Wurm","Trojaner","Ransomware","Spyware","Keylogger","Rootkit","Bot"],intro:"Sie erklären einem neuen Mitarbeiter verschiedene Arten von Schadsoftware (vgl. IHK Frühjahr 2024 d).",head:"Merkmale:",task:"Ordnen Sie jedem Merkmal die Malware-Art zu.",note:"F 2024 da/db: 3 Arten + je ein Merkmal = 6 Punkte."}),
+krypto:zuord({title:"Verschlüsselungsverfahren unterscheiden",n:5,pool:KRY,opts:[SY,AS,HY],intro:"Für eine Kundenschulung sollen Aussagen zu Verschlüsselungsverfahren eingeordnet werden.",head:"Aussagen:",task:"Ordnen Sie jede Aussage dem Verfahren zu.",note:"Hybrid = Daten symmetrisch, Sitzungsschlüssel asymmetrisch."}),
+anon:zuord({title:"Anonymisierung oder Pseudonymisierung?",n:4,pool:ANON,opts:[AN,PS],intro:"Ein Unternehmen möchte Daten auswerten und dabei den Datenschutz einhalten.",head:"Vorgehen:",task:"Ordnen Sie jedes Vorgehen zu.",note:"Gibt es eine Zuordnungsliste, ist es Pseudonymisierung: Die Daten bleiben personenbezogen."})
+};
+var TXT=[
+{id:"t_ziele",title:"Schutzziele zuordnen und begründen",points:6,intro:"Eine Arztpraxis plant folgende Sicherheitsmaßnahmen: 1. Nur Ärzte erhalten Zugriff auf die Behandlungsdokumentation. 2. Der Praxisserver wird an eine USV angeschlossen. 3. Arztbriefe werden digital signiert.",subs:[{t:"Ordnen Sie jeder Maßnahme ein Schutzziel (Vertraulichkeit, Integrität, Verfügbarkeit) zu und begründen Sie die Zuordnung.",pt:6}],sol:"je 1 P Schutzziel, 1 P Begründung:<br>1. <b>Vertraulichkeit</b>: Gesundheitsdaten sind nur für Berechtigte einsehbar.<br>2. <b>Verfügbarkeit</b>: Bei Stromausfall läuft der Server weiter, Daten bleiben nutzbar und es entsteht kein Datenverlust durch hartes Abschalten.<br>3. <b>Integrität</b> (auch Authentizität): Veränderungen am Brief würden erkannt, der Absender ist nachweisbar (vgl. IHK H 2021 a)."},
+{id:"t_kompendium",title:"Anforderungen aus dem IT-Grundschutz-Kompendium",points:4,intro:"Im IT-Grundschutz-Kompendium finden Sie Basis-Anforderungen für Clients und für den Schutz vor Schadprogrammen.",subs:[{t:"Nennen Sie je eine Maßnahme, mit der die Anforderungen umgesetzt werden können: a) Regelmäßige Aktualisierung, b) Rollentrennung, c) Schutz vor Schadprogrammen, d) Bildschirmsperre.",pt:4}],sol:"je 1 P: <b>a)</b> automatische Updates für Betriebssystem und Anwendungen aktivieren (Windows Update, Gruppenrichtlinie, Patchmanagement). <b>b)</b> Standardbenutzerkonten für die tägliche Arbeit, getrenntes Administratorkonto nur für Verwaltungsaufgaben. <b>c)</b> Virenschutz mit Echtzeitprüfung und aktuellen Signaturen installieren. <b>d)</b> automatische Sperre nach wenigen Minuten Inaktivität mit Passwort zum Entsperren (vgl. IHK H 2021 b)."},
+{id:"t_besonders",title:"Besonders geschützte Daten",points:2,intro:"Die Mitarbeiterin der Personalabteilung fragt Sie, für welche Daten ein besonderer Schutz gesetzlich vorgeschrieben ist.",subs:[{t:"Geben Sie Auskunft und nennen Sie eine rechtliche Grundlage.",pt:2}],sol:"Besondere Kategorien personenbezogener Daten, z. B. Gesundheitsdaten (Krankmeldungen mit Diagnose), Religionszugehörigkeit, Gewerkschaftszugehörigkeit, biometrische Daten, ethnische Herkunft (1 P). Rechtsgrundlage: Art. 9 DSGVO, ergänzend BDSG (1 P) (vgl. IHK H 2021 d)."},
+{id:"t_bsi",title:"Aufgaben des BSI",points:2,intro:"Bei Recherchen zur Absicherung von Windows stoßen Sie auf eine Veröffentlichung des Bundesamts für Sicherheit in der Informationstechnik.",subs:[{t:"Nennen Sie zwei allgemeine Aufgaben des BSI.",pt:2}],sol:"je 1 P: Warnungen vor Sicherheitslücken und Schadsoftware, Beratung von Behörden, Unternehmen und Bürgern, Herausgabe von Standards und IT-Grundschutz-Kompendium, Schutz der IT des Bundes, Prüfung und Zertifizierung von IT-Produkten, Lagebericht zur IT-Sicherheit, Aufsicht über Kritische Infrastrukturen (vgl. IHK F 2023 ba)."},
+{id:"t_log",title:"Datenschutz bei der Protokollierung",points:4,intro:"Auf allen Arbeitsplatzrechnern sollen Anmeldungen, Dateizugriffe und Fehlversuche protokolliert werden.",subs:[{t:"Beschreiben Sie die besonderen Anforderungen an den Datenschutz, die bei der Protokollierung beachtet werden müssen.",pt:4}],sol:"je Anforderung 1 P, z. B.: Protokolle enthalten personenbezogene Daten (Benutzername, IP, Zeitpunkte) und fallen unter die DSGVO. Zweckbindung: nur für IT-Sicherheit und Fehleranalyse, nicht zur Leistungs- oder Verhaltenskontrolle. Datenminimierung: nur nötige Ereignisse protokollieren. Speicherbegrenzung: feste Aufbewahrungsfrist, danach löschen. Zugriff auf die Logs nur für wenige Berechtigte, Schutz vor Manipulation. Mitarbeiter informieren, Betriebsrat und Datenschutzbeauftragten beteiligen (vgl. IHK F 2023 cb)."},
+{id:"t_tom",title:"TOM für den Telearbeitsplatz",points:6,intro:"Eine Mitarbeiterin arbeitet mit einem Firmenlaptop im Homeoffice und verarbeitet dort Kundendaten.",subs:[{t:"a) Nennen Sie zwei in Deutschland für den Datenschutz relevante gesetzliche Grundlagen.",pt:2},{t:"b) Nennen Sie je eine technisch-organisatorische Maßnahme für: Zutrittsschutz zum Arbeitsplatz, sichere Anmeldung am Laptop, sichere Datenkommunikation, Transport von Datenträgern.",pt:4}],sol:"<b>a)</b> je 1 P: DSGVO, BDSG (auch Landesdatenschutzgesetze, TDDDG).<br><b>b)</b> je 1 P: Zutrittsschutz: abschließbares Arbeitszimmer oder abschließbarer Schrank für Laptop und Unterlagen. Sichere Anmeldung: starkes Passwort mit Zwei-Faktor-Authentifizierung, automatische Bildschirmsperre. Datenkommunikation: VPN-Verbindung ins Firmennetz, verschlüsselte E-Mails. Transport: verschlüsselte Datenträger, nie unbeaufsichtigt lassen (vgl. IHK H 2023 a, b)."},
+{id:"t_ssd",title:"Verschlüsselte SSD",points:6,intro:"Die SSD des Laptops wird mit einer Verschlüsselungssoftware und dem TPM als Schlüsselspeicher verschlüsselt. Beim Start wird das Laufwerk mit einem Passwort entsperrt. Der Algorithmus unterstützt die Sicherheitsziele Vertraulichkeit und Integrität.",subs:[{t:"a) Beschreiben Sie, was die beiden Sicherheitsziele in Bezug auf die Daten auf der SSD bedeuten.",pt:4},{t:"b) Beurteilen Sie, ob die Daten bei Diebstahl des gesamten Laptops geschützt sind.",pt:2}],sol:"<b>a)</b> je 2 P: <b>Vertraulichkeit</b>: Ohne Passwort bzw. Schlüssel kann niemand die Daten lesen, auch nicht, wenn die SSD ausgebaut wird. <b>Integrität</b>: Unbefugte Veränderungen der verschlüsselten Daten werden erkannt, Daten können nicht unbemerkt manipuliert werden.<br><b>b)</b> Ja, solange der Laptop ausgeschaltet ist und das Passwort sicher ist: Das Laufwerk lässt sich nur mit dem Passwort entsperren, der Schlüssel liegt im TPM des Laptops. Einschränkung: Ist der Laptop eingeschaltet und entsperrt, sind die Daten lesbar. Ein schwaches oder notiertes Passwort hebt den Schutz auf (vgl. IHK H 2023 cc, cd)."},
+{id:"t_mobil",title:"Geheimhaltung beim mobilen Arbeiten",points:6,intro:"Ein Außendienstmitarbeiter möchte Fahrten mit der Bahn und Wartezeiten am Flughafen zum Arbeiten nutzen.",subs:[{t:"Nennen Sie drei Maßnahmen oder Verhaltensweisen zur Geheimhaltung und jeweils eine mögliche Folge der Nichtbeachtung.",pt:6}],sol:"je 1 P Maßnahme, 1 P Folge, z. B.: Laptop nie unbeaufsichtigt lassen → Diebstahl, Zugriff auf Kundendaten. Keine vertraulichen Telefonate → Mitreisende hören Geschäftsgeheimnisse. Bildschirm sperren beim Aufstehen → Unbefugte nutzen die offene Sitzung. Kein offenes WLAN ohne VPN → Daten werden mitgelesen. Keine öffentlichen USB-Ladebuchsen oder fremden Sticks → Schadsoftware. Unterlagen nicht offen liegen lassen → Einsicht durch Dritte (vgl. IHK F 2024 a; das Beispiel Blickschutzfolie war vorgegeben)."},
+{id:"t_malware",title:"Malware erklären",points:6,intro:"Sie informieren einen neuen Mitarbeiter über Malware als Oberbegriff für Schadsoftware.",subs:[{t:"a) Nennen Sie drei Arten von Malware.",pt:3},{t:"b) Ordnen Sie jeder Art ein spezifisches Merkmal zu.",pt:3}],sol:"je 1 P Art, 1 P Merkmal, z. B.: Virus: hängt sich an Programme, verbreitet sich beim Ausführen. Wurm: verbreitet sich selbstständig über das Netzwerk. Trojaner: getarnt als nützliches Programm, öffnet Hintertüren. Ransomware: verschlüsselt Daten, fordert Lösegeld. Spyware: spioniert Daten aus. Keylogger: zeichnet Tastatureingaben auf. Rootkit: versteckt sich im System (vgl. IHK F 2024 d)."},
+{id:"t_malschutz",title:"Schutz vor Malware",points:3,intro:"Auf dem Laptop ist bereits eine Antivirensoftware installiert.",subs:[{t:"Erläutern Sie drei weitere organisatorische oder technische Empfehlungen zum Schutz vor Malware.",pt:3}],sol:"je 1 P: Betriebssystem und Programme zeitnah aktualisieren (schließt Sicherheitslücken). Keine Anhänge oder Links unbekannter Absender öffnen (häufigster Infektionsweg). Ohne Administratorrechte arbeiten (Schadsoftware kann sich schlechter einnisten). Personal Firewall aktivieren. Regelmäßige Datensicherung auf getrennte Medien (Wiederherstellung nach Ransomware). Software nur aus vertrauenswürdigen Quellen. Schulung zu Phishing. Keine fremden USB-Sticks (vgl. IHK F 2024 e)."},
+{id:"t_video",title:"Videoüberwachung auf dem Betriebsgelände",points:2,intro:"Auf dem Parkplatz vor dem Tor, der zum Betriebsgelände gehört, zeichnen Kameras den Lieferverkehr auf.",subs:[{t:"Beschreiben Sie eine rechtliche Verpflichtung, die mit der Aufzeichnung verbunden ist.",pt:2}],sol:"Eine Verpflichtung beschreiben, z. B.: Durch gut sichtbare Hinweisschilder über die Videoüberwachung und den Verantwortlichen informieren (Transparenz). Oder: Aufnahmen nur für den festgelegten Zweck nutzen und löschen, sobald sie nicht mehr erforderlich sind (Zweckbindung, Speicherbegrenzung). Oder: Aufnahmen vor unbefugtem Zugriff schützen. Oder: Interessen der Gefilmten abwägen, Mitbestimmung des Betriebsrats bei Beschäftigten (vgl. IHK F 2026 a)."},
+{id:"t_rollen",title:"ISB und DSB",points:4,intro:"Ein wachsendes Unternehmen mit 45 Mitarbeitern, die täglich mit Kundendaten am PC arbeiten, möchte die Zuständigkeiten für Sicherheit klären.",subs:[{t:"a) Begründen Sie, ob ein Datenschutzbeauftragter benannt werden muss.",pt:2},{t:"b) Nennen Sie zwei Unterschiede zwischen Informationssicherheitsbeauftragtem und Datenschutzbeauftragtem.",pt:2}],sol:"<b>a)</b> Ja: Nach § 38 BDSG ist ein DSB Pflicht, wenn in der Regel mindestens 20 Personen ständig mit der automatisierten Verarbeitung personenbezogener Daten beschäftigt sind. Hier sind es 45 (2 P).<br><b>b)</b> je 1 P: Der ISB schützt alle Informationen und IT-Systeme, der DSB die personenbezogenen Daten und Rechte der Betroffenen. Der DSB ist gesetzlich vorgeschrieben und weisungsfrei, der ISB ist in der Regel eine freiwillige Rolle. Der DSB ist Ansprechpartner für Aufsichtsbehörde und Betroffene, der ISB erstellt das Sicherheitskonzept und bearbeitet Sicherheitsvorfälle."},
+{id:"t_einw",title:"Einwilligung im Kundenportal",points:4,intro:"Kunden sollen im Portal einwilligen, dass ihre E-Mail-Adresse für einen Newsletter genutzt wird.",subs:[{t:"a) Nennen Sie drei Anforderungen an eine wirksame Einwilligung.",pt:3},{t:"b) Beschreiben Sie die Folge, wenn ein Kunde seine Einwilligung widerruft.",pt:1}],sol:"<b>a)</b> je 1 P: freiwillig, für einen bestimmten Zweck, informiert (verständlich, Hinweis auf Widerruf), eindeutig durch aktive Handlung (kein vorangekreuztes Kästchen), nachweisbar (z. B. Double-Opt-in), jederzeit widerrufbar.<br><b>b)</b> Der Widerruf wirkt für die Zukunft: Ab dann darf die Adresse nicht mehr für den Newsletter genutzt werden, sie ist zu löschen, wenn keine andere Rechtsgrundlage besteht. Die bisherigen Versendungen bleiben rechtmäßig (1 P)."},
+{id:"t_hybrid",title:"Hybride Verschlüsselung erklären",points:4,intro:"Ein Kunde fragt, warum HTTPS nicht einfach nur ein Verfahren verwendet.",subs:[{t:"Erläutern Sie den Ablauf der hybriden Verschlüsselung und ihren Vorteil.",pt:4}],sol:"Ablauf (3 P): 1. Der Sender erzeugt einen zufälligen symmetrischen Sitzungsschlüssel. 2. Die Daten werden mit diesem Schlüssel schnell symmetrisch verschlüsselt. 3. Der Sitzungsschlüssel wird mit dem öffentlichen Schlüssel des Empfängers asymmetrisch verschlüsselt und mitgeschickt. 4. Der Empfänger entschlüsselt den Sitzungsschlüssel mit seinem privaten Schlüssel und damit die Daten.<br>Vorteil (1 P): Schnelligkeit des symmetrischen Verfahrens ohne dessen Problem des sicheren Schlüsselaustauschs."},
+{id:"t_pseudo",title:"Pseudonymisierung und Anonymisierung",points:4,intro:"Die Marketingabteilung möchte Kaufdaten auswerten, ohne den Datenschutz zu verletzen.",subs:[{t:"Erläutern Sie den Unterschied zwischen Anonymisierung und Pseudonymisierung und nennen Sie zu jedem ein Beispiel.",pt:4}],sol:"Anonymisierung (2 P): Personenbezug wird dauerhaft entfernt, keine Rückführung möglich, die DSGVO gilt nicht mehr. Beispiel: nur Durchschnittswerte je Region auswerten, Namen löschen.<br>Pseudonymisierung (2 P): Namen werden durch Kennzeichen ersetzt, die Zuordnung wird getrennt und geschützt aufbewahrt, eine Rückführung ist möglich, die Daten bleiben personenbezogen. Beispiel: Kundennummer statt Name, Zuordnungstabelle nur im CRM."}
+];
+var GORDER=["schutzziel","kontrolle","art","passwort","schluessel","pbd","rechte","malware","krypto","anon"];
+var pData=store.get("pData",{});
+var pIn=store.get("pIn",{});
+var pSelf=store.get("pSelf",{});
+var pOpen=store.get("pOpen",{});
+function pSave(){store.set("pData",pData);store.set("pIn",pIn);store.set("pSelf",pSelf);store.set("pOpen",pOpen)}
+function ensure(k){if(!pData[k])pData[k]=GEN[k].make()}
+function inputVal(key){return pIn[key]===undefined?"":pIn[key]}
+function selfSel(id,max){var v=pSelf[id];var h='<div class="self"><b>Selbstbewertung:</b><select data-self="'+id+'"><option value="">– Punkte –</option>';for(var i=0;i<=max;i+=0.5){h+='<option value="'+i+'"'+(v!==undefined&&+v===i?" selected":"")+'>'+fmt(i,1)+' von '+max+'</option>'}return h+'</select></div>'}
+function pRender(){var L=$("pList"),h="",nr=1;GORDER.forEach(function(k){ensure(k);var g=GEN[k],p=pData[k],r=g.render(p),s=g.solve(p);h+='<div class="task" id="task_'+k+'"><h3>'+nr+++'. '+esc(g.title)+'<span>'+g.points+' Punkte</span></h3><p>'+r.intro+'</p><div class="given">'+r.given+'</div>';r.subs.forEach(function(sb,j){h+='<div class="sub"><span class="pt">'+sb.pt+' P</span>'+sb.t+'</div>'});h+='<textarea data-in="'+k+'_weg" placeholder="Lösungsweg / Notizen">'+esc(inputVal(k+"_weg"))+'</textarea>';s.ans.forEach(function(a,j){var key=k+"_a"+j;h+='<div class="ans'+(a.txt||(a.sel&&a.sel.some(function(o){return o.length>22}))?" wide":"")+'"><label for="in_'+key+'">'+esc(a.l)+'</label>';if(a.sel){h+='<select id="in_'+key+'" data-in="'+key+'"><option value="">wählen</option>'+a.sel.map(function(o){return'<option'+(inputVal(key)===o?" selected":"")+'>'+esc(o)+'</option>'}).join("")+'</select>'}else{h+='<input id="in_'+key+'" data-in="'+key+'" '+(a.txt?'spellcheck="false" autocapitalize="off"':'inputmode="decimal"')+' autocomplete="off" value="'+esc(inputVal(key))+'">'}h+='<span class="u">'+esc(a.u)+'</span></div>'});h+='<div class="row" style="margin-top:8px"><button class="btn" data-check="'+k+'">Ergebnisse prüfen</button><button class="btn sec" data-new="'+k+'">Neue Variante</button></div><div data-res="'+k+'"></div><details data-det="'+k+'"'+(pOpen[k]?" open":"")+'><summary>Musterlösung mit Lösungsweg</summary><ol class="steps">'+s.steps.map(function(x){return"<li>"+x+"</li>"}).join("")+'</ol><p><b>Ergebnisse:</b> '+s.ans.map(function(a){return esc(a.l)+": <b>"+(a.sel||a.txt?esc(a.v):fmt(a.v,2))+" "+esc(a.u)+"</b>"}).join(" · ")+'</p><p class="stat">'+esc(s.note)+'</p></details>'+selfSel(k,g.points)+'</div>'});TXT.forEach(function(t){h+='<div class="task" id="task_'+t.id+'"><h3>'+nr+++'. '+esc(t.title)+'<span>'+t.points+' Punkte</span></h3><p>'+t.intro+'</p>';t.subs.forEach(function(sb,j){var key=t.id+"_"+j;h+='<div class="sub"><span class="pt">'+sb.pt+' P</span>'+esc(sb.t)+'</div><textarea data-in="'+key+'" placeholder="Ihre Antwort">'+esc(inputVal(key))+'</textarea>'});h+='<details data-det="'+t.id+'"'+(pOpen[t.id]?" open":"")+'><summary>Musterlösung und Bewertung</summary><p>'+t.sol+'</p></details>'+selfSel(t.id,t.points)+'</div>'});L.innerHTML=h;pSave();pSum()}
+function pCheck(k){var s=GEN[k].solve(pData[k]),ok=0;s.ans.forEach(function(a,j){var el=$("in_"+k+"_a"+j),val=el.value,good;if(a.chk){good=a.chk(val)}else if(a.sel){good=val===a.v}else{var n=parseNum(val);good=!isNaN(n)&&Math.abs(n-a.v)<=a.tol+1e-9}el.classList.remove("r","w");el.classList.add(good?"r":"w");if(good)ok++});document.querySelector('[data-res="'+k+'"]').innerHTML='<div class="fb '+(ok===s.ans.length?"r":"w")+'">'+ok+" von "+s.ans.length+" Ergebnissen richtig."+(ok===s.ans.length?" Prüfe noch deinen Lösungsweg in der Musterlösung.":" Vergleiche deinen Lösungsweg mit der Musterlösung.")+'</div>'}
+function pSum(){var max=0,got=0,rated=0,mr=0;GORDER.forEach(function(k){max+=GEN[k].points;if(pSelf[k]!==undefined&&pSelf[k]!==""){got+=+pSelf[k];rated++;mr+=GEN[k].points}});TXT.forEach(function(t){max+=t.points;if(pSelf[t.id]!==undefined&&pSelf[t.id]!==""){got+=+pSelf[t.id];rated++;mr+=t.points}});var tot=GORDER.length+TXT.length;$("pSum").innerHTML="Selbstbewertung: <b>"+fmt(got,1)+" von "+mr+" P</b> ("+rated+" von "+tot+" Aufgaben bewertet, gesamt "+max+" P)";if(!mr){$("pNote").textContent="";return}var pc=got/mr*100,n=pc>=92?1:pc>=81?2:pc>=67?3:pc>=50?4:pc>=30?5:6;$("pNote").innerHTML=fmt(pc,1)+" % → IHK-Note <b>"+n+"</b>"}
+$("pList").addEventListener("input",function(e){var k=e.target.dataset.in;if(k){pIn[k]=e.target.value;pSave()}});
+$("pList").addEventListener("change",function(e){var s=e.target.dataset.self;if(s!==undefined){pSelf[s]=e.target.value;pSave();pSum()}var k=e.target.dataset.in;if(k){pIn[k]=e.target.value;pSave()}});
+$("pList").addEventListener("toggle",function(e){var d=e.target.dataset&&e.target.dataset.det;if(d){pOpen[d]=e.target.open;pSave()}},true);
+$("pList").addEventListener("click",function(e){var c=e.target.dataset.check,n=e.target.dataset["new"];if(c)pCheck(c);if(n){pData[n]=GEN[n].make();Object.keys(pIn).forEach(function(x){if(x.indexOf(n+"_")===0)delete pIn[x]});delete pSelf[n];pOpen[n]=false;pSave();pRender();var el=$("task_"+n);if(el)el.scrollIntoView({block:"start"})}});
+$("pAllNew").addEventListener("click",function(){GORDER.forEach(function(k){pData[k]=GEN[k].make();Object.keys(pIn).forEach(function(x){if(x.indexOf(k+"_")===0)delete pIn[x]});delete pSelf[k];pOpen[k]=false});pSave();pRender()});
+$("pReset").addEventListener("click",function(){pIn={};pSelf={};pOpen={};pSave();pRender()});
+
+kRender();qRender();pRender();
+showTab(store.get("tab","zettel"));
+
+})();
+</script>
+</body>
+</html>

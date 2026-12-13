@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AP1 · 6.04 Sicherheitskonzept umsetzen + 6.02 Schutzbedarf</title>
+<style>
+:root{--bg:#f4f6f9;--card:#fff;--ink:#1d2430;--mut:#5b6575;--line:#dde2ea;--acc:#1f5fbf;--acc2:#e8f0fc;--ok:#1d8a4e;--okb:#e5f5ec;--bad:#c0392b;--badb:#fbeaea;--warn:#a86400;--warnb:#fff4e0}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;font-size:16px}
+header{background:#14213d;color:#fff;padding:14px 16px 0}
+header h1{margin:0;font-size:1.15rem;font-weight:650}
+header p{margin:2px 0 10px;color:#c8d1e0;font-size:.85rem}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav button{flex:1 1 0;white-space:nowrap;background:transparent;border:0;color:#c8d1e0;padding:10px 14px;font-size:.95rem;border-bottom:3px solid transparent;cursor:pointer;font-weight:600}
+nav button.on{color:#fff;border-bottom-color:#7fb0ff}
+main{max-width:920px;margin:0 auto;padding:16px}
+section.tab{display:none}
+section.tab.on{display:block}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+h2{font-size:1.15rem;margin:0 0 10px}
+h3{font-size:1rem;margin:16px 0 6px}
+table{border-collapse:collapse;width:100%;font-size:.9rem;margin:8px 0}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#eef2f7}
+.tw{overflow-x:auto}
+.merk{background:var(--acc2);border-left:4px solid var(--acc);padding:8px 12px;border-radius:6px;margin:8px 0}
+.err{background:var(--badb);border-left:4px solid var(--bad);padding:8px 12px;border-radius:6px;margin:8px 0}
+.bsp{background:#f7f9fc;border:1px dashed #b9c4d6;padding:8px 12px;border-radius:6px;margin:8px 0;font-size:.93rem}
+code,.mono{font-family:ui-monospace,Consolas,monospace;font-size:.9em}
+.toc{display:flex;flex-wrap:wrap;gap:6px}
+.toc a{background:var(--acc2);color:var(--acc);text-decoration:none;padding:4px 10px;border-radius:14px;font-size:.85rem}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:9px 14px;font-size:.92rem;cursor:pointer;font-weight:600}
+.btn.sec{background:#e4e9f1;color:var(--ink)}
+.btn.ok{background:var(--ok)}
+.btn.bad{background:var(--bad)}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.stat{font-size:.88rem;color:var(--mut)}
+.bar{height:8px;background:#e4e9f1;border-radius:4px;overflow:hidden;margin:8px 0}
+.bar>i{display:block;height:100%;background:var(--ok);width:0}
+.flip{perspective:1200px;margin:12px 0;cursor:pointer;user-select:none}
+.flip .in{position:relative;min-height:210px;transition:transform .45s;transform-style:preserve-3d}
+.flip.turn .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px;padding:20px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:1.05rem;border:1px solid var(--line)}
+.flip .f{background:#fff;font-weight:650}
+.flip .b{background:#fffdf3;transform:rotateY(180deg)}
+.hint{font-size:.8rem;color:var(--mut);text-align:center}
+.q{font-weight:650;margin-bottom:10px}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:6px 0;font-size:.95rem;cursor:pointer;color:var(--ink)}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt.r{background:var(--okb);border-color:var(--ok)}
+.opt.w{background:var(--badb);border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.fb{margin-top:10px;padding:10px 12px;border-radius:8px;font-size:.93rem}
+.fb.r{background:var(--okb)}
+.fb.w{background:var(--badb)}
+.task{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+.task h3{margin-top:0;display:flex;justify-content:space-between;gap:10px}
+.task h3 span{white-space:nowrap;color:var(--mut);font-weight:600}
+.given{background:#f7f9fc;border-radius:8px;padding:8px 12px;margin:8px 0;font-size:.93rem}
+.sub{margin:10px 0}
+.sub .pt{float:right;color:var(--mut);font-size:.85rem;margin-left:8px}
+textarea{width:100%;min-height:80px;border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit;font-size:.93rem;resize:vertical}
+.ans{display:grid;grid-template-columns:1fr 190px 40px;gap:6px;align-items:center;margin:4px 0;font-size:.92rem}
+.ans input,.ans select{padding:7px 8px;border:1px solid var(--line);border-radius:6px;font:inherit;width:100%}
+.ans input.r,.ans select.r{border-color:var(--ok);background:var(--okb)}
+.ans input.w,.ans select.w{border-color:var(--bad);background:var(--badb)}
+.ans .u{color:var(--mut);font-size:.85rem}
+.ans.wide{grid-template-columns:1fr 2fr 40px}
+.con{background:#0f172a;color:#e2e8f0;font-family:ui-monospace,Consolas,monospace;font-size:.72rem;white-space:pre-wrap;overflow-wrap:anywhere;padding:10px;border-radius:6px;margin:4px 0;line-height:1.4}
+.mono{font-family:ui-monospace,Consolas,monospace;word-break:break-all}
+details{margin-top:10px;border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:#fcfcfd}
+details summary{cursor:pointer;font-weight:650;color:var(--acc)}
+.steps{margin:8px 0;padding-left:20px;overflow-wrap:anywhere}
+.task details p{overflow-wrap:anywhere}
+.steps li{margin:4px 0}
+.self{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:.9rem}
+.self select{padding:6px;border-radius:6px;border:1px solid var(--line);font:inherit}
+.sumbox{position:sticky;bottom:0;background:#14213d;color:#fff;border-radius:10px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:10px}
+.pill{display:inline-block;padding:2px 8px;border-radius:10px;font-size:.78rem;font-weight:650;background:var(--warnb);color:var(--warn)}
+@media (max-width:560px){nav button{padding:10px 6px;font-size:.86rem}.sumbox{padding:8px 12px;font-size:.85rem}main{padding:10px}.box,.task{padding:12px}.ans{grid-template-columns:1fr 1fr;}.ans .u{grid-column:2}.ans.wide{grid-template-columns:1fr}.ans.wide .u{display:none}th,td{padding:5px}}
+</style>
+</head>
+<body>
+<header>
+<h1>AP1 · Kategorie 6.04 – Sicherheitskonzept umsetzen, mit 6.02 Schutzbedarfsanalyse</h1>
+<p>Fragenkomplex 06 · 6.04 in 5 von 7 Prüfungen (43 P) · 6.02 in 1 Prüfung (6 P) · Härtung, Backup, 2FA, Hash, Signatur, Firewall, Schutzbedarf</p>
+<nav id="nav">
+<button data-t="zettel" class="on">Lernzettel</button>
+<button data-t="karten">Lernkarten</button>
+<button data-t="quiz">Quiz</button>
+<button data-t="pruef">Prüfungsaufgaben</button>
+</nav>
+</header>
+<main>
+
+<section class="tab on" id="zettel">
+<div class="box">
+<h2>Worum geht es?</h2>
+<p><b>Katalog 6.04:</b> Umsetzung des arbeitsplatzbezogenen Sicherheitskonzeptes unterstützen: Sicherheitsbewusstsein (Security by Design, Security by Default), IT-Sicherheitsmanagement, technische, organisatorische und personelle Schutzmaßnahmen, Härtung des Betriebssystems, Datensicherung und Backup-Verfahren, Verfügbarkeit (z. B. NAS), Zugangs- und Zugriffskontrolle, Verschlüsselungstechniken, Hashwerte, Zertifikate und digitale Signaturen, Authentifizierung (z. B. Zweifaktor), Passwort-Policy bewerten, Personal Firewall anpassen.<br><b>Katalog 6.02:</b> Schutzbedarfsanalyse nach BSI IT-Grundschutz für Anwendungen, IT-Systeme, Räume und Infrastruktur sowie Kommunikationsverbindungen.</p>
+<div class="tw"><table>
+<tr><th>Prüfung</th><th>Was gefragt wurde</th><th>Punkte</th></tr>
+<tr><td>Herbst 2021</td><td>Schutzbedarfsfeststellung begründen (6.02), Kriterien sicherer Passwörter, Risiken einer Sicherung auf eine Partition derselben Festplatte und Verbesserungsvorschlag</td><td>14</td></tr>
+<tr><td>Frühjahr 2023</td><td>Härtung erklären, Beispiele, Bordmittel des Betriebssystems, Gruppenrichtlinien, Protokollierung</td><td>14</td></tr>
+<tr><td>Herbst 2023</td><td>Passwortkriterien, Wiederherstellungsschlüssel aufbewahren (Vor-/Nachteile), Schutz bei Diebstahl, Vorteil VPN, Identifizierung mit digitalem Zertifikat</td><td>12</td></tr>
+<tr><td>Frühjahr 2024</td><td>VPN erklären, Datensicherung auf externe Festplatten</td><td>5</td></tr>
+<tr><td>Frühjahr 2026</td><td>Konsequenzen von „no default passwords“</td><td>4</td></tr>
+</table></div>
+<div class="toc">
+<a href="#z-sbd">Security by Design/Default</a><a href="#z-ism">Sicherheitsmanagement</a><a href="#z-haert">Härtung</a><a href="#z-bord">Bordmittel und GPO</a><a href="#z-log">Protokollierung</a><a href="#z-backup">Datensicherung</a><a href="#z-brech">Backup rechnen</a><a href="#z-nas">Verfügbarkeit und NAS</a><a href="#z-auth">Authentifizierung und 2FA</a><a href="#z-pw">Passwort-Policy bewerten</a><a href="#z-hash">Hashwerte</a><a href="#z-sig">Signatur und Zertifikat</a><a href="#z-vpn">VPN und Verschlüsselung</a><a href="#z-fw">Personal Firewall</a><a href="#z-sb">Schutzbedarfsanalyse (6.02)</a><a href="#z-fehler">Typische Fehler</a>
+</div>
+</div>
+
+<div class="box" id="z-sbd">
+<h2>1. Security by Design und Security by Default</h2>
+<div class="tw"><table>
+<tr><th>Begriff</th><th>Bedeutung</th><th>Beispiel</th></tr>
+<tr><td><b>Security by Design</b></td><td>Sicherheit wird von Anfang an bei Planung und Entwicklung berücksichtigt, nicht nachträglich angebaut.</td><td>verschlüsselte Speicherung schon im Entwurf, Eingaben werden geprüft, Rechtekonzept von Beginn an</td></tr>
+<tr><td><b>Security by Default</b></td><td>Auslieferung mit sicheren Voreinstellungen. Der Nutzer muss Sicherheit nicht erst einschalten.</td><td>keine Standardpasswörter, unnötige Dienste ab Werk aus, automatische Updates an</td></tr>
+</table></div>
+<div class="bsp"><b>F 2026 (Kamera „no default passwords“):</b> Konsequenzen: Bei der Einrichtung muss ein eigenes Passwort vergeben werden, Angriffe mit bekannten Standardpasswörtern aus dem Internet laufen ins Leere, die Kamera ist ab Werk besser geschützt (Security by Default). Gleichzeitig muss das Passwort sicher dokumentiert werden, sonst ist bei Verlust ein Zurücksetzen auf Werkseinstellungen nötig. Die Einrichtung dauert etwas länger.</div>
+<div class="merk"><b>Sicherheitsbewusstsein schaffen:</b> Schulungen, Phishing-Übungen, verständliche Regeln, Vorbild der Führungskräfte, Meldeweg für Vorfälle.</div>
+</div>
+
+<div class="box" id="z-ism">
+<h2>2. IT-Sicherheitsmanagement</h2>
+<ul>
+<li>Die Geschäftsleitung trägt die Verantwortung und verabschiedet eine <b>Sicherheitsleitlinie</b> (Ziele, Verantwortlichkeiten).</li>
+<li>Ein <b>Informationssicherheitsbeauftragter</b> koordiniert, erstellt das <b>Sicherheitskonzept</b> und kontrolliert die Umsetzung.</li>
+<li>Sicherheit ist ein Kreislauf: planen, umsetzen, überprüfen, verbessern (PDCA).</li>
+<li>Maßnahmen sind technisch (inkl. infrastrukturell), organisatorisch und personell.</li>
+</ul>
+<div class="tw"><table>
+<tr><th>Art</th><th>Beispiele am Arbeitsplatz</th></tr>
+<tr><td>Technisch/infrastrukturell</td><td>Virenschutz, Firewall, Verschlüsselung, Backup, Zutrittssystem, USV, Brandmelder, abschließbarer Serverraum</td></tr>
+<tr><td>Organisatorisch</td><td>Passwort-Policy, Rechtekonzept, Backup-Plan, Notfallplan, Clean-Desk-Regel</td></tr>
+<tr><td>Personell</td><td>Schulung, Verpflichtung auf Vertraulichkeit, Vertretungsregeln</td></tr>
+</table></div>
+</div>
+
+<div class="box" id="z-haert">
+<h2>3. Härtung des Betriebssystems</h2>
+<p><b>Härtung</b> heißt: die Angriffsfläche verkleinern, indem alles Unnötige entfernt oder abgeschaltet und alles Nötige sicher konfiguriert wird. Bekannte Schwachstellen werden geschlossen.</p>
+<ul>
+<li>nicht benötigte Dienste, Programme und Funktionen deaktivieren oder deinstallieren</li>
+<li>nicht benötigte Ports schließen, Firewall aktivieren</li>
+<li>Updates und Sicherheitspatches zeitnah einspielen</li>
+<li>Standardpasswörter ändern, Gast- und unnötige Konten deaktivieren</li>
+<li>Arbeiten mit Standardbenutzerkonto, Administratorrechte nur bei Bedarf (Prinzip der geringsten Rechte)</li>
+<li>Autostart von Wechseldatenträgern und Makros in Office-Dateien sperren</li>
+<li>UEFI-Passwort, Secure Boot, Bootreihenfolge festlegen, Festplattenverschlüsselung</li>
+<li>Protokollierung aktivieren</li>
+</ul>
+<div class="bsp"><b>F 2023:</b> Das BSI hat in der Studie SiSyPHuS Win10 Härtungsempfehlungen veröffentlicht und als direkt importierbare Gruppenrichtlinienobjekte (GPO) bereitgestellt.</div>
+</div>
+
+<div class="box" id="z-bord">
+<h2>4. Bordmittel und Gruppenrichtlinien</h2>
+<div class="tw"><table>
+<tr><th>Bordmittel (Windows)</th><th>Zweck</th></tr>
+<tr><td>Windows Defender Firewall</td><td>ein- und ausgehende Verbindungen filtern</td></tr>
+<tr><td>Microsoft Defender Antivirus</td><td>Schutz vor Schadsoftware</td></tr>
+<tr><td>BitLocker</td><td>Laufwerke verschlüsseln (Schlüssel im TPM)</td></tr>
+<tr><td>Windows Update</td><td>Sicherheitsupdates einspielen</td></tr>
+<tr><td>Benutzerkontensteuerung (UAC)</td><td>fragt vor Änderungen mit Adminrechten nach</td></tr>
+<tr><td>Ereignisanzeige</td><td>Protokolle (z. B. Anmeldungen, Fehler) auswerten</td></tr>
+<tr><td>Gruppenrichtlinien-Editor (gpedit.msc)</td><td>Sicherheitseinstellungen zentral festlegen</td></tr>
+</table></div>
+<p>Unter Linux z. B.: Firewall (nftables/iptables, ufw), sudo statt Root-Anmeldung, Dateirechte (chmod), Festplattenverschlüsselung (LUKS), Paketverwaltung für Updates.</p>
+<p><b>Gruppenrichtlinien (F 2023 be):</b> Mit Gruppenrichtlinien legt der Administrator Einstellungen für Rechner und Benutzer fest, lokal oder zentral für viele Rechner in der Domäne. Beispiele: Passwortrichtlinie (Länge, Komplexität, Sperre nach Fehlversuchen), Bildschirmsperre, USB-Speicher sperren, Software-Installation verbieten, Firewall- und Update-Einstellungen, Laufwerkszuordnungen. Vorteil: einheitlich, nicht vom Benutzer änderbar, schnell auf alle Rechner verteilt.</p>
+</div>
+
+<div class="box" id="z-log">
+<h2>5. Protokollierung (Logging)</h2>
+<ul>
+<li><b>Nutzen für die Sicherheit (F 2023 ca):</b> Angriffe und verdächtige Ereignisse erkennen (z. B. viele Fehlanmeldungen), Vorfälle nachträglich aufklären (wer, wann, was), Beweise sichern, Fehler finden, abschreckende Wirkung, Nachweis der Einhaltung von Regeln.</li>
+<li>Logs regelmäßig auswerten, zentral sammeln, vor Manipulation schützen, Uhrzeit synchron halten.</li>
+<li>Datenschutz beachten: Logs sind personenbezogen → Zweckbindung, Löschfristen, Zugriff beschränken (siehe 6.01).</li>
+</ul>
+</div>
+
+<div class="box" id="z-backup">
+<h2>6. Datensicherung und Backup-Verfahren</h2>
+<div class="tw"><table>
+<tr><th>Verfahren</th><th>Was wird gesichert?</th><th>Wiederherstellung</th><th>Vor-/Nachteil</th></tr>
+<tr><td><b>Vollsicherung</b></td><td>alle Daten</td><td>nur die letzte Vollsicherung</td><td>einfachste Wiederherstellung, aber viel Speicher und Zeit</td></tr>
+<tr><td><b>Differenzielle Sicherung</b></td><td>alle Änderungen seit der letzten <b>Vollsicherung</b></td><td>Vollsicherung + <b>letzte</b> differenzielle</td><td>schnelle Wiederherstellung, Sicherungen werden täglich größer</td></tr>
+<tr><td><b>Inkrementelle Sicherung</b></td><td>alle Änderungen seit der letzten <b>Sicherung</b> (egal welcher Art)</td><td>Vollsicherung + <b>alle</b> inkrementellen danach</td><td>wenig Speicher, schnelle Sicherung, aufwendige Wiederherstellung</td></tr>
+<tr><td>Image/Abbild</td><td>komplette Festplatte inkl. System</td><td>ganzes System auf einmal</td><td>schnell wieder lauffähig</td></tr>
+</table></div>
+<ul>
+<li><b>3-2-1-Regel:</b> 3 Kopien der Daten, auf 2 verschiedenen Medien, davon 1 außer Haus (offline oder anderer Standort).</li>
+<li><b>Generationenprinzip</b> (Großvater-Vater-Sohn): z. B. tägliche, wöchentliche und monatliche Sicherungen werden rotiert, ältere Stände bleiben verfügbar.</li>
+<li>Wiederherstellung regelmäßig <b>testen</b>, Sicherungen verschlüsseln, Backup-Medien nach der Sicherung trennen (Schutz vor Ransomware), Sicherungen protokollieren.</li>
+</ul>
+<div class="bsp"><b>H 2021 f (Sicherung auf eine Partition derselben Festplatte, nur freitags):</b> Risiken: Fällt die Festplatte aus, sind Original und Sicherung weg. Schadsoftware, Brand, Diebstahl treffen beide. Bis zu einer Woche Datenverlust. Sicherung wird nicht geprüft. Vorschlag: täglich automatisiert auf ein getrenntes Medium (NAS, externe Festplatten im Wechsel) plus eine Kopie außer Haus, Wiederherstellung testen.</div>
+<div class="bsp"><b>F 2024 c (Tagesvollsicherungen auf mehrere nummerierte externe Festplatten):</b> Festplatten im Wechsel nutzen, nach der Sicherung trennen und sicher (abschließbar, getrennt vom Laptop) aufbewahren, Sicherungen verschlüsseln, Erfolg kontrollieren und Wiederherstellung testen, Festplatten beschriften und Sicherungsprotokoll führen.</div>
+</div>
+
+<div class="box" id="z-brech">
+<h2>7. Backup rechnen</h2>
+<div class="bsp"><b>Beispiel:</b> Sonntag Vollsicherung 500 GB. Täglich ändern sich Mo 20 GB, Di 30 GB, Mi 25 GB (jeweils andere Dateien).<br>
+<b>Inkrementell:</b> Mo 20, Di 30, Mi 25 → Summe 75 GB + 500 = <b>575 GB</b>. Wiederherstellung am Mittwochabend: Voll + Mo + Di + Mi = <b>4 Sicherungen</b>.<br>
+<b>Differenziell:</b> Mo 20, Di 20+30 = 50, Mi 20+30+25 = 75 → Summe 145 GB + 500 = <b>645 GB</b>. Wiederherstellung: Voll + Mi = <b>2 Sicherungen</b>.<br>
+<b>Dauer:</b> 500 GB bei 200 MB/s → 500.000 MB / 200 MB/s = 2.500 s ≈ 41 min 40 s.</div>
+<div class="merk"><b>Merksatz:</b> Inkrementell = klein beim Sichern, viel beim Zurückspielen. Differenziell = wächst beim Sichern, nur zwei beim Zurückspielen.</div>
+</div>
+
+<div class="box" id="z-nas">
+<h2>8. Verfügbarkeit sichern, z. B. mit NAS</h2>
+<p>Ein <b>NAS</b> (Network Attached Storage) ist ein Speichergerät im Netzwerk mit eigenem Betriebssystem. Es stellt Freigaben bereit, kann automatische Sicherungen, Versionierung und Snapshots ausführen und mehrere Festplatten für Ausfallsicherheit verbinden.</p>
+<ul>
+<li>Vorteile: zentrale Ablage, automatische Sicherung vieler PCs, Zugriff von mehreren Geräten, Snapshots gegen versehentliches Löschen.</li>
+<li>Grenzen: Ein NAS im selben Raum und dauerhaft verbunden ersetzt keine Sicherung außer Haus. Ransomware kann verbundene Freigaben verschlüsseln.</li>
+<li>Weitere Maßnahmen für Verfügbarkeit: USV, redundante Netzteile und Netzwerkverbindungen, Wartungsverträge, Ersatzgeräte, Klimatisierung, Notfallplan.</li>
+</ul>
+</div>
+
+<div class="box" id="z-auth">
+<h2>9. Zugangs- und Zugriffskontrolle, Authentifizierung</h2>
+<ul>
+<li><b>Identifikation:</b> sagen, wer man ist (Benutzername). <b>Authentifizierung:</b> nachweisen, dass man es ist. <b>Autorisierung:</b> Rechte erhalten.</li>
+<li><b>Zugangskontrolle:</b> wer darf das System nutzen (Anmeldung). <b>Zugriffskontrolle:</b> wer darf welche Daten lesen oder ändern (Rechte, Rollen, Prinzip der geringsten Rechte).</li>
+</ul>
+<div class="tw"><table>
+<tr><th>Faktor</th><th>Beispiele</th></tr>
+<tr><td><b>Wissen</b></td><td>Passwort, PIN, Sicherheitsfrage</td></tr>
+<tr><td><b>Besitz</b></td><td>Smartphone mit Authenticator-App (Einmalcode), Hardware-Token, Chipkarte, Security-Key</td></tr>
+<tr><td><b>Sein (Biometrie)</b></td><td>Fingerabdruck, Gesichtserkennung, Iris</td></tr>
+</table></div>
+<div class="merk"><b>Zwei-Faktor-Authentifizierung</b> = zwei Faktoren aus <b>verschiedenen</b> Kategorien, z. B. Passwort + Code vom Smartphone. Passwort + PIN ist kein 2FA (beides Wissen). Vorteil: Ein gestohlenes Passwort reicht allein nicht.</div>
+</div>
+
+<div class="box" id="z-pw">
+<h2>10. Passwort-Policy bewerten</h2>
+<div class="tw"><table>
+<tr><th>Regel</th><th>Bewertung</th></tr>
+<tr><td>Mindestlänge 12 Zeichen oder mehr, Passphrasen erlaubt</td><td>gut: Länge bringt die meiste Sicherheit</td></tr>
+<tr><td>Mindestlänge 6 Zeichen</td><td>schlecht: in kurzer Zeit per Brute-Force knackbar</td></tr>
+<tr><td>Sperre nach mehreren Fehlversuchen</td><td>gut gegen Online-Rateangriffe</td></tr>
+<tr><td>Abgleich mit Listen bekannter/geleakter Passwörter</td><td>gut</td></tr>
+<tr><td>Zwang zum Wechsel alle 30 Tage ohne Anlass</td><td>eher schlecht: Nutzer wählen einfache Muster (Sommer2025!, Sommer2026!). Das BSI empfiehlt Wechsel nur bei Anlass, z. B. Verdacht auf Kompromittierung.</td></tr>
+<tr><td>Passwort auf Zettel unter der Tastatur</td><td>schlecht, besser Passwortmanager</td></tr>
+<tr><td>Gleiches Passwort für alle Dienste</td><td>schlecht: ein Leak öffnet alle Konten</td></tr>
+</table></div>
+<div class="bsp"><b>H 2021 e / H 2023 ca (Kriterien und warum):</b> Mindestens 12 Zeichen → mehr Kombinationen, Brute-Force dauert zu lange. Groß-, Kleinbuchstaben, Ziffern, Sonderzeichen → größerer Zeichenvorrat. Keine Wörter, Namen, Geburtsdaten → schützt gegen Wörterbuchangriffe und Erraten.</div>
+<p><b>Wiederherstellungsschlüssel (H 2023 cb):</b> auf dem PC in Textdatei: kein Zusatzspeicher, aber bei gesperrtem PC nicht erreichbar. In der Cloud: von überall erreichbar, aber vom Cloud-Konto abhängig und dort angreifbar. Auf USB-Stick: offline, aber kann verloren gehen oder defekt sein, getrennt vom Laptop aufbewahren. Ausdrucken: unabhängig von Technik, aber Papier kann verloren gehen oder von Unbefugten gelesen werden, sicher verwahren (Tresor).</p>
+</div>
+
+<div class="box" id="z-hash">
+<h2>11. Hashwerte</h2>
+<p>Eine <b>Hashfunktion</b> berechnet aus beliebig großen Daten einen Wert fester Länge (Prüfsumme, „digitaler Fingerabdruck“), z. B. SHA-256 mit 256 Bit.</p>
+<ul>
+<li><b>Einwegfunktion:</b> Aus dem Hash lassen sich die Daten nicht zurückrechnen.</li>
+<li>Kleinste Änderung der Daten → völlig anderer Hashwert.</li>
+<li>Kollisionsresistent: Zwei verschiedene Dateien mit gleichem Hash zu finden ist praktisch unmöglich. MD5 und SHA-1 gelten dafür als unsicher.</li>
+</ul>
+<div class="tw"><table>
+<tr><th>Einsatz</th><th>Wie</th></tr>
+<tr><td>Integrität von Downloads prüfen</td><td>Hash der heruntergeladenen Datei berechnen (z. B. <code>certutil -hashfile datei SHA256</code> oder <code>sha256sum datei</code>) und mit dem Wert des Herstellers vergleichen</td></tr>
+<tr><td>Passwörter speichern</td><td>nur der Hash (mit Salt) wird gespeichert, nicht das Passwort</td></tr>
+<tr><td>Digitale Signatur</td><td>signiert wird der Hash der Nachricht</td></tr>
+<tr><td>Backup prüfen</td><td>Hash von Original und Kopie vergleichen</td></tr>
+</table></div>
+<div class="merk">Hashing ist <b>keine</b> Verschlüsselung: Es gibt keinen Schlüssel und keinen Weg zurück.</div>
+</div>
+
+<div class="box" id="z-sig">
+<h2>12. Digitale Signatur und Zertifikat</h2>
+<h3>Ablauf der digitalen Signatur</h3>
+<ol>
+<li>Der Absender bildet den Hashwert der Nachricht.</li>
+<li>Er verschlüsselt den Hashwert mit seinem <b>privaten</b> Schlüssel → Signatur, die er mitschickt.</li>
+<li>Der Empfänger entschlüsselt die Signatur mit dem <b>öffentlichen</b> Schlüssel des Absenders.</li>
+<li>Er bildet selbst den Hashwert der empfangenen Nachricht und vergleicht. Gleich → unverändert (Integrität) und vom Absender (Authentizität).</li>
+</ol>
+<h3>Digitales Zertifikat</h3>
+<p>Ein Zertifikat (Standard X.509) <b>bestätigt, dass ein öffentlicher Schlüssel zu einer bestimmten Person, Firma oder Website gehört</b>. Es enthält u. a. Inhaber, öffentlichen Schlüssel, Aussteller, Gültigkeitszeitraum, Seriennummer und ist von einer <b>Zertifizierungsstelle (CA)</b> digital signiert. Die CAs bilden eine <b>PKI</b> (Public-Key-Infrastruktur). Ungültige Zertifikate werden gesperrt.</p>
+<div class="bsp"><b>H 2023 db (persönliches Zertifikat für das VPN):</b> Beim Verbindungsaufbau legt der Client sein Zertifikat vor. Der Server prüft, ob es von der vertrauenswürdigen CA des Arbeitgebers signiert, gültig und nicht gesperrt ist. Der Client beweist mit seinem privaten Schlüssel, dass er der Inhaber ist. So wird der Mitarbeiter eindeutig identifiziert, ohne dass nur ein Passwort genügt.</div>
+</div>
+
+<div class="box" id="z-vpn">
+<h2>13. VPN und Verschlüsselungstechniken</h2>
+<ul>
+<li><b>VPN (F 2024 b, H 2023 da):</b> Ein Virtual Private Network baut über das Internet einen verschlüsselten Tunnel zum Firmennetz auf. Sicherheitsvorteil: Daten sind auch in fremden Netzen vertraulich und vor Manipulation geschützt, die Gegenstellen werden authentifiziert, der Mitarbeiter arbeitet wie im Firmennetz.</li>
+<li><b>Symmetrisch</b> (AES): ein gemeinsamer Schlüssel, schnell. <b>Asymmetrisch</b> (RSA): Schlüsselpaar, kein geheimer Austausch nötig, langsam. <b>Hybrid</b> (TLS, VPN): Sitzungsschlüssel symmetrisch, Austausch asymmetrisch.</li>
+<li><b>Festplattenverschlüsselung</b> (BitLocker mit TPM): schützt die Daten bei Diebstahl des ausgeschalteten Geräts (H 2023 cd). Ist das Gerät eingeschaltet und entsperrt, hilft sie nicht.</li>
+<li><b>Transportverschlüsselung</b> (TLS, VPN) schützt den Übertragungsweg, <b>Ende-zu-Ende-Verschlüsselung</b> (S/MIME, PGP) schützt die Nachricht bis zum Empfänger.</li>
+</ul>
+</div>
+
+<div class="box" id="z-fw">
+<h2>14. Personal Firewall anpassen</h2>
+<p>Eine Personal Firewall läuft auf dem einzelnen Rechner und filtert ein- und ausgehende Verbindungen nach Regeln (Programm, Port, Protokoll, Adresse, Richtung, Netzwerkprofil).</p>
+<ul>
+<li><b>Standard (Windows):</b> eingehende Verbindungen blockiert, sofern keine Regel sie erlaubt. Ausgehende Verbindungen erlaubt, sofern keine Regel sie blockiert.</li>
+<li><b>Blockieren-Regeln haben Vorrang</b> vor Erlauben-Regeln.</li>
+<li><b>Programm den Internetzugriff sperren:</b> Windows Defender Firewall mit erweiterter Sicherheit → Ausgehende Regeln → Neue Regel → Programm → Pfad der .exe → Verbindung blockieren → Profile wählen → Name vergeben. Danach testen und dokumentieren.</li>
+<li>Netzwerkprofile: Domäne, Privat, Öffentlich. Im öffentlichen Profil am strengsten.</li>
+</ul>
+</div>
+
+<div class="box" id="z-sb">
+<h2>15. Schutzbedarfsanalyse nach BSI IT-Grundschutz (6.02)</h2>
+<p>Ziel: festlegen, wie viel Schutz Informationen und IT brauchen, getrennt nach <b>Vertraulichkeit, Integrität und Verfügbarkeit</b>. Grundlage ist die Frage: Welcher Schaden entsteht, wenn das Schutzziel verletzt wird?</p>
+<div class="tw"><table>
+<tr><th>Kategorie (BSI)</th><th>Schadensauswirkungen</th></tr>
+<tr><td><b>normal</b></td><td>begrenzt und überschaubar</td></tr>
+<tr><td><b>hoch</b></td><td>können beträchtlich sein</td></tr>
+<tr><td><b>sehr hoch</b></td><td>können ein existenziell bedrohliches, katastrophales Ausmaß erreichen</td></tr>
+</table></div>
+<p><b>Schadensszenarien:</b> Verstoß gegen Gesetze, Vorschriften oder Verträge · Beeinträchtigung des informationellen Selbstbestimmungsrechts (Datenschutz) · Beeinträchtigung der persönlichen Unversehrtheit · Beeinträchtigung der Aufgabenerfüllung · negative Innen- oder Außenwirkung (Image) · finanzielle Auswirkungen.</p>
+<div class="tw"><table>
+<tr><th>Schritt</th><th>Objekt</th><th>So wird der Schutzbedarf bestimmt</th></tr>
+<tr><td>1</td><td>Geschäftsprozesse und Anwendungen</td><td>über die Schadensszenarien je Schutzziel</td></tr>
+<tr><td>2</td><td>IT-Systeme</td><td>erben den Schutzbedarf der Anwendungen, die auf ihnen laufen</td></tr>
+<tr><td>3</td><td>Räume und Infrastruktur</td><td>erben den Schutzbedarf der Systeme darin</td></tr>
+<tr><td>4</td><td>Kommunikationsverbindungen</td><td>kritisch sind v. a. Außenverbindungen (Internet) und Verbindungen, über die schutzbedürftige Daten laufen</td></tr>
+</table></div>
+<ul>
+<li><b>Maximumprinzip:</b> Ein System bekommt je Schutzziel den höchsten Schutzbedarf der Anwendungen, die darauf laufen.</li>
+<li><b>Kumulationseffekt:</b> Viele Anwendungen mit normalem Schutzbedarf auf einem System können zusammen einen höheren Schutzbedarf ergeben (z. B. Ausfall trifft alle gleichzeitig).</li>
+<li><b>Verteilungseffekt:</b> Ist eine Anwendung auf mehrere redundante Systeme verteilt, kann der Schutzbedarf des einzelnen Systems (meist bei Verfügbarkeit) niedriger sein.</li>
+</ul>
+<div class="bsp"><b>H 2021 c (Arztpraxis), Begründungen:</b> Textverarbeitung, Verfügbarkeit mittel: Ein Ausfall ist ärgerlich, lässt sich aber überbrücken (handschriftlich, anderer PC), der Schaden ist begrenzt. Videosprechstunde, Vertraulichkeit hoch: Es werden Gesundheitsdaten übertragen, ein Mithören verletzt Datenschutz und Schweigepflicht. Patientendatenverarbeitung, Integrität sehr hoch: Falsche Daten (z. B. Allergien, Medikation) können zu Fehlbehandlungen bis zur Lebensgefahr führen.</div>
+</div>
+
+<div class="box" id="z-fehler">
+<h2>16. Typische Fehler und Prüfungstipps</h2>
+<div class="err">Inkrementell und differenziell vertauscht: differenziell = seit der letzten <b>Voll</b>sicherung.</div>
+<div class="err">Sicherung auf derselben Festplatte oder im selben Raum als ausreichend ansehen.</div>
+<div class="err">Hash als Verschlüsselung bezeichnen. Hash ist eine Einwegfunktion ohne Schlüssel.</div>
+<div class="err">Signatur mit dem öffentlichen Schlüssel erstellen: signiert wird mit dem <b>privaten</b> Schlüssel des Absenders.</div>
+<div class="err">Passwort + PIN als Zwei-Faktor bezeichnen: zwei verschiedene Faktorarten nötig.</div>
+<div class="err">Schutzbedarf eines Servers als Durchschnitt bilden: es gilt das Maximumprinzip.</div>
+<div class="merk">Bei „Beschreiben“ immer Maßnahme <b>und</b> Wirkung nennen, z. B. „USB-Autostart deaktivieren, damit Schadsoftware von Sticks nicht automatisch startet“.</div>
+</div>
+</section>
+
+
+<section class="tab" id="karten">
+<div class="box">
+<div class="row" style="justify-content:space-between">
+<div class="stat" id="kStat"></div>
+<div class="row">
+<button class="btn sec" id="kMix">Mischen</button>
+<button class="btn sec" id="kWrong">Nur „nicht gewusst“</button>
+<button class="btn sec" id="kAll">Alle Karten</button>
+<button class="btn sec" id="kReset">Zurücksetzen</button>
+</div>
+</div>
+<div class="bar"><i id="kBar"></i></div>
+<div class="flip" id="kCard"><div class="in"><div class="f" id="kF"></div><div class="b" id="kB"></div></div></div>
+<p class="hint">Karte antippen zum Umdrehen</p>
+<div class="row" style="justify-content:center">
+<button class="btn sec" id="kPrev">◀</button>
+<button class="btn bad" id="kNo">Nicht gewusst</button>
+<button class="btn ok" id="kYes">Gewusst</button>
+<button class="btn sec" id="kNext">▶</button>
+</div>
+</div>
+</section>
+
+<section class="tab" id="quiz">
+<div class="box">
+<div class="row" style="justify-content:space-between">
+<div class="stat" id="qStat"></div>
+<div class="row">
+<button class="btn sec" id="qWrong">Falsche wiederholen</button>
+<button class="btn sec" id="qNew">Neu starten (gemischt)</button>
+</div>
+</div>
+<div class="bar"><i id="qBar"></i></div>
+<div id="qBox"></div>
+<div class="row" style="justify-content:flex-end;margin-top:10px"><button class="btn" id="qNext">Weiter</button></div>
+</div>
+</section>
+
+<section class="tab" id="pruef">
+<div class="box">
+<h2>Prüfungsaufgaben im IHK-Stil</h2>
+<p class="stat">Die Aufgaben 1 bis 9 bekommen bei jedem Klick auf „Neue Variante“ andere Zahlen und Fälle. Trage deine Ergebnisse ein, prüfe sie, klappe dann die Musterlösung auf und bewerte dich selbst. Alles wird im Browser gespeichert.</p>
+<div class="row"><button class="btn sec" id="pAllNew">Alle Aufgaben 1 bis 9 neu</button><button class="btn sec" id="pReset">Eingaben und Bewertung löschen</button></div>
+</div>
+<div id="pList"></div>
+<div class="sumbox"><div id="pSum"></div><div id="pNote"></div></div>
+</section>
+</main>
+
+<script>
+(function(){
+var store={get:function(k,d){try{var v=localStorage.getItem("ap1_604_"+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set:function(k,v){try{localStorage.setItem("ap1_604_"+k,JSON.stringify(v))}catch(e){}},del:function(k){try{localStorage.removeItem("ap1_604_"+k)}catch(e){}}};
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function rnd(x,d){var f=Math.pow(10,d);return Math.round((x+(x>=0?1:-1)*1e-9)*f)/f}
+function fmt(x,d){if(d===undefined)d=2;return Number(x).toLocaleString("de-DE",{minimumFractionDigits:0,maximumFractionDigits:d})}
+function fmtF(x,d){return Number(x).toLocaleString("de-DE",{minimumFractionDigits:d,maximumFractionDigits:d})}
+function parseNum(s){s=String(s).trim().replace(/\s/g,"").replace(/[^\d,.\-]/g,"");if(!s)return NaN;if(s.indexOf(",")>=0){s=s.replace(/\./g,"").replace(",",".")}else if(/^-?\d{1,3}(\.\d{3})+$/.test(s)){s=s.replace(/\./g,"")}return parseFloat(s)}
+
+var tabs=document.querySelectorAll("#nav button");
+function showTab(t){tabs.forEach(function(b){b.classList.toggle("on",b.dataset.t===t)});document.querySelectorAll("section.tab").forEach(function(s){s.classList.toggle("on",s.id===t)});store.set("tab",t);window.scrollTo(0,0)}
+tabs.forEach(function(b){b.addEventListener("click",function(){showTab(b.dataset.t)})});
+
+var CARDS=[
+["Security by Design","Sicherheit wird von Anfang an bei Planung und Entwicklung berücksichtigt"],
+["Security by Default","Produkte werden mit sicheren Voreinstellungen ausgeliefert, z. B. ohne Standardpasswörter"],
+["Folgen von „no default passwords“","Eigenes Passwort bei der Einrichtung nötig, Angriffe mit bekannten Standardpasswörtern scheitern, Passwort muss dokumentiert werden, sonst Reset"],
+["Sicherheitsleitlinie","Dokument der Geschäftsleitung mit Sicherheitszielen und Verantwortlichkeiten"],
+["Was ist Härtung?","Angriffsfläche verkleinern: Unnötiges entfernen oder abschalten, Nötiges sicher konfigurieren, Schwachstellen schließen"],
+["Beispiele für Härtung","Unnötige Dienste deaktivieren, Ports schließen, Updates, Standardpasswörter ändern, Gastkonto aus, keine Adminrechte im Alltag, USB-Autostart und Makros sperren"],
+["Prinzip der geringsten Rechte","Jeder bekommt nur die Rechte, die er für seine Aufgabe braucht"],
+["Bordmittel von Windows für Sicherheit","Defender Firewall, Defender Antivirus, BitLocker, Windows Update, Benutzerkontensteuerung, Ereignisanzeige, Gruppenrichtlinien"],
+["BitLocker","Windows-Laufwerksverschlüsselung, Schlüssel im TPM"],
+["TPM","Trusted Platform Module: Sicherheitschip, der Schlüssel speichert"],
+["Benutzerkontensteuerung (UAC)","Fragt vor Änderungen, die Administratorrechte brauchen, nach"],
+["Wozu Gruppenrichtlinien?","Sicherheitseinstellungen für Rechner und Benutzer einheitlich und zentral festlegen, z. B. Passwortregeln, USB-Sperre, Bildschirmsperre"],
+["Nutzen der Protokollierung","Angriffe erkennen, Vorfälle aufklären, Beweise sichern, Fehler finden, abschreckend"],
+["Vollsicherung","Alle Daten werden gesichert. Wiederherstellung nur aus der letzten Vollsicherung."],
+["Differenzielle Sicherung","Alle Änderungen seit der letzten Vollsicherung. Wiederherstellung: Voll + letzte differenzielle."],
+["Inkrementelle Sicherung","Alle Änderungen seit der letzten Sicherung. Wiederherstellung: Voll + alle inkrementellen."],
+["Vorteil inkrementeller Sicherung","Wenig Speicherplatz und kurze Sicherungsdauer"],
+["Vorteil differenzieller Sicherung","Schnelle Wiederherstellung mit nur zwei Sicherungen"],
+["3-2-1-Regel","3 Kopien, 2 verschiedene Medien, 1 Kopie außer Haus"],
+["Generationenprinzip","Großvater-Vater-Sohn: tägliche, wöchentliche und monatliche Sicherungen werden rotiert"],
+["Risiken einer Sicherung auf derselben Festplatte","Festplattendefekt, Schadsoftware, Diebstahl oder Brand vernichten Original und Sicherung zugleich"],
+["Regeln für Sicherungen auf externe Festplatten","Im Wechsel nutzen, nach Sicherung trennen, sicher getrennt aufbewahren, verschlüsseln, Wiederherstellung testen, beschriften und protokollieren"],
+["Warum Backup-Medien trennen?","Ransomware kann sonst auch die verbundene Sicherung verschlüsseln"],
+["Was ist ein NAS?","Network Attached Storage: Speichergerät im Netzwerk für Freigaben, Sicherungen, Snapshots"],
+["Ist ein NAS allein ein ausreichendes Backup?","Nein, nicht wenn es im selben Raum steht und dauerhaft verbunden ist, eine Kopie außer Haus fehlt"],
+["Identifikation, Authentifizierung, Autorisierung","Wer bin ich, Nachweis dass ich es bin, welche Rechte bekomme ich"],
+["Drei Faktoren der Authentifizierung","Wissen, Besitz, Sein (Biometrie)"],
+["Zwei-Faktor-Authentifizierung","Zwei Faktoren aus verschiedenen Kategorien, z. B. Passwort + Code vom Smartphone"],
+["Ist Passwort + PIN eine 2FA?","Nein, beides ist Wissen"],
+["Kriterien eines sicheren Passworts","Mindestens 12 Zeichen, großer Zeichenvorrat, keine Wörter oder persönlichen Daten, nicht mehrfach verwenden"],
+["Regelmäßiger Passwortwechsel ohne Anlass?","Das BSI empfiehlt ihn nicht mehr, Nutzer wählen sonst einfache Muster; Wechsel bei Verdacht auf Kompromittierung"],
+["Sperre nach Fehlversuchen","Schützt gegen Online-Rateangriffe"],
+["Wiederherstellungsschlüssel ausdrucken: Vor- und Nachteil","Unabhängig von Technik und Netz, aber kann verloren gehen oder gelesen werden, sicher verwahren"],
+["Wiederherstellungsschlüssel in der Cloud: Vor- und Nachteil","Von überall abrufbar, aber abhängig vom Cloud-Konto und dort angreifbar"],
+["Hashfunktion","Berechnet aus beliebigen Daten einen Wert fester Länge, Einwegfunktion, kleinste Änderung ändert den Hash völlig"],
+["Wofür nutzt man Hashwerte?","Integrität prüfen (Downloads, Backups), Passwörter speichern, digitale Signaturen"],
+["Ist ein Hash eine Verschlüsselung?","Nein, es gibt keinen Schlüssel und keinen Weg zurück"],
+["Welche Hashverfahren gelten als unsicher?","MD5 und SHA-1"],
+["Salt","Zufallswert, der vor dem Hashen an das Passwort gehängt wird, damit gleiche Passwörter verschiedene Hashes ergeben"],
+["Digitale Signatur erstellen","Hash der Nachricht bilden und mit dem privaten Schlüssel des Absenders verschlüsseln"],
+["Digitale Signatur prüfen","Signatur mit dem öffentlichen Schlüssel des Absenders entschlüsseln, eigenen Hash bilden, vergleichen"],
+["Was sichert eine digitale Signatur?","Integrität, Authentizität, Verbindlichkeit"],
+["Digitales Zertifikat","Bestätigt, dass ein öffentlicher Schlüssel zu einer bestimmten Person oder Website gehört, signiert von einer CA"],
+["Inhalt eines Zertifikats (X.509)","Inhaber, öffentlicher Schlüssel, Aussteller (CA), Gültigkeitszeitraum, Seriennummer, Signatur der CA"],
+["CA und PKI","Zertifizierungsstelle, die Zertifikate ausstellt; Public-Key-Infrastruktur aus CAs, Zertifikaten und Sperrlisten"],
+["Identifizierung per Zertifikat im VPN","Server prüft Zertifikat (CA, Gültigkeit, nicht gesperrt), Client beweist mit privatem Schlüssel, dass er Inhaber ist"],
+["Sicherheitsvorteil eines VPN","Verschlüsselter Tunnel: Daten auch im fremden Netz vertraulich und unverändert, Gegenstellen authentifiziert"],
+["Schützt Festplattenverschlüsselung bei Diebstahl?","Ja, wenn das Gerät ausgeschaltet ist und das Passwort sicher ist; im entsperrten Zustand nicht"],
+["Transport- vs. Ende-zu-Ende-Verschlüsselung","Transport (TLS, VPN) schützt den Weg, Ende-zu-Ende (S/MIME, PGP) die Nachricht bis zum Empfänger"],
+["Standardverhalten der Windows-Firewall","Eingehend blockiert ohne Erlauben-Regel, ausgehend erlaubt ohne Blockieren-Regel"],
+["Was hat Vorrang in der Windows-Firewall?","Blockieren-Regeln vor Erlauben-Regeln"],
+["Programm den Internetzugriff sperren","Ausgehende Regel → Programm (.exe) → Verbindung blockieren → Profile → Name"],
+["Netzwerkprofile der Windows-Firewall","Domäne, Privat, Öffentlich"],
+["Ziel der Schutzbedarfsanalyse","Festlegen, wie viel Schutz Anwendungen, Systeme, Räume und Verbindungen je Schutzziel brauchen"],
+["Schutzbedarfskategorien nach BSI","normal, hoch, sehr hoch"],
+["Schutzbedarf „normal“","Schadensauswirkungen begrenzt und überschaubar"],
+["Schutzbedarf „sehr hoch“","Schadensauswirkungen existenziell bedrohlich, katastrophal"],
+["Schadensszenarien nach BSI","Gesetzesverstoß, informationelle Selbstbestimmung, persönliche Unversehrtheit, Aufgabenerfüllung, Innen-/Außenwirkung, finanzielle Auswirkungen"],
+["Reihenfolge der Schutzbedarfsfeststellung","Anwendungen → IT-Systeme → Räume → Kommunikationsverbindungen"],
+["Maximumprinzip","Ein System erbt je Schutzziel den höchsten Schutzbedarf der Anwendungen darauf"],
+["Kumulationseffekt","Viele Anwendungen mit normalem Schutzbedarf zusammen können einen höheren Schutzbedarf ergeben"],
+["Verteilungseffekt","Bei Verteilung auf redundante Systeme kann der Schutzbedarf eines einzelnen Systems niedriger sein"],
+["Kritische Kommunikationsverbindungen","Außenverbindungen (Internet) und Verbindungen mit schutzbedürftigen Daten"]
+];
+var kDone=store.get("kDone",{});
+var kOrder=store.get("kOrder",null);
+var kPos=store.get("kPos",0);
+var kMode=store.get("kMode","all");
+function kInit(){var ids=CARDS.map(function(c,i){return i});if(kMode==="wrong"){ids=ids.filter(function(i){return kDone[i]==="n"})}if(!kOrder||kOrder.length!==ids.length||kOrder.some(function(i){return ids.indexOf(i)<0})){kOrder=ids}if(kPos>=kOrder.length)kPos=0}
+function kSave(){store.set("kDone",kDone);store.set("kOrder",kOrder);store.set("kPos",kPos);store.set("kMode",kMode)}
+function kRender(){kInit();var y=0,n=0;CARDS.forEach(function(c,i){if(kDone[i]==="y")y++;else if(kDone[i]==="n")n++});$("kStat").innerHTML=(kMode==="wrong"?"Modus: nur nicht gewusste · ":"")+"Karte "+(kOrder.length?kPos+1:0)+" von "+kOrder.length+" · gewusst "+y+" · nicht gewusst "+n+" · offen "+(CARDS.length-y-n);$("kBar").style.width=(y/CARDS.length*100)+"%";$("kCard").classList.remove("turn");if(!kOrder.length){$("kF").innerHTML="Keine Karten in diesem Modus. Super!";$("kB").innerHTML="Wechsle zu „Alle Karten“.";return}var c=CARDS[kOrder[kPos]];var st=kDone[kOrder[kPos]];setTimeout(function(){$("kF").innerHTML="<div>"+c[0]+(st?'<br><span class="pill" style="margin-top:8px">'+(st==="y"?"gewusst":"nicht gewusst")+"</span>":"")+"</div>";$("kB").innerHTML="<div>"+c[1]+"</div>"},kAnimating?200:0);kAnimating=false;kSave()}
+var kAnimating=false;
+$("kCard").addEventListener("click",function(){$("kCard").classList.toggle("turn")});
+function kMark(v){if(!kOrder.length)return;kDone[kOrder[kPos]]=v;if(kMode==="wrong"&&v==="y"){kOrder.splice(kPos,1);if(kPos>=kOrder.length)kPos=0}else{kPos=(kPos+1)%kOrder.length}kAnimating=$("kCard").classList.contains("turn");kRender()}
+$("kYes").addEventListener("click",function(){kMark("y")});
+$("kNo").addEventListener("click",function(){kMark("n")});
+$("kNext").addEventListener("click",function(){if(kOrder.length){kPos=(kPos+1)%kOrder.length;kAnimating=$("kCard").classList.contains("turn");kRender()}});
+$("kPrev").addEventListener("click",function(){if(kOrder.length){kPos=(kPos-1+kOrder.length)%kOrder.length;kAnimating=$("kCard").classList.contains("turn");kRender()}});
+$("kMix").addEventListener("click",function(){kInit();kOrder=shuffle(kOrder);kPos=0;kRender()});
+$("kWrong").addEventListener("click",function(){kMode="wrong";kOrder=null;kPos=0;kInit();kOrder=shuffle(kOrder);kRender()});
+$("kAll").addEventListener("click",function(){kMode="all";kOrder=null;kPos=0;kRender()});
+$("kReset").addEventListener("click",function(){kDone={};kMode="all";kOrder=null;kPos=0;kRender()});
+
+var QZ=[
+["Eine Kamera wird „ohne Standardpasswort“ ausgeliefert. Welches Prinzip ist das?",["Security by Default","Security by Obscurity","Need to know","Datenminimierung"],0,"Sichere Voreinstellung ab Werk."],
+["Was bedeutet Security by Design?",["Sicherheit von Anfang an in der Entwicklung berücksichtigen","Sicherheit durch schönes Design","Sicherheit nachträglich per Update","Sicherheit nur durch Firewall"],0,"Nicht nachträglich anbauen."],
+["Was ist eine Konsequenz von „no default passwords“?",["Bei der Einrichtung muss ein eigenes Passwort vergeben werden","Die Kamera hat gar kein Passwort","Jeder kann sich mit admin/admin anmelden","Updates sind unmöglich"],0,"F 2026 aa."],
+["Was versteht man unter Härtung?",["Angriffsfläche verkleinern, Unnötiges abschalten, sicher konfigurieren","Gehäuse aus Metall verwenden","Festplatte formatieren","Arbeitsspeicher erweitern"],0,"F 2023 bb."],
+["Welche Maßnahme ist eine Härtung?",["nicht benötigte Dienste deaktivieren","mehr Software installieren","Gastkonto aktivieren","Firewall abschalten"],0,"Weniger Dienste = weniger Angriffsfläche."],
+["Welches Windows-Bordmittel verschlüsselt Laufwerke?",["BitLocker","Ereignisanzeige","Defragmentierung","Datenträgerbereinigung"],0,"Schlüssel im TPM."],
+["Welches Bordmittel zeigt Protokolle von Anmeldungen?",["Ereignisanzeige","BitLocker","Paint","Task-Planer"],0,"Event Viewer."],
+["Wozu dienen Gruppenrichtlinien?",["Einstellungen für Rechner und Benutzer zentral festlegen","Benutzergruppen im Chat verwalten","Dateien komprimieren","Drucker reinigen"],0,"Z. B. Passwortregeln, USB-Sperre."],
+["Wie trägt Protokollierung zur Sicherheit bei?",["Angriffe erkennen und Vorfälle aufklären","Sie verhindert alle Angriffe","Sie beschleunigt den PC","Sie ersetzt das Backup"],0,"F 2023 ca."],
+["Was sichert eine differenzielle Sicherung?",["alle Änderungen seit der letzten Vollsicherung","alle Änderungen seit der letzten Sicherung","immer alle Daten","nur Systemdateien"],0,"Sie wächst täglich."],
+["Was sichert eine inkrementelle Sicherung?",["alle Änderungen seit der letzten Sicherung","alle Daten","alle Änderungen seit der letzten Vollsicherung","nur gelöschte Dateien"],0,"Klein, aber viele Teile bei der Wiederherstellung."],
+["Sonntag Vollsicherung, Mo–Do inkrementell. Was braucht man zur Wiederherstellung am Donnerstagabend?",["Voll + Mo + Di + Mi + Do","Voll + Do","nur Do","Voll"],0,"Alle Inkremente seit der Vollsicherung."],
+["Sonntag Vollsicherung, Mo–Do differenziell. Was braucht man am Donnerstagabend?",["Voll + Do","Voll + Mo + Di + Mi + Do","nur Do","Mo + Do"],0,"Die letzte differenzielle enthält alle Änderungen seit der Vollsicherung."],
+["Welches Verfahren braucht am wenigsten Speicher?",["inkrementell","differenziell","täglich voll","Spiegelung"],0,"Jede Sicherung enthält nur die neuen Änderungen."],
+["Was besagt die 3-2-1-Regel?",["3 Kopien, 2 Medien, 1 außer Haus","3 Server, 2 Switches, 1 Router","3 Passwörter, 2 Faktoren, 1 Token","3 Tage, 2 Wochen, 1 Monat"],0,"Grundregel für Datensicherung."],
+["Was ist das größte Risiko einer Sicherung auf eine zweite Partition derselben Festplatte?",["Bei Festplattendefekt sind Original und Sicherung weg","Die Sicherung ist zu schnell","Die Partition ist zu groß","Es gibt keine Risiken"],0,"H 2021 f."],
+["Warum sollte die externe Sicherungsfestplatte nach dem Backup getrennt werden?",["Ransomware könnte sie sonst mit verschlüsseln","Sie verbraucht sonst zu viel Strom","Windows erkennt sie sonst nicht","Damit sie schneller wird"],0,"Offline-Kopie."],
+["Was sollte man regelmäßig mit Backups tun?",["die Wiederherstellung testen","die Sicherungen löschen","das Backup-Programm deinstallieren","die Medien öffentlich lagern"],0,"Ein ungetestetes Backup ist unsicher."],
+["Ein NAS im Serverraum wird täglich beschrieben. Was fehlt zur 3-2-1-Regel?",["eine Kopie außer Haus","ein zweiter Monitor","ein WLAN","eine USV"],0,"Brand oder Diebstahl treffen sonst alles."],
+["Was gehört zum Faktor Besitz?",["Smartphone mit Authenticator-App","Passwort","Fingerabdruck","PIN"],0,"Etwas, das man hat."],
+["Was gehört zum Faktor Sein (Inhärenz)?",["Fingerabdruck","Chipkarte","PIN","Sicherheitsfrage"],0,"Biometrie."],
+["Welche Kombination ist eine Zwei-Faktor-Authentifizierung?",["Passwort + Einmalcode vom Smartphone","Passwort + PIN","PIN + Sicherheitsfrage","zwei Passwörter"],0,"Zwei verschiedene Faktorarten."],
+["Was ist Autorisierung?",["Vergabe von Rechten nach erfolgreicher Anmeldung","Eingabe des Benutzernamens","Nachweis der Identität","Abmeldung"],0,"Identifikation → Authentifizierung → Autorisierung."],
+["Was bedeutet das Prinzip der geringsten Rechte?",["Jeder erhält nur die Rechte, die er braucht","Alle haben Adminrechte","Niemand hat Rechte","Rechte nach Dienstalter"],0,"Least Privilege."],
+["Welche Regel einer Passwort-Policy ist nach heutiger BSI-Sicht eher ungünstig?",["Zwang zum Wechsel alle 30 Tage ohne Anlass","Mindestlänge 12 Zeichen","Sperre nach Fehlversuchen","Abgleich mit geleakten Passwörtern"],0,"Führt zu einfachen Mustern."],
+["Warum ist Länge bei Passwörtern so wichtig?",["Jedes Zeichen vervielfacht die Anzahl der Kombinationen","Lange Passwörter sind leichter zu merken","Kurze Passwörter werden nicht gespeichert","Länge ist egal"],0,"Brute-Force dauert exponentiell länger."],
+["Wo ist ein BitLocker-Wiederherstellungsschlüssel ungünstig aufbewahrt?",["als Textdatei auf dem verschlüsselten PC","ausgedruckt im Tresor","auf einem getrennt verwahrten USB-Stick","im Firmenkonto bei der IT"],0,"Bei gesperrtem PC ist er nicht erreichbar."],
+["Was ist eine Eigenschaft von Hashfunktionen?",["Aus dem Hash lassen sich die Daten nicht zurückrechnen","Der Hash ist länger als die Datei","Gleiche Dateien ergeben verschiedene Hashes","Man braucht einen Schlüssel"],0,"Einwegfunktion."],
+["Eine Datei wird um ein Zeichen verändert. Was passiert mit dem SHA-256-Hash?",["Er ändert sich völlig","Er ändert sich um ein Zeichen","Er bleibt gleich","Er wird länger"],0,"Lawineneffekt."],
+["Welches Hashverfahren gilt als sicher?",["SHA-256","MD5","SHA-1","CRC als Passworthash"],0,"MD5 und SHA-1 sind gebrochen."],
+["Wozu dient ein Salt beim Speichern von Passwörtern?",["Gleiche Passwörter ergeben unterschiedliche Hashes","Das Passwort wird kürzer","Der Hash wird umkehrbar","Der Benutzername wird verschlüsselt"],0,"Erschwert Angriffe mit vorberechneten Tabellen."],
+["Womit wird eine digitale Signatur erstellt?",["mit dem privaten Schlüssel des Absenders","mit dem öffentlichen Schlüssel des Empfängers","mit dem öffentlichen Schlüssel des Absenders","ohne Schlüssel"],0,"Prüfen kann jeder mit dem öffentlichen Schlüssel."],
+["Was wird bei einer digitalen Signatur eigentlich signiert?",["der Hashwert der Nachricht","die gesamte Festplatte","der Benutzername","das Zertifikat der CA"],0,"Das ist schneller und genügt für die Integrität."],
+["Welche Schutzziele sichert eine digitale Signatur?",["Integrität und Authentizität","Verfügbarkeit","Vertraulichkeit","Anonymität"],0,"Signieren verschlüsselt den Inhalt nicht."],
+["Was bestätigt ein digitales Zertifikat?",["dass ein öffentlicher Schlüssel zu einer bestimmten Identität gehört","dass eine Datei virenfrei ist","dass ein Passwort sicher ist","dass ein Backup vollständig ist"],0,"Signiert von einer CA."],
+["Wer stellt Zertifikate aus?",["Zertifizierungsstelle (CA)","jeder Router","der DHCP-Server","das Finanzamt"],0,"Teil einer PKI."],
+["Was enthält ein X.509-Zertifikat nicht?",["den privaten Schlüssel des Inhabers","den öffentlichen Schlüssel","den Aussteller","den Gültigkeitszeitraum"],0,"Der private Schlüssel bleibt geheim beim Inhaber."],
+["Welchen Sicherheitsvorteil bietet ein VPN?",["verschlüsselter Tunnel durch unsichere Netze","schnelleres Internet","kostenloser Speicher","Schutz vor Stromausfall"],0,"H 2023 da."],
+["Schützt BitLocker die Daten, wenn der Laptop entsperrt gestohlen wird?",["Nein, im entsperrten Zustand sind die Daten lesbar","Ja, immer","Nur bei SSDs","Nur mit Internet"],0,"Schutz besteht im ausgeschalteten Zustand."],
+["Was schützt Ende-zu-Ende-Verschlüsselung?",["die Nachricht bis zum Empfänger","nur die WLAN-Strecke","nur den Server","nur den Absender"],0,"Auch der Mailserver kann nicht mitlesen."],
+["Welche Regel hat in der Windows-Firewall Vorrang?",["Blockieren-Regel","Erlauben-Regel","die zuletzt erstellte","die alphabetisch erste"],0,"Block vor Allow."],
+["Wie sperrst du einem Programm den Internetzugriff?",["ausgehende Regel für das Programm mit „Verbindung blockieren“","eingehende Regel mit „Verbindung zulassen“","Programm umbenennen","Netzwerkkabel ziehen"],0,"Ausgehend = vom PC ins Netz."],
+["Wie verhält sich die Windows-Firewall standardmäßig bei eingehenden Verbindungen?",["blockiert, wenn keine Regel sie erlaubt","erlaubt alles","fragt den DHCP-Server","leitet sie zum Router weiter"],0,"Ausgehend ist standardmäßig erlaubt."],
+["Welches Netzwerkprofil ist in Cafés zu wählen?",["Öffentlich","Privat","Domäne","Gast-Admin"],0,"Am strengsten."],
+["Welche Schutzbedarfskategorien nutzt das BSI?",["normal, hoch, sehr hoch","gering, mittel, stark","A, B, C","grün, gelb, rot"],0,"BSI-Standard 200-2."],
+["Was bedeutet Schutzbedarf „hoch“?",["Schadensauswirkungen können beträchtlich sein","Schaden ist begrenzt und überschaubar","Schaden ist existenzbedrohend","Es gibt keinen Schaden"],0,"Sehr hoch = existenziell bedrohlich."],
+["Ein Server betreibt drei Anwendungen mit Vertraulichkeit normal, hoch und normal. Welcher Schutzbedarf gilt für den Server?",["hoch","normal","sehr hoch","Durchschnitt: normal"],0,"Maximumprinzip."],
+["Was beschreibt der Kumulationseffekt?",["Viele normale Anwendungen zusammen ergeben einen höheren Schutzbedarf","Schutzbedarf sinkt durch Redundanz","Schutzbedarf wird gemittelt","Schutzbedarf gilt nur für Räume"],0,"Ein Ausfall trifft dann alle zugleich."],
+["Was beschreibt der Verteilungseffekt?",["Redundante Verteilung kann den Schutzbedarf eines einzelnen Systems senken","Daten werden verteilt verschlüsselt","Schutzbedarf steigt immer","Der Schutzbedarf wird auf Mitarbeiter verteilt"],0,"Meist bei Verfügbarkeit."],
+["In welcher Reihenfolge wird der Schutzbedarf festgestellt?",["Anwendungen, IT-Systeme, Räume, Kommunikationsverbindungen","Räume, Anwendungen, Systeme, Netze","Netze, Räume, Systeme, Anwendungen","beliebig"],0,"Die Objekte erben von den Anwendungen."],
+["Welche Kommunikationsverbindung ist besonders kritisch?",["Außenverbindung ins Internet","Kabel zwischen Maus und PC","Stromkabel des Monitors","interne Verbindung ohne schutzbedürftige Daten"],0,"Außenverbindungen sind Angriffen ausgesetzt."],
+["Welches ist ein BSI-Schadensszenario?",["Beeinträchtigung der persönlichen Unversehrtheit","schlechtes Wetter","neue Hardware","höhere Rechenleistung"],0,"Weitere: Gesetzesverstoß, Image, finanzielle Auswirkungen …"],
+["Patientendaten werden verfälscht und führen zu Fehlbehandlungen. Welcher Integritäts-Schutzbedarf ist angemessen?",["sehr hoch","normal","gering","keiner"],0,"H 2021 c: Gefahr für Leib und Leben."],
+["Ein Textverarbeitungsprogramm fällt einen Tag aus, die Arbeit kann anders erledigt werden. Verfügbarkeit?",["normal","sehr hoch","hoch","kritisch"],0,"Begrenzter, überschaubarer Schaden."],
+["Was erbt ein Serverraum?",["den höchsten Schutzbedarf der Systeme darin","den niedrigsten Schutzbedarf","nichts","nur die Verfügbarkeit des Routers"],0,"Maximumprinzip auch für Räume."],
+["Welche Maßnahme ist infrastrukturell?",["Brandmeldeanlage im Serverraum","Passwortrichtlinie","Schulung","Vier-Augen-Prinzip"],0,"Gebäude und Räume."],
+["Welche Maßnahme ist personell?",["Schulung zum Umgang mit Phishing","Firewall","USV","Backup-Software"],0,"Richtet sich an Menschen."],
+["Was ist eine Sicherheitsleitlinie?",["Grundsatzdokument der Geschäftsleitung zur Informationssicherheit","eine Firewall-Regel","ein Virenscanner","ein Kabeltyp"],0,"Basis des Sicherheitsmanagements."],
+["Was ist kein Beispiel für Härtung?",["Gastkonto aktivieren","Standardpasswörter ändern","USB-Autostart deaktivieren","Updates einspielen"],0,"Das Gastkonto sollte deaktiviert werden."]
+];
+var qState=store.get("qState",null);
+function qFresh(ids){return{order:shuffle(ids),pos:0,ans:{},opt:{}}}
+if(!qState||!qState.order||qState.order.some(function(i){return i>=QZ.length}))qState=qFresh(QZ.map(function(q,i){return i}));
+function qSave(){store.set("qState",qState)}
+function qRender(){var tot=qState.order.length,done=0,right=0;qState.order.forEach(function(i){if(qState.ans[i]!==undefined){done++;if(qState.ans[i]===QZ[i][2])right++}});$("qStat").textContent="Frage "+Math.min(qState.pos+1,tot)+" von "+tot+" · beantwortet "+done+" · richtig "+right+(done?" ("+Math.round(right/done*100)+" %)":"");$("qBar").style.width=(done/tot*100)+"%";var box=$("qBox");if(qState.pos>=tot){var wrong=qState.order.filter(function(i){return qState.ans[i]!==QZ[i][2]}).length;box.innerHTML='<h2>Auswertung</h2><p>Du hast <b>'+right+' von '+tot+'</b> Fragen richtig beantwortet ('+Math.round(right/tot*100)+' %).</p><p>'+(wrong?'Mit „Falsche wiederholen“ übst du die '+wrong+' falsch beantworteten Fragen noch einmal.':'Alles richtig. Sehr gut!')+'</p>';$("qNext").style.display="none";var best=store.get("qBest",0);if(tot===QZ.length&&right>best)store.set("qBest",right);qSave();return}$("qNext").style.display="";var i=qState.order[qState.pos],q=QZ[i];if(!qState.opt[i])qState.opt[i]=shuffle([0,1,2,3]);var h='<div class="q">'+esc(q[0])+'</div>';qState.opt[i].forEach(function(o){h+='<button class="opt" data-o="'+o+'">'+esc(q[1][o])+'</button>'});h+='<div id="qFb"></div>';box.innerHTML=h;box.querySelectorAll(".opt").forEach(function(b){b.addEventListener("click",function(){qAnswer(i,+b.dataset.o)})});if(qState.ans[i]!==undefined)qShow(i);$("qNext").disabled=qState.ans[i]===undefined;qSave()}
+function qShow(i){var a=qState.ans[i],q=QZ[i];$("qBox").querySelectorAll(".opt").forEach(function(b){var o=+b.dataset.o;b.disabled=true;if(o===q[2])b.classList.add("r");else if(o===a)b.classList.add("w")});var ok=a===q[2];$("qFb").innerHTML='<div class="fb '+(ok?"r":"w")+'"><b>'+(ok?"Richtig.":"Leider falsch. Richtig ist: "+esc(q[1][q[2]]))+'</b><br>'+esc(q[3])+'</div>'}
+function qAnswer(i,o){if(qState.ans[i]!==undefined)return;qState.ans[i]=o;qShow(i);$("qNext").disabled=false;qSave();var tot=qState.order.length,done=0,right=0;qState.order.forEach(function(k){if(qState.ans[k]!==undefined){done++;if(qState.ans[k]===QZ[k][2])right++}});$("qStat").textContent="Frage "+(qState.pos+1)+" von "+tot+" · beantwortet "+done+" · richtig "+right+" ("+Math.round(right/done*100)+" %)";$("qBar").style.width=(done/tot*100)+"%"}
+$("qNext").addEventListener("click",function(){qState.pos++;qRender()});
+$("qNew").addEventListener("click",function(){qState=qFresh(QZ.map(function(q,i){return i}));qRender()});
+$("qWrong").addEventListener("click",function(){var w=qState.order.filter(function(i){return qState.ans[i]!==undefined&&qState.ans[i]!==QZ[i][2]});if(!w.length){$("qBox").insertAdjacentHTML("afterbegin",'<div class="fb r" style="margin-bottom:10px">Keine falsch beantworteten Fragen vorhanden.</div>');return}qState=qFresh(w);qRender()});
+
+function tbl(head,rows){return'<div class="tw"><table><tr>'+head.map(function(h){return"<th>"+h+"</th>"}).join("")+"</tr>"+rows.map(function(r){return"<tr>"+r.map(function(c){return"<td>"+c+"</td>"}).join("")+"</tr>"}).join("")+"</table></div>"}
+function ri(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function zuord(o){return{title:o.title,points:o.n,make:function(){return{i:shuffle(o.pool.map(function(x,k){return k})).slice(0,o.n)}},render:function(p){return{intro:o.intro,given:o.head+"<br>"+p.i.map(function(k,j){return(j+1)+". "+esc(o.pool[k][0])}).join("<br>"),subs:[{t:o.task,pt:o.n}]}},solve:function(p){return{ans:p.i.map(function(k,j){return{l:(j+1)+". "+o.pool[k][0],u:"",sel:o.opts,v:o.pool[k][1]}}),steps:p.i.map(function(k){return esc(o.pool[k][0])+" → <b>"+esc(o.pool[k][1])+"</b>"+(o.pool[k][2]?": "+esc(o.pool[k][2]):"")}),note:o.note}}}}
+var TAGE=["Montag","Dienstag","Mittwoch","Donnerstag","Freitag"];
+var KAT=["normal","hoch","sehr hoch"];
+var APPS=["Finanzbuchhaltung","Lohnabrechnung","Webshop","E-Mail","Textverarbeitung","Patientenverwaltung","Zeiterfassung","CAD-Konstruktion","Warenwirtschaft","Intranet-Wiki"];
+var PROGS=["browser.exe","mail.exe","cad.exe","spiel.exe","update.exe"];
+var SIG=[["Der Absender bildet den Hashwert der Nachricht.","1."],["Der Absender verschlüsselt den Hashwert mit seinem privaten Schlüssel und schickt diese Signatur mit.","2."],["Der Empfänger entschlüsselt die Signatur mit dem öffentlichen Schlüssel des Absenders.","3."],["Der Empfänger bildet selbst den Hashwert der Nachricht und vergleicht beide Werte.","4."]];
+var FAK=[["Passwort","Wissen"],["PIN der EC-Karte","Wissen"],["Antwort auf eine Sicherheitsfrage","Wissen"],["Einmalcode aus der Authenticator-App auf dem Smartphone","Besitz"],["Hardware-Token (USB-Sicherheitsschlüssel)","Besitz"],["Mitarbeiterausweis mit Chip","Besitz"],["Fingerabdruck","Sein (Biometrie)"],["Gesichtserkennung","Sein (Biometrie)"],["Iris-Scan","Sein (Biometrie)"]];
+var ZFA=[["Passwort + Einmalcode per Authenticator-App","Zwei-Faktor"],["Chipkarte + PIN","Zwei-Faktor"],["Fingerabdruck + Passwort","Zwei-Faktor"],["Hardware-Token + Passwort","Zwei-Faktor"],["Passwort + PIN","keine Zwei-Faktor"],["Passwort + Sicherheitsfrage","keine Zwei-Faktor"],["zwei verschiedene Passwörter","keine Zwei-Faktor"],["Chipkarte + Hardware-Token","keine Zwei-Faktor"]];
+var BKT=[
+["Sichert immer den gesamten Datenbestand.","Vollsicherung"],
+["Die Wiederherstellung braucht nur eine einzige Sicherung.","Vollsicherung"],
+["Sichert alle Änderungen seit der letzten Vollsicherung.","differenzielle Sicherung"],
+["Wiederherstellung: Vollsicherung plus die letzte Sicherung dieser Art.","differenzielle Sicherung"],
+["Die Sicherungen werden von Tag zu Tag größer, bis wieder voll gesichert wird.","differenzielle Sicherung"],
+["Sichert nur die Änderungen seit der letzten Sicherung, egal welcher Art.","inkrementelle Sicherung"],
+["Wiederherstellung: Vollsicherung plus alle Sicherungen dieser Art danach.","inkrementelle Sicherung"],
+["Braucht am wenigsten Speicherplatz pro Sicherung.","inkrementelle Sicherung"]];
+var BORD=[
+["Laufwerk des Notebooks verschlüsseln","BitLocker"],
+["Programmen ein- und ausgehende Verbindungen erlauben oder sperren","Windows Defender Firewall"],
+["Schadsoftware in Echtzeit erkennen","Microsoft Defender Antivirus"],
+["Sicherheitslücken durch Patches schließen","Windows Update"],
+["Fehlgeschlagene Anmeldeversuche nachvollziehen","Ereignisanzeige"],
+["Vor Änderungen mit Administratorrechten nachfragen","Benutzerkontensteuerung"],
+["USB-Speicher für alle Benutzer sperren und Passwortregeln festlegen","Gruppenrichtlinien"]];
+var VERF=[
+["Prüfen, ob eine heruntergeladene ISO-Datei unverändert ist.","Hashwert"],
+["Passwörter speichern, ohne sie im Klartext abzulegen.","Hashwert"],
+["Nachweisen, dass ein Vertrag vom Geschäftsführer stammt und nicht verändert wurde.","digitale Signatur"],
+["Eine Rechnung so versenden, dass der Empfänger Absender und Unversehrtheit prüfen kann.","digitale Signatur"],
+["Bestätigen, dass ein öffentlicher Schlüssel wirklich zum Webshop gehört.","Zertifikat"],
+["Mitarbeiter am VPN-Gateway mit einem von der Firmen-CA ausgestellten Nachweis identifizieren.","Zertifikat"],
+["Eine große Sicherungsdatei schnell mit einem gemeinsamen Kennwort verschlüsseln.","symmetrische Verschlüsselung"],
+["Einem neuen Geschäftspartner vertraulich schreiben, ohne vorher einen geheimen Schlüssel auszutauschen.","asymmetrische Verschlüsselung"]];
+function fwEval(rules,a){var m=rules.filter(function(r){return r.dir===a.dir&&(r.prog==="alle"||r.prog===a.prog)&&(r.port==="alle"||r.port===a.port)});if(m.some(function(r){return r.act==="Blockieren"}))return["blockiert",m.filter(function(r){return r.act==="Blockieren"})[0]];if(m.length)return["erlaubt",m[0]];return[a.dir==="ausgehend"?"erlaubt":"blockiert",null]}
+var GEN={
+backup:{title:"Backup-Verfahren berechnen",points:7,make:function(){var n=pick([4,5]),c=[];for(var i=0;i<n;i++)c.push(ri(5,60));return{f:ri(20,90)*10,c:c,r:ri(1,n-1),v:pick([100,125,150,200,250])}},
+render:function(p){var n=p.c.length;return{intro:"Ein Steuerbüro sichert seinen Dateiserver. Am Sonntag wird eine Vollsicherung von <b>"+p.f+" GB</b> erstellt. Von "+TAGE[0]+" bis "+TAGE[n-1]+" wird jeden Abend gesichert. Die täglich geänderten Daten betreffen jeweils andere Dateien. Rechnen Sie mit 1 GB = 1.000 MB.",given:tbl(["Tag"].concat(TAGE.slice(0,n)),[["geänderte Daten"].concat(p.c.map(function(x){return x+" GB"}))])+"Schreibgeschwindigkeit des NAS: <b>"+p.v+" MB/s</b>",subs:[{t:"a) Berechnen Sie den gesamten Speicherbedarf (Vollsicherung + Tagessicherungen) bis "+TAGE[n-1]+" bei inkrementeller und bei differenzieller Sicherung.",pt:3},{t:"b) Am "+TAGE[p.r]+"abend fällt der Server aus. Wie viele Sicherungen (inklusive Vollsicherung) brauchen Sie jeweils für die Wiederherstellung?",pt:2},{t:"c) Wie lange dauert die Vollsicherung in Minuten?",pt:2}]}},
+solve:function(p){var n=p.c.length,inc=p.c.reduce(function(a,b){return a+b},0),cum=[],s=0;p.c.forEach(function(x){s+=x;cum.push(s)});var dif=cum.reduce(function(a,b){return a+b},0),t=p.f*1000/p.v/60;return{ans:[{l:"Speicher inkrementell",u:"GB",v:p.f+inc,tol:0},{l:"Speicher differenziell",u:"GB",v:p.f+dif,tol:0},{l:"Sicherungen inkrementell",u:"",v:p.r+2,tol:0},{l:"Sicherungen differenziell",u:"",v:2,tol:0},{l:"Dauer Vollsicherung",u:"min",v:t,tol:0.5}],steps:["Inkrementell sichert je Tag nur die neuen Änderungen: "+p.c.join(" + ")+" = "+inc+" GB → mit Vollsicherung <b>"+(p.f+inc)+" GB</b>","Differenziell sichert je Tag alles seit der Vollsicherung: "+cum.map(function(x,i){return TAGE[i].slice(0,2)+" "+x}).join(", ")+" GB → Summe "+dif+" GB → mit Vollsicherung <b>"+(p.f+dif)+" GB</b>","Wiederherstellung am "+TAGE[p.r]+" inkrementell: Vollsicherung + "+TAGE.slice(0,p.r+1).join(", ")+" = <b>"+(p.r+2)+" Sicherungen</b>","Differenziell: Vollsicherung + Sicherung vom "+TAGE[p.r]+" = <b>2 Sicherungen</b>","Dauer: "+fmt(p.f*1000,0)+" MB / "+p.v+" MB/s = "+fmt(p.f*1000/p.v,0)+" s / 60 = <b>"+fmt(t,2)+" min</b>"],note:"Inkrementell spart Speicher, differenziell spart Zeit bei der Wiederherstellung."}}},
+schutzbedarf:{title:"Schutzbedarf vererben: Maximumprinzip (6.02)",points:7,make:function(){var a=shuffle(APPS.map(function(x,k){return k})).slice(0,4),c=a.map(function(){return[pick([0,0,1,1,2]),pick([0,1,1,2]),pick([0,0,1,1,2])]});return{a:a,c:c}},
+render:function(p){return{intro:"Für einen mittelständischen Betrieb liegt der Schutzbedarf der Anwendungen bereits vor. Server S1 betreibt die Anwendungen A und B, Server S2 die Anwendungen C und D. Beide Server stehen im Serverraum R1. Wenden Sie das Maximumprinzip an (ohne Kumulations- oder Verteilungseffekt).",given:tbl(["","Anwendung","Vertraulichkeit","Integrität","Verfügbarkeit"],p.a.map(function(k,i){return["ABCD"[i],APPS[k]].concat(p.c[i].map(function(x){return KAT[x]}))})),subs:[{t:"a) Bestimmen Sie den Schutzbedarf von Server S1 für alle drei Schutzziele.",pt:3},{t:"b) Bestimmen Sie den Schutzbedarf von Server S2 für alle drei Schutzziele.",pt:3},{t:"c) Bestimmen Sie den Schutzbedarf des Serverraums R1 bezüglich Verfügbarkeit.",pt:1}]}},
+solve:function(p){function mx(ix,z){return Math.max.apply(null,ix.map(function(i){return p.c[i][z]}))}var Z=["Vertraulichkeit","Integrität","Verfügbarkeit"],ans=[],st=["Maximumprinzip: Je Schutzziel gilt der höchste Schutzbedarf der Anwendungen auf dem System."];[["S1",[0,1]],["S2",[2,3]]].forEach(function(s){Z.forEach(function(z,zi){var v=KAT[mx(s[1],zi)];ans.push({l:s[0]+" "+z,u:"",sel:KAT,v:v});st.push(s[0]+" "+z+": max("+s[1].map(function(i){return KAT[p.c[i][zi]]}).join(", ")+") = <b>"+v+"</b>")})});var r=KAT[mx([0,1,2,3],2)];ans.push({l:"R1 Verfügbarkeit",u:"",sel:KAT,v:r});st.push("R1 erbt vom Maximum beider Server: max("+[0,1,2,3].map(function(i){return KAT[p.c[i][2]]}).join(", ")+") = <b>"+r+"</b>");st.push("In der Praxis prüft man zusätzlich Kumulationseffekt (viele Anwendungen erhöhen den Bedarf) und Verteilungseffekt (Redundanz senkt ihn).");return{ans:ans,steps:st,note:"BSI-Standard 200-2: Schutzbedarf vererbt sich von Anwendungen auf Systeme und Räume."}}},
+firewall:{title:"Personal Firewall: Regeln auswerten",points:5,make:function(){var pr=shuffle(PROGS.slice()),rules=[{dir:"ausgehend",prog:pr[0],port:"alle",act:"Blockieren"},{dir:"eingehend",prog:pr[1],port:"alle",act:"Zulassen"},{dir:"ausgehend",prog:"alle",port:pick(["TCP 25","TCP 21"]),act:"Blockieren"},{dir:"eingehend",prog:"alle",port:"TCP 3389",act:pick(["Zulassen","Blockieren"])}],ports=["TCP 443","TCP 80",rules[2].port,"TCP 3389"],att=[],seen={};while(att.length<5){var a={dir:pick(["ausgehend","eingehend"]),prog:pick(pr),port:pick(ports)},k=a.dir+a.prog+a.port;if(!seen[k]){seen[k]=1;att.push(a)}}return{rules:rules,att:att}},
+render:function(p){return{intro:"Auf einem Windows-Arbeitsplatz wurde die Personal Firewall angepasst. Standard: eingehende Verbindungen werden blockiert, ausgehende erlaubt, wenn keine Regel passt. Blockieren-Regeln haben Vorrang vor Zulassen-Regeln.",given:"<b>Regeln:</b><br>"+p.rules.map(function(r,i){return"Regel "+(i+1)+": "+r.dir+" · Programm "+r.prog+" · Port "+r.port+" · <b>"+r.act+"</b>"}).join("<br>")+"<br><br><b>Verbindungsversuche:</b><br>"+p.att.map(function(a,j){return(j+1)+". "+a.dir+", "+a.prog+", "+a.port}).join("<br>"),subs:[{t:"Geben Sie für jeden Verbindungsversuch an, ob er erlaubt oder blockiert wird.",pt:5}]}},
+solve:function(p){return{ans:p.att.map(function(a,j){return{l:(j+1)+". "+a.dir+", "+a.prog+", "+a.port,u:"",sel:["erlaubt","blockiert"],v:fwEval(p.rules,a)[0]}}),steps:p.att.map(function(a,j){var e=fwEval(p.rules,a);return(j+1)+". "+(e[1]?"Regel "+(p.rules.indexOf(e[1])+1)+" passt ("+e[1].act+")":"keine Regel passt → Standard für "+a.dir)+" → <b>"+e[0]+"</b>"}).concat(["Merke: Eine Blockieren-Regel gewinnt immer, auch wenn eine Zulassen-Regel ebenfalls passt."]),note:"Katalog 6.04: Personal Firewall anpassen, z. B. Softwarezugriff auf Internet sperren (Regel 1)."}}},
+signatur:{title:"Ablauf der digitalen Signatur",points:5,make:function(){return{o:shuffle([0,1,2,3])}},
+render:function(p){return{intro:"Ein Geschäftsführer versendet Verträge digital signiert. Die Schritte sind durcheinandergeraten.",given:p.o.map(function(k,j){return String.fromCharCode(65+j)+") "+esc(SIG[k][0])}).join("<br>"),subs:[{t:"a) Bringen Sie die Schritte in die richtige Reihenfolge.",pt:4},{t:"b) Welcher Schlüssel wird zum Prüfen der Signatur benötigt?",pt:1}]}},
+solve:function(p){var a=p.o.map(function(k,j){return{l:String.fromCharCode(65+j)+") "+SIG[k][0],u:"",sel:["1.","2.","3.","4."],v:SIG[k][1]}});a.push({l:"b) Schlüssel zum Prüfen",u:"",sel:["privater Schlüssel des Absenders","öffentlicher Schlüssel des Absenders","privater Schlüssel des Empfängers","öffentlicher Schlüssel des Empfängers"],v:"öffentlicher Schlüssel des Absenders"});return{ans:a,steps:SIG.map(function(s){return s[1]+" "+s[0]}).concat(["Stimmen die Hashwerte überein: Nachricht unverändert (Integrität) und vom Besitzer des privaten Schlüssels (Authentizität).","b) Prüfen mit dem <b>öffentlichen Schlüssel des Absenders</b>. Ein Zertifikat bestätigt, dass dieser Schlüssel wirklich ihm gehört."]),note:"Signieren mit privat, prüfen mit öffentlich."}}},
+bverf:zuord({title:"Vollsicherung, differenziell, inkrementell",n:5,pool:BKT,opts:["Vollsicherung","differenzielle Sicherung","inkrementelle Sicherung"],intro:"Für das Sicherungskonzept eines Kunden sollen die Verfahren erklärt werden.",head:"Aussagen:",task:"Ordnen Sie jede Aussage dem Sicherungsverfahren zu.",note:"Differenziell = seit letzter Vollsicherung, inkrementell = seit letzter Sicherung."}),
+faktor:zuord({title:"Authentifizierungsfaktoren",n:5,pool:FAK,opts:["Wissen","Besitz","Sein (Biometrie)"],intro:"Für die Einführung einer Zwei-Faktor-Anmeldung sollen mögliche Merkmale eingeordnet werden.",head:"Merkmale:",task:"Ordnen Sie jedes Merkmal dem Faktor zu.",note:"Zwei-Faktor braucht zwei verschiedene Faktorarten."}),
+zweifa:zuord({title:"Ist das eine Zwei-Faktor-Authentifizierung?",n:4,pool:ZFA,opts:["Zwei-Faktor","keine Zwei-Faktor"],intro:"Verschiedene Anmeldeverfahren werden vorgeschlagen.",head:"Verfahren:",task:"Entscheiden Sie jeweils, ob eine Zwei-Faktor-Authentifizierung vorliegt.",note:"Zwei Merkmale derselben Art (z. B. zweimal Wissen) sind keine Zwei-Faktor-Authentifizierung."}),
+bord:zuord({title:"Bordmittel des Betriebssystems",n:5,pool:BORD,opts:["BitLocker","Windows Defender Firewall","Microsoft Defender Antivirus","Windows Update","Ereignisanzeige","Benutzerkontensteuerung","Gruppenrichtlinien"],intro:"Sie wollen die Sicherheit eines Windows-Arbeitsplatzes nur mit Bordmitteln erhöhen (vgl. IHK Frühjahr 2023 bd).",head:"Ziele:",task:"Ordnen Sie jedem Ziel das passende Bordmittel zu.",note:"F 2023: zwei Bordmittel = 2 Punkte."}),
+verfahren:zuord({title:"Hash, Signatur, Zertifikat oder Verschlüsselung?",n:5,pool:VERF,opts:["Hashwert","digitale Signatur","Zertifikat","symmetrische Verschlüsselung","asymmetrische Verschlüsselung"],intro:"Für verschiedene Aufgaben im Betrieb soll das passende Verfahren gewählt werden.",head:"Aufgaben:",task:"Ordnen Sie jeder Aufgabe das passende Verfahren zu.",note:"Hash = Integrität, Signatur = Integrität + Absender, Zertifikat = Zuordnung Schlüssel zu Identität."})
+};
+var TXT=[
+{id:"t_default",title:"Kamera ohne Standardpasswort",points:4,intro:"In der Spezifikation einer neuen Überwachungskamera steht „Setup: no default passwords“.",subs:[{t:"Beschreiben Sie zwei mögliche Konsequenzen dieser Voreinstellung.",pt:4}],sol:"je 2 P, z. B.: Bei der Einrichtung muss zwingend ein eigenes Passwort vergeben werden, die Kamera ist dadurch nicht mit bekannten Standardpasswörtern angreifbar (Security by Default). Angreifer und Botnetze, die massenhaft Standardzugänge ausprobieren, scheitern. Das Passwort muss sicher dokumentiert werden, sonst ist bei Verlust ein Reset auf Werkseinstellungen mit Neueinrichtung nötig. Die Inbetriebnahme dauert etwas länger, für viele Kameras braucht man ein Passwortkonzept (vgl. IHK F 2026 aa)."},
+{id:"t_haert",title:"Härtung des Betriebssystems",points:4,intro:"Das BSI veröffentlicht Empfehlungen zur Härtung von Windows.",subs:[{t:"a) Erklären Sie den Begriff „Härtung“ eines Betriebssystems.",pt:2},{t:"b) Nennen Sie zwei Beispiele für eine Härtung.",pt:2}],sol:"<b>a)</b> Die Angriffsfläche des Systems wird verkleinert: Nicht benötigte Komponenten werden entfernt oder deaktiviert, die benötigten sicher konfiguriert und bekannte Schwachstellen geschlossen (2 P).<br><b>b)</b> je 1 P: nicht benötigte Dienste und Programme deaktivieren, unnötige Ports schließen, Updates einspielen, Standardpasswörter ändern, Gastkonto deaktivieren, Arbeiten ohne Adminrechte, USB-Autostart und Makros sperren, Secure Boot und UEFI-Passwort (vgl. IHK F 2023 bb, bc)."},
+{id:"t_gpo",title:"Gruppenrichtlinien",points:4,intro:"Auf den Arbeitsplatzrechnern sollen Sicherheitseinstellungen einheitlich gesetzt werden.",subs:[{t:"Beschreiben Sie, wozu Gruppenrichtlinien auf einem Arbeitsplatzrechner eingesetzt werden können.",pt:4}],sol:"Mit Gruppenrichtlinien legt der Administrator Einstellungen für Computer und Benutzer fest, lokal oder zentral für alle Rechner der Domäne. Benutzer können sie nicht ändern (2 P). Beispiele (2 P): Passwortrichtlinie und Kontosperre, automatische Bildschirmsperre, USB-Speicher sperren, Installation von Software verhindern, Firewall- und Update-Einstellungen, Zugriff auf Systemsteuerung einschränken, Laufwerke und Drucker zuordnen (vgl. IHK F 2023 be)."},
+{id:"t_log",title:"Protokollierung",points:4,intro:"Das BSI empfiehlt, Aktivitäten auf den Arbeitsplatzrechnern zu protokollieren.",subs:[{t:"Beschreiben Sie, inwiefern eine Protokollierung zur Erhöhung der IT-Sicherheit beitragen kann.",pt:4}],sol:"je Aspekt 1 P: Angriffe und Auffälligkeiten früh erkennen (z. B. viele fehlgeschlagene Anmeldungen, Anmeldungen nachts). Sicherheitsvorfälle nachträglich aufklären (wer, wann, was). Beweise sichern. Fehler und Fehlkonfigurationen finden. Abschreckende Wirkung auf Innentäter. Nachweis der Einhaltung von Richtlinien. Voraussetzung: Logs auswerten und vor Manipulation schützen (vgl. IHK F 2023 ca)."},
+{id:"t_pw",title:"Sichere Passwörter",points:4,intro:"Für die Mitarbeiter einer Arztpraxis soll eine Passwortrichtlinie formuliert werden.",subs:[{t:"Führen Sie zwei Kriterien an, die ein sicheres Passwort erfüllen sollte, und beschreiben Sie, warum diese für höhere Sicherheit sorgen.",pt:4}],sol:"je 1 P Kriterium, 1 P Begründung: Ausreichende Länge (mindestens 12 Zeichen) → die Zahl der Kombinationen steigt so stark, dass Brute-Force zu lange dauert. Großer Zeichenvorrat (Groß-, Kleinbuchstaben, Ziffern, Sonderzeichen) → mehr Möglichkeiten je Stelle. Keine Wörter, Namen oder Geburtsdaten → schützt gegen Wörterbuchangriffe und Erraten. Für jeden Dienst ein eigenes Passwort → ein Leak öffnet nicht alle Konten (vgl. IHK H 2021 e)."},
+{id:"t_recovery",title:"Wiederherstellungsschlüssel aufbewahren",points:3,intro:"Bei der Einrichtung der Laufwerksverschlüsselung soll der Wiederherstellungsschlüssel gesichert werden.",subs:[{t:"Nennen Sie für die Verfahren „In Cloud-Speicher hochladen“, „Auf USB-Stick speichern“ und „Ausdrucken“ jeweils einen Vorteil und einen Nachteil.",pt:3}],sol:"je Zeile 1 P: <b>Cloud:</b> von überall abrufbar, auch wenn der Laptop gesperrt ist; aber abhängig von Internet und Cloud-Konto, bei einem gehackten Konto ist der Schlüssel offen. <b>USB-Stick:</b> offline und schnell zur Hand; aber kann verloren gehen oder defekt sein, darf nicht beim Laptop liegen. <b>Ausdruck:</b> unabhängig von Technik; aber Papier kann verloren gehen oder abgelesen werden, sicher verwahren, z. B. im Tresor (vgl. IHK H 2023 cb)."},
+{id:"t_vpn",title:"VPN mit persönlichem Zertifikat",points:5,intro:"Vom Telearbeitsplatz soll über ein VPN auf einen Server im Firmennetz zugegriffen werden. Der Arbeitgeber stellt dafür ein persönliches digitales Zertifikat aus.",subs:[{t:"a) Beschreiben Sie den sicherheitstechnischen Vorteil eines VPN.",pt:2},{t:"b) Beschreiben Sie die mithilfe des Zertifikats geplante Identifizierung.",pt:3}],sol:"<b>a)</b> Es wird ein verschlüsselter Tunnel über das Internet aufgebaut. Die Daten sind auch in fremden Netzen vertraulich und vor Manipulation geschützt, und nur authentifizierte Gegenstellen können sich verbinden (2 P).<br><b>b)</b> Das Zertifikat enthält den öffentlichen Schlüssel und die Identität des Mitarbeiters und ist von der CA des Arbeitgebers signiert. Beim Verbindungsaufbau prüft das VPN-Gateway, ob das Zertifikat von dieser CA stammt, gültig und nicht gesperrt ist. Der Client beweist mit seinem privaten Schlüssel, dass er der Inhaber ist. So ist der Mitarbeiter eindeutig identifiziert (3 P) (vgl. IHK H 2023 da, db)."},
+{id:"t_partition",title:"Sicherung auf eigener Partition",points:4,intro:"Eine Abrechnungssoftware sichert den Datenbestand freitags beim Herunterfahren auf eine eigene Partition derselben Festplatte.",subs:[{t:"a) Beschreiben Sie zwei Risiken.",pt:2},{t:"b) Unterbreiten Sie einen konkreten Verbesserungsvorschlag.",pt:2}],sol:"<b>a)</b> je 1 P: Bei einem Festplattendefekt sind Original und Sicherung verloren. Schadsoftware (Ransomware), Diebstahl oder Brand treffen beide. Nur wöchentliche Sicherung → bis zu einer Woche Datenverlust. Wird der PC freitags nicht heruntergefahren, entfällt die Sicherung.<br><b>b)</b> 2 P: tägliche automatische Sicherung auf ein getrenntes Medium (NAS oder wechselnde externe Festplatten), zusätzlich eine verschlüsselte Kopie außer Haus (3-2-1-Regel), Wiederherstellung regelmäßig testen (vgl. IHK H 2021 f)."},
+{id:"t_extern",title:"Sicherung auf externe Festplatten",points:3,intro:"Ein Außendienstmitarbeiter soll lokal gespeicherte Daten täglich voll auf mehrere nummerierte externe Festplatten sichern.",subs:[{t:"Nennen Sie drei Punkte, die für eine zuverlässige und sichere Datensicherung zu beachten sind.",pt:3}],sol:"je 1 P: Festplatten im festgelegten Wechsel nutzen (Generationen), nach der Sicherung trennen und getrennt vom Laptop sicher aufbewahren, Sicherungen verschlüsseln, Sicherung auf Erfolg prüfen und Wiederherstellung testen, Festplatten beschriften und Sicherungsprotokoll führen, gelegentlich eine Kopie im Firmennetz oder außer Haus (vgl. IHK F 2024 c)."},
+{id:"t_schutzbedarf",title:"Schutzbedarfsfeststellung begründen (6.02)",points:6,intro:"In einem Onlinehandel wurde der Schutzbedarf einzelner Anwendungen festgelegt.",subs:[{t:"a) Webshop, Verfügbarkeit: sehr hoch. Begründen Sie.",pt:2},{t:"b) Intranet-Wiki mit Kantinenplan, Vertraulichkeit: normal. Begründen Sie.",pt:2},{t:"c) Lohnabrechnung, Vertraulichkeit: hoch. Begründen Sie.",pt:2}],sol:"je 2 P: <b>a)</b> Der Webshop ist die einzige Einnahmequelle. Ein Ausfall stoppt sofort den Umsatz, verärgert Kunden und kann bei längerer Dauer existenzbedrohend sein. <b>b)</b> Die Inhalte sind nicht geheim, ein Bekanntwerden verursacht nur einen begrenzten, überschaubaren Schaden. <b>c)</b> Gehaltsdaten sind personenbezogen und sensibel. Ein Bekanntwerden verstößt gegen die DSGVO (Bußgeld), schadet den Mitarbeitern und dem Betriebsklima, der Schaden ist beträchtlich (vgl. IHK H 2021 c)."},
+{id:"t_sbobj",title:"Schutzbedarf von Räumen und Verbindungen (6.02)",points:4,intro:"Nach den Anwendungen und IT-Systemen sollen nun Räume und Kommunikationsverbindungen betrachtet werden.",subs:[{t:"a) Erläutern Sie, wie sich der Schutzbedarf eines Serverraums ergibt.",pt:2},{t:"b) Nennen Sie zwei Arten von Kommunikationsverbindungen, die als kritisch gelten.",pt:2}],sol:"<b>a)</b> Der Raum erbt den Schutzbedarf der IT-Systeme, die darin stehen, nach dem Maximumprinzip: je Schutzziel der höchste Wert. Viele Systeme in einem Raum können über den Kumulationseffekt einen höheren Schutzbedarf ergeben (2 P).<br><b>b)</b> je 1 P: Außenverbindungen ins Internet oder in andere unsichere Netze, Verbindungen, über die vertrauliche Daten (z. B. Personal- oder Patientendaten) übertragen werden, Verbindungen, deren Ausfall wichtige Prozesse stoppt, Verbindungen über fremde Netze (z. B. Funkstrecken, WLAN)."},
+{id:"t_2fa",title:"Zwei-Faktor-Authentifizierung einführen",points:4,intro:"Für den Zugriff auf das Kundenportal von außen soll eine Zwei-Faktor-Authentifizierung eingeführt werden.",subs:[{t:"a) Erklären Sie das Prinzip der Zwei-Faktor-Authentifizierung mit einem Beispiel.",pt:2},{t:"b) Nennen Sie zwei Vorteile.",pt:2}],sol:"<b>a)</b> Der Nutzer weist seine Identität mit zwei Merkmalen aus verschiedenen Kategorien nach: Wissen, Besitz, Sein. Beispiel: Passwort (Wissen) plus Einmalcode aus der Authenticator-App (Besitz) (2 P).<br><b>b)</b> je 1 P: Ein gestohlenes oder erratenes Passwort reicht allein nicht. Schutz vor Phishing-Folgen und Brute-Force. Anmeldungen besser nachvollziehbar. Erfüllt Anforderungen von BSI und Versicherern."},
+{id:"t_hash",title:"Hashwert beim Download prüfen",points:4,intro:"Ein Administrator lädt ein Installationsabbild herunter. Auf der Herstellerseite ist ein SHA-256-Wert angegeben.",subs:[{t:"a) Beschreiben Sie, wie und wozu Sie den Hashwert prüfen.",pt:2},{t:"b) Nennen Sie zwei Eigenschaften einer kryptografischen Hashfunktion.",pt:2}],sol:"<b>a)</b> Den SHA-256-Wert der heruntergeladenen Datei berechnen (z. B. certutil -hashfile datei SHA256 oder sha256sum) und mit dem Wert des Herstellers vergleichen. Stimmen sie überein, ist die Datei unverändert (Integrität), weder beschädigt noch manipuliert (2 P).<br><b>b)</b> je 1 P: Ausgabe fester Länge, Einwegfunktion (nicht umkehrbar), kleinste Änderung ergibt völlig anderen Hash, kollisionsresistent."},
+{id:"t_sbd",title:"Security by Design und by Default",points:4,intro:"Ein Softwarehaus bewirbt seine neue Praxissoftware mit „Security by Design“ und „Security by Default“.",subs:[{t:"Erläutern Sie beide Begriffe jeweils mit einem Beispiel.",pt:4}],sol:"je 2 P: <b>Security by Design:</b> Sicherheit ist schon bei Planung und Entwicklung berücksichtigt, z. B. verschlüsselte Datenbank, Rollen- und Rechtekonzept, Eingabeprüfung gegen Angriffe. <b>Security by Default:</b> sichere Voreinstellungen bei Auslieferung, z. B. kein Standardpasswort, Zwei-Faktor aktiviert, nur nötige Funktionen eingeschaltet, automatische Updates an."},
+{id:"t_fw",title:"Programm den Internetzugriff sperren",points:3,intro:"Ein Programm auf einem Messrechner soll keine Verbindungen ins Internet aufbauen dürfen. Alle anderen Programme sollen weiter funktionieren.",subs:[{t:"Beschreiben Sie, wie Sie die Personal Firewall dafür anpassen.",pt:3}],sol:"In der Windows Defender Firewall mit erweiterter Sicherheit eine <b>ausgehende</b> Regel anlegen (1 P): Regeltyp „Programm“, Pfad der .exe-Datei angeben, Aktion „Verbindung blockieren“, für alle Profile (Domäne, Privat, Öffentlich), aussagekräftigen Namen vergeben (1 P). Danach testen, ob das Programm keine Verbindung mehr bekommt und andere Programme weiter funktionieren, und die Regel dokumentieren (1 P)."}
+];
+var GORDER=["backup","schutzbedarf","firewall","signatur","bverf","faktor","zweifa","bord","verfahren"];
+var pData=store.get("pData",{});
+var pIn=store.get("pIn",{});
+var pSelf=store.get("pSelf",{});
+var pOpen=store.get("pOpen",{});
+function pSave(){store.set("pData",pData);store.set("pIn",pIn);store.set("pSelf",pSelf);store.set("pOpen",pOpen)}
+function ensure(k){if(!pData[k])pData[k]=GEN[k].make()}
+function inputVal(key){return pIn[key]===undefined?"":pIn[key]}
+function selfSel(id,max){var v=pSelf[id];var h='<div class="self"><b>Selbstbewertung:</b><select data-self="'+id+'"><option value="">– Punkte –</option>';for(var i=0;i<=max;i+=0.5){h+='<option value="'+i+'"'+(v!==undefined&&+v===i?" selected":"")+'>'+fmt(i,1)+' von '+max+'</option>'}return h+'</select></div>'}
+function pRender(){var L=$("pList"),h="",nr=1;GORDER.forEach(function(k){ensure(k);var g=GEN[k],p=pData[k],r=g.render(p),s=g.solve(p);h+='<div class="task" id="task_'+k+'"><h3>'+nr+++'. '+esc(g.title)+'<span>'+g.points+' Punkte</span></h3><p>'+r.intro+'</p><div class="given">'+r.given+'</div>';r.subs.forEach(function(sb,j){h+='<div class="sub"><span class="pt">'+sb.pt+' P</span>'+sb.t+'</div>'});h+='<textarea data-in="'+k+'_weg" placeholder="Lösungsweg / Notizen">'+esc(inputVal(k+"_weg"))+'</textarea>';s.ans.forEach(function(a,j){var key=k+"_a"+j;h+='<div class="ans'+(a.txt||(a.sel&&a.sel.some(function(o){return o.length>22}))?" wide":"")+'"><label for="in_'+key+'">'+esc(a.l)+'</label>';if(a.sel){h+='<select id="in_'+key+'" data-in="'+key+'"><option value="">wählen</option>'+a.sel.map(function(o){return'<option'+(inputVal(key)===o?" selected":"")+'>'+esc(o)+'</option>'}).join("")+'</select>'}else{h+='<input id="in_'+key+'" data-in="'+key+'" '+(a.txt?'spellcheck="false" autocapitalize="off"':'inputmode="decimal"')+' autocomplete="off" value="'+esc(inputVal(key))+'">'}h+='<span class="u">'+esc(a.u)+'</span></div>'});h+='<div class="row" style="margin-top:8px"><button class="btn" data-check="'+k+'">Ergebnisse prüfen</button><button class="btn sec" data-new="'+k+'">Neue Variante</button></div><div data-res="'+k+'"></div><details data-det="'+k+'"'+(pOpen[k]?" open":"")+'><summary>Musterlösung mit Lösungsweg</summary><ol class="steps">'+s.steps.map(function(x){return"<li>"+x+"</li>"}).join("")+'</ol><p><b>Ergebnisse:</b> '+s.ans.map(function(a){return esc(a.l)+": <b>"+(a.sel||a.txt?esc(a.v):fmt(a.v,2))+" "+esc(a.u)+"</b>"}).join(" · ")+'</p><p class="stat">'+esc(s.note)+'</p></details>'+selfSel(k,g.points)+'</div>'});TXT.forEach(function(t){h+='<div class="task" id="task_'+t.id+'"><h3>'+nr+++'. '+esc(t.title)+'<span>'+t.points+' Punkte</span></h3><p>'+t.intro+'</p>';t.subs.forEach(function(sb,j){var key=t.id+"_"+j;h+='<div class="sub"><span class="pt">'+sb.pt+' P</span>'+esc(sb.t)+'</div><textarea data-in="'+key+'" placeholder="Ihre Antwort">'+esc(inputVal(key))+'</textarea>'});h+='<details data-det="'+t.id+'"'+(pOpen[t.id]?" open":"")+'><summary>Musterlösung und Bewertung</summary><p>'+t.sol+'</p></details>'+selfSel(t.id,t.points)+'</div>'});L.innerHTML=h;pSave();pSum()}
+function pCheck(k){var s=GEN[k].solve(pData[k]),ok=0;s.ans.forEach(function(a,j){var el=$("in_"+k+"_a"+j),val=el.value,good;if(a.chk){good=a.chk(val)}else if(a.sel){good=val===a.v}else{var n=parseNum(val);good=!isNaN(n)&&Math.abs(n-a.v)<=a.tol+1e-9}el.classList.remove("r","w");el.classList.add(good?"r":"w");if(good)ok++});document.querySelector('[data-res="'+k+'"]').innerHTML='<div class="fb '+(ok===s.ans.length?"r":"w")+'">'+ok+" von "+s.ans.length+" Ergebnissen richtig."+(ok===s.ans.length?" Prüfe noch deinen Lösungsweg in der Musterlösung.":" Vergleiche deinen Lösungsweg mit der Musterlösung.")+'</div>'}
+function pSum(){var max=0,got=0,rated=0,mr=0;GORDER.forEach(function(k){max+=GEN[k].points;if(pSelf[k]!==undefined&&pSelf[k]!==""){got+=+pSelf[k];rated++;mr+=GEN[k].points}});TXT.forEach(function(t){max+=t.points;if(pSelf[t.id]!==undefined&&pSelf[t.id]!==""){got+=+pSelf[t.id];rated++;mr+=t.points}});var tot=GORDER.length+TXT.length;$("pSum").innerHTML="Selbstbewertung: <b>"+fmt(got,1)+" von "+mr+" P</b> ("+rated+" von "+tot+" Aufgaben bewertet, gesamt "+max+" P)";if(!mr){$("pNote").textContent="";return}var pc=got/mr*100,n=pc>=92?1:pc>=81?2:pc>=67?3:pc>=50?4:pc>=30?5:6;$("pNote").innerHTML=fmt(pc,1)+" % → IHK-Note <b>"+n+"</b>"}
+$("pList").addEventListener("input",function(e){var k=e.target.dataset.in;if(k){pIn[k]=e.target.value;pSave()}});
+$("pList").addEventListener("change",function(e){var s=e.target.dataset.self;if(s!==undefined){pSelf[s]=e.target.value;pSave();pSum()}var k=e.target.dataset.in;if(k){pIn[k]=e.target.value;pSave()}});
+$("pList").addEventListener("toggle",function(e){var d=e.target.dataset&&e.target.dataset.det;if(d){pOpen[d]=e.target.open;pSave()}},true);
+$("pList").addEventListener("click",function(e){var c=e.target.dataset.check,n=e.target.dataset["new"];if(c)pCheck(c);if(n){pData[n]=GEN[n].make();Object.keys(pIn).forEach(function(x){if(x.indexOf(n+"_")===0)delete pIn[x]});delete pSelf[n];pOpen[n]=false;pSave();pRender();var el=$("task_"+n);if(el)el.scrollIntoView({block:"start"})}});
+$("pAllNew").addEventListener("click",function(){GORDER.forEach(function(k){pData[k]=GEN[k].make();Object.keys(pIn).forEach(function(x){if(x.indexOf(k+"_")===0)delete pIn[x]});delete pSelf[k];pOpen[k]=false});pSave();pRender()});
+$("pReset").addEventListener("click",function(){pIn={};pSelf={};pOpen={};pSave();pRender()});
+
+kRender();qRender();pRender();
+showTab(store.get("tab","zettel"));
+
+})();
+</script>
+</body>
+</html>

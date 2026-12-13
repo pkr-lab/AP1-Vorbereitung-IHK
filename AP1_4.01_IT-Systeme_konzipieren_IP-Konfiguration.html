@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AP1 · 4.01 IT-Systeme konzipieren und IP-Konfiguration</title>
+<style>
+:root{--bg:#f4f6f9;--card:#fff;--ink:#1d2430;--mut:#5b6575;--line:#dde2ea;--acc:#1f5fbf;--acc2:#e8f0fc;--ok:#1d8a4e;--okb:#e5f5ec;--bad:#c0392b;--badb:#fbeaea;--warn:#a86400;--warnb:#fff4e0}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;font-size:16px}
+header{background:#14213d;color:#fff;padding:14px 16px 0}
+header h1{margin:0;font-size:1.15rem;font-weight:650}
+header p{margin:2px 0 10px;color:#c8d1e0;font-size:.85rem}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav button{flex:1 1 0;white-space:nowrap;background:transparent;border:0;color:#c8d1e0;padding:10px 14px;font-size:.95rem;border-bottom:3px solid transparent;cursor:pointer;font-weight:600}
+nav button.on{color:#fff;border-bottom-color:#7fb0ff}
+main{max-width:920px;margin:0 auto;padding:16px}
+section.tab{display:none}
+section.tab.on{display:block}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+h2{font-size:1.15rem;margin:0 0 10px}
+h3{font-size:1rem;margin:16px 0 6px}
+table{border-collapse:collapse;width:100%;font-size:.9rem;margin:8px 0}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#eef2f7}
+.tw{overflow-x:auto}
+.merk{background:var(--acc2);border-left:4px solid var(--acc);padding:8px 12px;border-radius:6px;margin:8px 0}
+.err{background:var(--badb);border-left:4px solid var(--bad);padding:8px 12px;border-radius:6px;margin:8px 0}
+.bsp{background:#f7f9fc;border:1px dashed #b9c4d6;padding:8px 12px;border-radius:6px;margin:8px 0;font-size:.93rem}
+code,.mono{font-family:ui-monospace,Consolas,monospace;font-size:.9em}
+.toc{display:flex;flex-wrap:wrap;gap:6px}
+.toc a{background:var(--acc2);color:var(--acc);text-decoration:none;padding:4px 10px;border-radius:14px;font-size:.85rem}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:9px 14px;font-size:.92rem;cursor:pointer;font-weight:600}
+.btn.sec{background:#e4e9f1;color:var(--ink)}
+.btn.ok{background:var(--ok)}
+.btn.bad{background:var(--bad)}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.stat{font-size:.88rem;color:var(--mut)}
+.bar{height:8px;background:#e4e9f1;border-radius:4px;overflow:hidden;margin:8px 0}
+.bar>i{display:block;height:100%;background:var(--ok);width:0}
+.flip{perspective:1200px;margin:12px 0;cursor:pointer;user-select:none}
+.flip .in{position:relative;min-height:210px;transition:transform .45s;transform-style:preserve-3d}
+.flip.turn .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px;padding:20px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:1.05rem;border:1px solid var(--line)}
+.flip .f{background:#fff;font-weight:650}
+.flip .b{background:#fffdf3;transform:rotateY(180deg)}
+.hint{font-size:.8rem;color:var(--mut);text-align:center}
+.q{font-weight:650;margin-bottom:10px}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:6px 0;font-size:.95rem;cursor:pointer;color:var(--ink)}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt.r{background:var(--okb);border-color:var(--ok)}
+.opt.w{background:var(--badb);border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.fb{margin-top:10px;padding:10px 12px;border-radius:8px;font-size:.93rem}
+.fb.r{background:var(--okb)}
+.fb.w{background:var(--badb)}
+.task{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+.task h3{margin-top:0;display:flex;justify-content:space-between;gap:10px}
+.task h3 span{white-space:nowrap;color:var(--mut);font-weight:600}
+.given{background:#f7f9fc;border-radius:8px;padding:8px 12px;margin:8px 0;font-size:.93rem}
+.sub{margin:10px 0}
+.sub .pt{float:right;color:var(--mut);font-size:.85rem;margin-left:8px}
+textarea{width:100%;min-height:80px;border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit;font-size:.93rem;resize:vertical}
+.ans{display:grid;grid-template-columns:1fr 190px 40px;gap:6px;align-items:center;margin:4px 0;font-size:.92rem}
+.ans input,.ans select{padding:7px 8px;border:1px solid var(--line);border-radius:6px;font:inherit;width:100%}
+.ans input.r,.ans select.r{border-color:var(--ok);background:var(--okb)}
+.ans input.w,.ans select.w{border-color:var(--bad);background:var(--badb)}
+.ans .u{color:var(--mut);font-size:.85rem}
+.ans.wide{grid-template-columns:1fr 2fr 40px}
+.mono{font-family:ui-monospace,Consolas,monospace;word-break:break-all}
+details{margin-top:10px;border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:#fcfcfd}
+details summary{cursor:pointer;font-weight:650;color:var(--acc)}
+.steps{margin:8px 0;padding-left:20px;overflow-wrap:anywhere}
+.task details p{overflow-wrap:anywhere}
+.steps li{margin:4px 0}
+.self{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:.9rem}
+.self select{padding:6px;border-radius:6px;border:1px solid var(--line);font:inherit}
+.sumbox{position:sticky;bottom:0;background:#14213d;color:#fff;border-radius:10px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:10px}
+.pill{display:inline-block;padding:2px 8px;border-radius:10px;font-size:.78rem;font-weight:650;background:var(--warnb);color:var(--warn)}
+@media (max-width:560px){nav button{padding:10px 6px;font-size:.86rem}.sumbox{padding:8px 12px;font-size:.85rem}main{padding:10px}.box,.task{padding:12px}.ans{grid-template-columns:1fr 1fr;}.ans .u{grid-column:2}.ans.wide{grid-template-columns:1fr}.ans.wide .u{display:none}th,td{padding:5px}}
+</style>
+</head>
+<body>
+<header>
+<h1>AP1 · Kategorie 4.01 – IT-Systeme konzipieren, konfigurieren und IP-Konfiguration</h1>
+<p>Fragenkomplex 04 · in 6 von 7 Prüfungen · 42 Punkte gesamt · Lastenheft, Subnetting, IPv6</p>
+<nav id="nav">
+<button data-t="zettel" class="on">Lernzettel</button>
+<button data-t="karten">Lernkarten</button>
+<button data-t="quiz">Quiz</button>
+<button data-t="pruef">Prüfungsaufgaben</button>
+</nav>
+</header>
+<main>
+
+<section class="tab on" id="zettel">
+<div class="box">
+<h2>Worum geht es?</h2>
+<p>Katalog 4.01: IT-Systeme unter Berücksichtigung des IT-Umfeldes konzipieren, konfigurieren, testen und dokumentieren: Bedarfsanalyse, Lasten- und Pflichtenheft (Zweck, Urheber, Inhalt), Installation und Einrichtung (Betriebssysteme, BIOS/UEFI, Partitionierung/Formatierung, Netzwerkanbindung, IPv4/IPv6-Konfiguration, Remote-Desktop) und KI-Software.</p>
+<div class="tw"><table>
+<tr><th>Prüfung</th><th>Was gefragt wurde</th><th>Punkte</th></tr>
+<tr><td>Herbst 2021</td><td>Fünf Inhalte eines Lastenhefts</td><td>5</td></tr>
+<tr><td>Frühjahr 2022</td><td>Netzadresse, Hostadresse, Broadcastadresse aus ipconfig</td><td>3</td></tr>
+<tr><td>Herbst 2022</td><td>IPv6: Standortpräfix und Teilnetz-ID ungekürzt, Anzahl Teilnetze, Adressen für IoT-Geräte vergeben, Link-Local-Adresse erklären</td><td>14</td></tr>
+<tr><td>Frühjahr 2023</td><td>Zwei Unterschiede Lastenheft/Pflichtenheft, zwei Inhalte des Lastenhefts</td><td>6</td></tr>
+<tr><td>Frühjahr 2024</td><td>IPv6-Adresse fe80::521a:c5ff:fef2:38b7: Länge, ungekürzt, Präfixlänge, Interface-ID</td><td>5</td></tr>
+<tr><td>Frühjahr 2026</td><td>Subnetzmaske, nutzbare Adressen, Netz- und Broadcastadresse zu 192.168.16.52/25; IPv4 und IPv6 kombiniert betreiben; Erreichbarkeit privater Adressen</td><td>9</td></tr>
+</table></div>
+<div class="toc">
+<a href="#z-bedarf">Bedarfsanalyse</a><a href="#z-heft">Lasten-/Pflichtenheft</a><a href="#z-inst">Installation</a><a href="#z-part">Partitionierung</a><a href="#z-bin">Binär rechnen</a><a href="#z-v4">IPv4-Adressen</a><a href="#z-sub">Subnetting</a><a href="#z-sub2">Subnetze bilden</a><a href="#z-spez">Besondere Adressen</a><a href="#z-v6">IPv6-Schreibweise</a><a href="#z-v6a">IPv6-Aufbau</a><a href="#z-v6t">IPv6-Adressarten</a><a href="#z-dual">IPv4 + IPv6</a><a href="#z-konf">Netzwerk konfigurieren</a><a href="#z-rdp">Remote-Desktop</a><a href="#z-ki">KI-Software</a><a href="#z-fehler">Typische Fehler</a>
+</div>
+</div>
+
+<div class="box" id="z-bedarf">
+<h2>1. Bedarfsanalyse</h2>
+<p>Ziel: herausfinden, was der Kunde wirklich braucht, bevor geplant und beschafft wird. Ergebnis fließt ins Lastenheft.</p>
+<div class="tw"><table>
+<tr><th>Schritt</th><th>Inhalt</th></tr>
+<tr><td>Ist-Analyse</td><td>vorhandene Hard- und Software, Netzwerk, Abläufe, Schwachstellen erfassen</td></tr>
+<tr><td>Soll-Konzept</td><td>Anforderungen und Ziele festlegen (funktional, nicht-funktional, Budget, Termine)</td></tr>
+<tr><td>Methoden</td><td>Interview, Fragebogen/Kundenbefragung, Beobachtung am Arbeitsplatz, Workshop, Dokumentenanalyse, Auswertung vorhandener Daten (Tickets, Inventar)</td></tr>
+</table></div>
+<div class="merk"><b>Typische Fragen:</b> Wer arbeitet womit? Welche Anwendungen laufen? Welche Leistung, welcher Speicher? Mobil oder stationär? Welche Sicherheits- und Datenschutzanforderungen? Barrierefreiheit? Budget? Zeitrahmen? Wachstum?</div>
+</div>
+
+<div class="box" id="z-heft">
+<h2>2. Lastenheft und Pflichtenheft</h2>
+<div class="tw"><table>
+<tr><th></th><th>Lastenheft</th><th>Pflichtenheft</th></tr>
+<tr><td>Urheber</td><td><b>Auftraggeber</b> (Kunde)</td><td><b>Auftragnehmer</b> (z. B. Systemhaus)</td></tr>
+<tr><td>Frage</td><td><b>WAS</b> soll erreicht werden, <b>WOFÜR</b>?</td><td><b>WIE</b> und <b>WOMIT</b> wird es umgesetzt?</td></tr>
+<tr><td>Zeitpunkt</td><td>vor der Angebotsphase, Grundlage für Angebote</td><td>nach dem Lastenheft, wird Vertragsbestandteil</td></tr>
+<tr><td>Detailgrad</td><td>Anforderungen aus Anwendersicht</td><td>konkrete technische Lösung</td></tr>
+</table></div>
+<div class="merk"><b>Inhalte Lastenheft:</b> Ausgangssituation (Ist-Zustand), Zielsetzung (Soll-Zustand), funktionale Anforderungen, nicht-funktionale Anforderungen (Leistung, Sicherheit, Ergonomie, Verfügbarkeit), Rahmenbedingungen (Budget, Termine, vorhandene Systeme, Schnittstellen), Mengengerüst, Abnahmekriterien, Lieferumfang.<br><b>Zusätzlich im Pflichtenheft:</b> technische Umsetzung, eingesetzte Hard- und Software, Systemarchitektur, Testverfahren, Zeitplan, Verantwortlichkeiten.</div>
+<div class="merk"><b>Merksatz:</b> „Der Kunde hat die <b>L</b>ast (Lastenheft), der Auftragnehmer die <b>P</b>flicht (Pflichtenheft).“</div>
+</div>
+
+<div class="box" id="z-inst">
+<h2>3. Installation und Einrichtung</h2>
+<ol>
+<li>Hardware prüfen und einbauen, UEFI-Einstellungen (Bootreihenfolge, Secure Boot, TPM, Virtualisierung)</li>
+<li>Installationsmedium erstellen (USB-Stick) oder Netzwerkinstallation (PXE) bzw. Image verteilen</li>
+<li>Datenträger partitionieren und formatieren</li>
+<li>Betriebssystem installieren, Lizenz aktivieren, Treiber installieren</li>
+<li>Updates einspielen</li>
+<li>Netzwerk konfigurieren (IP, DNS, Domäne/Arbeitsgruppe), Computername</li>
+<li>Benutzerkonten und Rechte, Sicherheitseinstellungen (Virenschutz, Firewall, Verschlüsselung)</li>
+<li>Anwendungen installieren und anpassen, Drucker einrichten, Remote-Zugriff</li>
+<li>Funktionstest, Testprotokoll, Dokumentation, Übergabe an den Nutzer</li>
+</ol>
+<div class="merk">Bei vielen gleichen PCs: Imaging/Softwareverteilung oder Workspace-Management statt Einzelinstallation (IHK F 2022 Aufgabe 4).</div>
+</div>
+
+<div class="box" id="z-part">
+<h2>4. Partitionierung und Formatierung</h2>
+<div class="tw"><table>
+<tr><th></th><th>MBR</th><th>GPT</th></tr>
+<tr><td>max. Datenträgergröße</td><td>2 TiB</td><td>sehr groß (praktisch unbegrenzt)</td></tr>
+<tr><td>Partitionen</td><td>4 primäre, oder 3 primäre + 1 erweiterte mit logischen Laufwerken</td><td>bis 128 unter Windows</td></tr>
+<tr><td>Firmware</td><td>BIOS (Legacy)</td><td>UEFI</td></tr>
+<tr><td>Sicherheit</td><td>eine Partitionstabelle</td><td>Kopie der Partitionstabelle am Ende, Prüfsummen</td></tr>
+</table></div>
+<p><b>Partitionieren</b> = Datenträger in logische Bereiche aufteilen. <b>Formatieren</b> = Dateisystem anlegen (NTFS, ext4, FAT32 …). Schnellformatierung legt nur das Dateisystem neu an, vollständige Formatierung prüft zusätzlich alle Sektoren und überschreibt.</p>
+<div class="merk"><b>Gründe für mehrere Partitionen:</b> Betriebssystem und Daten trennen (Neuinstallation ohne Datenverlust), Wiederherstellungspartition, Dual-Boot, unterschiedliche Dateisysteme. Windows mit UEFI legt automatisch EFI-Systempartition (FAT32), MSR- und Wiederherstellungspartition an.</div>
+</div>
+
+<div class="box" id="z-bin">
+<h2>5. Binär und hexadezimal rechnen</h2>
+<div class="tw"><table>
+<tr><th>Bitwert</th><td>128</td><td>64</td><td>32</td><td>16</td><td>8</td><td>4</td><td>2</td><td>1</td></tr>
+<tr><th>192 =</th><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><th>168 =</th><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+</table></div>
+<div class="tw"><table>
+<tr><th>Präfixbits im Oktett</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td></tr>
+<tr><th>Maskenwert</th><td>0</td><td>128</td><td>192</td><td>224</td><td>240</td><td>248</td><td>252</td><td>254</td><td>255</td></tr>
+</table></div>
+<div class="merk"><b>Hexadezimal:</b> eine Hex-Ziffer = 4 Bit (0–9, a=10 … f=15). Ein IPv6-Block = 4 Hex-Ziffern = 16 Bit. Beispiel: 0x28 = 2·16 + 8 = 40.</div>
+</div>
+
+<div class="box" id="z-v4">
+<h2>6. IPv4-Adresse, Subnetzmaske, Präfix</h2>
+<ul>
+<li>IPv4-Adresse: 32 Bit = 4 Oktette, z. B. 192.168.16.52</li>
+<li>Die <b>Subnetzmaske</b> trennt Netzanteil (1-Bits) und Hostanteil (0-Bits). Schreibweise auch als <b>Präfix</b> (CIDR): /24 = 255.255.255.0</li>
+<li><b>Netzadresse</b> = IP AND Maske (alle Hostbits 0), nicht an Hosts vergebbar</li>
+<li><b>Broadcastadresse</b> = alle Hostbits 1, nicht an Hosts vergebbar</li>
+<li><b>Nutzbare Hosts</b> = 2<sup>Hostbits</sup> − 2</li>
+</ul>
+<div class="tw"><table>
+<tr><th>Präfix</th><th>Maske</th><th>Adressen</th><th>nutzbar</th></tr>
+<tr><td>/24</td><td>255.255.255.0</td><td>256</td><td>254</td></tr>
+<tr><td>/25</td><td>255.255.255.128</td><td>128</td><td>126</td></tr>
+<tr><td>/26</td><td>255.255.255.192</td><td>64</td><td>62</td></tr>
+<tr><td>/27</td><td>255.255.255.224</td><td>32</td><td>30</td></tr>
+<tr><td>/28</td><td>255.255.255.240</td><td>16</td><td>14</td></tr>
+<tr><td>/29</td><td>255.255.255.248</td><td>8</td><td>6</td></tr>
+<tr><td>/30</td><td>255.255.255.252</td><td>4</td><td>2</td></tr>
+<tr><td>/23</td><td>255.255.254.0</td><td>512</td><td>510</td></tr>
+<tr><td>/22</td><td>255.255.252.0</td><td>1.024</td><td>1.022</td></tr>
+<tr><td>/16</td><td>255.255.0.0</td><td>65.536</td><td>65.534</td></tr>
+</table></div>
+</div>
+
+<div class="box" id="z-sub">
+<h2>7. Subnetting Schritt für Schritt (Blockgröße)</h2>
+<ol>
+<li>Präfix in Maske umrechnen. Das „interessante Oktett“ ist das, in dem die Maske nicht 255 und nicht 0 ist.</li>
+<li><b>Blockgröße</b> = 256 − Maskenwert im interessanten Oktett.</li>
+<li>Netzadresse: größtes Vielfaches der Blockgröße ≤ IP-Wert im interessanten Oktett, dahinter 0.</li>
+<li>Broadcast: Netzadresse + Blockgröße − 1 im interessanten Oktett, dahinter 255.</li>
+<li>Erster Host = Netzadresse + 1, letzter Host = Broadcast − 1.</li>
+</ol>
+<div class="bsp"><b>IHK Frühjahr 2026: 192.168.16.52/25</b><br>Maske: 255.255.255.128 · Blockgröße 256 − 128 = 128 · 52 liegt im Block 0–127<br>Netzadresse <b>192.168.16.0</b> · Broadcast <b>192.168.16.127</b> · nutzbar 2⁷ − 2 = <b>126</b> · Hosts .1 bis .126</div>
+<div class="bsp"><b>Beispiel 172.20.77.200/20</b><br>Maske 255.255.240.0 → interessantes Oktett ist das 3. · Blockgröße 256 − 240 = 16 · 77 liegt im Block 64–79<br>Netz 172.20.64.0 · Broadcast 172.20.79.255 · Hosts 172.20.64.1 bis 172.20.79.254 · nutzbar 2¹² − 2 = 4.094</div>
+<div class="bsp"><b>IHK Frühjahr 2022:</b> IP 192.168.0.52, Maske 255.255.255.0 → Netzadresse 192.168.0.0 · Hostanteil 52 (Hostadresse 0.0.0.52) · Broadcast 192.168.0.255</div>
+</div>
+
+<div class="box" id="z-sub2">
+<h2>8. Subnetze bilden und Hostbedarf</h2>
+<div class="merk"><b>n Subnetze:</b> Anzahl geliehener Bits b mit 2<sup>b</sup> ≥ n → neues Präfix = altes Präfix + b.<br><b>h Hosts:</b> Hostbits x mit 2<sup>x</sup> − 2 ≥ h → Präfix = 32 − x.</div>
+<div class="bsp"><b>Beispiel:</b> 192.168.10.0/24 soll in 5 Abteilungsnetze geteilt werden.<br>2³ = 8 ≥ 5 → 3 Bits leihen → /27, Maske 255.255.255.224, Blockgröße 32, je 30 Hosts<br>Subnetze: .0, .32, .64, .96, .128 … → 3. Subnetz: Netz 192.168.10.64, Broadcast 192.168.10.95</div>
+<div class="bsp"><b>Beispiel Hostbedarf:</b> 50 Geräte → 2⁶ − 2 = 62 ≥ 50 → 6 Hostbits → <b>/26</b> (255.255.255.192)</div>
+</div>
+
+<div class="box" id="z-spez">
+<h2>9. Besondere IPv4-Adressen</h2>
+<div class="tw"><table>
+<tr><th>Bereich</th><th>Bedeutung</th></tr>
+<tr><td>10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16</td><td>private Adressen, im Internet nicht geroutet, Zugang über NAT am Router</td></tr>
+<tr><td>127.0.0.0/8 (127.0.0.1)</td><td>Loopback, eigener Rechner</td></tr>
+<tr><td>169.254.0.0/16</td><td>APIPA/Link-Local, wenn kein DHCP-Server antwortet</td></tr>
+<tr><td>0.0.0.0</td><td>„diese/keine Adresse“, Standardroute 0.0.0.0/0</td></tr>
+<tr><td>255.255.255.255</td><td>Broadcast an alle im lokalen Netz</td></tr>
+</table></div>
+<div class="bsp"><b>IHK F 2026:</b> Kameras mit 192.168.178.100/24 usw. haben private Adressen. Sie sind aus dem Internet nicht direkt erreichbar, nur über NAT/Portweiterleitung oder VPN.</div>
+</div>
+
+<div class="box" id="z-v6">
+<h2>10. IPv6-Schreibweise: kürzen und ausschreiben</h2>
+<ul>
+<li>128 Bit = 8 Blöcke à 16 Bit, jeder Block 4 Hex-Ziffern, getrennt durch Doppelpunkte.</li>
+<li><b>Regel 1:</b> Führende Nullen in einem Block dürfen weggelassen werden: 0db8 → db8, 0000 → 0.</li>
+<li><b>Regel 2:</b> Eine zusammenhängende Folge von Null-Blöcken darf <b>einmal</b> durch <code>::</code> ersetzt werden (die längste; nach RFC 5952 nicht für einen einzelnen Null-Block).</li>
+<li>Kleinbuchstaben verwenden. Präfix mit / angeben: 2001:db8::/32</li>
+</ul>
+<div class="bsp"><b>Kürzen:</b> 2001:0db8:0000:0000:0000:ff00:0042:8329 → 2001:db8::ff00:42:8329<br><b>Ausschreiben (IHK F 2024):</b> fe80::521a:c5ff:fef2:38b7 hat 4 Blöcke hinter fe80, es fehlen 8 − 5 = 3 Blöcke → fe80:0000:0000:0000:521a:c5ff:fef2:38b7</div>
+<div class="err"><b>Falle:</b> „::“ darf nur einmal vorkommen, sonst ist unklar, wie viele Nullblöcke wo fehlen. Nullen am Ende eines Blocks dürfen nicht weggelassen werden (0db8 ≠ db80).</div>
+</div>
+
+<div class="box" id="z-v6a">
+<h2>11. Aufbau einer IPv6-Adresse</h2>
+<div class="tw"><table>
+<tr><th>Teil</th><th>Länge (typisch)</th><th>Beispiel 2001:0da8:5f2d:0028:…</th></tr>
+<tr><td>Globales Routing-/Standortpräfix</td><td>48 Bit (3 Blöcke)</td><td>2001:0da8:5f2d</td></tr>
+<tr><td>Teilnetz-ID (Subnet-ID)</td><td>16 Bit (1 Block) → 2¹⁶ = 65.536 Teilnetze</td><td>0028</td></tr>
+<tr><td>Interface-Identifier</td><td>64 Bit (4 Blöcke)</td><td>Geräteteil</td></tr>
+</table></div>
+<div class="bsp"><b>IHK Herbst 2022:</b> 2001:da8:5f2d:28::/64 → Standortpräfix ungekürzt <b>2001:0da8:5f2d</b>, Teilnetz-ID ungekürzt <b>0028</b>, Teilnetze 2¹⁶ = <b>65.536</b>.<br>Adressvergabe im Teilnetz 2001:da8:5f2d:29::/64: Router ::1, Switch ::2, Endgeräte z. B. ::18, ::19, ::20, Gateway aller Geräte = Router 2001:da8:5f2d:29::1.</div>
+<div class="bsp"><b>IHK Frühjahr 2024:</b> fe80::521a:c5ff:fef2:38b7 → Länge 128 Bit · ungekürzt fe80:0000:0000:0000:521a:c5ff:fef2:38b7 · Präfixlänge /64 · Interface-ID 521a:c5ff:fef2:38b7</div>
+<div class="merk"><b>EUI-64:</b> Die Interface-ID kann aus der MAC-Adresse gebildet werden: in der Mitte <code>ff:fe</code> einfügen und das 7. Bit des ersten Bytes umdrehen. MAC 50-1a-c5-f2-38-b7 → 52 1a c5 <b>ff fe</b> f2 38 b7 → 521a:c5ff:fef2:38b7. Heute nutzen Clients oft zufällige Interface-IDs (Privacy Extensions).</div>
+</div>
+
+<div class="box" id="z-v6t">
+<h2>12. IPv6-Adressarten</h2>
+<div class="tw"><table>
+<tr><th>Art</th><th>Präfix</th><th>Beschreibung</th></tr>
+<tr><td>Global Unicast</td><td>2000::/3 (beginnt mit 2 oder 3)</td><td>weltweit eindeutig und routbar</td></tr>
+<tr><td>Link-Local</td><td>fe80::/10</td><td>automatisch auf jeder Schnittstelle, nur im eigenen Segment, nicht geroutet</td></tr>
+<tr><td>Unique Local (ULA)</td><td>fc00::/7 (praktisch fd00::/8)</td><td>private Adressen, vergleichbar mit 192.168.x.x</td></tr>
+<tr><td>Multicast</td><td>ff00::/8</td><td>an eine Gruppe, ersetzt Broadcast (ff02::1 = alle Knoten im Segment)</td></tr>
+<tr><td>Loopback</td><td>::1</td><td>eigener Rechner</td></tr>
+<tr><td>Unspezifiziert</td><td>::</td><td>keine Adresse</td></tr>
+<tr><td>Dokumentation</td><td>2001:db8::/32</td><td>nur für Beispiele</td></tr>
+</table></div>
+<div class="merk"><b>Warum erscheint eine fe80-Adresse, obwohl nichts konfiguriert wurde?</b> Jede IPv6-Schnittstelle erzeugt automatisch eine link-lokale Adresse (IHK H 2022 und F 2022).</div>
+</div>
+
+<div class="box" id="z-dual">
+<h2>13. IPv4 und IPv6 kombiniert betreiben</h2>
+<div class="tw"><table>
+<tr><th>Verfahren</th><th>Funktion</th></tr>
+<tr><td>Dual Stack</td><td>Geräte und Router haben IPv4- und IPv6-Adressen und sprechen beide Protokolle parallel. Häufigste Lösung.</td></tr>
+<tr><td>Tunneling (z. B. 6in4, 6to4)</td><td>IPv6-Pakete werden in IPv4-Pakete verpackt, um IPv4-Netze zu überbrücken (oder umgekehrt, z. B. DS-Lite).</td></tr>
+<tr><td>Übersetzung (NAT64/DNS64)</td><td>ein Gateway übersetzt zwischen IPv6-only-Clients und IPv4-Servern.</td></tr>
+</table></div>
+</div>
+
+<div class="box" id="z-konf">
+<h2>14. Netzwerk am Client konfigurieren</h2>
+<div class="tw"><table>
+<tr><th>Parameter</th><th>Zweck</th></tr>
+<tr><td>IP-Adresse + Subnetzmaske/Präfix</td><td>Adresse und Netzzugehörigkeit</td></tr>
+<tr><td>Standardgateway</td><td>Router für alle Ziele außerhalb des eigenen Netzes; muss im selben Netz liegen</td></tr>
+<tr><td>DNS-Server</td><td>Namensauflösung</td></tr>
+</table></div>
+<div class="merk"><b>Statisch</b> für Server, Drucker, Kameras, Netzwerkgeräte (Adresse muss gleich bleiben). <b>DHCP</b> für Clients (weniger Aufwand, keine doppelten Adressen). Alternativ DHCP-Reservierung über die MAC-Adresse.</div>
+<p><b>Befehle:</b> Windows <code>ipconfig /all</code>, <code>ipconfig /release</code>, <code>ipconfig /renew</code>, <code>netsh interface ip set address</code>; Linux <code>ip addr</code>, <code>ip route</code>, <code>ip link</code>. Mehr auf der Seite 4.05.</p>
+</div>
+
+<div class="box" id="z-rdp">
+<h2>15. Remote-Desktop einrichten</h2>
+<ul>
+<li>Windows Remote Desktop (RDP, Port 3389): auf dem Zielrechner Remotedesktop aktivieren (nur Pro/Enterprise als Host), Benutzer zur Gruppe „Remotedesktopbenutzer“ hinzufügen, Firewall-Regel erlauben, Netzwerkebenenauthentifizierung (NLA) aktivieren.</li>
+<li>Zugriff von außen nie direkt über eine offene Portweiterleitung, sondern über <b>VPN</b> oder ein Remote-Desktop-Gateway, mit starkem Passwort und Zwei-Faktor-Authentifizierung.</li>
+<li>Alternativen: Fernwartungstools mit Sitzungscode (Support), SSH für Linux-Konsole, VNC.</li>
+<li>Vorteile Fernwartung: keine Anfahrt, schnelle Hilfe, geringere Kosten. Nachteile: Sicherheitsrisiko, bei Netzwerk- oder Hardwarefehlern nicht möglich, Datenschutz (Zustimmung des Nutzers).</li>
+</ul>
+</div>
+
+<div class="box" id="z-ki">
+<h2>16. KI-Software bei Konzeption und Betrieb</h2>
+<ul>
+<li><b>Einsatz:</b> Chatbots im Support, Assistenten für Texte, Code und Skripte, Auswertung von Logdateien, Ticket-Klassifizierung, Übersetzung, Bild- und Spracherkennung.</li>
+<li><b>Anforderungen bei der Einrichtung:</b> Datenschutz (keine personenbezogenen oder vertraulichen Daten in öffentliche Dienste), Speicherort und Anbieter (EU), Lizenz- und Nutzungsbedingungen, Rechenleistung (GPU) bei lokalem Betrieb, Schulung der Nutzer.</li>
+<li><b>Risiken:</b> falsche oder erfundene Antworten („Halluzinationen“), Abhängigkeit vom Anbieter, Urheberrechtsfragen, Verzerrungen in den Trainingsdaten. Ergebnisse immer prüfen. Rechtsrahmen in der EU: KI-Verordnung (AI Act).</li>
+</ul>
+</div>
+
+<div class="box" id="z-fehler">
+<h2>17. Typische Fehler und Prüfungstipps</h2>
+<div class="err">Netz- und Broadcastadresse als nutzbare Hosts mitgezählt: immer −2.</div>
+<div class="err">Blockgröße im falschen Oktett angewendet: das interessante Oktett ist das mit dem Maskenwert ungleich 255 und 0.</div>
+<div class="err">Standardgateway in einem anderen Netz als der Client eingetragen.</div>
+<div class="err">IPv6: „::“ zweimal verwendet, Nullen am Ende eines Blocks gestrichen oder beim Ausschreiben die falsche Anzahl Nullblöcke ergänzt.</div>
+<div class="err">Lastenheft und Pflichtenheft vertauscht: Lastenheft = Kunde = WAS, Pflichtenheft = Auftragnehmer = WIE.</div>
+<div class="merk">Bei Adressen den Rechenweg (Binärdarstellung oder Blockgröße) hinschreiben. Ergebnisse vollständig als vier Oktette angeben.</div>
+</div>
+</section>
+
+
+<section class="tab" id="karten">
+<div class="box">
+<div class="row" style="justify-content:space-between">
+<div class="stat" id="kStat"></div>
+<div class="row">
+<button class="btn sec" id="kMix">Mischen</button>
+<button class="btn sec" id="kWrong">Nur „nicht gewusst“</button>
+<button class="btn sec" id="kAll">Alle Karten</button>
+<button class="btn sec" id="kReset">Zurücksetzen</button>
+</div>
+</div>
+<div class="bar"><i id="kBar"></i></div>
+<div class="flip" id="kCard"><div class="in"><div class="f" id="kF"></div><div class="b" id="kB"></div></div></div>
+<p class="hint">Karte antippen zum Umdrehen</p>
+<div class="row" style="justify-content:center">
+<button class="btn sec" id="kPrev">◀</button>
+<button class="btn bad" id="kNo">Nicht gewusst</button>
+<button class="btn ok" id="kYes">Gewusst</button>
+<button class="btn sec" id="kNext">▶</button>
+</div>
+</div>
+</section>
+
+<section class="tab" id="quiz">
+<div class="box">
+<div class="row" style="justify-content:space-between">
+<div class="stat" id="qStat"></div>
+<div class="row">
+<button class="btn sec" id="qWrong">Falsche wiederholen</button>
+<button class="btn sec" id="qNew">Neu starten (gemischt)</button>
+</div>
+</div>
+<div class="bar"><i id="qBar"></i></div>
+<div id="qBox"></div>
+<div class="row" style="justify-content:flex-end;margin-top:10px"><button class="btn" id="qNext">Weiter</button></div>
+</div>
+</section>
+
+<section class="tab" id="pruef">
+<div class="box">
+<h2>Prüfungsaufgaben im IHK-Stil</h2>
+<p class="stat">Die Rechenaufgaben bekommen bei jedem Klick auf „Neue Zahlen“ andere Adressen. Trage deine Ergebnisse ein, prüfe sie, klappe dann die Musterlösung auf und bewerte dich selbst. Alles wird im Browser gespeichert.</p>
+<div class="row"><button class="btn sec" id="pAllNew">Alle Rechenaufgaben neu</button><button class="btn sec" id="pReset">Eingaben und Bewertung löschen</button></div>
+</div>
+<div id="pList"></div>
+<div class="sumbox"><div id="pSum"></div><div id="pNote"></div></div>
+</section>
+</main>
+
+<script>
+(function(){
+var store={get:function(k,d){try{var v=localStorage.getItem("ap1_401_"+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set:function(k,v){try{localStorage.setItem("ap1_401_"+k,JSON.stringify(v))}catch(e){}},del:function(k){try{localStorage.removeItem("ap1_401_"+k)}catch(e){}}};
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function rnd(x,d){var f=Math.pow(10,d);return Math.round((x+(x>=0?1:-1)*1e-9)*f)/f}
+function fmt(x,d){if(d===undefined)d=2;return Number(x).toLocaleString("de-DE",{minimumFractionDigits:0,maximumFractionDigits:d})}
+function fmtF(x,d){return Number(x).toLocaleString("de-DE",{minimumFractionDigits:d,maximumFractionDigits:d})}
+function parseNum(s){s=String(s).trim().replace(/\s/g,"").replace(/[^\d,.\-]/g,"");if(!s)return NaN;if(s.indexOf(",")>=0){s=s.replace(/\./g,"").replace(",",".")}else if(/^-?\d{1,3}(\.\d{3})+$/.test(s)){s=s.replace(/\./g,"")}return parseFloat(s)}
+
+var tabs=document.querySelectorAll("#nav button");
+function showTab(t){tabs.forEach(function(b){b.classList.toggle("on",b.dataset.t===t)});document.querySelectorAll("section.tab").forEach(function(s){s.classList.toggle("on",s.id===t)});store.set("tab",t);window.scrollTo(0,0)}
+tabs.forEach(function(b){b.addEventListener("click",function(){showTab(b.dataset.t)})});
+
+var CARDS=[
+["Ziel der Bedarfsanalyse","Herausfinden, was der Kunde wirklich braucht (Ist-Zustand, Anforderungen, Budget), bevor geplant und beschafft wird"],
+["Methoden der Bedarfsanalyse","Interview, Fragebogen/Kundenbefragung, Beobachtung am Arbeitsplatz, Workshop, Auswertung vorhandener Daten und Dokumente"],
+["Ist-Analyse","Erfassung des aktuellen Zustands: vorhandene Hard- und Software, Netzwerk, Abläufe, Schwachstellen"],
+["Soll-Konzept","Beschreibung des angestrebten Zustands mit Anforderungen und Zielen"],
+["Lastenheft: Urheber","der Auftraggeber (Kunde)"],
+["Pflichtenheft: Urheber","der Auftragnehmer (z. B. Systemhaus)"],
+["Lastenheft: Leitfrage","WAS soll erreicht werden und WOFÜR?"],
+["Pflichtenheft: Leitfrage","WIE und WOMIT wird es umgesetzt?"],
+["Inhalte Lastenheft","Ausgangssituation, Zielsetzung, funktionale und nicht-funktionale Anforderungen, Rahmenbedingungen (Budget, Termine, Schnittstellen), Mengengerüst, Abnahmekriterien"],
+["Zusätzliche Inhalte Pflichtenheft","konkrete technische Lösung, eingesetzte Hard- und Software, Architektur, Tests, Zeitplan, Verantwortlichkeiten"],
+["Funktionale vs. nicht-funktionale Anforderung","funktional: WAS das System tun soll (Tickets erfassen)<br>nicht-funktional: WIE gut (Antwortzeit, Verfügbarkeit, Sicherheit, Ergonomie)"],
+["Partitionieren","Datenträger in logische Bereiche aufteilen"],
+["Formatieren","Dateisystem auf einer Partition anlegen (z. B. NTFS, ext4)"],
+["MBR","max. 2 TiB, 4 primäre Partitionen (oder 3 + 1 erweiterte), für BIOS"],
+["GPT","große Datenträger, bis 128 Partitionen (Windows), Kopie der Tabelle, für UEFI"],
+["Gründe für mehrere Partitionen","System und Daten trennen, Wiederherstellungspartition, Dual-Boot, verschiedene Dateisysteme"],
+["Schnell- vs. vollständige Formatierung","schnell: nur Dateisystem neu<br>vollständig: zusätzlich alle Sektoren prüfen/überschreiben"],
+["Netzadresse","IP-Adresse AND Subnetzmaske, alle Hostbits 0; nicht an Geräte vergebbar"],
+["Broadcastadresse","alle Hostbits 1; erreicht alle Geräte im Netz; nicht an Geräte vergebbar"],
+["Formel nutzbare Hosts","2^(Hostbits) − 2"],
+["/24 als Maske","255.255.255.0 → 254 nutzbare Hosts"],
+["/25 als Maske","255.255.255.128 → 126 nutzbare Hosts"],
+["/26 als Maske","255.255.255.192 → 62 nutzbare Hosts"],
+["/27 als Maske","255.255.255.224 → 30 nutzbare Hosts"],
+["/28 als Maske","255.255.255.240 → 14 nutzbare Hosts"],
+["/29 und /30","/29: 255.255.255.248, 6 Hosts<br>/30: 255.255.255.252, 2 Hosts"],
+["/23 als Maske","255.255.254.0 → 510 nutzbare Hosts"],
+["Blockgröße","256 − Maskenwert im interessanten Oktett<br>z. B. /26 → 256 − 192 = 64"],
+["Maskenwerte eines Oktetts","128, 192, 224, 240, 248, 252, 254, 255"],
+["n Subnetze bilden","Bits leihen, bis 2^b ≥ n; neues Präfix = altes + b"],
+["Präfix für h Hosts","kleinste Hostbitzahl x mit 2^x − 2 ≥ h; Präfix = 32 − x"],
+["192.168.16.52/25: Netz und Broadcast","Netz 192.168.16.0, Broadcast 192.168.16.127, 126 nutzbare Adressen (IHK F 2026)"],
+["Private IPv4-Bereiche","10.0.0.0/8 · 172.16.0.0/12 · 192.168.0.0/16"],
+["Sind private IPv4-Adressen aus dem Internet erreichbar?","Nein, sie werden nicht geroutet; Zugriff nur über NAT/Portweiterleitung oder VPN"],
+["APIPA","169.254.x.x: selbst vergebene Adresse, wenn kein DHCP-Server antwortet"],
+["Standardgateway","Router, an den alle Pakete für fremde Netze gehen; muss im eigenen Netz liegen"],
+["Statische IP-Adresse sinnvoll für …","Server, Drucker, Kameras, Switches, Router: Adresse muss gleich bleiben"],
+["DHCP-Reservierung","DHCP vergibt einem Gerät anhand seiner MAC-Adresse immer dieselbe IP"],
+["Länge IPv6-Adresse","128 Bit = 8 Blöcke à 16 Bit (4 Hex-Ziffern)"],
+["IPv6 kürzen: Regel 1","führende Nullen eines Blocks weglassen: 0db8 → db8, 0000 → 0"],
+["IPv6 kürzen: Regel 2","eine zusammenhängende Folge von Nullblöcken einmal durch :: ersetzen"],
+["Warum darf :: nur einmal vorkommen?","Sonst ist nicht eindeutig, wie viele Nullblöcke an welcher Stelle fehlen"],
+["fe80::521a:c5ff:fef2:38b7 ungekürzt","fe80:0000:0000:0000:521a:c5ff:fef2:38b7"],
+["Aufbau einer globalen IPv6-Adresse","48 Bit Standortpräfix · 16 Bit Teilnetz-ID · 64 Bit Interface-ID"],
+["Anzahl Teilnetze mit 16 Bit Teilnetz-ID","2^16 = 65.536"],
+["2001:da8:5f2d:28::/64: Standortpräfix und Teilnetz-ID ungekürzt","2001:0da8:5f2d und 0028 (IHK H 2022)"],
+["Interface-Identifier","die hinteren 64 Bit einer IPv6-Adresse, kennzeichnen die Schnittstelle"],
+["EUI-64","Interface-ID aus der MAC: ff:fe in die Mitte einfügen, 7. Bit des ersten Bytes umdrehen"],
+["Global Unicast","2000::/3, weltweit eindeutig und routbar"],
+["Link-Local IPv6","fe80::/10, automatisch, nur im lokalen Segment gültig"],
+["Unique Local Address (ULA)","fc00::/7 bzw. fd00::/8, private IPv6-Adressen"],
+["IPv6-Multicast","ff00::/8; ff02::1 = alle Knoten im Segment"],
+["IPv6-Loopback und unspezifiziert","::1 und ::"],
+["SLAAC","Stateless Address Autoconfiguration: Gerät bildet seine IPv6-Adresse selbst aus dem Präfix des Routers"],
+["Dual Stack","IPv4 und IPv6 laufen parallel auf denselben Geräten"],
+["Tunneling","IPv6-Pakete werden in IPv4 verpackt (oder umgekehrt), um ein Netz des anderen Protokolls zu überbrücken"],
+["NAT64","Übersetzung zwischen IPv6-only-Clients und IPv4-Servern"],
+["Remote-Desktop unter Windows aktivieren","Remotedesktop einschalten (Pro/Enterprise), Benutzer in „Remotedesktopbenutzer“, Firewall freigeben, NLA aktivieren"],
+["Sicherer Remote-Zugriff von außen","über VPN oder RD-Gateway, starke Passwörter, Zwei-Faktor-Authentifizierung, kein offener Port 3389 ins Internet"],
+["Vorteile Fernwartung","keine Anfahrt, schnelle Hilfe, geringere Kosten"],
+["Einsatz von KI-Software","Support-Chatbots, Text- und Code-Assistenten, Log-Auswertung, Ticket-Klassifizierung, Übersetzung"],
+["Risiken von KI-Software","Halluzinationen, Datenschutz bei Eingaben, Anbieterabhängigkeit, Urheberrecht, Verzerrungen → Ergebnisse prüfen"],
+["Typische Installationsreihenfolge","UEFI → Partitionieren → OS installieren → Treiber → Updates → Netzwerk/Domäne → Benutzer/Sicherheit → Anwendungen → Test → Dokumentation"]
+];
+var kDone=store.get("kDone",{});
+var kOrder=store.get("kOrder",null);
+var kPos=store.get("kPos",0);
+var kMode=store.get("kMode","all");
+function kInit(){var ids=CARDS.map(function(c,i){return i});if(kMode==="wrong"){ids=ids.filter(function(i){return kDone[i]==="n"})}if(!kOrder||kOrder.length!==ids.length||kOrder.some(function(i){return ids.indexOf(i)<0})){kOrder=ids}if(kPos>=kOrder.length)kPos=0}
+function kSave(){store.set("kDone",kDone);store.set("kOrder",kOrder);store.set("kPos",kPos);store.set("kMode",kMode)}
+function kRender(){kInit();var y=0,n=0;CARDS.forEach(function(c,i){if(kDone[i]==="y")y++;else if(kDone[i]==="n")n++});$("kStat").innerHTML=(kMode==="wrong"?"Modus: nur nicht gewusste · ":"")+"Karte "+(kOrder.length?kPos+1:0)+" von "+kOrder.length+" · gewusst "+y+" · nicht gewusst "+n+" · offen "+(CARDS.length-y-n);$("kBar").style.width=(y/CARDS.length*100)+"%";$("kCard").classList.remove("turn");if(!kOrder.length){$("kF").innerHTML="Keine Karten in diesem Modus. Super!";$("kB").innerHTML="Wechsle zu „Alle Karten“.";return}var c=CARDS[kOrder[kPos]];var st=kDone[kOrder[kPos]];setTimeout(function(){$("kF").innerHTML="<div>"+c[0]+(st?'<br><span class="pill" style="margin-top:8px">'+(st==="y"?"gewusst":"nicht gewusst")+"</span>":"")+"</div>";$("kB").innerHTML="<div>"+c[1]+"</div>"},kAnimating?200:0);kAnimating=false;kSave()}
+var kAnimating=false;
+$("kCard").addEventListener("click",function(){$("kCard").classList.toggle("turn")});
+function kMark(v){if(!kOrder.length)return;kDone[kOrder[kPos]]=v;if(kMode==="wrong"&&v==="y"){kOrder.splice(kPos,1);if(kPos>=kOrder.length)kPos=0}else{kPos=(kPos+1)%kOrder.length}kAnimating=$("kCard").classList.contains("turn");kRender()}
+$("kYes").addEventListener("click",function(){kMark("y")});
+$("kNo").addEventListener("click",function(){kMark("n")});
+$("kNext").addEventListener("click",function(){if(kOrder.length){kPos=(kPos+1)%kOrder.length;kAnimating=$("kCard").classList.contains("turn");kRender()}});
+$("kPrev").addEventListener("click",function(){if(kOrder.length){kPos=(kPos-1+kOrder.length)%kOrder.length;kAnimating=$("kCard").classList.contains("turn");kRender()}});
+$("kMix").addEventListener("click",function(){kInit();kOrder=shuffle(kOrder);kPos=0;kRender()});
+$("kWrong").addEventListener("click",function(){kMode="wrong";kOrder=null;kPos=0;kInit();kOrder=shuffle(kOrder);kRender()});
+$("kAll").addEventListener("click",function(){kMode="all";kOrder=null;kPos=0;kRender()});
+$("kReset").addEventListener("click",function(){kDone={};kMode="all";kOrder=null;kPos=0;kRender()});
+
+var QZ=[
+["Wer erstellt das Lastenheft?",["der Auftraggeber","der Auftragnehmer","der Hersteller","das Finanzamt"],0,"Der Kunde beschreibt im Lastenheft seine Anforderungen."],
+["Wer erstellt das Pflichtenheft?",["der Auftragnehmer","der Auftraggeber","die IHK","der Lieferant der Hardware"],0,"Der Auftragnehmer beschreibt, wie er die Anforderungen umsetzt."],
+["Welche Frage beantwortet das Pflichtenheft?",["Wie und womit wird umgesetzt?","Was soll erreicht werden?","Was kostet die Konkurrenz?","Wer ist der Kunde?"],0,"Lastenheft = WAS/WOFÜR, Pflichtenheft = WIE/WOMIT."],
+["Was gehört typischerweise ins Lastenheft?",["Ausgangssituation und Anforderungen","konkrete Konfiguration der Switches","Quellcode","Rechnung"],0,"Das Lastenheft beschreibt Ist-Situation, Ziele und Anforderungen aus Kundensicht."],
+["Welche Anforderung ist nicht-funktional?",["Das System muss zu 99,5 % verfügbar sein","Tickets können erfasst werden","Benutzer können Dateien hochladen","Rechnungen werden gedruckt"],0,"Nicht-funktionale Anforderungen beschreiben Qualität wie Verfügbarkeit oder Leistung."],
+["Welche Methode gehört zur Bedarfsanalyse?",["Interview mit den Anwendern","Formatieren der Festplatte","Subnetting","Netzplan"],0,"Interviews, Fragebögen und Beobachtung ermitteln den Bedarf."],
+["Was ist die Ist-Analyse?",["Erfassung des aktuellen Zustands","Beschreibung der fertigen Lösung","Abnahme beim Kunden","Rechnungsstellung"],0,"Sie zeigt, was vorhanden ist und wo Schwachstellen liegen."],
+["Was bedeutet Partitionieren?",["Datenträger in logische Bereiche aufteilen","Dateisystem anlegen","Daten verschlüsseln","Treiber installieren"],0,"Formatieren legt danach das Dateisystem an."],
+["Was ist eine Grenze von MBR?",["max. 2 TiB Datenträgergröße","max. 128 Partitionen","nur für UEFI","nur für Linux"],0,"MBR kann nur 2 TiB adressieren und 4 primäre Partitionen verwalten."],
+["Welche Partitionstabelle gehört zu UEFI?",["GPT","MBR","FAT32","NTFS"],0,"FAT32 und NTFS sind Dateisysteme, keine Partitionstabellen."],
+["Warum trennt man System- und Datenpartition?",["Neuinstallation des Systems ohne Datenverlust","damit der PC schneller bootet","weil Windows es verlangt","um RAM zu sparen"],0,"Das System kann neu aufgesetzt werden, die Daten bleiben erhalten."],
+["Welche Subnetzmaske gehört zu /25?",["255.255.255.128","255.255.255.0","255.255.255.192","255.255.128.0"],0,"25 Einsen: 3 volle Oktette + 1 Bit = 128."],
+["Wie viele nutzbare Hosts hat ein /25-Netz?",["126","128","254","62"],0,"2⁷ − 2 = 126."],
+["Was ist die Netzadresse von 192.168.16.52/25?",["192.168.16.0","192.168.16.128","192.168.16.52","192.168.0.0"],0,"Blockgröße 128: 52 liegt im Block 0–127 (IHK F 2026)."],
+["Was ist die Broadcastadresse von 192.168.16.52/25?",["192.168.16.127","192.168.16.255","192.168.16.128","192.168.16.126"],0,"Letzte Adresse des Blocks 0–127."],
+["Wie viele nutzbare Hosts hat ein /26-Netz?",["62","64","30","126"],0,"2⁶ − 2 = 62."],
+["Welche Maske gehört zu /27?",["255.255.255.224","255.255.255.240","255.255.255.192","255.255.255.248"],0,"3 Bits im letzten Oktett: 128 + 64 + 32 = 224."],
+["Wie groß ist die Blockgröße bei /28?",["16","8","32","240"],0,"256 − 240 = 16."],
+["Netzadresse von 10.0.5.77/27?",["10.0.5.64","10.0.5.32","10.0.5.0","10.0.5.96"],0,"Blockgröße 32: 64–95 enthält 77."],
+["Broadcast von 10.0.5.77/27?",["10.0.5.95","10.0.5.127","10.0.5.79","10.0.5.255"],0,"64 + 32 − 1 = 95."],
+["Netzadresse von 172.20.77.200/20?",["172.20.64.0","172.20.77.0","172.20.0.0","172.20.72.0"],0,"Interessantes Oktett ist das dritte, Blockgröße 16: 64–79."],
+["Welche Maske gehört zu /23?",["255.255.254.0","255.255.255.254","255.255.252.0","255.255.0.0"],0,"23 = 16 + 7 → drittes Oktett 254."],
+["Ein Netz /24 soll in 6 gleich große Subnetze geteilt werden. Welches Präfix?",["/27","/26","/25","/30"],0,"2³ = 8 ≥ 6 → 3 Bits leihen → /27."],
+["Wie viele Hosts hat jedes der Subnetze aus der vorigen Frage?",["30","32","62","6"],0,"/27 → 2⁵ − 2 = 30."],
+["Es werden 50 Geräte in einem Netz benötigt. Kleinstes passendes Präfix?",["/26","/27","/25","/24"],0,"/27 hätte nur 30 Hosts, /26 hat 62."],
+["Es werden 500 Hosts benötigt. Welches Präfix reicht?",["/23","/24","/22","/25"],0,"/24 hat 254 Hosts, /23 hat 510."],
+["Welche Adresse ist privat?",["172.20.1.5","172.32.1.5","11.0.0.1","192.169.0.1"],0,"Privat ist nur 172.16.0.0 bis 172.31.255.255."],
+["Ein Client hat 192.168.1.20/24 und das Gateway 192.168.2.1. Was ist das Problem?",["Gateway liegt nicht im eigenen Netz","kein Problem","DNS fehlt sicher","MAC-Adresse falsch"],0,"Das Gateway muss im selben Netz wie der Client liegen."],
+["Welches Gerät sollte eine statische IP-Adresse bekommen?",["Netzwerkdrucker","Notebook eines Gastes","Smartphone im Gäste-WLAN","Tablet im Außendienst"],0,"Andere Geräte greifen dauerhaft unter derselben Adresse darauf zu."],
+["Was ist eine DHCP-Reservierung?",["feste IP-Zuweisung anhand der MAC-Adresse","Sperre eines Clients","ein zweiter DHCP-Server","eine APIPA-Adresse"],0,"Der DHCP-Server gibt dem Gerät immer dieselbe Adresse."],
+["Wie viele Bit hat eine IPv6-Adresse?",["128","64","32","48"],0,"8 Blöcke à 16 Bit."],
+["Wie viele Bit hat ein IPv6-Block?",["16","8","4","32"],0,"Ein Block hat 4 Hex-Ziffern à 4 Bit."],
+["Welche Kurzform von 2001:0db8:0000:0000:0000:ff00:0042:8329 ist korrekt?",["2001:db8::ff00:42:8329","2001:db8::ff:42:8329","2001:db8:0:ff00:42:8329","2001:db8::ff00::42:8329"],0,"Führende Nullen weglassen, Nullblock-Folge einmal durch :: ersetzen. ff00 behält die hinteren Nullen."],
+["Was ist an 2001:db8::1::2 falsch?",[":: kommt zweimal vor","db8 ist ungültig","es fehlt das Präfix","nichts"],0,":: darf nur einmal verwendet werden."],
+["Wie lautet fe80::1 ungekürzt?",["fe80:0000:0000:0000:0000:0000:0000:0001","fe80:0001","fe80:0000:0000:0000:0001","fe80:1000:0000:0000:0000:0000:0000:0000"],0,"Es fehlen 6 Nullblöcke, 1 wird zu 0001."],
+["Wie lautet die Interface-ID von fe80::521a:c5ff:fef2:38b7/64?",["521a:c5ff:fef2:38b7","fe80::","c5ff:fef2","fe80:0000:0000:0000"],0,"Bei /64 sind die hinteren 64 Bit (4 Blöcke) die Interface-ID (IHK F 2024)."],
+["Wie lautet das Standortpräfix von 2001:da8:5f2d:28::/64 ungekürzt (48 Bit)?",["2001:0da8:5f2d","2001:da8:5f2d:28","2001:0da8","2001:0da8:5f2d:0028"],0,"48 Bit = die ersten 3 Blöcke, mit führenden Nullen."],
+["Wie viele Teilnetze erlaubt eine 16 Bit lange Teilnetz-ID?",["65.536","16","256","4.096"],0,"2¹⁶ = 65.536."],
+["Woran erkennt man eine link-lokale IPv6-Adresse?",["Präfix fe80::/10","Präfix 2001::/16","Präfix ff00::/8","Präfix fd00::/8"],0,"ff00 = Multicast, fd00 = ULA."],
+["Was entspricht bei IPv6 den privaten IPv4-Adressen?",["Unique Local Addresses (fd00::/8)","Link-Local (fe80::/10)","Multicast (ff00::/8)","::1"],0,"ULAs werden im Internet nicht geroutet."],
+["Welche Adressart ersetzt bei IPv6 den Broadcast?",["Multicast","Anycast über ARP","Link-Local","Loopback"],0,"z. B. ff02::1 erreicht alle Knoten im Segment."],
+["Was bedeutet SLAAC?",["automatische IPv6-Adressbildung aus dem Router-Präfix","DHCP für IPv4","Verschlüsselung von IPv6","Tunnel für IPv6"],0,"Stateless Address Autoconfiguration."],
+["Wie wird bei EUI-64 aus der MAC die Interface-ID?",["ff:fe in die Mitte einfügen, 7. Bit umdrehen","MAC rückwärts lesen","MAC mit Nullen auffüllen","MAC hashen"],0,"So wurde aus 50-1a-c5-f2-38-b7 die ID 521a:c5ff:fef2:38b7."],
+["Wie heißt das Verfahren, bei dem IPv4 und IPv6 parallel auf einem Gerät laufen?",["Dual Stack","NAT","Tunneling","Subnetting"],0,"Häufigste Methode für den Übergang (IHK F 2026)."],
+["Was ist Tunneling im IPv6-Kontext?",["IPv6-Pakete in IPv4-Pakete verpacken","IPv6 abschalten","IPv4-Adressen kürzen","VPN für WLAN"],0,"So können IPv6-Inseln über IPv4-Netze verbunden werden."],
+["Welche Adresse ist ein Standardgateway-Kandidat für 192.168.50.0/24?",["192.168.50.1","192.168.51.1","192.168.50.0","192.168.50.255"],0,"Netz- und Broadcastadresse sind nicht vergebbar, .51 ist ein anderes Netz."],
+["Welche Kameraadressen sind aus dem Internet direkt erreichbar: 192.168.178.100/24?",["keine, es sind private Adressen","alle","nur mit /24","nur per IPv6"],0,"Private Adressen werden nicht geroutet (IHK F 2026)."],
+["Welche Windows-Edition kann als Remote-Desktop-Host dienen?",["Pro","Home","S-Modus Home","keine"],0,"Home kann nur als RDP-Client genutzt werden."],
+["Welche Maßnahme macht Remote-Desktop-Zugriff aus dem Internet sicherer?",["Zugang nur über VPN mit 2FA","Port 3389 direkt freigeben","Passwort weglassen","NLA deaktivieren"],0,"Offene RDP-Ports werden massenhaft angegriffen."],
+["Welcher Port wird standardmäßig von RDP verwendet?",["3389","22","443","5900"],0,"22 ist SSH, 5900 VNC."],
+["Was ist ein Risiko generativer KI-Software?",["erfundene, falsche Antworten","zu wenig Speicher auf der SSD","fehlende IP-Adresse","zu kurze Kabel"],0,"Man spricht von Halluzinationen; Ergebnisse müssen geprüft werden."],
+["Was sollte man bei öffentlichen KI-Chatbots im Unternehmen beachten?",["keine personenbezogenen oder vertraulichen Daten eingeben","immer alle Kundendaten hochladen","Passwörter zum Testen eingeben","Lizenzbedingungen ignorieren"],0,"Eingaben können beim Anbieter gespeichert und ausgewertet werden."],
+["In welcher Reihenfolge richtet man einen PC sinnvoll ein?",["Partitionieren, OS installieren, Treiber, Updates, Anwendungen","Anwendungen, OS, Partitionieren","Updates, Partitionieren, OS","Treiber, UEFI, Partitionieren"],0,"Erst die Grundlage, dann Treiber und Updates, zuletzt Anwendungen."],
+["Welche Binärzahl entspricht 192?",["11000000","10100000","11100000","10000001"],0,"128 + 64 = 192."],
+["Welcher Maskenwert entspricht 5 Einsen im Oktett?",["248","240","252","224"],0,"128 + 64 + 32 + 16 + 8 = 248."],
+["Welche Dezimalzahl ist hexadezimal 28?",["40","28","34","56"],0,"2 · 16 + 8 = 40."],
+["Liegen 192.168.10.90/25 und 192.168.10.130/25 im selben Netz?",["nein","ja","nur mit Gateway","nur bei IPv6"],0,"/25 teilt bei 128: .0–.127 und .128–.255."],
+["Welche Adresse vergibt Windows, wenn kein DHCP-Server antwortet?",["169.254.x.x","127.0.0.1","0.0.0.0","10.0.0.1"],0,"APIPA-Adresse aus 169.254.0.0/16."],
+["Welcher Router-Eintrag ist nach H 2022 das Gateway der IoT-Geräte im Netz 2001:da8:5f2d:29::/64?",["2001:da8:5f2d:29::1","2001:da8:5f2d:28::1","fe80::","2001:da8:5f2d:29::20"],0,"Der Router hat ::1 im selben Teilnetz und ist Gateway aller Geräte."]
+];
+var qState=store.get("qState",null);
+function qFresh(ids){return{order:shuffle(ids),pos:0,ans:{},opt:{}}}
+if(!qState||!qState.order||qState.order.some(function(i){return i>=QZ.length}))qState=qFresh(QZ.map(function(q,i){return i}));
+function qSave(){store.set("qState",qState)}
+function qRender(){var tot=qState.order.length,done=0,right=0;qState.order.forEach(function(i){if(qState.ans[i]!==undefined){done++;if(qState.ans[i]===QZ[i][2])right++}});$("qStat").textContent="Frage "+Math.min(qState.pos+1,tot)+" von "+tot+" · beantwortet "+done+" · richtig "+right+(done?" ("+Math.round(right/done*100)+" %)":"");$("qBar").style.width=(done/tot*100)+"%";var box=$("qBox");if(qState.pos>=tot){var wrong=qState.order.filter(function(i){return qState.ans[i]!==QZ[i][2]}).length;box.innerHTML='<h2>Auswertung</h2><p>Du hast <b>'+right+' von '+tot+'</b> Fragen richtig beantwortet ('+Math.round(right/tot*100)+' %).</p><p>'+(wrong?'Mit „Falsche wiederholen“ übst du die '+wrong+' falsch beantworteten Fragen noch einmal.':'Alles richtig. Sehr gut!')+'</p>';$("qNext").style.display="none";var best=store.get("qBest",0);if(tot===QZ.length&&right>best)store.set("qBest",right);qSave();return}$("qNext").style.display="";var i=qState.order[qState.pos],q=QZ[i];if(!qState.opt[i])qState.opt[i]=shuffle([0,1,2,3]);var h='<div class="q">'+esc(q[0])+'</div>';qState.opt[i].forEach(function(o){h+='<button class="opt" data-o="'+o+'">'+esc(q[1][o])+'</button>'});h+='<div id="qFb"></div>';box.innerHTML=h;box.querySelectorAll(".opt").forEach(function(b){b.addEventListener("click",function(){qAnswer(i,+b.dataset.o)})});if(qState.ans[i]!==undefined)qShow(i);$("qNext").disabled=qState.ans[i]===undefined;qSave()}
+function qShow(i){var a=qState.ans[i],q=QZ[i];$("qBox").querySelectorAll(".opt").forEach(function(b){var o=+b.dataset.o;b.disabled=true;if(o===q[2])b.classList.add("r");else if(o===a)b.classList.add("w")});var ok=a===q[2];$("qFb").innerHTML='<div class="fb '+(ok?"r":"w")+'"><b>'+(ok?"Richtig.":"Leider falsch. Richtig ist: "+esc(q[1][q[2]]))+'</b><br>'+esc(q[3])+'</div>'}
+function qAnswer(i,o){if(qState.ans[i]!==undefined)return;qState.ans[i]=o;qShow(i);$("qNext").disabled=false;qSave();var tot=qState.order.length,done=0,right=0;qState.order.forEach(function(k){if(qState.ans[k]!==undefined){done++;if(qState.ans[k]===QZ[k][2])right++}});$("qStat").textContent="Frage "+(qState.pos+1)+" von "+tot+" · beantwortet "+done+" · richtig "+right+" ("+Math.round(right/done*100)+" %)";$("qBar").style.width=(done/tot*100)+"%"}
+$("qNext").addEventListener("click",function(){qState.pos++;qRender()});
+$("qNew").addEventListener("click",function(){qState=qFresh(QZ.map(function(q,i){return i}));qRender()});
+$("qWrong").addEventListener("click",function(){var w=qState.order.filter(function(i){return qState.ans[i]!==undefined&&qState.ans[i]!==QZ[i][2]});if(!w.length){$("qBox").insertAdjacentHTML("afterbegin",'<div class="fb r" style="margin-bottom:10px">Keine falsch beantworteten Fragen vorhanden.</div>');return}qState=qFresh(w);qRender()});
+
+function tbl(head,rows){return'<div class="tw"><table><tr>'+head.map(function(h){return"<th>"+h+"</th>"}).join("")+"</tr>"+rows.map(function(r){return"<tr>"+r.map(function(c){return"<td>"+c+"</td>"}).join("")+"</tr>"}).join("")+"</table></div>"}
+function ri(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function i2s(n){return[n>>>24,(n>>>16)&255,(n>>>8)&255,n&255].join(".")}
+function s2i(s){var p=s.split(".");return((+p[0]<<24)>>>0)+(+p[1]<<16)+(+p[2]<<8)+(+p[3])}
+function mk(p){return p===0?0:(0xFFFFFFFF<<(32-p))>>>0}
+function netOf(ip,p){return(ip&mk(p))>>>0}
+function bcOf(ip,p){return(netOf(ip,p)|(~mk(p)>>>0))>>>0}
+function bin8(n){var s=n.toString(2);while(s.length<8)s="0"+s;return s}
+function ipEq(v){return function(x){x=String(x).replace(/\s/g,"");return/^\d{1,3}(\.\d{1,3}){3}$/.test(x)&&s2i(x)===s2i(v)&&x.split(".").every(function(o){return+o<=255})}}
+function binEq(v){return function(x){return String(x).replace(/[\s.]/g,"")===v}}
+function hx4(n){var s=n.toString(16);while(s.length<4)s="0"+s;return s}
+function v6full(b){return b.map(hx4).join(":")}
+function v6short(b){var best=-1,bl=0,i=0;while(i<8){if(b[i]===0){var j=i;while(j<8&&b[j]===0)j++;if(j-i>bl&&j-i>=2){best=i;bl=j-i}i=j}else i++}var h=b.map(function(x){return x.toString(16)});if(best<0)return h.join(":");return h.slice(0,best).join(":")+"::"+h.slice(best+bl).join(":")}
+function v6parse(s){s=String(s).trim().toLowerCase().replace(/\/\d+$/,"").replace(/%.*$/,"");if(!/^[0-9a-f:]+$/.test(s))return null;var d=s.split("::");if(d.length>2)return null;var a=d[0]?d[0].split(":"):[],c=d.length===2?(d[1]?d[1].split(":"):[]):[];if(d.length===1&&a.length!==8)return null;if(d.length===2&&a.length+c.length>7)return null;var all=a.concat(d.length===2?new Array(8-a.length-c.length).fill("0"):[]).concat(c);if(all.length!==8)return null;for(var i=0;i<8;i++){if(!/^[0-9a-f]{1,4}$/.test(all[i]))return null;all[i]=parseInt(all[i],16)}return all}
+function v6ShortChk(b){var c=v6short(b);return function(x){x=String(x).trim().toLowerCase();var p=v6parse(x);return!!p&&p.join()===b.join()&&x.length<=c.length&&!/(^|:)0[0-9a-f]/.test(x)}}
+function v6FullChk(b){var f=v6full(b);return function(x){return String(x).trim().toLowerCase().replace(/\s/g,"")===f}}
+function hexEq(arr){return function(x){x=String(x).trim().toLowerCase();var p=x.split(":");if(p.length!==arr.length)return false;return p.every(function(q,i){return/^[0-9a-f]{1,4}$/.test(q)&&parseInt(q,16)===arr[i]})}}
+function privNet(){var t=pick([0,1,2]);if(t===0)return s2i("10."+ri(0,255)+"."+ri(0,255)+"."+ri(0,255));if(t===1)return s2i("172."+ri(16,31)+"."+ri(0,255)+"."+ri(0,255));return s2i("192.168."+ri(0,255)+"."+ri(0,255))}
+function blockSteps(ip,p){var m=mk(p),o=p>=24?3:p>=16?2:p>=8?1:0,mo=(m>>>(24-8*o))&255,bs=256-mo,v=(ip>>>(24-8*o))&255,st=Math.floor(v/bs)*bs;return{o:o+1,mo:mo,bs:bs,v:v,st:st}}
+var GEN={
+subnet:{title:"IP-Adresse analysieren: Maske, Netz, Broadcast, Hosts",points:6,make:function(){var p;do{p=ri(17,30)}while(p===24);return{ip:privNet(),p:p}},
+render:function(p){return{intro:"Ihr Netzwerkadministrator gibt Ihnen für eine neue IP-Kamera die folgende Adresse vor.",given:"<b>"+i2s(p.ip)+"/"+p.p+"</b>",subs:[{t:"Errechnen Sie Subnetzmaske, Anzahl nutzbarer IP-Adressen, Netzadresse, Broadcastadresse sowie erste und letzte nutzbare Adresse.",pt:6}]}},
+solve:function(p){var m=mk(p.p),n=netOf(p.ip,p.p),b=bcOf(p.ip,p.p),h=Math.pow(2,32-p.p)-2,k=blockSteps(p.ip,p.p);return{ans:[{l:"Subnetzmaske",u:"",txt:1,v:i2s(m),chk:ipEq(i2s(m))},{l:"Nutzbare Adressen",u:"",v:h,tol:0},{l:"Netzadresse",u:"",txt:1,v:i2s(n),chk:ipEq(i2s(n))},{l:"Broadcastadresse",u:"",txt:1,v:i2s(b),chk:ipEq(i2s(b))},{l:"Erste nutzbare Adresse",u:"",txt:1,v:i2s(n+1),chk:ipEq(i2s(n+1))},{l:"Letzte nutzbare Adresse",u:"",txt:1,v:i2s(b-1),chk:ipEq(i2s(b-1))}],steps:["/"+p.p+" = "+p.p+" Einsen → Maske <b>"+i2s(m)+"</b>","Interessantes Oktett: "+k.o+". Oktett, Maskenwert "+k.mo+" (binär "+bin8(k.mo)+")","Blockgröße: 256 − "+k.mo+" = "+k.bs,"IP-Wert im "+k.o+". Oktett: "+k.v+" → liegt im Block "+k.st+" bis "+(k.st+k.bs-1),"Netzadresse (Hostbits 0): <b>"+i2s(n)+"</b>","Broadcast (Hostbits 1): <b>"+i2s(b)+"</b>","Hostbits: 32 − "+p.p+" = "+(32-p.p)+" → 2^"+(32-p.p)+" − 2 = <b>"+fmt(h)+"</b> nutzbare Adressen","Erste Adresse: <b>"+i2s(n+1)+"</b>, letzte Adresse: <b>"+i2s(b-1)+"</b>"],note:"IHK F 2026 (4 P): Maske, Anzahl, Netz, Broadcast je 1 P."}}},
+subnetze:{title:"Netz in Abteilungsnetze aufteilen",points:6,make:function(){var t=pick([0,1,2]),base,p0;if(t===0){base=s2i("192.168."+ri(0,255)+".0");p0=24}else if(t===1){base=s2i("10."+ri(0,255)+".0.0");p0=16}else{base=s2i("172."+ri(16,31)+".0.0");p0=16}var n=pick(p0===24?[2,3,4,5,6,7,8,12,16]:[3,4,5,6,8,10,12,20,30,50]),b=Math.ceil(Math.log2(n)),k=ri(2,n);return{base:base,p0:p0,n:n,k:k}},
+render:function(p){return{intro:"Ein Kunde möchte sein Netz "+i2s(p.base)+"/"+p.p0+" in "+p.n+" gleich große Subnetze für seine Abteilungen aufteilen. Es sollen möglichst viele Hosts pro Subnetz möglich sein.",given:"Ausgangsnetz: <b>"+i2s(p.base)+"/"+p.p0+"</b> · benötigte Subnetze: <b>"+p.n+"</b> · gesucht wird außerdem das <b>"+p.k+". Subnetz</b> (das erste Subnetz beginnt bei "+i2s(p.base)+")",subs:[{t:"Ermitteln Sie das neue Präfix, die Subnetzmaske, die Anzahl nutzbarer Hosts je Subnetz sowie Netz- und Broadcastadresse des "+p.k+". Subnetzes.",pt:6}]}},
+solve:function(p){var b=Math.ceil(Math.log2(p.n)-1e-9),np=p.p0+b,m=mk(np),size=Math.pow(2,32-np),h=size-2,net=(p.base+(p.k-1)*size)>>>0,bc=(net+size-1)>>>0;return{ans:[{l:"Neues Präfix",u:"",v:np,tol:0},{l:"Subnetzmaske",u:"",txt:1,v:i2s(m),chk:ipEq(i2s(m))},{l:"Nutzbare Hosts je Subnetz",u:"",v:h,tol:0},{l:"Netzadresse "+p.k+". Subnetz",u:"",txt:1,v:i2s(net),chk:ipEq(i2s(net))},{l:"Broadcast "+p.k+". Subnetz",u:"",txt:1,v:i2s(bc),chk:ipEq(i2s(bc))}],steps:["Geliehene Bits: 2^"+b+" = "+Math.pow(2,b)+" ≥ "+p.n+(b>0?" (2^"+(b-1)+" = "+Math.pow(2,b-1)+" reicht nicht)":""),"Neues Präfix: /"+p.p0+" + "+b+" = <b>/"+np+"</b> → Maske <b>"+i2s(m)+"</b>","Adressen je Subnetz: 2^"+(32-np)+" = "+fmt(size)+" → nutzbar <b>"+fmt(h)+"</b>",p.k+". Subnetz: "+i2s(p.base)+" + ("+p.k+" − 1) · "+fmt(size)+" Adressen = <b>"+i2s(net)+"</b>","Broadcast: Netzadresse + "+fmt(size)+" − 1 = <b>"+i2s(bc)+"</b>"],note:"Wer zählt das „erste“ Subnetz ab der Basisadresse, so wie hier angegeben."}}},
+hosts:{title:"Passendes Präfix für den Hostbedarf",points:4,make:function(){return{h:pick([5,10,12,20,25,28,40,50,60,70,100,120,130,200,250,300,500,600,1000,1500,2000,4000])}},
+render:function(p){return{intro:"Für ein neues Netzsegment in einer Lagerhalle werden "+p.h+" IP-Adressen für Geräte benötigt. Das Netz soll so klein wie möglich sein.",given:"Bedarf: <b>"+p.h+" Hosts</b>",subs:[{t:"Ermitteln Sie das kleinste passende Präfix, die Subnetzmaske und die Anzahl nutzbarer Adressen.",pt:4}]}},
+solve:function(p){var x=1;while(Math.pow(2,x)-2<p.h)x++;var np=32-x,m=mk(np);return{ans:[{l:"Präfix",u:"",v:np,tol:0},{l:"Subnetzmaske",u:"",txt:1,v:i2s(m),chk:ipEq(i2s(m))},{l:"Nutzbare Adressen",u:"",v:Math.pow(2,x)-2,tol:0}],steps:["Gesucht: kleinstes x mit 2^x − 2 ≥ "+p.h,(x>2?"2^"+(x-1)+" − 2 = "+(Math.pow(2,x-1)-2)+" reicht nicht, ":"")+"2^"+x+" − 2 = "+(Math.pow(2,x)-2)+" ≥ "+p.h+" → "+x+" Hostbits","Präfix: 32 − "+x+" = <b>/"+np+"</b>","Maske: <b>"+i2s(m)+"</b>, nutzbar <b>"+fmt(Math.pow(2,x)-2)+"</b>"],note:"Je Teilergebnis Punkte; Maske vollständig mit vier Oktetten angeben."}}},
+gleich:{title:"Liegen beide Geräte im selben Netz?",points:4,make:function(){var p=ri(20,29),ip=privNet(),size=Math.pow(2,32-p),same=Math.random()<0.5,o;if(same){o=(netOf(ip,p)+ri(1,size-2))>>>0}else{o=(netOf(ip,p)+(Math.random()<0.5?size:-size)+ri(1,size-2))>>>0}if(o===ip)o=(netOf(ip,p)+1)>>>0;return{a:ip,b:o,p:p}},
+render:function(p){return{intro:"Ein PC kann einen Netzwerkdrucker nicht erreichen. Beide sollen ohne Router direkt kommunizieren.",given:"PC: <b>"+i2s(p.a)+"/"+p.p+"</b> · Drucker: <b>"+i2s(p.b)+"/"+p.p+"</b>",subs:[{t:"Ermitteln Sie die Netzadressen beider Geräte und entscheiden Sie, ob sie im selben Netz liegen.",pt:4}]}},
+solve:function(p){var na=netOf(p.a,p.p),nb=netOf(p.b,p.p),same=na===nb,k=blockSteps(p.a,p.p),kb=blockSteps(p.b,p.p);return{ans:[{l:"Netzadresse PC",u:"",txt:1,v:i2s(na),chk:ipEq(i2s(na))},{l:"Netzadresse Drucker",u:"",txt:1,v:i2s(nb),chk:ipEq(i2s(nb))},{l:"Im selben Netz?",u:"",sel:["Ja","Nein"],v:same?"Ja":"Nein"}],steps:["Maske /"+p.p+" = "+i2s(mk(p.p))+", Blockgröße im "+k.o+". Oktett: "+k.bs,"PC: "+k.v+" liegt im Block "+k.st+"–"+(k.st+k.bs-1)+" → Netz <b>"+i2s(na)+"</b>","Drucker: "+kb.v+" liegt im Block "+kb.st+"–"+(kb.st+kb.bs-1)+" → Netz <b>"+i2s(nb)+"</b>",same?"Gleiche Netzadresse → <b>selbes Netz</b>, direkte Kommunikation möglich.":"Unterschiedliche Netzadressen → <b>verschiedene Netze</b>; ohne Router keine Kommunikation. Lösung: Adresse des Druckers anpassen oder Routing einrichten."],note:"Typischer Fehler im Troubleshooting (IHK F 2026, Aufgabe 2b: „Netzwerkadresse passt nicht“)."}}},
+umrechnen:{title:"Präfix, Maske und Binärdarstellung umrechnen",points:4,make:function(){return{p1:ri(17,30),p2:ri(17,30),d:ri(1,254)}},
+render:function(p){return{intro:"Zur Vorbereitung auf das Subnetting rechnen Sie Schreibweisen um.",given:"a) Präfix /"+p.p1+" · b) Subnetzmaske "+i2s(mk(p.p2))+" · c) Dezimalzahl "+p.d,subs:[{t:"a) Geben Sie die Subnetzmaske zu /"+p.p1+" an.",pt:1},{t:"b) Geben Sie das Präfix zur Maske "+i2s(mk(p.p2))+" an.",pt:1},{t:"c) Wandeln Sie "+p.d+" in eine 8-stellige Binärzahl und in eine Hexadezimalzahl um.",pt:2}]}},
+solve:function(p){var m1=i2s(mk(p.p1)),b=bin8(p.d),h=p.d.toString(16);return{ans:[{l:"a) Maske zu /"+p.p1,u:"",txt:1,v:m1,chk:ipEq(m1)},{l:"b) Präfix",u:"",v:p.p2,tol:0},{l:"c) Binär",u:"",txt:1,v:b,chk:binEq(b)},{l:"c) Hexadezimal",u:"",txt:1,v:h,chk:function(x){x=String(x).trim().toLowerCase().replace(/^0x/,"").replace(/^0+(?=.)/,"");return x===h}}],steps:["a) /"+p.p1+": "+Math.floor(p.p1/8)+" volle Oktette (255) + "+(p.p1%8)+" Bit → <b>"+m1+"</b>","b) "+i2s(mk(p.p2)).split(".").map(function(o){return bin8(+o)}).join(".")+" → Einsen zählen = <b>/"+p.p2+"</b>","c) "+p.d+" = "+[128,64,32,16,8,4,2,1].filter(function(w){return p.d&w}).join(" + ")+" → <b>"+b+"</b>","c) Hex: "+b.slice(0,4)+" = "+parseInt(b.slice(0,4),2)+", "+b.slice(4)+" = "+parseInt(b.slice(4),2)+" → <b>"+h+"</b>"],note:"Je Teilergebnis die angegebenen Punkte."}}},
+v6kurz:{title:"IPv6-Adressen kürzen und ausschreiben",points:4,make:function(){function gen(){var b=[0x2001,0x0db8,ri(0,65535),ri(0,15)];var pre=pick([0,1,2]);if(pre===1)b=[0xfe80,0,0,0];if(pre===2)b=[0xfd00+ri(0,255),ri(0,4095),ri(0,255),ri(0,9)];var tail=[0,0,0,0];var mode=pick([0,1,2,3]);if(mode===0)tail=[0,0,0,ri(1,255)];if(mode===1)tail=[ri(0,4095),0,0,ri(1,65535)];if(mode===2)tail=[ri(0x100,0xffff),ri(0,255),ri(0x1000,0xffff),ri(0,4095)];if(mode===3)tail=[0,ri(1,255),0,0];if(pre===0&&Math.random()<0.4){b[2]=0;b[3]=0}return b.concat(tail)}return{a:gen(),b:gen()}},
+render:function(p){return{intro:"Für die Dokumentation des Kundennetzes sollen IPv6-Adressen einheitlich notiert werden.",given:"a) <b class=\"mono\">"+v6full(p.a)+"</b><br>b) <b class=\"mono\">"+v6short(p.b)+"</b>",subs:[{t:"a) Geben Sie die Adresse a) in der kürzestmöglichen Schreibweise an.",pt:2},{t:"b) Geben Sie die Adresse b) vollständig ungekürzt an (8 Blöcke à 4 Hex-Ziffern).",pt:2}]}},
+solve:function(p){var s=v6short(p.a),f=v6full(p.b);return{ans:[{l:"a) gekürzt",u:"",txt:1,v:s,chk:v6ShortChk(p.a)},{l:"b) ungekürzt",u:"",txt:1,v:f,chk:v6FullChk(p.b)}],steps:["a) Führende Nullen je Block weglassen: "+p.a.map(function(x){return x.toString(16)}).join(":"),"a) "+(s.indexOf("::")>=0?"Längste Folge von mindestens zwei Nullblöcken durch :: ersetzen: ":"Keine Folge aus mindestens zwei Nullblöcken, kein :: möglich: ")+"<b>"+s+"</b>","b) Blöcke zählen: vorhanden "+v6short(p.b).split(":").filter(function(x){return x!==""}).length+", es fehlen "+(8-v6short(p.b).split(":").filter(function(x){return x!==""}).length)+" Nullblöcke an der Stelle von ::","b) Jeden Block auf 4 Stellen auffüllen: <b>"+f+"</b>"],note:"Gleich kurze Alternativen werden als richtig erkannt. Nach RFC 5952 ersetzt :: die längste Nullfolge, bei Gleichstand die erste."}}},
+v6global:{title:"Globale IPv6-Adresse zerlegen",points:5,make:function(){return{b:[0x2001,ri(0x0100,0x0fff),ri(0x1000,0xffff),ri(1,0x00ff)]}},
+render:function(p){var s=v6short(p.b.concat([0,0,0,0]));return{intro:"In der Produktion sollen IoT-Geräte ein eigenes IPv6-Teilnetz erhalten. Die vorhandene Adresse eines anderen Teilnetzes lautet <b class=\"mono\">"+s+"/64</b>. Sie besteht aus einem 48 Bit langen Standortpräfix und einer 16 Bit langen Teilnetz-ID (vgl. IHK Herbst 2022).",given:"<b class=\"mono\">"+s+"/64</b>",subs:[{t:"a) Geben Sie Standortpräfix und Teilnetz-ID ungekürzt in hexadezimaler Form an.",pt:2},{t:"b) Geben Sie an, wie viele Teilnetze mit der Teilnetz-ID gebildet werden können.",pt:2},{t:"c) Wie viele Bit umfasst der Interface-Identifier?",pt:1}]}},
+solve:function(p){var sp=p.b.slice(0,3).map(hx4).join(":"),ti=hx4(p.b[3]);return{ans:[{l:"Standortpräfix ungekürzt",u:"",txt:1,v:sp,chk:function(x){return String(x).trim().toLowerCase()===sp}},{l:"Teilnetz-ID ungekürzt",u:"",txt:1,v:ti,chk:function(x){return String(x).trim().toLowerCase()===ti}},{l:"Anzahl Teilnetze",u:"",v:65536,tol:0},{l:"Länge Interface-ID",u:"Bit",v:64,tol:0}],steps:["48 Bit = 3 Blöcke à 16 Bit → Standortpräfix: <b>"+sp+"</b> (führende Nullen ergänzen)","16 Bit = der 4. Block → Teilnetz-ID: <b>"+ti+"</b>","Teilnetze: 2^16 = <b>65.536</b>","Interface-ID: 128 − 64 = <b>64 Bit</b>"],note:"IHK H 2022: 4 P für die ungekürzten Teile, 2 P für die Anzahl."}}},
+v6ll:{title:"Link-lokale IPv6-Adresse auswerten",points:5,make:function(){var m=[ri(0,255)&0xfc,ri(0,255),ri(0,255),ri(0,255),ri(0,255),ri(0,255)];return{m:m}},
+render:function(p){var ii=[((p.m[0]^2)<<8)|p.m[1],(p.m[2]<<8)|0xff,0xfe00|p.m[3],(p.m[4]<<8)|p.m[5]];var s=v6short([0xfe80,0,0,0].concat(ii));return{intro:"Nach „ipconfig /all“ wird die folgende Zeile angezeigt (vgl. IHK Frühjahr 2024).",given:"<span class=\"mono\">Verbindungslokale IPv6-Adresse . : "+s+"%5</span>",subs:[{t:"Nennen Sie Länge der Adresse in Bit, die ungekürzte Darstellung, die Präfixlänge und den Interface-Identifier.",pt:5}]}},
+solve:function(p){var ii=[((p.m[0]^2)<<8)|p.m[1],(p.m[2]<<8)|0xff,0xfe00|p.m[3],(p.m[4]<<8)|p.m[5]],all=[0xfe80,0,0,0].concat(ii),mac=p.m.map(function(x){var s=x.toString(16);return s.length<2?"0"+s:s}).join("-");return{ans:[{l:"Länge",u:"Bit",v:128,tol:0},{l:"Ungekürzt",u:"",txt:1,v:v6full(all),chk:v6FullChk(all)},{l:"Präfixlänge",u:"",v:64,tol:0},{l:"Interface-Identifier",u:"",txt:1,v:ii.map(function(x){return x.toString(16)}).join(":"),chk:hexEq(ii)}],steps:["IPv6 hat immer <b>128 Bit</b>","fe80:: bedeutet: nach fe80 folgen Nullblöcke bis insgesamt 8 Blöcke → <b>"+v6full(all)+"</b>","Link-lokale Adressen verwenden das Präfix fe80::/64 → Präfixlänge <b>64</b>","Interface-ID = hintere 64 Bit: <b>"+ii.map(function(x){return x.toString(16)}).join(":")+"</b>","Zusatz: Das „ff:fe“ in der Mitte zeigt EUI-64. Die MAC-Adresse lautet "+mac+" (7. Bit des ersten Bytes zurückgedreht). %5 ist die Schnittstellennummer, kein Teil der Adresse."],note:"IHK F 2024: 5 Punkte für die vier Angaben."}}}
+};
+
+var TXT=[
+{id:"t_last",title:"Inhalte eines Lastenhefts",points:5,intro:"Eine Arztpraxis zieht um und will die IT teilweise erneuern. Grundlage für einen Auftrag ist ein Lastenheft (vgl. IHK Herbst 2021).",subs:[{t:"Benennen Sie fünf inhaltliche Aspekte, die in einem Lastenheft üblicherweise enthalten sind.",pt:5}],sol:"Je 1 P, z. B.: Ausgangssituation/Ist-Zustand, Zielsetzung/Soll-Zustand, funktionale Anforderungen, nicht-funktionale Anforderungen (Leistung, Sicherheit, Datenschutz, Ergonomie), Rahmenbedingungen (Budget, Termine), vorhandene Systeme und Schnittstellen, Mengengerüst (Anzahl Arbeitsplätze, Nutzer), Lieferumfang, Abnahmekriterien, Wartung und Support."},
+{id:"t_unter",title:"Lastenheft und Pflichtenheft unterscheiden",points:4,intro:"Für die Einführung eines Chatbots wird ein Lastenheft erstellt (vgl. IHK Frühjahr 2023).",subs:[{t:"Beschreiben Sie zwei Unterschiede zwischen einem Lastenheft und einem Pflichtenheft.",pt:4}],sol:"Je 2 P, z. B.:<br>• Urheber: Lastenheft vom Auftraggeber, Pflichtenheft vom Auftragnehmer.<br>• Inhalt: Lastenheft beschreibt WAS und WOFÜR (Anforderungen), Pflichtenheft WIE und WOMIT (technische Umsetzung).<br>• Zeitpunkt: Lastenheft entsteht vor der Ausschreibung/dem Angebot, Pflichtenheft danach als Antwort darauf.<br>• Verbindlichkeit: Das Pflichtenheft wird nach Zustimmung des Auftraggebers Vertragsgrundlage."},
+{id:"t_bedarf",title:"Bedarfsanalyse durchführen",points:4,intro:"Ein Steuerbüro mit 15 Mitarbeitern möchte neue Arbeitsplatzrechner. Sie sollen den Bedarf ermitteln.",subs:[{t:"a) Nennen Sie zwei Methoden der Bedarfsanalyse.",pt:2},{t:"b) Nennen Sie zwei Informationen, die Sie dabei erfragen.",pt:2}],sol:"<b>a)</b> je 1 P: Interview, Fragebogen, Beobachtung der Arbeitsabläufe, Workshop, Auswertung von Inventarlisten oder Tickets.<br><b>b)</b> je 1 P: eingesetzte Anwendungen und deren Hardwareanforderungen, Anzahl Nutzer und Arbeitsplätze, mobil oder stationär, Speicher- und Sicherheitsbedarf, Budget, Zeitrahmen, besondere Anforderungen wie Barrierefreiheit."},
+{id:"t_part",title:"Datenträger vorbereiten",points:4,intro:"Ein neuer PC mit 4-TB-SSD und UEFI soll mit Windows eingerichtet werden. Daten und System sollen getrennt sein.",subs:[{t:"a) Begründen Sie, welche Partitionstabelle Sie wählen.",pt:2},{t:"b) Erläutern Sie den Unterschied zwischen Partitionieren und Formatieren.",pt:2}],sol:"<b>a)</b> GPT (1 P), da MBR nur 2 TiB adressieren kann und UEFI GPT voraussetzt bzw. empfiehlt; außerdem mehr Partitionen und eine Sicherungskopie der Partitionstabelle (1 P).<br><b>b)</b> Partitionieren teilt den Datenträger in logische Bereiche auf (1 P). Formatieren legt in einer Partition ein Dateisystem wie NTFS an, damit Dateien gespeichert werden können (1 P)."},
+{id:"t_dual",title:"IPv4 und IPv6 kombiniert betreiben",points:3,intro:"Bei Ihrem Kunden gibt es Netze mit IPv4 und mit IPv6 (vgl. IHK Frühjahr 2026).",subs:[{t:"Erläutern Sie eine Möglichkeit, IPv4 und IPv6 kombiniert zu betreiben.",pt:3}],sol:"z. B. <b>Dual Stack</b> (1 P): Alle Geräte und Router erhalten zusätzlich zur IPv4-Adresse eine IPv6-Adresse und unterstützen beide Protokolle parallel (1 P). Die Kommunikation nutzt je nach Ziel IPv4 oder IPv6, so können alte und neue Systeme weiter erreicht werden (1 P).<br>Alternativ: <b>Tunneling</b> (IPv6-Pakete werden in IPv4 verpackt, um IPv4-Strecken zu überbrücken) oder <b>NAT64</b> (Übersetzung zwischen IPv6- und IPv4-Adressen)."},
+{id:"t_priv",title:"Öffentliche Erreichbarkeit privater Adressen",points:2,intro:"Drei Kameras haben die statischen Adressen 192.168.178.100/24, .104/24 und .107/24 (vgl. IHK Frühjahr 2026).",subs:[{t:"Beschreiben Sie, wie sich diese IP-Adressen in Bezug auf ihre öffentliche Erreichbarkeit im Internet verhalten.",pt:2}],sol:"Es sind private IPv4-Adressen aus 192.168.0.0/16 (1 P). Sie werden im Internet nicht geroutet und sind von außen nicht direkt erreichbar, nur über NAT mit Portweiterleitung oder per VPN (1 P)."},
+{id:"t_static",title:"Statische Adresse oder DHCP?",points:3,intro:"Bei der Einrichtung von 40 Clients, 2 Netzwerkdruckern und 6 IP-Kameras soll das Adresskonzept festgelegt werden.",subs:[{t:"Begründen Sie, welche Geräte statische Adressen und welche DHCP erhalten sollen, und nennen Sie eine Alternative zur statischen Konfiguration.",pt:3}],sol:"Drucker und Kameras statisch, da andere Geräte und Aufzeichnungssoftware sie dauerhaft unter derselben Adresse erreichen müssen (1 P). Clients per DHCP, weil das weniger Aufwand macht und doppelte Adressen vermeidet (1 P). Alternative: DHCP-Reservierung über die MAC-Adresse (1 P)."},
+{id:"t_ll",title:"Unerwartete IPv6-Adresse",points:2,intro:"Nach „ip addr“ erscheint u. a. fe80::62eb:69ff:fed2:d2a6/64, obwohl Sie keine IPv6-Adresse konfiguriert haben (vgl. IHK Herbst 2022).",subs:[{t:"Geben Sie den Grund an und benennen Sie die Adressart.",pt:2}],sol:"Es handelt sich um eine link-lokale (Unicast-)Adresse (1 P). Sie wird von jeder IPv6-fähigen Schnittstelle automatisch erzeugt, hier aus der MAC-Adresse nach EUI-64, und gilt nur im lokalen Segment (1 P)."},
+{id:"t_rdp",title:"Remote-Desktop für die Fernwartung",points:4,intro:"Ein Kunde möchte, dass Sie seine Windows-Arbeitsplätze per Remote-Desktop aus Ihrem Systemhaus betreuen.",subs:[{t:"a) Nennen Sie zwei Einstellungen am Zielrechner.",pt:2},{t:"b) Nennen Sie zwei Maßnahmen, um den Zugriff abzusichern.",pt:2}],sol:"<b>a)</b> je 1 P: Remotedesktop aktivieren (Windows Pro/Enterprise), berechtigte Benutzer zur Gruppe „Remotedesktopbenutzer“ hinzufügen, Firewall-Ausnahme für RDP (TCP 3389), Netzwerkebenenauthentifizierung (NLA) aktivieren, Energieoptionen so einstellen, dass der PC erreichbar bleibt.<br><b>b)</b> je 1 P: Zugriff nur über VPN oder RD-Gateway, Zwei-Faktor-Authentifizierung, starke Passwörter und Kontosperre, kein direkt freigegebener Port 3389, Protokollierung, Zustimmung des Nutzers bzw. Datenschutzvereinbarung, aktuelle Updates."},
+{id:"t_ki",title:"KI-Software einrichten",points:4,intro:"Ein Kunde möchte einen KI-Assistenten für das Erstellen von Texten und Auswerten von Support-Tickets einführen.",subs:[{t:"Nennen Sie zwei Anforderungen, die Sie bei der Konzeption berücksichtigen, und zwei Risiken.",pt:4}],sol:"Anforderungen je 1 P: Datenschutz (DSGVO, Auftragsverarbeitung, Serverstandort EU), keine vertraulichen Daten an öffentliche Dienste, Lizenz- und Nutzungsbedingungen, Rechenleistung bei lokalem Betrieb, Rechte- und Rollenkonzept, Schulung der Mitarbeiter, Schnittstelle zum Ticketsystem.<br>Risiken je 1 P: falsche oder erfundene Ergebnisse, Abfluss vertraulicher Daten, Abhängigkeit vom Anbieter, Urheberrechtsfragen, Verzerrungen (Bias), Kosten bei nutzungsabhängiger Abrechnung."}
+];
+
+var GORDER=["subnet","subnetze","hosts","gleich","umrechnen","v6kurz","v6global","v6ll"];
+var pData=store.get("pData",{});
+var pIn=store.get("pIn",{});
+var pSelf=store.get("pSelf",{});
+var pOpen=store.get("pOpen",{});
+function pSave(){store.set("pData",pData);store.set("pIn",pIn);store.set("pSelf",pSelf);store.set("pOpen",pOpen)}
+function ensure(k){if(!pData[k])pData[k]=GEN[k].make()}
+function inputVal(key){return pIn[key]===undefined?"":pIn[key]}
+function selfSel(id,max){var v=pSelf[id];var h='<div class="self"><b>Selbstbewertung:</b><select data-self="'+id+'"><option value="">– Punkte –</option>';for(var i=0;i<=max;i+=0.5){h+='<option value="'+i+'"'+(v!==undefined&&+v===i?" selected":"")+'>'+fmt(i,1)+' von '+max+'</option>'}return h+'</select></div>'}
+function pRender(){var L=$("pList"),h="",nr=1;GORDER.forEach(function(k){ensure(k);var g=GEN[k],p=pData[k],r=g.render(p),s=g.solve(p);h+='<div class="task" id="task_'+k+'"><h3>'+nr+++'. '+esc(g.title)+'<span>'+g.points+' Punkte</span></h3><p>'+r.intro+'</p><div class="given">'+r.given+'</div>';r.subs.forEach(function(sb,j){h+='<div class="sub"><span class="pt">'+sb.pt+' P</span>'+sb.t+'</div>'});h+='<textarea data-in="'+k+'_weg" placeholder="Rechenweg / Notizen">'+esc(inputVal(k+"_weg"))+'</textarea>';s.ans.forEach(function(a,j){var key=k+"_a"+j;h+='<div class="ans'+(a.txt?" wide":"")+'"><label for="in_'+key+'">'+esc(a.l)+'</label>';if(a.sel){h+='<select id="in_'+key+'" data-in="'+key+'"><option value="">wählen</option>'+a.sel.map(function(o){return'<option'+(inputVal(key)===o?" selected":"")+'>'+esc(o)+'</option>'}).join("")+'</select>'}else{h+='<input id="in_'+key+'" data-in="'+key+'" '+(a.txt?'spellcheck="false" autocapitalize="off"':'inputmode="decimal"')+' autocomplete="off" value="'+esc(inputVal(key))+'">'}h+='<span class="u">'+esc(a.u)+'</span></div>'});h+='<div class="row" style="margin-top:8px"><button class="btn" data-check="'+k+'">Ergebnisse prüfen</button><button class="btn sec" data-new="'+k+'">Neue Zahlen</button></div><div data-res="'+k+'"></div><details data-det="'+k+'"'+(pOpen[k]?" open":"")+'><summary>Musterlösung mit Rechenweg</summary><ol class="steps">'+s.steps.map(function(x){return"<li>"+x+"</li>"}).join("")+'</ol><p><b>Ergebnisse:</b> '+s.ans.map(function(a){return esc(a.l)+": <b>"+(a.sel||a.txt?esc(a.v):fmt(a.v,2))+" "+esc(a.u)+"</b>"}).join(" · ")+'</p><p class="stat">'+esc(s.note)+'</p></details>'+selfSel(k,g.points)+'</div>'});TXT.forEach(function(t){h+='<div class="task" id="task_'+t.id+'"><h3>'+nr+++'. '+esc(t.title)+'<span>'+t.points+' Punkte</span></h3><p>'+t.intro+'</p>';t.subs.forEach(function(sb,j){var key=t.id+"_"+j;h+='<div class="sub"><span class="pt">'+sb.pt+' P</span>'+esc(sb.t)+'</div><textarea data-in="'+key+'" placeholder="Ihre Antwort">'+esc(inputVal(key))+'</textarea>'});h+='<details data-det="'+t.id+'"'+(pOpen[t.id]?" open":"")+'><summary>Musterlösung und Bewertung</summary><p>'+t.sol+'</p></details>'+selfSel(t.id,t.points)+'</div>'});L.innerHTML=h;pSave();pSum()}
+function pCheck(k){var s=GEN[k].solve(pData[k]),ok=0;s.ans.forEach(function(a,j){var el=$("in_"+k+"_a"+j),val=el.value,good;if(a.chk){good=a.chk(val)}else if(a.sel){good=val===a.v}else{var n=parseNum(val);good=!isNaN(n)&&Math.abs(n-a.v)<=a.tol+1e-9}el.classList.remove("r","w");el.classList.add(good?"r":"w");if(good)ok++});document.querySelector('[data-res="'+k+'"]').innerHTML='<div class="fb '+(ok===s.ans.length?"r":"w")+'">'+ok+" von "+s.ans.length+" Ergebnissen richtig."+(ok===s.ans.length?" Prüfe noch deinen Rechenweg in der Musterlösung.":" Vergleiche deinen Rechenweg mit der Musterlösung.")+'</div>'}
+function pSum(){var max=0,got=0,rated=0,mr=0;GORDER.forEach(function(k){max+=GEN[k].points;if(pSelf[k]!==undefined&&pSelf[k]!==""){got+=+pSelf[k];rated++;mr+=GEN[k].points}});TXT.forEach(function(t){max+=t.points;if(pSelf[t.id]!==undefined&&pSelf[t.id]!==""){got+=+pSelf[t.id];rated++;mr+=t.points}});var tot=GORDER.length+TXT.length;$("pSum").innerHTML="Selbstbewertung: <b>"+fmt(got,1)+" von "+mr+" P</b> ("+rated+" von "+tot+" Aufgaben bewertet, gesamt "+max+" P)";if(!mr){$("pNote").textContent="";return}var pc=got/mr*100,n=pc>=92?1:pc>=81?2:pc>=67?3:pc>=50?4:pc>=30?5:6;$("pNote").innerHTML=fmt(pc,1)+" % → IHK-Note <b>"+n+"</b>"}
+$("pList").addEventListener("input",function(e){var k=e.target.dataset.in;if(k){pIn[k]=e.target.value;pSave()}});
+$("pList").addEventListener("change",function(e){var s=e.target.dataset.self;if(s!==undefined){pSelf[s]=e.target.value;pSave();pSum()}var k=e.target.dataset.in;if(k){pIn[k]=e.target.value;pSave()}});
+$("pList").addEventListener("toggle",function(e){var d=e.target.dataset&&e.target.dataset.det;if(d){pOpen[d]=e.target.open;pSave()}},true);
+$("pList").addEventListener("click",function(e){var c=e.target.dataset.check,n=e.target.dataset["new"];if(c)pCheck(c);if(n){pData[n]=GEN[n].make();Object.keys(pIn).forEach(function(x){if(x.indexOf(n+"_")===0)delete pIn[x]});delete pSelf[n];pOpen[n]=false;pSave();pRender();var el=$("task_"+n);if(el)el.scrollIntoView({block:"start"})}});
+$("pAllNew").addEventListener("click",function(){GORDER.forEach(function(k){pData[k]=GEN[k].make();Object.keys(pIn).forEach(function(x){if(x.indexOf(k+"_")===0)delete pIn[x]});delete pSelf[k];pOpen[k]=false});pSave();pRender()});
+$("pReset").addEventListener("click",function(){pIn={};pSelf={};pOpen={};pSave();pRender()});
+
+kRender();qRender();pRender();
+showTab(store.get("tab","zettel"));
+
+})();
+</script>
+</body>
+</html>

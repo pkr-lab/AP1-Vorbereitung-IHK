@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AP1 · 3.04 Wirtschaftlichkeit von IT-Systemen</title>
+<style>
+:root{--bg:#f4f6f9;--card:#fff;--ink:#1d2430;--mut:#5b6575;--line:#dde2ea;--acc:#1f5fbf;--acc2:#e8f0fc;--ok:#1d8a4e;--okb:#e5f5ec;--bad:#c0392b;--badb:#fbeaea;--warn:#a86400;--warnb:#fff4e0}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;font-size:16px}
+header{background:#14213d;color:#fff;padding:14px 16px 0}
+header h1{margin:0;font-size:1.15rem;font-weight:650}
+header p{margin:2px 0 10px;color:#c8d1e0;font-size:.85rem}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav button{flex:1 1 0;white-space:nowrap;background:transparent;border:0;color:#c8d1e0;padding:10px 14px;font-size:.95rem;border-bottom:3px solid transparent;cursor:pointer;font-weight:600}
+nav button.on{color:#fff;border-bottom-color:#7fb0ff}
+main{max-width:920px;margin:0 auto;padding:16px}
+section.tab{display:none}
+section.tab.on{display:block}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+h2{font-size:1.15rem;margin:0 0 10px}
+h3{font-size:1rem;margin:16px 0 6px}
+table{border-collapse:collapse;width:100%;font-size:.9rem;margin:8px 0}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#eef2f7}
+.tw{overflow-x:auto}
+.merk{background:var(--acc2);border-left:4px solid var(--acc);padding:8px 12px;border-radius:6px;margin:8px 0}
+.err{background:var(--badb);border-left:4px solid var(--bad);padding:8px 12px;border-radius:6px;margin:8px 0}
+.bsp{background:#f7f9fc;border:1px dashed #b9c4d6;padding:8px 12px;border-radius:6px;margin:8px 0;font-size:.93rem}
+code,.mono{font-family:ui-monospace,Consolas,monospace;font-size:.9em}
+.toc{display:flex;flex-wrap:wrap;gap:6px}
+.toc a{background:var(--acc2);color:var(--acc);text-decoration:none;padding:4px 10px;border-radius:14px;font-size:.85rem}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:9px 14px;font-size:.92rem;cursor:pointer;font-weight:600}
+.btn.sec{background:#e4e9f1;color:var(--ink)}
+.btn.ok{background:var(--ok)}
+.btn.bad{background:var(--bad)}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.stat{font-size:.88rem;color:var(--mut)}
+.bar{height:8px;background:#e4e9f1;border-radius:4px;overflow:hidden;margin:8px 0}
+.bar>i{display:block;height:100%;background:var(--ok);width:0}
+.flip{perspective:1200px;margin:12px 0;cursor:pointer;user-select:none}
+.flip .in{position:relative;min-height:210px;transition:transform .45s;transform-style:preserve-3d}
+.flip.turn .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px;padding:20px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:1.05rem;border:1px solid var(--line)}
+.flip .f{background:#fff;font-weight:650}
+.flip .b{background:#fffdf3;transform:rotateY(180deg)}
+.hint{font-size:.8rem;color:var(--mut);text-align:center}
+.q{font-weight:650;margin-bottom:10px}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:6px 0;font-size:.95rem;cursor:pointer;color:var(--ink)}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt.r{background:var(--okb);border-color:var(--ok)}
+.opt.w{background:var(--badb);border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.fb{margin-top:10px;padding:10px 12px;border-radius:8px;font-size:.93rem}
+.fb.r{background:var(--okb)}
+.fb.w{background:var(--badb)}
+.task{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+.task h3{margin-top:0;display:flex;justify-content:space-between;gap:10px}
+.task h3 span{white-space:nowrap;color:var(--mut);font-weight:600}
+.given{background:#f7f9fc;border-radius:8px;padding:8px 12px;margin:8px 0;font-size:.93rem}
+.sub{margin:10px 0}
+.sub .pt{float:right;color:var(--mut);font-size:.85rem;margin-left:8px}
+textarea{width:100%;min-height:80px;border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit;font-size:.93rem;resize:vertical}
+.ans{display:grid;grid-template-columns:1fr 150px 70px;gap:6px;align-items:center;margin:4px 0;font-size:.92rem}
+.ans input,.ans select{padding:7px 8px;border:1px solid var(--line);border-radius:6px;font:inherit;width:100%}
+.ans input.r,.ans select.r{border-color:var(--ok);background:var(--okb)}
+.ans input.w,.ans select.w{border-color:var(--bad);background:var(--badb)}
+.ans .u{color:var(--mut);font-size:.85rem}
+details{margin-top:10px;border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:#fcfcfd}
+details summary{cursor:pointer;font-weight:650;color:var(--acc)}
+.steps{margin:8px 0;padding-left:20px}
+.steps li{margin:4px 0}
+.self{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:.9rem}
+.self select{padding:6px;border-radius:6px;border:1px solid var(--line);font:inherit}
+.sumbox{position:sticky;bottom:0;background:#14213d;color:#fff;border-radius:10px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:10px}
+.pill{display:inline-block;padding:2px 8px;border-radius:10px;font-size:.78rem;font-weight:650;background:var(--warnb);color:var(--warn)}
+@media (max-width:560px){nav button{padding:10px 6px;font-size:.86rem}.sumbox{padding:8px 12px;font-size:.85rem}main{padding:10px}.box,.task{padding:12px}.ans{grid-template-columns:1fr 110px;}.ans .u{grid-column:2}th,td{padding:5px}}
+</style>
+</head>
+<body>
+<header>
+<h1>AP1 · Kategorie 3.04 – Wirtschaftlichkeit von IT-Systemen</h1>
+<p>Fragenkomplex 03 · in 5 von 7 Prüfungen · 69 Punkte gesamt, Ø 10 je Prüfung · Kosten, Angebotsvergleich, Nutzwertanalyse</p>
+<nav id="nav">
+<button data-t="zettel" class="on">Lernzettel</button>
+<button data-t="karten">Lernkarten</button>
+<button data-t="quiz">Quiz</button>
+<button data-t="pruef">Prüfungsaufgaben</button>
+</nav>
+</header>
+<main>
+
+<section class="tab on" id="zettel">
+<div class="box">
+<h2>Worum geht es?</h2>
+<p>Katalog 3.04: Anschaffungskosten, Betriebskosten, variable und fixe Kosten, Lizenzkosten, Finanzierungskosten, einfacher Kostenvergleich (Leasing, Kauf, Finanzierung, Pay-per-Use), Preis-Leistungs-Verhältnis, qualitativer und quantitativer Angebotsvergleich, Nutzwertanalyse, Wertschöpfung.</p>
+<div class="tw"><table>
+<tr><th>Prüfung</th><th>Was gefragt wurde</th><th>Punkte</th></tr>
+<tr><td>Herbst 2021</td><td>Amortisation eines teureren, effizienteren PCs in Monaten</td><td>4</td></tr>
+<tr><td>Frühjahr 2022</td><td>Ab welcher Lizenzanzahl ist Eigenentwicklung günstiger als Fremdbezug?</td><td>5</td></tr>
+<tr><td>Herbst 2022</td><td>Bezugspreis berechnen und gewichteter Angebotsvergleich von drei Lieferanten</td><td>10</td></tr>
+<tr><td>Frühjahr 2023</td><td>Nutzwertanalyse für Endgeräte (16 P), Bezugskalkulation dreier Angebote (10 P), Gründe für teureren Lieferanten, Kauf vs. Leasing, Vorteile Leasing, weiteres NWA-Kriterium</td><td>37</td></tr>
+<tr><td>Frühjahr 2024</td><td>Nutzwertanalyse vervollständigen und Rangfolge, laufende Kosten pro Monat für CAD-Arbeitsplätze</td><td>13</td></tr>
+</table></div>
+<p class="stat">Verwandte Teile aus anderen Unterpunkten, die oft in derselben Aufgabe stehen: Leasing erklären und Kaufoption (7.01 Verträge), Geräteklassen bewerten (4.02).</p>
+<div class="toc">
+<a href="#z-kost">Kostenarten</a><a href="#z-bezug">Bezugskalkulation</a><a href="#z-vgl">Angebotsvergleich</a><a href="#z-nwa">Nutzwertanalyse</a><a href="#z-fin">Kauf, Leasing, Finanzierung, Pay-per-Use</a><a href="#z-krit">Fix/variabel, kritische Menge</a><a href="#z-make">Make or Buy</a><a href="#z-lauf">Laufende Kosten</a><a href="#z-amort">Amortisation</a><a href="#z-plv">Preis-Leistung</a><a href="#z-ws">Wertschöpfung</a><a href="#z-fehler">Typische Fehler</a>
+</div>
+</div>
+
+<div class="box" id="z-kost">
+<h2>1. Kostenarten</h2>
+<div class="tw"><table>
+<tr><th>Kostenart</th><th>Bedeutung</th><th>Beispiele am IT-Arbeitsplatz</th></tr>
+<tr><td>Anschaffungskosten</td><td>einmalig: Kaufpreis − Preisnachlässe + Anschaffungsnebenkosten</td><td>PC, Monitor, Lieferung, Installation, Einrichtung</td></tr>
+<tr><td>Betriebskosten</td><td>laufend während der Nutzung</td><td>Strom, Wartung, Support, Verbrauchsmaterial, Abo-Gebühren</td></tr>
+<tr><td>Fixe Kosten</td><td>unabhängig von der Nutzungsmenge</td><td>Leasingrate, Wartungspauschale, Miete, Abschreibung, Grundgebühr</td></tr>
+<tr><td>Variable Kosten</td><td>steigen mit der Nutzung/Menge</td><td>Toner und Papier je Seite, Strom je Betriebsstunde, Pay-per-Use-Gebühr</td></tr>
+<tr><td>Lizenzkosten</td><td>Entgelt für das Nutzungsrecht an Software</td><td>Kauflizenz (einmalig) oder Abonnement je Nutzer/Gerät und Monat/Jahr</td></tr>
+<tr><td>Finanzierungskosten</td><td>Kosten für geliehenes Kapital</td><td>Kreditzinsen, Bearbeitungsgebühr, Leasingaufschlag</td></tr>
+</table></div>
+<div class="merk"><b>Gesamtkosten:</b> K = K<sub>fix</sub> + k<sub>var</sub> · x (x = Menge, z. B. Seiten, Stunden, Nutzer)</div>
+<div class="merk"><b>Total Cost of Ownership (TCO):</b> Für eine faire Entscheidung zählen alle Kosten über die gesamte Nutzungsdauer: Anschaffung + Betrieb + Entsorgung, nicht nur der Kaufpreis.</div>
+</div>
+
+<div class="box" id="z-bezug">
+<h2>2. Bezugskalkulation (quantitativer Angebotsvergleich)</h2>
+<div class="tw"><table>
+<tr><td></td><td>Listeneinkaufspreis</td><td></td></tr>
+<tr><td>−</td><td>Lieferantenrabatt</td><td>in % vom Listeneinkaufspreis</td></tr>
+<tr><td>=</td><td><b>Zieleinkaufspreis</b></td><td></td></tr>
+<tr><td>−</td><td>Lieferantenskonto</td><td>in % vom Zieleinkaufspreis</td></tr>
+<tr><td>=</td><td><b>Bareinkaufspreis</b></td><td></td></tr>
+<tr><td>+</td><td>Bezugskosten</td><td>Fracht, Rollgeld, Verpackung, Versicherung</td></tr>
+<tr><td>=</td><td><b>Bezugspreis (Einstandspreis)</b></td><td></td></tr>
+</table></div>
+<h3>Lieferbedingungen: Wer zahlt den Transport?</h3>
+<p class="stat">Weg: Verkäufer → (Rollgeld 1) → Versandstation → (Fracht) → Empfangsstation → (Rollgeld 2) → Käufer</p>
+<div class="tw"><table>
+<tr><th>Lieferbedingung</th><th>Rollgeld 1</th><th>Fracht</th><th>Rollgeld 2</th><th>Käufer zahlt</th></tr>
+<tr><td>ab Werk / ab Lager</td><td>Käufer</td><td>Käufer</td><td>Käufer</td><td>alles</td></tr>
+<tr><td>unfrei</td><td>Verkäufer</td><td>Käufer</td><td>Käufer</td><td>Fracht + Rollgeld 2</td></tr>
+<tr><td>frei / frachtfrei</td><td>Verkäufer</td><td>Verkäufer</td><td>Käufer</td><td>Rollgeld 2</td></tr>
+<tr><td>frei Haus / frei Lager</td><td>Verkäufer</td><td>Verkäufer</td><td>Verkäufer</td><td>nichts</td></tr>
+</table></div>
+<div class="bsp"><b>IHK Frühjahr 2023:</b> 3.500 Notebooks. Spedition je 100 Stück: Rollgeld 1 = 45 EUR, Fracht = 100 EUR, Rollgeld 2 = 55 EUR → je Stück 0,45 / 1,00 / 0,55 EUR<br>
+<b>Notebooks-günstiger.de</b> (frachtfrei): 886,31 − 0 − 0 = 886,31 + 0,55 = <b>886,86 EUR</b><br>
+<b>SMART Notebooks</b> (frei Haus): 901,25 + 0,00 = <b>901,25 EUR</b><br>
+<b>Tech-ware</b> (ab Werk): 1.071,00 − 20 % (214,20) = 856,80 − 2 % (17,14) = 839,66 + 2,00 = <b>841,66 EUR</b> → günstigster Bezugspreis</div>
+<div class="err"><b>Falle:</b> Skonto wird vom <b>Zieleinkaufspreis</b> berechnet, nicht vom Listenpreis. Bezugskosten pro 100 Stück vor dem Addieren durch 100 teilen.</div>
+</div>
+
+<div class="box" id="z-vgl">
+<h2>3. Quantitativer und qualitativer Angebotsvergleich</h2>
+<div class="tw"><table>
+<tr><th>Quantitativ (in Geld/Zahlen messbar)</th><th>Qualitativ (nicht direkt in Geld messbar)</th></tr>
+<tr><td>Bezugspreis, Rabatt, Skonto, Bezugskosten, Zahlungsziel, Betriebskosten, Energieverbrauch</td><td>Qualität, Lieferzeit und Termintreue, Service und Kulanz, Garantie, Erfahrung mit dem Lieferanten, Image, Umwelt- und Sozialstandards, Kompatibilität</td></tr>
+</table></div>
+<div class="merk"><b>Gründe für einen Lieferanten mit höherem Bezugspreis:</b> kürzere Lieferzeit, bessere Qualität, besserer Service/Support, längere Garantie, zuverlässige Lieferung, bewährte Geschäftsbeziehung, Nachhaltigkeit, einheitliche Hardware im Unternehmen.</div>
+</div>
+
+<div class="box" id="z-nwa">
+<h2>4. Nutzwertanalyse (gewichteter Angebotsvergleich)</h2>
+<ol>
+<li>Entscheidungskriterien festlegen (z. B. Preis, Leistung, Ergonomie, Service)</li>
+<li>Kriterien gewichten: Summe = 100 % (oder feste Faktoren)</li>
+<li>Jede Alternative je Kriterium mit Punkten bewerten (z. B. 1 bis 4, 1 bis 10)</li>
+<li>Gewichtete Punkte = Punkte · Gewichtung</li>
+<li>Gewichtete Punkte je Alternative addieren = Nutzwert</li>
+<li>Alternative mit dem höchsten Nutzwert wählen, Ergebnis begründen</li>
+</ol>
+<div class="bsp"><b>IHK Herbst 2022 (Lösungshinweise):</b> Skala 1 (schwach) bis 3 (sehr gut), Gewichte als Faktoren<br>
+<div class="tw"><table>
+<tr><th>Kriterium</th><th>Gewicht</th><th>Noteplus</th><th>Notebook-Clever</th><th>PC-Genie</th></tr>
+<tr><td>Bezugspreis</td><td>11</td><td>3 → 33</td><td>2 → 22</td><td>1 → 11</td></tr>
+<tr><td>Lieferzeit</td><td>8</td><td>1 → 8</td><td>2 → 16</td><td>3 → 24</td></tr>
+<tr><td>Qualität</td><td>9</td><td>2 → 18</td><td>1 → 9</td><td>3 → 27</td></tr>
+<tr><td>Erfahrung</td><td>5</td><td>1 → 5</td><td>2 → 10</td><td>3 → 15</td></tr>
+<tr><td><b>Summe</b></td><td></td><td>64</td><td>57</td><td><b>77 → PC-Genie</b></td></tr>
+</table></div>
+Bezugspreise: Noteplus 1.000 + 15 (ab Werk) = 1.015 EUR, Notebook-Clever 1.100 + 10 = 1.110 EUR, PC-Genie 1.300 EUR (frei Haus).</div>
+<div class="bsp"><b>Mit Prozenten:</b> Kriterium mit 20 % Gewicht und 4 Punkten → 4 · 0,20 = 0,8 gewichtete Punkte.</div>
+<div class="merk"><b>Vorteile:</b> nachvollziehbar, bezieht nicht-monetäre Kriterien ein, mehrere Alternativen vergleichbar. <b>Nachteile:</b> Gewichtung und Punkte sind subjektiv, Scheingenauigkeit, Ergebnis lässt sich durch Gewichte beeinflussen.</div>
+<div class="err"><b>Typische Prüfungsfalle (F 2023, F 2024):</b> „Jeder Punktwert darf nur einmal vergeben werden.“ Prüfe am Ende jede Zeile. Ein K.-o.-Kriterium (z. B. „nur on-premise“) schließt eine Alternative trotz höchster Punktzahl aus.</div>
+</div>
+
+<div class="box" id="z-fin">
+<h2>5. Kauf, Leasing, Kreditfinanzierung, Pay-per-Use</h2>
+<div class="tw"><table>
+<tr><th>Variante</th><th>Eigentum</th><th>Vorteile</th><th>Nachteile</th></tr>
+<tr><td>Barkauf</td><td>Käufer sofort</td><td>günstigste Variante, Skonto möglich, frei in der Nutzung</td><td>bindet Kapital (Liquidität), Risiko veralteter Technik</td></tr>
+<tr><td>Kreditfinanzierung</td><td>Käufer</td><td>Eigentum, Liquidität bleibt zunächst erhalten</td><td>Zinsen und Gebühren, Verschuldung</td></tr>
+<tr><td>Leasing</td><td>Leasinggeber (Leasingnehmer ist Besitzer)</td><td>schont Liquidität, feste kalkulierbare Raten, regelmäßig aktuelle Technik, Raten sind Betriebsausgaben, oft Service inklusive</td><td>insgesamt teurer, kein Eigentum, feste Vertragslaufzeit, Auflagen zur Rückgabe</td></tr>
+<tr><td>Miete</td><td>Vermieter</td><td>kurzfristig, flexibel kündbar, Vermieter trägt Instandhaltung</td><td>auf Dauer am teuersten</td></tr>
+<tr><td>Pay-per-Use</td><td>Anbieter</td><td>keine Investition, Kosten passend zur Nutzung, skalierbar</td><td>bei hoher Nutzung teuer, Abhängigkeit, schwerer planbar</td></tr>
+</table></div>
+<div class="merk"><b>Eigentum</b> = rechtliche Herrschaft („gehört mir“). <b>Besitz</b> = tatsächliche Herrschaft („habe ich in der Hand“). <b>Kaufoption</b> = Recht, aber keine Pflicht, das Leasinggut am Ende zum vereinbarten Restwert zu kaufen.</div>
+<div class="bsp"><b>IHK Frühjahr 2023:</b> Kauf 300.000 EUR oder Leasing 60 Monate × 6.000 EUR<br>Leasing gesamt: 6.000 · 60 = 360.000 EUR → Differenz <b>60.000 EUR</b> teurer als Kauf (ohne Kaufoption).</div>
+<div class="merk"><b>Formeln:</b> Leasing gesamt = Rate · Monate (+ Sonderzahlung + Restwert bei Kaufoption) · Einfache Zinsen = Kapital · Zinssatz · Jahre · Pay-per-Use = Preis je Einheit · Anzahl Einheiten</div>
+</div>
+
+<div class="box" id="z-krit">
+<h2>6. Fixe und variable Kosten: kritische Menge</h2>
+<div class="merk">Zwei Varianten sind gleich teuer, wenn K<sub>fix1</sub> + k<sub>v1</sub> · x = K<sub>fix2</sub> + k<sub>v2</sub> · x<br><b>x = (K<sub>fix2</sub> − K<sub>fix1</sub>) ÷ (k<sub>v1</sub> − k<sub>v2</sub>)</b><br>Oberhalb der kritischen Menge ist die Variante mit den niedrigeren variablen Kosten günstiger.</div>
+<div class="bsp"><b>Beispiel Drucker:</b> A: 30 EUR/Monat + 0,03 EUR/Seite · B: 80 EUR/Monat + 0,01 EUR/Seite<br>x = (80 − 30) ÷ (0,03 − 0,01) = 50 ÷ 0,02 = <b>2.500 Seiten</b>. Bei mehr als 2.500 Seiten pro Monat ist B günstiger.</div>
+<div class="merk">Je größer die Menge, desto kleiner die <b>fixen Kosten pro Stück</b> (Fixkostendegression). Die variablen Kosten pro Stück bleiben gleich, die gesamten variablen Kosten steigen.</div>
+</div>
+
+<div class="box" id="z-make">
+<h2>7. Make or Buy: Eigenentwicklung oder Fremdbezug</h2>
+<div class="bsp"><b>IHK Frühjahr 2022:</b> Fremdbezug 25 EUR je Lizenz und Jahr. Eigenentwicklung 12.000 h, Wartung 140 h/Jahr über 10 Jahre, 75 EUR/h<br>
+Eigenentwicklung: 12.000 · 75 = 900.000 EUR + 140 · 10 · 75 = 105.000 EUR → <b>1.005.000 EUR</b><br>
+Fremdbezug je Lizenz in 10 Jahren: 25 · 10 = 250 EUR<br>
+Gleichstand: 1.005.000 ÷ 250 = 4.020 Lizenzen → ab <b>4.021 Lizenzen</b> ist die Eigenentwicklung günstiger.</div>
+<div class="merk">Neben den Kosten zählen auch: Know-how im Haus, Abhängigkeit vom Anbieter, Anpassbarkeit, Zeit bis zur Einsatzbereitschaft, Wartung und Support.</div>
+</div>
+
+<div class="box" id="z-lauf">
+<h2>8. Laufende Kosten pro Monat</h2>
+<div class="merk">Geräte: (Anschaffungskosten nach Rabatt) ÷ Nutzungsdauer in Monaten = Wertverlust pro Monat (lineare Abschreibung). Dazu kommen monatliche Gebühren und anteilige Jahrespauschalen (÷ 12).</div>
+<div class="bsp"><b>IHK Frühjahr 2024:</b> 5 CAD-Arbeitsplätze, Monitor 450 EUR (4 Jahre), PC 720 EUR (3 Jahre), 5 % Rabatt auf Hardware, Softwareleasing 50 EUR je Monat und Platz, Wartung 1.200 EUR/Jahr für alle<br>
+Monitore: 5 · 450 · 0,95 = 2.137,50 ÷ 48 = 44,53 EUR<br>
+PCs: 5 · 720 · 0,95 = 3.420,00 ÷ 36 = 95,00 EUR<br>
+Software: 5 · 50 = 250,00 EUR · Wartung: 1.200 ÷ 12 = 100,00 EUR<br>
+Summe: <b>489,53 EUR pro Monat</b></div>
+</div>
+
+<div class="box" id="z-amort">
+<h2>9. Amortisation</h2>
+<div class="merk">Amortisationsdauer = Investition (bzw. Mehrpreis) ÷ Einsparung pro Periode → <b>immer aufrunden</b></div>
+<div class="bsp"><b>IHK Herbst 2021:</b> Effizientes Netzteil kostet 100 EUR mehr und spart 3,28 EUR Strom pro Monat → 100 ÷ 3,28 = 30,49 → <b>31 Monate</b></div>
+</div>
+
+<div class="box" id="z-plv">
+<h2>10. Preis-Leistungs-Verhältnis</h2>
+<div class="merk">Preis ÷ Leistungseinheit (z. B. EUR pro TB, EUR pro Benchmarkpunkt). Je kleiner der Wert, desto besser. Umgekehrt: Leistung ÷ Preis, je größer, desto besser.</div>
+<div class="bsp">SSD A: 80 EUR / 1 TB = 80,00 EUR/TB · SSD B: 140 EUR / 2 TB = 70,00 EUR/TB · SSD C: 250 EUR / 4 TB = <b>62,50 EUR/TB</b> → bestes Preis-Leistungs-Verhältnis, sofern 4 TB auch gebraucht werden.</div>
+</div>
+
+<div class="box" id="z-ws">
+<h2>11. Wertschöpfung</h2>
+<div class="merk"><b>Wertschöpfung = Wert der erstellten Leistungen (Umsatz) − Vorleistungen</b> (eingekaufte Waren, Material, Fremdleistungen). Sie zeigt, welchen Mehrwert das eigene Unternehmen schafft. Aus ihr werden Löhne, Zinsen, Steuern und Gewinn bezahlt.</div>
+<div class="bsp">Systemhaus verkauft einen eingerichteten Arbeitsplatz für 1.500 EUR. Hardware und Lizenzen kosten im Einkauf 1.050 EUR. Wertschöpfung: 1.500 − 1.050 = <b>450 EUR</b> (30 % vom Umsatz) durch Beratung, Konfiguration, Installation und Einweisung.</div>
+<p>Ein Systemhaus steigert die Wertschöpfung durch eigene Dienstleistungen: Beratung, Konzeption, Einrichtung, Schulung, Wartungsverträge, Managed Services, eigene Software.</p>
+</div>
+
+<div class="box" id="z-fehler">
+<h2>12. Typische Fehler und Prüfungstipps</h2>
+<div class="err">Skonto vom Listenpreis statt vom Zieleinkaufspreis berechnet.</div>
+<div class="err">Lieferbedingung falsch gelesen: „frachtfrei“ heißt nicht „frei Haus“. Rollgeld 2 zahlt der Käufer.</div>
+<div class="err">Bezugskosten „pro 100 Stück“ nicht auf ein Stück umgerechnet.</div>
+<div class="err">Nutzwertanalyse: Gewichte ergeben nicht 100 %, Punktwert doppelt vergeben, gewichtete Punkte nicht addiert.</div>
+<div class="err">Leasing: nur eine Rate statt Rate · Laufzeit verglichen, Restwert der Kaufoption vergessen.</div>
+<div class="err">Kritische Menge oder Amortisation nicht aufgerundet bzw. Grenzwert nicht als „ab …“ formuliert.</div>
+<div class="err">Jahrespauschale nicht durch 12 geteilt, Nutzungsdauer in Jahren statt Monaten eingesetzt.</div>
+<div class="merk"><b>Entscheidung immer begründen:</b> Bei „Entscheiden Sie sich …“ gibt es Punkte für die Begründung mit Bezug auf die Situation (z. B. flexibles Arbeiten → Notebook trotz geringerer Punktzahl).</div>
+</div>
+</section>
+
+
+<section class="tab" id="karten">
+<div class="box">
+<div class="row" style="justify-content:space-between">
+<div class="stat" id="kStat"></div>
+<div class="row">
+<button class="btn sec" id="kMix">Mischen</button>
+<button class="btn sec" id="kWrong">Nur „nicht gewusst“</button>
+<button class="btn sec" id="kAll">Alle Karten</button>
+<button class="btn sec" id="kReset">Zurücksetzen</button>
+</div>
+</div>
+<div class="bar"><i id="kBar"></i></div>
+<div class="flip" id="kCard"><div class="in"><div class="f" id="kF"></div><div class="b" id="kB"></div></div></div>
+<p class="hint">Karte antippen zum Umdrehen</p>
+<div class="row" style="justify-content:center">
+<button class="btn sec" id="kPrev">◀</button>
+<button class="btn bad" id="kNo">Nicht gewusst</button>
+<button class="btn ok" id="kYes">Gewusst</button>
+<button class="btn sec" id="kNext">▶</button>
+</div>
+</div>
+</section>
+
+<section class="tab" id="quiz">
+<div class="box">
+<div class="row" style="justify-content:space-between">
+<div class="stat" id="qStat"></div>
+<div class="row">
+<button class="btn sec" id="qWrong">Falsche wiederholen</button>
+<button class="btn sec" id="qNew">Neu starten (gemischt)</button>
+</div>
+</div>
+<div class="bar"><i id="qBar"></i></div>
+<div id="qBox"></div>
+<div class="row" style="justify-content:flex-end;margin-top:10px"><button class="btn" id="qNext">Weiter</button></div>
+</div>
+</section>
+
+<section class="tab" id="pruef">
+<div class="box">
+<h2>Prüfungsaufgaben im IHK-Stil</h2>
+<p class="stat">Rechenaufgaben haben bei jedem Klick auf „Neue Zahlen“ eine neue Ausgangslage. Trage Rechenweg und Ergebnisse ein, prüfe deine Zahlen, klappe dann die Musterlösung auf und bewerte dich selbst. Alles wird im Browser gespeichert.</p>
+<div class="row"><button class="btn sec" id="pAllNew">Alle Rechenaufgaben neu würfeln</button><button class="btn sec" id="pReset">Eingaben und Bewertung löschen</button></div>
+</div>
+<div id="pList"></div>
+<div class="sumbox"><div id="pSum"></div><div id="pNote"></div></div>
+</section>
+</main>
+
+<script>
+(function(){
+var store={get:function(k,d){try{var v=localStorage.getItem("ap1_304_"+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set:function(k,v){try{localStorage.setItem("ap1_304_"+k,JSON.stringify(v))}catch(e){}},del:function(k){try{localStorage.removeItem("ap1_304_"+k)}catch(e){}}};
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function rnd(x,d){var f=Math.pow(10,d);return Math.round((x+(x>=0?1:-1)*1e-9)*f)/f}
+function fmt(x,d){if(d===undefined)d=2;return Number(x).toLocaleString("de-DE",{minimumFractionDigits:0,maximumFractionDigits:d})}
+function fmtF(x,d){return Number(x).toLocaleString("de-DE",{minimumFractionDigits:d,maximumFractionDigits:d})}
+function parseNum(s){s=String(s).trim().replace(/\s/g,"").replace(/[^\d,.\-]/g,"");if(!s)return NaN;if(s.indexOf(",")>=0){s=s.replace(/\./g,"").replace(",",".")}else if(/^-?\d{1,3}(\.\d{3})+$/.test(s)){s=s.replace(/\./g,"")}return parseFloat(s)}
+
+var tabs=document.querySelectorAll("#nav button");
+function showTab(t){tabs.forEach(function(b){b.classList.toggle("on",b.dataset.t===t)});document.querySelectorAll("section.tab").forEach(function(s){s.classList.toggle("on",s.id===t)});store.set("tab",t);window.scrollTo(0,0)}
+tabs.forEach(function(b){b.addEventListener("click",function(){showTab(b.dataset.t)})});
+
+var CARDS=[
+["Anschaffungskosten","Einmalige Kosten: Kaufpreis − Preisnachlässe + Anschaffungsnebenkosten (Lieferung, Installation, Einrichtung)"],
+["Betriebskosten","Laufende Kosten während der Nutzung: Strom, Wartung, Support, Verbrauchsmaterial, Abo-Gebühren, Personal"],
+["Fixe Kosten","Kosten, die unabhängig von der Nutzungsmenge anfallen<br>z. B. Leasingrate, Wartungspauschale, Miete, Abschreibung"],
+["Variable Kosten","Kosten, die mit der Menge/Nutzung steigen<br>z. B. Toner je Seite, Strom je Betriebsstunde, Pay-per-Use-Gebühr"],
+["Formel Gesamtkosten","K = K<sub>fix</sub> + k<sub>var</sub> · x"],
+["Kritische Menge zweier Varianten","x = (K<sub>fix2</sub> − K<sub>fix1</sub>) ÷ (k<sub>v1</sub> − k<sub>v2</sub>)<br>darüber ist die Variante mit niedrigeren variablen Kosten günstiger"],
+["Fixkostendegression","Mit steigender Menge sinken die fixen Kosten pro Stück"],
+["Lizenzkosten","Entgelt für das Nutzungsrecht an Software: einmalig (Kauflizenz) oder laufend (Abo je Nutzer/Gerät und Zeitraum)"],
+["Finanzierungskosten","Kosten für fremdes Kapital: Zinsen, Bearbeitungsgebühren, Provisionen"],
+["Einfache Zinsen","Zinsen = Kapital · Zinssatz · Laufzeit in Jahren"],
+["Einmalige vs. laufende Kosten","Einmalig: Anschaffung, Installation, Schulung<br>Laufend: Strom, Wartung, Lizenzabo, Support"],
+["Total Cost of Ownership (TCO)","Alle Kosten über die gesamte Nutzungsdauer: Anschaffung + Betrieb + Entsorgung"],
+["Leasing: Grundprinzip","Leasinggeber kauft das Gut und überlässt es dem Leasingnehmer gegen monatliche Raten für eine feste Laufzeit"],
+["Leasing: Eigentümer und Besitzer","Eigentümer bleibt der Leasinggeber, Besitzer ist der Leasingnehmer"],
+["Eigentum vs. Besitz","Eigentum = rechtliche Herrschaft („gehört mir“)<br>Besitz = tatsächliche Herrschaft („habe ich“)"],
+["Vorteile Leasing","schont Liquidität, feste kalkulierbare Raten, aktuelle Technik, Raten als Betriebsausgabe, oft Service inklusive"],
+["Nachteile Leasing","insgesamt teurer als Barkauf, kein Eigentum, feste Laufzeit, Auflagen zu Nutzung und Rückgabe"],
+["Kaufoption","Recht (keine Pflicht) des Leasingnehmers, das Gut am Laufzeitende zum vereinbarten Restwert zu kaufen"],
+["Leasing-Gesamtkosten","Rate · Laufzeit in Monaten (+ Sonderzahlung) (+ Restwert bei Ausübung der Kaufoption)"],
+["Barkauf","Sofortige Zahlung aus eigenen Mitteln: günstigste Variante, Skonto möglich, aber Kapital gebunden"],
+["Kreditfinanzierung","Kauf mit geliehenem Geld: Käufer wird Eigentümer, zahlt Tilgung plus Zinsen"],
+["Miete","Kurzfristige, kündbare Gebrauchsüberlassung; Vermieter trägt Instandhaltung; langfristig am teuersten"],
+["Pay-per-Use","Bezahlung nach tatsächlicher Nutzung (pro Seite, Stunde, GB, Nutzer) statt Kauf"],
+["Vorteile Pay-per-Use","keine Investition, Kosten passen zur Nutzung, gut skalierbar, Wartung beim Anbieter"],
+["Nachteile Pay-per-Use","bei hoher Nutzung teuer, Abhängigkeit vom Anbieter, Kosten schwer planbar"],
+["Liquidität","Fähigkeit eines Unternehmens, seine Zahlungsverpflichtungen fristgerecht zu erfüllen"],
+["Einfacher Kostenvergleich","Gesamtkosten aller Varianten über denselben Zeitraum berechnen und gegenüberstellen"],
+["Preis-Leistungs-Verhältnis","Preis ÷ Leistungseinheit (z. B. EUR pro TB) → je kleiner, desto besser"],
+["Quantitativer Angebotsvergleich","Vergleich messbarer Größen, vor allem des Bezugspreises"],
+["Qualitativer Angebotsvergleich","Vergleich nicht in Geld messbarer Kriterien: Qualität, Lieferzeit, Service, Zuverlässigkeit, Garantie, Image, Umwelt"],
+["Schema Bezugskalkulation","Listeneinkaufspreis − Rabatt = Zieleinkaufspreis − Skonto = Bareinkaufspreis + Bezugskosten = Bezugspreis"],
+["Rabatt","Preisnachlass auf den Listenpreis (Mengen-, Treue-, Wiederverkäuferrabatt)"],
+["Skonto","Preisnachlass bei Zahlung innerhalb einer Frist, berechnet vom Zieleinkaufspreis"],
+["Bezugskosten","Kosten der Beschaffung: Fracht, Rollgeld, Verpackung, Transportversicherung, Zoll"],
+["Rollgeld","Transportkosten zwischen Verkäufer bzw. Käufer und Versand- bzw. Empfangsstation"],
+["frei Haus","Verkäufer trägt alle Transportkosten → Bezugskosten 0"],
+["ab Werk / ab Lager","Käufer trägt alle Transportkosten (Rollgeld 1 + Fracht + Rollgeld 2)"],
+["frei / frachtfrei","Verkäufer trägt Rollgeld 1 und Fracht, Käufer nur Rollgeld 2"],
+["unfrei","Verkäufer trägt Rollgeld 1, Käufer Fracht und Rollgeld 2"],
+["Nutzwertanalyse","Entscheidungsmethode: Alternativen anhand gewichteter qualitativer und quantitativer Kriterien bewerten"],
+["Schritte der Nutzwertanalyse","Kriterien festlegen → gewichten (Summe 100 %) → Punkte vergeben → Punkte · Gewicht → summieren → höchsten Nutzwert wählen"],
+["Gewichteter Punktwert","Punkte · Gewichtung<br>z. B. 3 Punkte · 20 % = 0,6"],
+["Vorteile Nutzwertanalyse","nachvollziehbare Entscheidung, nicht-monetäre Kriterien einbezogen, viele Alternativen vergleichbar"],
+["Nachteile Nutzwertanalyse","subjektive Gewichtung und Bewertung, Scheingenauigkeit, Ergebnis über Gewichte beeinflussbar"],
+["K.-o.-Kriterium","Mindestanforderung, die erfüllt sein muss; sonst scheidet die Alternative unabhängig von der Punktzahl aus"],
+["Amortisationsdauer","Investition bzw. Mehrpreis ÷ Einsparung pro Periode → aufrunden"],
+["Make or Buy","Entscheidung zwischen Eigenerstellung und Fremdbezug durch Vergleich der Gesamtkosten (und qualitativer Aspekte)"],
+["Lizenzanzahl, ab der Eigenentwicklung günstiger ist","Kosten Eigenentwicklung ÷ Kosten einer Lizenz im Zeitraum → nächste ganze Zahl darüber"],
+["Lineare Abschreibung pro Monat","Anschaffungskosten ÷ (Nutzungsdauer in Jahren · 12)"],
+["Jahrespauschale pro Monat","Jahresbetrag ÷ 12"],
+["Wertschöpfung","Wert der erstellten Leistungen (Umsatz) − Vorleistungen (eingekaufte Waren und Fremdleistungen)"],
+["Wertschöpfung im Systemhaus steigern","eigene Dienstleistungen: Beratung, Konzeption, Einrichtung, Schulung, Wartungsverträge, Managed Services"],
+["Gründe für einen teureren Lieferanten","kürzere Lieferzeit, bessere Qualität, Service/Kulanz, Zuverlässigkeit, Garantie, bewährte Geschäftsbeziehung, Nachhaltigkeit"],
+["Cloud/SaaS: Kostenstruktur","keine Anschaffung, laufende Abo-Gebühr je Nutzer und Monat → Investition wird zu Betriebskosten"],
+["On-Premise: Kostenstruktur","hohe Anschaffung (Server, Lizenzen), eigene Betriebskosten (Strom, Administration, Wartung, Räume)"],
+["Anschaffungsnebenkosten","Kosten, um ein Gut betriebsbereit zu machen (Transport, Montage, Einrichtung); gehören zu den Anschaffungskosten"],
+["Gewichtung als Faktor statt %","z. B. Preis 11, Lieferzeit 8 → gewichtete Punkte = Punkte · Faktor (IHK Herbst 2022)"],
+["Kosten-Nutzen-Abwägung","Nicht nur Kosten vergleichen, sondern auch Nutzen wie Zeitersparnis, Leistung, Sicherheit, Zufriedenheit"],
+["Energiekosten als Betriebskosten","Leistung in kW · Betriebsstunden · Preis je kWh (siehe 3.03)"]
+];
+
+var kDone=store.get("kDone",{});
+var kOrder=store.get("kOrder",null);
+var kPos=store.get("kPos",0);
+var kMode=store.get("kMode","all");
+function kInit(){var ids=CARDS.map(function(c,i){return i});if(kMode==="wrong"){ids=ids.filter(function(i){return kDone[i]==="n"})}if(!kOrder||kOrder.length!==ids.length||kOrder.some(function(i){return ids.indexOf(i)<0})){kOrder=ids}if(kPos>=kOrder.length)kPos=0}
+function kSave(){store.set("kDone",kDone);store.set("kOrder",kOrder);store.set("kPos",kPos);store.set("kMode",kMode)}
+function kRender(){kInit();var y=0,n=0;CARDS.forEach(function(c,i){if(kDone[i]==="y")y++;else if(kDone[i]==="n")n++});$("kStat").innerHTML=(kMode==="wrong"?"Modus: nur nicht gewusste · ":"")+"Karte "+(kOrder.length?kPos+1:0)+" von "+kOrder.length+" · gewusst "+y+" · nicht gewusst "+n+" · offen "+(CARDS.length-y-n);$("kBar").style.width=(y/CARDS.length*100)+"%";$("kCard").classList.remove("turn");if(!kOrder.length){$("kF").innerHTML="Keine Karten in diesem Modus. Super!";$("kB").innerHTML="Wechsle zu „Alle Karten“.";return}var c=CARDS[kOrder[kPos]];var st=kDone[kOrder[kPos]];setTimeout(function(){$("kF").innerHTML="<div>"+c[0]+(st?'<br><span class="pill" style="margin-top:8px">'+(st==="y"?"gewusst":"nicht gewusst")+"</span>":"")+"</div>";$("kB").innerHTML="<div>"+c[1]+"</div>"},kAnimating?200:0);kAnimating=false;kSave()}
+var kAnimating=false;
+$("kCard").addEventListener("click",function(){$("kCard").classList.toggle("turn")});
+function kMark(v){if(!kOrder.length)return;kDone[kOrder[kPos]]=v;if(kMode==="wrong"&&v==="y"){kOrder.splice(kPos,1);if(kPos>=kOrder.length)kPos=0}else{kPos=(kPos+1)%kOrder.length}kAnimating=$("kCard").classList.contains("turn");kRender()}
+$("kYes").addEventListener("click",function(){kMark("y")});
+$("kNo").addEventListener("click",function(){kMark("n")});
+$("kNext").addEventListener("click",function(){if(kOrder.length){kPos=(kPos+1)%kOrder.length;kAnimating=$("kCard").classList.contains("turn");kRender()}});
+$("kPrev").addEventListener("click",function(){if(kOrder.length){kPos=(kPos-1+kOrder.length)%kOrder.length;kAnimating=$("kCard").classList.contains("turn");kRender()}});
+$("kMix").addEventListener("click",function(){kInit();kOrder=shuffle(kOrder);kPos=0;kRender()});
+$("kWrong").addEventListener("click",function(){kMode="wrong";kOrder=null;kPos=0;kInit();kOrder=shuffle(kOrder);kRender()});
+$("kAll").addEventListener("click",function(){kMode="all";kOrder=null;kPos=0;kRender()});
+$("kReset").addEventListener("click",function(){kDone={};kMode="all";kOrder=null;kPos=0;kRender()});
+
+var QZ=[
+["Welche Reihenfolge der Bezugskalkulation ist richtig?",["Listeneinkaufspreis − Rabatt − Skonto + Bezugskosten","Listeneinkaufspreis − Skonto − Rabatt + Bezugskosten","Listeneinkaufspreis + Bezugskosten − Rabatt − Skonto","Bareinkaufspreis − Rabatt + Skonto"],0,"Erst Rabatt (→ Zieleinkaufspreis), dann Skonto (→ Bareinkaufspreis), dann Bezugskosten (→ Bezugspreis)."],
+["Wovon wird der Skonto berechnet?",["vom Zieleinkaufspreis","vom Listeneinkaufspreis","vom Bezugspreis","von den Bezugskosten"],0,"Skonto ist ein Nachlass für schnelle Zahlung und wird auf den Betrag nach Rabatt angewendet."],
+["Listenpreis 1.000 EUR, 10 % Rabatt, 2 % Skonto. Wie hoch ist der Bareinkaufspreis?",["882,00 EUR","880,00 EUR","900,00 EUR","898,00 EUR"],0,"1.000 − 100 = 900 Zieleinkaufspreis; 900 − 18 = 882 EUR."],
+["Was bedeutet die Lieferbedingung „frei Haus“?",["Der Verkäufer trägt alle Transportkosten","Der Käufer trägt alle Transportkosten","Der Käufer trägt nur das Rollgeld ab Empfangsstation","Der Käufer trägt nur die Fracht"],0,"Frei Haus: Ware kommt kostenfrei beim Käufer an, Bezugskosten = 0."],
+["Was bedeutet „ab Werk“?",["Der Käufer trägt alle Transportkosten","Der Verkäufer trägt alle Transportkosten","Der Verkäufer trägt nur die Fracht","Die Kosten werden geteilt"],0,"Ab Werk/ab Lager: Der Käufer holt bzw. zahlt den gesamten Transport."],
+["Welche Kosten trägt der Käufer bei „frachtfrei“?",["nur das Rollgeld ab Empfangsstation","Fracht und Rollgeld 2","alle Kosten","keine Kosten"],0,"Frei/frachtfrei: Verkäufer zahlt Rollgeld 1 und Fracht, Käufer das Rollgeld 2."],
+["Welche Kosten trägt der Käufer bei „unfrei“?",["Fracht und Rollgeld ab Empfangsstation","nur Rollgeld 1","alle Kosten","keine Kosten"],0,"Unfrei: Verkäufer bringt die Ware bis zur Versandstation, ab dort zahlt der Käufer."],
+["Rollgeld 1 = 45 EUR, Fracht = 100 EUR, Rollgeld 2 = 55 EUR je 100 Stück. Bezugskosten je Stück bei „ab Werk“?",["2,00 EUR","0,55 EUR","1,55 EUR","200,00 EUR"],0,"(45 + 100 + 55) ÷ 100 = 2,00 EUR je Stück."],
+["Gleiche Spedition, Lieferbedingung „frachtfrei“. Bezugskosten je Stück?",["0,55 EUR","2,00 EUR","1,45 EUR","0,00 EUR"],0,"Käufer zahlt nur Rollgeld 2: 55 ÷ 100 = 0,55 EUR."],
+["IHK F 2023: Tech-ware, 1.071,00 EUR, 20 % Rabatt, 2 % Skonto, ab Werk (2,00 EUR/Stück). Bezugspreis?",["841,66 EUR","839,66 EUR","856,80 EUR","843,80 EUR"],0,"1.071 − 214,20 = 856,80; − 17,14 = 839,66; + 2,00 = 841,66 EUR."],
+["Welches Kriterium ist qualitativ?",["Lieferzuverlässigkeit","Bezugspreis","Skontosatz","Frachtkosten"],0,"Zuverlässigkeit lässt sich nicht direkt in Geld ausdrücken. Die anderen sind quantitativ."],
+["Welches Kriterium ist quantitativ?",["Bezugspreis","Kulanz","Image","Qualität"],0,"Der Bezugspreis ist eine messbare Geldgröße."],
+["Welcher Grund spricht für einen Lieferanten mit höherem Bezugspreis?",["deutlich kürzere Lieferzeit","höherer Rabatt beim Konkurrenten","längere Lieferzeit","schlechtere Garantie"],0,"Qualitative Vorteile wie Lieferzeit, Qualität oder Service können einen höheren Preis rechtfertigen."],
+["Welche Kosten sind fix?",["monatliche Leasingrate","Toner je gedruckter Seite","Strom je Betriebsstunde","Pay-per-Use-Gebühr je GB"],0,"Die Leasingrate fällt unabhängig von der Nutzung an."],
+["Welche Kosten sind variabel?",["Tonerkosten je Seite","Wartungspauschale pro Jahr","Leasingrate","Miete für den Serverraum"],0,"Je mehr gedruckt wird, desto höher die Tonerkosten."],
+["Fixkosten 100 EUR, variable Kosten 0,02 EUR je Seite, 5.000 Seiten. Gesamtkosten?",["200 EUR","100 EUR","10.000 EUR","102 EUR"],0,"100 + 0,02 · 5.000 = 100 + 100 = 200 EUR."],
+["Drucker A: 30 EUR + 0,03 EUR/Seite, Drucker B: 80 EUR + 0,01 EUR/Seite. Kritische Menge?",["2.500 Seiten","1.000 Seiten","5.000 Seiten","2.750 Seiten"],0,"(80 − 30) ÷ (0,03 − 0,01) = 50 ÷ 0,02 = 2.500 Seiten."],
+["Welcher Drucker aus der vorigen Frage ist bei 4.000 Seiten pro Monat günstiger?",["B","A","beide gleich","nicht bestimmbar"],0,"Oberhalb der kritischen Menge gewinnt die Variante mit den geringeren variablen Kosten: A 150 EUR, B 120 EUR."],
+["Was passiert mit den fixen Kosten pro Stück, wenn die Menge steigt?",["sie sinken","sie steigen","sie bleiben gleich","sie werden variabel"],0,"Fixkostendegression: Der gleiche Fixbetrag verteilt sich auf mehr Stück."],
+["Wer ist beim Leasing Eigentümer des Leasingguts?",["der Leasinggeber","der Leasingnehmer","der Hersteller","die Bank des Leasingnehmers"],0,"Der Leasinggeber kauft das Gut und bleibt Eigentümer."],
+["Wer ist beim Leasing Besitzer?",["der Leasingnehmer","der Leasinggeber","niemand","der Hersteller"],0,"Der Leasingnehmer hat die tatsächliche Herrschaft und nutzt das Gut."],
+["Welcher Vorteil spricht für Leasing?",["Liquidität bleibt erhalten","Leasing ist immer billiger als Kauf","man wird sofort Eigentümer","keine Vertragsbindung"],0,"Es muss kein großer Betrag auf einmal bezahlt werden."],
+["Welcher Nachteil gehört zum Leasing?",["in Summe teurer als Barkauf","hohe Einmalzahlung","veraltete Technik ist garantiert","keine festen Raten"],0,"Der Leasinggeber verlangt Zinsen, Risiko und Gewinn in den Raten."],
+["Was ist eine Kaufoption beim Leasing?",["das Recht, das Gut am Ende zum Restwert zu kaufen","die Pflicht, das Gut am Ende zu kaufen","ein Rabatt beim Abschluss","eine Versicherung gegen Diebstahl"],0,"Option heißt: Recht, aber keine Pflicht."],
+["IHK F 2023: Kauf 300.000 EUR oder 60 Raten à 6.000 EUR. Wie viel teurer ist Leasing?",["60.000 EUR","6.000 EUR","300.000 EUR","0 EUR"],0,"60 · 6.000 = 360.000; 360.000 − 300.000 = 60.000 EUR."],
+["Leasingrate 450 EUR, 36 Monate, Restwert bei Kaufoption 1.000 EUR. Gesamtkosten mit Kauf?",["17.200 EUR","16.200 EUR","1.450 EUR","16.650 EUR"],0,"450 · 36 = 16.200 + 1.000 = 17.200 EUR."],
+["Kredit 20.000 EUR, 5 % Zinsen pro Jahr auf den vollen Betrag, 3 Jahre. Zinsen?",["3.000 EUR","1.000 EUR","300 EUR","5.000 EUR"],0,"20.000 · 0,05 · 3 = 3.000 EUR."],
+["Wann ist Pay-per-Use besonders sinnvoll?",["bei geringer oder stark schwankender Nutzung","bei sehr hoher, gleichmäßiger Nutzung","wenn Eigentum wichtig ist","wenn keine Internetverbindung besteht"],0,"Bezahlt wird nur, was genutzt wird. Bei Dauerlast ist Kauf meist günstiger."],
+["Welche Aussage zu Pay-per-Use stimmt?",["Es fallen keine Anschaffungskosten an","Man wird Eigentümer der Hardware","Die Kosten sind immer konstant","Es ist immer billiger als Kauf"],0,"Der Anbieter stellt die Leistung bereit, der Kunde zahlt nach Verbrauch."],
+["Wie viel ergeben die Gewichtungen einer Nutzwertanalyse in Summe?",["100 %","50 %","beliebig","Anzahl der Kriterien"],0,"Bei Prozentgewichten muss die Summe 100 % sein."],
+["Ein Kriterium hat 20 % Gewicht, die Alternative erhält 3 Punkte. Gewichtete Punkte?",["0,6","60","23","6,67"],0,"3 · 0,20 = 0,6."],
+["Gewichte 40 %, 30 %, 30 %; Punkte 2, 3, 4. Nutzwert?",["2,9","9","3,0","2,7"],0,"0,8 + 0,9 + 1,2 = 2,9."],
+["Was ist ein Nachteil der Nutzwertanalyse?",["subjektive Gewichtung und Punktvergabe","kann keine qualitativen Kriterien abbilden","nur zwei Alternativen vergleichbar","nur für Preise geeignet"],0,"Wer gewichtet, beeinflusst das Ergebnis."],
+["Wann ist eine Nutzwertanalyse dem reinen Preisvergleich überlegen?",["wenn auch nicht-monetäre Kriterien wichtig sind","wenn nur der Preis zählt","wenn es nur ein Angebot gibt","nie"],0,"Die NWA bezieht qualitative Kriterien wie Ergonomie oder Service ein."],
+["IHK H 2022: Gewicht Bezugspreis 11, Bewertung 3 Punkte. Gewichtete Punkte?",["33","14","3,67","8"],0,"Gewicht als Faktor: 11 · 3 = 33."],
+["Ein Angebot hat den höchsten Nutzwert, ist aber eine reine Cloud-Lösung. Gefordert ist on-premise. Was gilt?",["Das Angebot scheidet aus (K.-o.-Kriterium)","Es gewinnt trotzdem","Man halbiert die Punkte","Man verlängert die Laufzeit"],0,"So war es in F 2024: Die Mindestanforderung schließt die SaaS-Lösung aus."],
+["Investition 5.000 EUR, Einsparung 400 EUR pro Monat. Amortisationsdauer?",["13 Monate","12 Monate","12,5 Monate","125 Monate"],0,"5.000 ÷ 400 = 12,5 → aufrunden auf 13 Monate."],
+["IHK F 2022: Eigenentwicklung 1.005.000 EUR, Lizenz 25 EUR/Jahr, 10 Jahre. Ab welcher Lizenzanzahl ist Eigenentwicklung günstiger?",["ab 4.021","ab 4.020","ab 40.200","ab 402"],0,"Je Lizenz 250 EUR; 1.005.000 ÷ 250 = 4.020 → Gleichstand; günstiger ab 4.021."],
+["Wie viel kostet eine Lizenz zu 25 EUR pro Jahr über 10 Jahre?",["250 EUR","25 EUR","2,50 EUR","2.500 EUR"],0,"25 · 10 = 250 EUR."],
+["Was beschreibt Make or Buy?",["Eigenerstellung oder Fremdbezug","Kauf oder Leasing","Rabatt oder Skonto","Kredit oder Miete"],0,"Make = selbst machen, Buy = einkaufen."],
+["SSD A 80 EUR/1 TB, B 140 EUR/2 TB, C 250 EUR/4 TB. Welche hat das beste Preis-Leistungs-Verhältnis?",["C mit 62,50 EUR/TB","A mit 80 EUR/TB","B mit 70 EUR/TB","alle gleich"],0,"Preis ÷ TB: 80, 70 und 62,50 EUR. Der kleinste Wert ist am besten."],
+["Wie berechnet man die Wertschöpfung?",["Umsatz − Vorleistungen","Umsatz − Gewinn","Kosten + Gewinn","Umsatz · Gewinnmarge"],0,"Wertschöpfung ist der selbst geschaffene Mehrwert."],
+["Umsatz 50.000 EUR, Vorleistungen 32.000 EUR. Wertschöpfung?",["18.000 EUR","82.000 EUR","32.000 EUR","50.000 EUR"],0,"50.000 − 32.000 = 18.000 EUR."],
+["Womit steigert ein Systemhaus seine Wertschöpfung?",["mit eigenen Dienstleistungen wie Beratung und Einrichtung","mit reinem Weiterverkauf zu Einkaufspreisen","mit höheren Einkaufspreisen","mit mehr Fremdleistungen"],0,"Eigene Leistungen schaffen Wert über die eingekaufte Ware hinaus."],
+["PC 720 EUR, Nutzungsdauer 3 Jahre. Abschreibung pro Monat?",["20,00 EUR","240,00 EUR","60,00 EUR","7,20 EUR"],0,"720 ÷ 36 Monate = 20 EUR."],
+["Monitor 450 EUR mit 5 % Rabatt. Preis nach Rabatt?",["427,50 EUR","445,00 EUR","472,50 EUR","405,00 EUR"],0,"450 · 0,95 = 427,50 EUR."],
+["427,50 EUR auf 4 Jahre verteilt. Betrag pro Monat (2 Nachkommastellen)?",["8,91 EUR","106,88 EUR","35,63 EUR","9,38 EUR"],0,"427,50 ÷ 48 = 8,906 → 8,91 EUR."],
+["Wartungspauschale 1.200 EUR pro Jahr. Anteil pro Monat?",["100 EUR","120 EUR","1.200 EUR","12 EUR"],0,"1.200 ÷ 12 = 100 EUR."],
+["Softwareleasing 50 EUR pro Monat und Arbeitsplatz, 5 Arbeitsplätze. Monatliche Kosten?",["250 EUR","50 EUR","600 EUR","3.000 EUR"],0,"50 · 5 = 250 EUR."],
+["Zu welcher Kostenart gehören Transport und Einrichtung eines neuen Servers?",["Anschaffungskosten (Nebenkosten)","Betriebskosten","Finanzierungskosten","Lizenzkosten"],0,"Kosten, um ein Gut betriebsbereit zu machen, zählen zu den Anschaffungskosten."],
+["Welche Kosten sind typische Betriebskosten?",["Stromkosten","Kaufpreis","Installationskosten","Lieferkosten bei Anschaffung"],0,"Strom fällt laufend während der Nutzung an."],
+["Was bedeutet TCO?",["Gesamtkosten über die gesamte Nutzungsdauer","nur der Kaufpreis","nur die Stromkosten","Steuern beim Kauf"],0,"Total Cost of Ownership umfasst Anschaffung, Betrieb und Entsorgung."],
+["Welche Kosten sind Finanzierungskosten?",["Kreditzinsen","Tonerkosten","Lizenzkosten","Stromkosten"],0,"Zinsen und Gebühren sind der Preis für geliehenes Kapital."],
+["Welche Lizenzform verursacht laufende Lizenzkosten?",["Abonnement (Subscription)","Kauflizenz (perpetual)","OEM-Lizenz beim Gerätekauf","Open-Source-Lizenz ohne Gebühr"],0,"Ein Abo wird monatlich oder jährlich bezahlt."],
+["Wie verändert ein Umstieg von On-Premise auf SaaS die Kostenstruktur?",["Investitionen werden zu laufenden Betriebskosten","Die Anschaffungskosten steigen","Es fallen keine Kosten mehr an","Die Stromkosten im eigenen Serverraum steigen"],0,"Statt Server und Lizenzen zu kaufen, zahlt man eine Gebühr je Nutzer und Monat."],
+["Was beschreibt Liquidität?",["Fähigkeit, Zahlungen fristgerecht zu leisten","Höhe des Gewinns","Wert aller Maschinen","Anzahl der Mitarbeiter"],0,"Leasing und Pay-per-Use schonen die Liquidität."],
+["Ein Mitarbeiter nutzt einen gemieteten Laptop. Was ist er rechtlich?",["Besitzer","Eigentümer","Leasinggeber","Hersteller"],0,"Er hat den Laptop, er gehört ihm aber nicht."],
+["Warum ist ein Kreditkauf teurer als ein Barkauf?",["wegen Zinsen und Gebühren","wegen höherem Rabatt","wegen niedrigerer Bezugskosten","er ist nicht teurer"],0,"Zum Kaufpreis kommen die Finanzierungskosten."],
+["Welche Kombination beschreibt einen „einfachen Kostenvergleich“ richtig?",["Gesamtkosten aller Varianten über denselben Zeitraum","nur die monatlichen Raten vergleichen","nur den Kaufpreis vergleichen","Kosten verschiedener Zeiträume vergleichen"],0,"Nur gleiche Zeiträume sind vergleichbar."],
+["Welche Aussage zur Amortisation stimmt?",["Das Ergebnis wird immer aufgerundet","Das Ergebnis wird immer abgerundet","Nur volle Jahre zählen","Sie ist Umsatz minus Kosten"],0,"Erst nach dem vollen Zeitraum ist die Investition wieder eingespielt."],
+["Welche Angabe gehört NICHT in einen quantitativen Angebotsvergleich?",["Kulanzverhalten des Lieferanten","Skonto","Bezugskosten","Listenpreis"],0,"Kulanz ist ein qualitatives Kriterium."]
+];
+
+var qState=store.get("qState",null);
+function qFresh(ids){return{order:shuffle(ids),pos:0,ans:{},opt:{}}}
+if(!qState||!qState.order||qState.order.some(function(i){return i>=QZ.length}))qState=qFresh(QZ.map(function(q,i){return i}));
+function qSave(){store.set("qState",qState)}
+function qRender(){var tot=qState.order.length,done=0,right=0;qState.order.forEach(function(i){if(qState.ans[i]!==undefined){done++;if(qState.ans[i]===QZ[i][2])right++}});$("qStat").textContent="Frage "+Math.min(qState.pos+1,tot)+" von "+tot+" · beantwortet "+done+" · richtig "+right+(done?" ("+Math.round(right/done*100)+" %)":"");$("qBar").style.width=(done/tot*100)+"%";var box=$("qBox");if(qState.pos>=tot){var wrong=qState.order.filter(function(i){return qState.ans[i]!==QZ[i][2]}).length;box.innerHTML='<h2>Auswertung</h2><p>Du hast <b>'+right+' von '+tot+'</b> Fragen richtig beantwortet ('+Math.round(right/tot*100)+' %).</p><p>'+(wrong?'Mit „Falsche wiederholen“ übst du die '+wrong+' falsch beantworteten Fragen noch einmal.':'Alles richtig. Sehr gut!')+'</p>';$("qNext").style.display="none";var best=store.get("qBest",0);if(tot===QZ.length&&right>best)store.set("qBest",right);qSave();return}$("qNext").style.display="";var i=qState.order[qState.pos],q=QZ[i];if(!qState.opt[i])qState.opt[i]=shuffle([0,1,2,3]);var h='<div class="q">'+esc(q[0])+'</div>';qState.opt[i].forEach(function(o){h+='<button class="opt" data-o="'+o+'">'+esc(q[1][o])+'</button>'});h+='<div id="qFb"></div>';box.innerHTML=h;box.querySelectorAll(".opt").forEach(function(b){b.addEventListener("click",function(){qAnswer(i,+b.dataset.o)})});if(qState.ans[i]!==undefined)qShow(i);$("qNext").disabled=qState.ans[i]===undefined;qSave()}
+function qShow(i){var a=qState.ans[i],q=QZ[i];$("qBox").querySelectorAll(".opt").forEach(function(b){var o=+b.dataset.o;b.disabled=true;if(o===q[2])b.classList.add("r");else if(o===a)b.classList.add("w")});var ok=a===q[2];$("qFb").innerHTML='<div class="fb '+(ok?"r":"w")+'"><b>'+(ok?"Richtig.":"Leider falsch. Richtig ist: "+esc(q[1][q[2]]))+'</b><br>'+esc(q[3])+'</div>'}
+function qAnswer(i,o){if(qState.ans[i]!==undefined)return;qState.ans[i]=o;qShow(i);$("qNext").disabled=false;qSave();var tot=qState.order.length,done=0,right=0;qState.order.forEach(function(k){if(qState.ans[k]!==undefined){done++;if(qState.ans[k]===QZ[k][2])right++}});$("qStat").textContent="Frage "+(qState.pos+1)+" von "+tot+" · beantwortet "+done+" · richtig "+right+" ("+Math.round(right/done*100)+" %)";$("qBar").style.width=(done/tot*100)+"%"}
+$("qNext").addEventListener("click",function(){qState.pos++;qRender()});
+$("qNew").addEventListener("click",function(){qState=qFresh(QZ.map(function(q,i){return i}));qRender()});
+$("qWrong").addEventListener("click",function(){var w=qState.order.filter(function(i){return qState.ans[i]!==undefined&&qState.ans[i]!==QZ[i][2]});if(!w.length){$("qBox").insertAdjacentHTML("afterbegin",'<div class="fb r" style="margin-bottom:10px">Keine falsch beantworteten Fragen vorhanden.</div>');return}qState=qFresh(w);qRender()});
+
+function T(text,unit,dec){return{label:text,unit:unit,dec:dec}}
+function tbl(head,rows){return'<div class="tw"><table><tr>'+head.map(function(h){return"<th>"+h+"</th>"}).join("")+"</tr>"+rows.map(function(r){return"<tr>"+r.map(function(c){return"<td>"+c+"</td>"}).join("")+"</tr>"}).join("")+"</table></div>"}
+function eur(x){return fmtF(x,2)+" EUR"}
+var LB={"frei Haus":[0,0,0],"frachtfrei":[0,0,1],"unfrei":[0,1,1],"ab Werk":[1,1,1]};
+var GEN={
+bezug:{title:"Bezugskalkulation: günstigsten Lieferanten ermitteln",points:10,make:function(){var names=["NoteMax GmbH","Bürotech AG","IT-Direkt KG"],terms=shuffle(["frei Haus","frachtfrei","unfrei","ab Werk"]);return{menge:pick([100,200,500,1000]),r1:pick([30,40,45,50]),fr:pick([80,100,120,150]),r2:pick([40,50,55,60]),s:names.map(function(n,i){return{n:n,lp:rnd(pick([780,820,850,880,900,950,990,1050,1100])+pick([0,0.25,0.5,0.9,0.99]),2),ra:pick([0,0,5,10,15,20]),sk:pick([0,2,3]),lb:terms[i]}})}},
+render:function(p){return{intro:"Für die Ausstattung neuer Arbeitsplätze sollen "+fmt(p.menge)+" Notebooks beschafft werden. Drei Lieferanten haben Angebote abgegeben. Für alle Angebote transportiert dieselbe Spedition.",given:tbl(["","Listeneinkaufspreis/Stück","Rabatt","Skonto","Lieferbedingung"],p.s.map(function(s){return[s.n,eur(s.lp),s.ra+" %",s.sk+" %",s.lb]}))+"Spedition je 100 Stück: Rollgeld bis Verladestation "+p.r1+" EUR · Fracht "+p.fr+" EUR · Rollgeld ab Entladestation "+p.r2+" EUR",subs:[{t:"a) Ermitteln Sie für jeden Lieferanten den Bezugspreis pro Notebook (Beträge auf 2 Nachkommastellen).",pt:9},{t:"b) Nennen Sie den Lieferanten mit dem günstigsten Bezugspreis.",pt:1}]}},
+solve:function(p){var steps=[],ans=[],best=null;var per=[p.r1/100,p.fr/100,p.r2/100];steps.push("Bezugskosten je Stück: Rollgeld 1 = "+eur(per[0])+", Fracht = "+eur(per[1])+", Rollgeld 2 = "+eur(per[2]));p.s.forEach(function(s){var ra=rnd(s.lp*s.ra/100,2),ze=rnd(s.lp-ra,2),sk=rnd(ze*s.sk/100,2),be=rnd(ze-sk,2),m=LB[s.lb],bk=rnd(m[0]*per[0]+m[1]*per[1]+m[2]*per[2],2),bp=rnd(be+bk,2);steps.push("<b>"+s.n+"</b> ("+s.lb+"): "+eur(s.lp)+" − "+s.ra+" % Rabatt ("+eur(ra)+") = Zieleinkaufspreis "+eur(ze)+" − "+s.sk+" % Skonto ("+eur(sk)+") = Bareinkaufspreis "+eur(be)+" + Bezugskosten "+eur(bk)+" = <b>"+eur(bp)+"</b>");ans.push({l:"Bezugspreis "+s.n,u:"EUR",v:bp,tol:0.02});if(!best||bp<best.v)best={n:s.n,v:bp}});ans.push({l:"Günstigster Lieferant",u:"",sel:p.s.map(function(s){return s.n}),v:best.n});steps.push("Günstigster Bezugspreis: <b>"+best.n+"</b> mit "+eur(best.v));return{ans:ans,steps:steps,note:"Bewertung wie F 2023: je ausgefülltes Feld Teilpunkte, Folgefehler werden nicht doppelt abgezogen. Lieferbedingungen: frei Haus = keine Kosten, frachtfrei = Rollgeld 2, unfrei = Fracht + Rollgeld 2, ab Werk = alles."}}},
+nwa:{title:"Nutzwertanalyse für neue Arbeitsplatzrechner",points:10,make:function(){var crit=shuffle(["Preis","Leistung","Ergonomie","Energieverbrauch","Service/Garantie","Platzbedarf","Lieferzeit","Erweiterbarkeit"]).slice(0,4),w=pick([[30,25,25,20],[40,30,20,10],[35,25,20,20],[25,25,30,20],[20,30,30,20]]),o;do{o=[0,1,2].map(function(){return crit.map(function(){return 1+Math.floor(Math.random()*10)})});var su=o.map(function(r){return rnd(r.reduce(function(a,v,i){return a+v*w[i]/100},0),2)});var mx=Math.max.apply(null,su)}while(su.filter(function(x){return x===mx}).length>1);return{c:crit,w:w,o:o,n:["Notebook","All-in-One-PC","Desktop-PC"]}},
+render:function(p){return{intro:"Ein Kunde möchte seine Arbeitsplätze modernisieren. Drei Gerätevarianten wurden mit Punkten von 1 (schlecht) bis 10 (sehr gut) bewertet.",given:tbl(["Kriterium","Gewichtung"].concat(p.n),p.c.map(function(c,i){return[c,p.w[i]+" %"].concat(p.o.map(function(r){return r[i]}))})),subs:[{t:"a) Berechnen Sie für jede Variante die Summe der gewichteten Punkte (2 Nachkommastellen).",pt:8},{t:"b) Nennen Sie die Variante, die nach der Nutzwertanalyse gewählt werden sollte.",pt:2}]}},
+solve:function(p){var steps=[],ans=[],best=null;p.n.forEach(function(n,j){var parts=p.c.map(function(c,i){return p.o[j][i]+" · "+fmt(p.w[i]/100,2)+" = "+fmt(rnd(p.o[j][i]*p.w[i]/100,2),2)});var s=rnd(p.o[j].reduce(function(a,v,i){return a+v*p.w[i]/100},0),2);steps.push("<b>"+n+"</b>: "+parts.join(" · ")+" → Summe <b>"+fmtF(s,2)+"</b>");ans.push({l:"Nutzwert "+n,u:"Punkte",v:s,tol:0.01});if(!best||s>best.v)best={n:n,v:s}});ans.push({l:"Gewählte Variante",u:"",sel:p.n,v:best.n});steps.push("Höchster Nutzwert: <b>"+best.n+"</b> ("+fmtF(best.v,2)+")");return{ans:ans,steps:steps,note:"Gewichtete Punkte = Punkte · Gewicht. In der Prüfung zusätzlich die Entscheidung mit Bezug zur Situation begründen."}}},
+leasing:{title:"Kauf, Leasing oder Kredit?",points:8,make:function(){var price=pick([24000,30000,36000,45000,60000]),m=pick([36,48,60]);return{n:pick([20,30,40,50]),price:price,m:m,rate:Math.round(price*pick([1.06,1.1,1.14,1.18])/m/10)*10,rest:Math.round(price*pick([0.02,0.05,0.08])/100)*100,z:pick([3,4,5,6,7])}},
+render:function(p){return{intro:"Ein Kunde benötigt "+p.n+" Notebooks. Der Lieferant bietet drei Möglichkeiten an.",given:"Barkauf: "+eur(p.price)+" gesamt · Leasing: "+p.m+" Monate zu "+eur(p.rate)+" pro Monat, Kaufoption am Ende zum Restwert von "+eur(p.rest)+" · Kredit über den vollen Kaufpreis: "+p.z+" % Zinsen pro Jahr auf den vollen Kreditbetrag, Laufzeit "+p.m/12+" Jahre",subs:[{t:"a) Berechnen Sie die Gesamtkosten des Leasings einschließlich Ausübung der Kaufoption.",pt:3},{t:"b) Berechnen Sie die Gesamtkosten der Kreditfinanzierung.",pt:3},{t:"c) Ermitteln Sie, um wie viel EUR das Leasing (mit Kaufoption) teurer ist als der Barkauf.",pt:2}]}},
+solve:function(p){var L=p.rate*p.m+p.rest,J=p.m/12,Z=rnd(p.price*p.z/100*J,2),K=rnd(p.price+Z,2),D=rnd(L-p.price,2);return{ans:[{l:"Leasing gesamt",u:"EUR",v:L,tol:0.01},{l:"Kredit gesamt",u:"EUR",v:K,tol:0.01},{l:"Mehrkosten Leasing ggü. Barkauf",u:"EUR",v:D,tol:0.01}],steps:["Leasingraten: "+eur(p.rate)+" · "+p.m+" Monate = "+eur(p.rate*p.m),"Plus Restwert Kaufoption: "+eur(p.rate*p.m)+" + "+eur(p.rest)+" = <b>"+eur(L)+"</b>","Kreditzinsen: "+eur(p.price)+" · "+p.z+" % · "+J+" Jahre = "+eur(Z),"Kredit gesamt: "+eur(p.price)+" + "+eur(Z)+" = <b>"+eur(K)+"</b>","Differenz Leasing − Barkauf: "+eur(L)+" − "+eur(p.price)+" = <b>"+eur(D)+"</b>"],note:"Für die Begründung einer Empfehlung: Leasing schont die Liquidität und bringt nach Laufzeitende neue Technik, Barkauf ist am günstigsten, Kredit bringt Eigentum gegen Zinsen."}}},
+makebuy:{title:"Make or Buy: Software selbst entwickeln oder Lizenzen kaufen?",points:5,make:function(){return{lic:pick([15,20,25,30,40]),h:pick([4000,6000,8000,12000]),wh:pick([80,100,140,200]),y:pick([5,8,10]),sr:pick([60,65,70,75,80])}},
+render:function(p){return{intro:"Ein Unternehmen plant eine Software für die automatische Konfiguration seiner Arbeitsplätze.",given:"Fremdbezug: "+eur(p.lic)+" je Lizenz und Jahr · Eigenentwicklung: "+fmt(p.h)+" Stunden Entwicklungsaufwand, Wartung "+p.wh+" Stunden pro Jahr · Betrachtungszeitraum "+p.y+" Jahre · interner Stundensatz "+eur(p.sr)+" · Lohn- und Preissteigerungen werden nicht berücksichtigt",subs:[{t:"Ermitteln Sie, ab welcher Lizenzanzahl die Eigenentwicklung über den Betrachtungszeitraum günstiger ist als der Fremdbezug. Der Rechenweg ist anzugeben.",pt:5}]}},
+solve:function(p){var E=p.h*p.sr,W=p.wh*p.y*p.sr,G=E+W,L=p.lic*p.y,x=G/L,N=Math.floor(x+1e-9)+1;return{ans:[{l:"Kosten Eigenentwicklung gesamt",u:"EUR",v:G,tol:0.01},{l:"Kosten je Lizenz im Zeitraum",u:"EUR",v:L,tol:0.01},{l:"Eigenentwicklung günstiger ab",u:"Lizenzen",v:N,tol:0}],steps:["Entwicklung: "+fmt(p.h)+" h · "+eur(p.sr)+" = "+eur(E),"Wartung: "+p.wh+" h · "+p.y+" Jahre · "+eur(p.sr)+" = "+eur(W),"Eigenentwicklung gesamt: <b>"+eur(G)+"</b>","Eine Lizenz im Zeitraum: "+eur(p.lic)+" · "+p.y+" = <b>"+eur(L)+"</b>","Gleichstand: "+eur(G)+" ÷ "+eur(L)+" = "+fmt(x,2)+" Lizenzen","Günstiger ab der nächsten ganzen Lizenz: <b>"+fmt(N)+" Lizenzen</b>"],note:"Bewertung wie F 2022: Kosten Eigenentwicklung 2 P, Kosten je Lizenz 1 P, Ergebnis 2 P."}}},
+laufend:{title:"Laufende Kosten pro Monat für CAD-Arbeitsplätze",points:7,make:function(){return{n:pick([3,4,5,6,8,10]),mon:pick([250,320,380,450,520]),pc:pick([640,720,880,1100,1250]),ra:pick([0,3,5,10]),ndm:pick([4,5]),ndp:pick([3,4]),sw:pick([30,40,50,65]),wa:pick([600,900,1200,1500])}},
+render:function(p){return{intro:"Für "+p.n+" CAD-Arbeitsplätze liegt folgendes Angebot vor. Jeder Arbeitsplatz erhält einen PC und einen Monitor.",given:"Monitor "+eur(p.mon)+" · PC "+eur(p.pc)+" · Rabatt "+p.ra+" % auf PC und Monitor · Softwareleasing "+eur(p.sw)+" pro Monat und Arbeitsplatz · Wartungspauschale "+eur(p.wa)+" pro Jahr für alle Geräte · Nutzungsdauer Monitore "+p.ndm+" Jahre, PCs "+p.ndp+" Jahre",subs:[{t:"Berechnen Sie die laufenden Kosten pro Monat für alle CAD-Arbeitsplätze. Verteilen Sie die Anschaffungskosten gleichmäßig auf die Nutzungsdauer. Geben Sie den Rechenweg an (2 Nachkommastellen).",pt:7}]}},
+solve:function(p){var f=1-p.ra/100,AM=rnd(p.n*p.mon*f,2),AP=rnd(p.n*p.pc*f,2),M=rnd(AM/(p.ndm*12),2),P=rnd(AP/(p.ndp*12),2),S=p.sw*p.n,W=rnd(p.wa/12,2),G=rnd(M+P+S+W,2);return{ans:[{l:"Monitore pro Monat",u:"EUR",v:M,tol:0.01},{l:"PCs pro Monat",u:"EUR",v:P,tol:0.01},{l:"Software pro Monat",u:"EUR",v:S,tol:0.01},{l:"Wartung pro Monat",u:"EUR",v:W,tol:0.01},{l:"Laufende Kosten gesamt",u:"EUR",v:G,tol:0.03}],steps:["Monitore: "+p.n+" · "+eur(p.mon)+" · "+fmt(f,2)+" = "+eur(AM)+" ÷ "+p.ndm*12+" Monate = <b>"+eur(M)+"</b>","PCs: "+p.n+" · "+eur(p.pc)+" · "+fmt(f,2)+" = "+eur(AP)+" ÷ "+p.ndp*12+" Monate = <b>"+eur(P)+"</b>","Software: "+p.n+" · "+eur(p.sw)+" = <b>"+eur(S)+"</b>","Wartung: "+eur(p.wa)+" ÷ 12 = <b>"+eur(W)+"</b>","Summe: "+eur(M)+" + "+eur(P)+" + "+eur(S)+" + "+eur(W)+" = <b>"+eur(G)+"</b>"],note:"Typischer Fehler: Rabatt vergessen, Nutzungsdauer in Jahren statt Monaten oder Wartung nicht durch 12 geteilt."}}},
+kritisch:{title:"Drucklösung: Kauf oder Pay-per-Use?",points:6,make:function(){var o;do{o={fa:pick([20,25,30,40]),va:pick([0.02,0.025,0.03,0.035]),fb:pick([60,75,80,100,120]),vb:pick([0.005,0.008,0.01,0.012]),m:pick([1500,2500,3000,4000,6000,8000])}}while(o.fb<=o.fa||o.vb>=o.va);return o},
+render:function(p){return{intro:"Für eine Abteilung wird ein Multifunktionsdrucker benötigt. Erwartet werden "+fmt(p.m)+" Seiten pro Monat.",given:"Variante A (Kauf, umgelegt): "+eur(p.fa)+" pro Monat + "+fmt(p.va,3)+" EUR je Seite für Toner und Papier · Variante B (Managed Print, Pay-per-Use): "+eur(p.fb)+" Grundgebühr pro Monat + "+fmt(p.vb,3)+" EUR je Seite",subs:[{t:"a) Berechnen Sie die monatlichen Kosten beider Varianten bei der erwarteten Seitenzahl.",pt:2},{t:"b) Berechnen Sie die kritische Seitenzahl, ab der Variante B günstiger ist, und nennen Sie die günstigere Variante bei der erwarteten Seitenzahl.",pt:4}]}},
+solve:function(p){var KA=rnd(p.fa+p.va*p.m,2),KB=rnd(p.fb+p.vb*p.m,2),x=(p.fb-p.fa)/(p.va-p.vb),N=Math.floor(x+1e-9)+1,best=KA<KB?"Variante A":KA>KB?"Variante B":"beide gleich";return{ans:[{l:"Kosten Variante A",u:"EUR",v:KA,tol:0.01},{l:"Kosten Variante B",u:"EUR",v:KB,tol:0.01},{l:"B günstiger ab",u:"Seiten",v:N,tol:1},{l:"Günstiger bei "+fmt(p.m)+" Seiten",u:"",sel:["Variante A","Variante B","beide gleich"],v:best}],steps:["A: "+eur(p.fa)+" + "+fmt(p.va,3)+" · "+fmt(p.m)+" = <b>"+eur(KA)+"</b>","B: "+eur(p.fb)+" + "+fmt(p.vb,3)+" · "+fmt(p.m)+" = <b>"+eur(KB)+"</b>","Gleichsetzen: "+p.fa+" + "+fmt(p.va,3)+"x = "+p.fb+" + "+fmt(p.vb,3)+"x","x = ("+p.fb+" − "+p.fa+") ÷ ("+fmt(p.va,3)+" − "+fmt(p.vb,3)+") = "+fmt(p.fb-p.fa,2)+" ÷ "+fmt(rnd(p.va-p.vb,4),4)+" = "+fmt(x,2)+" Seiten","B ist günstiger ab <b>"+fmt(N)+" Seiten</b> pro Monat","Bei "+fmt(p.m)+" Seiten: <b>"+best+"</b>"],note:"Über der kritischen Menge gewinnt die Variante mit den niedrigeren variablen Kosten."}}},
+amort:{title:"Amortisation einer Software-Investition",points:4,make:function(){return{inv:pick([6000,8500,12000,15000,24000]),h:pick([20,30,40,60]),sr:pick([45,50,55,60]),mk:pick([100,150,200,250])}},
+render:function(p){return{intro:"Ein Ticketsystem soll eingeführt werden. Es spart dem Support-Team Arbeitszeit, verursacht aber laufende Kosten.",given:"Einführungskosten: "+eur(p.inv)+" · Zeitersparnis: "+p.h+" Stunden pro Monat · interner Stundensatz: "+eur(p.sr)+" · laufende Lizenzkosten: "+eur(p.mk)+" pro Monat",subs:[{t:"Berechnen Sie die monatliche Nettoeinsparung und nach wie vielen Monaten sich die Investition amortisiert hat.",pt:4}]}},
+solve:function(p){var E=p.h*p.sr,N=E-p.mk,M=Math.ceil(p.inv/N-1e-9);return{ans:[{l:"Nettoeinsparung pro Monat",u:"EUR",v:N,tol:0.01},{l:"Amortisation nach",u:"Monaten",v:M,tol:0}],steps:["Ersparnis: "+p.h+" h · "+eur(p.sr)+" = "+eur(E),"Nettoeinsparung: "+eur(E)+" − "+eur(p.mk)+" = <b>"+eur(N)+"</b>","Amortisation: "+eur(p.inv)+" ÷ "+eur(N)+" = "+fmt(p.inv/N,2)+" → aufgerundet <b>"+M+" Monate</b>"],note:"Laufende Mehrkosten vor der Division von der Einsparung abziehen, Ergebnis aufrunden."}}},
+plv:{title:"Preis-Leistungs-Verhältnis von Speichermedien",points:4,make:function(){var o;do{o=[["SSD A",pick([1,2])],["SSD B",pick([2,4])],["SSD C",pick([4,8])]].map(function(s){return{n:s[0],tb:s[1],pr:s[1]*pick([45,50,55,60,65,70,75,80])+pick([-5,0,9,19])}});var v=o.map(function(s){return rnd(s.pr/s.tb,2)});var mn=Math.min.apply(null,v)}while(v.filter(function(x){return x===mn}).length>1);return{s:o}},
+render:function(p){return{intro:"Für die Datensicherung sollen SSDs beschafft werden. Der Kunde möchte das beste Preis-Leistungs-Verhältnis bezogen auf die Kapazität.",given:tbl(["Modell","Kapazität","Preis"],p.s.map(function(s){return[s.n,s.tb+" TB",eur(s.pr)]})),subs:[{t:"Berechnen Sie für jedes Modell den Preis pro TB (2 Nachkommastellen) und nennen Sie das Modell mit dem besten Preis-Leistungs-Verhältnis.",pt:4}]}},
+solve:function(p){var ans=[],steps=[],best=null;p.s.forEach(function(s){var v=rnd(s.pr/s.tb,2);ans.push({l:s.n+" Preis pro TB",u:"EUR/TB",v:v,tol:0.01});steps.push(s.n+": "+eur(s.pr)+" ÷ "+s.tb+" TB = <b>"+fmtF(v,2)+" EUR/TB</b>");if(!best||v<best.v)best={n:s.n,v:v}});ans.push({l:"Bestes Preis-Leistungs-Verhältnis",u:"",sel:p.s.map(function(s){return s.n}),v:best.n});steps.push("Kleinster Preis pro TB: <b>"+best.n+"</b>");return{ans:ans,steps:steps,note:"In einer Begründung zusätzlich prüfen, ob die größere Kapazität überhaupt gebraucht wird."}}},
+wert:{title:"Wertschöpfung eines Auftrags",points:3,make:function(){return{n:pick([10,15,20,25,40]),vk:pick([1290,1490,1590,1790]),hw:pick([780,850,920,990]),fl:pick([0,40,60,90])}},
+render:function(p){return{intro:"Ein Systemhaus liefert und installiert "+p.n+" komplett eingerichtete Arbeitsplätze.",given:"Verkaufspreis je Arbeitsplatz (inkl. Beratung, Installation, Einweisung): "+eur(p.vk)+" · Einkauf Hardware und Lizenzen je Arbeitsplatz: "+eur(p.hw)+" · Fremdleistung eines Subunternehmers je Arbeitsplatz: "+eur(p.fl),subs:[{t:"Berechnen Sie die Wertschöpfung des Systemhauses für den gesamten Auftrag und ihren Anteil am Umsatz in Prozent (2 Nachkommastellen).",pt:3}]}},
+solve:function(p){var U=p.n*p.vk,V=p.n*(p.hw+p.fl),W=U-V,A=rnd(W/U*100,2);return{ans:[{l:"Wertschöpfung",u:"EUR",v:W,tol:0.01},{l:"Anteil am Umsatz",u:"%",v:A,tol:0.01}],steps:["Umsatz: "+p.n+" · "+eur(p.vk)+" = "+eur(U),"Vorleistungen: "+p.n+" · ("+eur(p.hw)+" + "+eur(p.fl)+") = "+eur(V),"Wertschöpfung: "+eur(U)+" − "+eur(V)+" = <b>"+eur(W)+"</b>","Anteil: "+eur(W)+" ÷ "+eur(U)+" · 100 = <b>"+fmtF(A,2)+" %</b>"],note:"Vorleistungen sind alles, was eingekauft wird, auch Fremdleistungen von Subunternehmern."}}}
+};
+
+var TXT=[
+{id:"t_leas",title:"Leasing erklären",points:4,intro:"Ein Kunde möchte 3.500 Notebooks nicht kaufen, sondern leasen. Er fragt, wie Leasing funktioniert.",subs:[{t:"Beschreiben Sie das Grundprinzip von Leasing und erklären Sie dabei die Eigentums- und Besitzverhältnisse.",pt:4}],sol:"Der Leasinggeber kauft die Notebooks und überlässt sie dem Leasingnehmer für eine vereinbarte Laufzeit gegen monatliche Leasingraten (2 P). Eigentümer bleibt der Leasinggeber, also die rechtliche Herrschaft (1 P). Der Leasingnehmer ist Besitzer, er hat die tatsächliche Herrschaft und nutzt die Geräte (1 P). Am Ende werden die Geräte zurückgegeben, ersetzt oder per Kaufoption übernommen."},
+{id:"t_leasvn",title:"Vor- und Nachteile von Leasing",points:4,intro:"Die Geschäftsleitung schwankt zwischen Kauf und Leasing für die neuen Server.",subs:[{t:"Nennen Sie drei Vorteile und einen Nachteil des Leasings gegenüber dem Kauf.",pt:4}],sol:"Vorteile je 1 P, z. B.: Liquidität/Eigenkapital wird geschont, feste und gut kalkulierbare Raten, regelmäßig aktuelle Technik nach Laufzeitende, Raten sind sofort als Betriebsausgabe absetzbar, oft Wartung/Service im Vertrag, kein Verwertungsrisiko am Ende.<br>Nachteil 1 P, z. B.: insgesamt teurer als Barkauf, kein Eigentum, feste Vertragslaufzeit, Auflagen zu Nutzung und Rückgabezustand, Versicherungspflicht."},
+{id:"t_kauf",title:"Kaufoption",points:2,intro:"Im Leasingvertrag steht: „Leasingvertrag über fünf Jahre mit Kaufoption“.",subs:[{t:"Erläutern Sie den Begriff Kaufoption.",pt:2}],sol:"Die Kaufoption ist das Recht, aber nicht die Pflicht, des Leasingnehmers (1 P), das Leasinggut am Ende der Laufzeit zu einem vorher vereinbarten Restwert zu kaufen (1 P)."},
+{id:"t_grund",title:"Teurer Lieferant gewählt",points:3,intro:"Nach dem Angebotsvergleich wurde nicht der Lieferant mit dem niedrigsten Bezugspreis beauftragt.",subs:[{t:"Nennen Sie drei mögliche Gründe für diese Entscheidung.",pt:3}],sol:"Je 1 P, z. B.: kürzere Lieferzeit bzw. höhere Termintreue, bessere Produktqualität, besserer Service/Support oder Kulanz, längere Garantie, gute Erfahrungen und bestehende Geschäftsbeziehung, Lieferant aus der Region, Nachhaltigkeit/Umweltstandards, einheitliche Geräte im Unternehmen, bessere Zahlungsbedingungen."},
+{id:"t_fixvar",title:"Fixe und variable Kosten",points:4,intro:"Für die Kalkulation eines IT-Arbeitsplatzes sollen die Kosten gegliedert werden.",subs:[{t:"Nennen Sie je zwei Beispiele für fixe und für variable Kosten eines IT-Arbeitsplatzes.",pt:4}],sol:"Fix je 1 P, z. B.: Leasingrate, Abschreibung der Hardware, Wartungspauschale, Lizenzabo pro Monat, Miete für Büro/Serverraum.<br>Variabel je 1 P, z. B.: Strom je Betriebsstunde, Toner und Papier je Seite, Pay-per-Use-Gebühren (Cloud-Speicher je GB), Supportkosten je Einsatzstunde."},
+{id:"t_nwa",title:"Vorgehen bei der Nutzwertanalyse",points:4,intro:"Ihr Teamleiter bittet Sie, für den Kauf neuer Arbeitsplatzrechner eine Nutzwertanalyse vorzubereiten.",subs:[{t:"a) Beschreiben Sie das Vorgehen in Schritten.",pt:3},{t:"b) Nennen Sie einen Nachteil der Nutzwertanalyse.",pt:1}],sol:"<b>a)</b> Kriterien festlegen (z. B. Preis, Leistung, Ergonomie), Kriterien gewichten (Summe 100 %), jede Alternative je Kriterium mit Punkten bewerten, Punkte mit Gewichtung multiplizieren und je Alternative addieren, Alternative mit dem höchsten Nutzwert auswählen. (3 P)<br><b>b)</b> z. B. subjektive Gewichtung und Punktvergabe, Scheingenauigkeit, Ergebnis durch Gewichte manipulierbar. (1 P)"},
+{id:"t_cloud",title:"Pay-per-Use in der Cloud oder eigener Server?",points:4,intro:"Ein Kunde überlegt, seine Warenwirtschaft als SaaS zu mieten statt Server und Lizenzen zu kaufen.",subs:[{t:"Nennen Sie je zwei wirtschaftliche Vor- und Nachteile der Cloud-Lösung mit nutzungsabhängiger Abrechnung gegenüber dem Kauf.",pt:4}],sol:"Vorteile je 1 P, z. B.: keine hohen Anschaffungskosten, Liquidität bleibt erhalten, Kosten passen sich der Nutzung an (skalierbar), keine eigenen Betriebskosten für Strom/Wartung/Administration, Updates inklusive.<br>Nachteile je 1 P, z. B.: auf Dauer bzw. bei hoher Nutzung teurer, Abhängigkeit vom Anbieter (Preiserhöhungen), laufende Kosten schwer planbar, Kosten für Internetanbindung, kein Eigentum."},
+{id:"t_lizenz",title:"Lizenzkosten",points:4,intro:"Für ein Office-Paket gibt es eine Kauflizenz und ein Abonnement pro Nutzer.",subs:[{t:"a) Beschreiben Sie den Unterschied zwischen Kauflizenz und Abonnement in Bezug auf die Kosten.",pt:2},{t:"b) Nennen Sie je einen Vorteil beider Modelle.",pt:2}],sol:"<b>a)</b> Kauflizenz: einmalige Zahlung, zeitlich unbegrenzte Nutzung der gekauften Version (Anschaffungskosten). Abonnement: regelmäßige Zahlung (monatlich/jährlich) je Nutzer, Nutzung nur während der Laufzeit (laufende Kosten). (2 P)<br><b>b)</b> Kauflizenz: auf lange Sicht oft günstiger, keine laufenden Kosten. Abonnement: immer aktuelle Version, geringe Startkosten, Nutzerzahl flexibel anpassbar. (je 1 P)"},
+{id:"t_ws",title:"Wertschöpfung im Systemhaus",points:3,intro:"Die Geschäftsleitung Ihres Systemhauses möchte die Wertschöpfung steigern, statt nur Hardware weiterzuverkaufen.",subs:[{t:"Erläutern Sie den Begriff Wertschöpfung und nennen Sie eine Maßnahme, mit der das Systemhaus sie steigern kann.",pt:3}],sol:"Wertschöpfung ist der Wert der vom Unternehmen erstellten Leistungen abzüglich der Vorleistungen, also der eingekauften Waren und Fremdleistungen (2 P). Maßnahme (1 P), z. B.: eigene Dienstleistungen anbieten wie Beratung, Konzeption, Installation, Schulung, Wartungsverträge oder Managed Services."}
+];
+
+var GORDER=["bezug","nwa","leasing","laufend","kritisch","makebuy","amort","plv","wert"];
+var pData=store.get("pData",{});
+var pIn=store.get("pIn",{});
+var pSelf=store.get("pSelf",{});
+var pOpen=store.get("pOpen",{});
+function pSave(){store.set("pData",pData);store.set("pIn",pIn);store.set("pSelf",pSelf);store.set("pOpen",pOpen)}
+function ensure(k){if(!pData[k])pData[k]=GEN[k].make()}
+function inputVal(key){return pIn[key]===undefined?"":pIn[key]}
+function selfSel(id,max){var v=pSelf[id];var h='<div class="self"><b>Selbstbewertung:</b><select data-self="'+id+'"><option value="">– Punkte –</option>';for(var i=0;i<=max;i+=0.5){h+='<option value="'+i+'"'+(v!==undefined&&+v===i?" selected":"")+'>'+fmt(i,1)+' von '+max+'</option>'}return h+'</select></div>'}
+function pRender(){var L=$("pList"),h="",nr=1;GORDER.forEach(function(k){ensure(k);var g=GEN[k],p=pData[k],r=g.render(p),s=g.solve(p);h+='<div class="task" id="task_'+k+'"><h3>'+nr+++'. '+esc(g.title)+'<span>'+g.points+' Punkte</span></h3><p>'+r.intro+'</p><div class="given">'+r.given+'</div>';r.subs.forEach(function(sb,j){h+='<div class="sub"><span class="pt">'+sb.pt+' P</span>'+sb.t+'</div>'});h+='<textarea data-in="'+k+'_weg" placeholder="Rechenweg">'+esc(inputVal(k+"_weg"))+'</textarea>';s.ans.forEach(function(a,j){var key=k+"_a"+j;h+='<div class="ans"><label for="in_'+key+'">'+esc(a.l)+'</label>';if(a.sel){h+='<select id="in_'+key+'" data-in="'+key+'"><option value="">wählen</option>'+a.sel.map(function(o){return'<option'+(inputVal(key)===o?" selected":"")+'>'+esc(o)+'</option>'}).join("")+'</select>'}else{h+='<input id="in_'+key+'" data-in="'+key+'" inputmode="decimal" autocomplete="off" value="'+esc(inputVal(key))+'">'}h+='<span class="u">'+esc(a.u)+'</span></div>'});h+='<div class="row" style="margin-top:8px"><button class="btn" data-check="'+k+'">Ergebnisse prüfen</button><button class="btn sec" data-new="'+k+'">Neue Zahlen</button></div><div data-res="'+k+'"></div><details data-det="'+k+'"'+(pOpen[k]?" open":"")+'><summary>Musterlösung mit Rechenweg</summary><ol class="steps">'+s.steps.map(function(x){return"<li>"+x+"</li>"}).join("")+'</ol><p><b>Ergebnisse:</b> '+s.ans.map(function(a){return esc(a.l)+": <b>"+(a.sel?esc(a.v):fmt(a.v,2))+" "+esc(a.u)+"</b>"}).join(" · ")+'</p><p class="stat">'+esc(s.note)+'</p></details>'+selfSel(k,g.points)+'</div>'});TXT.forEach(function(t){h+='<div class="task" id="task_'+t.id+'"><h3>'+nr+++'. '+esc(t.title)+'<span>'+t.points+' Punkte</span></h3><p>'+t.intro+'</p>';t.subs.forEach(function(sb,j){var key=t.id+"_"+j;h+='<div class="sub"><span class="pt">'+sb.pt+' P</span>'+esc(sb.t)+'</div><textarea data-in="'+key+'" placeholder="Ihre Antwort">'+esc(inputVal(key))+'</textarea>'});h+='<details data-det="'+t.id+'"'+(pOpen[t.id]?" open":"")+'><summary>Musterlösung und Bewertung</summary><p>'+t.sol+'</p></details>'+selfSel(t.id,t.points)+'</div>'});L.innerHTML=h;pSave();pSum()}
+function pCheck(k){var s=GEN[k].solve(pData[k]),ok=0;s.ans.forEach(function(a,j){var el=$("in_"+k+"_a"+j),val=el.value,good;if(a.sel){good=val===a.v}else{var n=parseNum(val);good=!isNaN(n)&&Math.abs(n-a.v)<=a.tol+1e-9}el.classList.remove("r","w");el.classList.add(good?"r":"w");if(good)ok++});document.querySelector('[data-res="'+k+'"]').innerHTML='<div class="fb '+(ok===s.ans.length?"r":"w")+'">'+ok+" von "+s.ans.length+" Ergebnissen richtig."+(ok===s.ans.length?" Prüfe noch deinen Rechenweg in der Musterlösung.":" Vergleiche deinen Rechenweg mit der Musterlösung.")+'</div>'}
+function pSum(){var max=0,got=0,rated=0,mr=0;GORDER.forEach(function(k){max+=GEN[k].points;if(pSelf[k]!==undefined&&pSelf[k]!==""){got+=+pSelf[k];rated++;mr+=GEN[k].points}});TXT.forEach(function(t){max+=t.points;if(pSelf[t.id]!==undefined&&pSelf[t.id]!==""){got+=+pSelf[t.id];rated++;mr+=t.points}});var tot=GORDER.length+TXT.length;$("pSum").innerHTML="Selbstbewertung: <b>"+fmt(got,1)+" von "+mr+" P</b> ("+rated+" von "+tot+" Aufgaben bewertet, gesamt "+max+" P)";if(!mr){$("pNote").textContent="";return}var pc=got/mr*100,n=pc>=92?1:pc>=81?2:pc>=67?3:pc>=50?4:pc>=30?5:6;$("pNote").innerHTML=fmt(pc,1)+" % → IHK-Note <b>"+n+"</b>"}
+$("pList").addEventListener("input",function(e){var k=e.target.dataset.in;if(k){pIn[k]=e.target.value;pSave()}});
+$("pList").addEventListener("change",function(e){var s=e.target.dataset.self;if(s!==undefined){pSelf[s]=e.target.value;pSave();pSum()}var k=e.target.dataset.in;if(k){pIn[k]=e.target.value;pSave()}});
+$("pList").addEventListener("toggle",function(e){var d=e.target.dataset&&e.target.dataset.det;if(d){pOpen[d]=e.target.open;pSave()}},true);
+$("pList").addEventListener("click",function(e){var c=e.target.dataset.check,n=e.target.dataset["new"];if(c)pCheck(c);if(n){pData[n]=GEN[n].make();Object.keys(pIn).forEach(function(x){if(x.indexOf(n+"_")===0)delete pIn[x]});delete pSelf[n];pOpen[n]=false;pSave();pRender();var el=$("task_"+n);if(el)el.scrollIntoView({block:"start"})}});
+$("pAllNew").addEventListener("click",function(){GORDER.forEach(function(k){pData[k]=GEN[k].make();Object.keys(pIn).forEach(function(x){if(x.indexOf(k+"_")===0)delete pIn[x]});delete pSelf[k];pOpen[k]=false});pSave();pRender()});
+$("pReset").addEventListener("click",function(){pIn={};pSelf={};pOpen={};pSave();pRender()});
+
+kRender();qRender();pRender();
+showTab(store.get("tab","zettel"));
+
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AP1 · 3.03 Leistungsfähigkeit &amp; Energieeffizienz</title>
+<style>
+:root{--bg:#f4f6f9;--card:#fff;--ink:#1d2430;--mut:#5b6575;--line:#dde2ea;--acc:#1f5fbf;--acc2:#e8f0fc;--ok:#1d8a4e;--okb:#e5f5ec;--bad:#c0392b;--badb:#fbeaea;--warn:#a86400;--warnb:#fff4e0}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;font-size:16px}
+header{background:#14213d;color:#fff;padding:14px 16px 0}
+header h1{margin:0;font-size:1.15rem;font-weight:650}
+header p{margin:2px 0 10px;color:#c8d1e0;font-size:.85rem}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav button{flex:1 1 0;white-space:nowrap;background:transparent;border:0;color:#c8d1e0;padding:10px 14px;font-size:.95rem;border-bottom:3px solid transparent;cursor:pointer;font-weight:600}
+nav button.on{color:#fff;border-bottom-color:#7fb0ff}
+main{max-width:920px;margin:0 auto;padding:16px}
+section.tab{display:none}
+section.tab.on{display:block}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+h2{font-size:1.15rem;margin:0 0 10px}
+h3{font-size:1rem;margin:16px 0 6px}
+table{border-collapse:collapse;width:100%;font-size:.9rem;margin:8px 0}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#eef2f7}
+.tw{overflow-x:auto}
+.merk{background:var(--acc2);border-left:4px solid var(--acc);padding:8px 12px;border-radius:6px;margin:8px 0}
+.err{background:var(--badb);border-left:4px solid var(--bad);padding:8px 12px;border-radius:6px;margin:8px 0}
+.bsp{background:#f7f9fc;border:1px dashed #b9c4d6;padding:8px 12px;border-radius:6px;margin:8px 0;font-size:.93rem}
+code,.mono{font-family:ui-monospace,Consolas,monospace;font-size:.9em}
+.toc{display:flex;flex-wrap:wrap;gap:6px}
+.toc a{background:var(--acc2);color:var(--acc);text-decoration:none;padding:4px 10px;border-radius:14px;font-size:.85rem}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:9px 14px;font-size:.92rem;cursor:pointer;font-weight:600}
+.btn.sec{background:#e4e9f1;color:var(--ink)}
+.btn.ok{background:var(--ok)}
+.btn.bad{background:var(--bad)}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.stat{font-size:.88rem;color:var(--mut)}
+.bar{height:8px;background:#e4e9f1;border-radius:4px;overflow:hidden;margin:8px 0}
+.bar>i{display:block;height:100%;background:var(--ok);width:0}
+.flip{perspective:1200px;margin:12px 0;cursor:pointer;user-select:none}
+.flip .in{position:relative;min-height:210px;transition:transform .45s;transform-style:preserve-3d}
+.flip.turn .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px;padding:20px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:1.05rem;border:1px solid var(--line)}
+.flip .f{background:#fff;font-weight:650}
+.flip .b{background:#fffdf3;transform:rotateY(180deg)}
+.hint{font-size:.8rem;color:var(--mut);text-align:center}
+.q{font-weight:650;margin-bottom:10px}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:6px 0;font-size:.95rem;cursor:pointer;color:var(--ink)}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt.r{background:var(--okb);border-color:var(--ok)}
+.opt.w{background:var(--badb);border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.fb{margin-top:10px;padding:10px 12px;border-radius:8px;font-size:.93rem}
+.fb.r{background:var(--okb)}
+.fb.w{background:var(--badb)}
+.task{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+.task h3{margin-top:0;display:flex;justify-content:space-between;gap:10px}
+.task h3 span{white-space:nowrap;color:var(--mut);font-weight:600}
+.given{background:#f7f9fc;border-radius:8px;padding:8px 12px;margin:8px 0;font-size:.93rem}
+.sub{margin:10px 0}
+.sub .pt{float:right;color:var(--mut);font-size:.85rem;margin-left:8px}
+textarea{width:100%;min-height:80px;border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit;font-size:.93rem;resize:vertical}
+.ans{display:grid;grid-template-columns:1fr 150px 70px;gap:6px;align-items:center;margin:4px 0;font-size:.92rem}
+.ans input,.ans select{padding:7px 8px;border:1px solid var(--line);border-radius:6px;font:inherit;width:100%}
+.ans input.r,.ans select.r{border-color:var(--ok);background:var(--okb)}
+.ans input.w,.ans select.w{border-color:var(--bad);background:var(--badb)}
+.ans .u{color:var(--mut);font-size:.85rem}
+details{margin-top:10px;border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:#fcfcfd}
+details summary{cursor:pointer;font-weight:650;color:var(--acc)}
+.steps{margin:8px 0;padding-left:20px}
+.steps li{margin:4px 0}
+.self{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:.9rem}
+.self select{padding:6px;border-radius:6px;border:1px solid var(--line);font:inherit}
+.sumbox{position:sticky;bottom:0;background:#14213d;color:#fff;border-radius:10px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:10px}
+.pill{display:inline-block;padding:2px 8px;border-radius:10px;font-size:.78rem;font-weight:650;background:var(--warnb);color:var(--warn)}
+@media (max-width:560px){nav button{padding:10px 6px;font-size:.86rem}.sumbox{padding:8px 12px;font-size:.85rem}main{padding:10px}.box,.task{padding:12px}.ans{grid-template-columns:1fr 110px;}.ans .u{grid-column:2}th,td{padding:5px}}
+</style>
+</head>
+<body>
+<header>
+<h1>AP1 · Kategorie 3.03 – Leistungsfähigkeit &amp; Energieeffizienz von IT-Systemen</h1>
+<p>Fragenkomplex 03 · in 5 von 7 Prüfungen · Ø 9 Punkte je Prüfung · fast nur Rechenaufgaben</p>
+<nav id="nav">
+<button data-t="zettel" class="on">Lernzettel</button>
+<button data-t="karten">Lernkarten</button>
+<button data-t="quiz">Quiz</button>
+<button data-t="pruef">Prüfungsaufgaben</button>
+</nav>
+</header>
+<main>
+
+<section class="tab on" id="zettel">
+<div class="box">
+<h2>Worum geht es?</h2>
+<p>Katalog 3.03: Kenngrößen und Leistungsdaten von CPU, RAM, Datenspeicher, Dateisystemen, Grafikkarte, Netzwerkkarte, Router/Switch, LWL, Ethernet- und WLAN-Standards, BIOS/UEFI, Barrierefreiheit, Gütesiegel für Energieeffizienz sowie Rechnen mit Übertragungsraten, Datenmengen, Strom, Spannung, Leistung, Wirkungsgrad, Energie und Energiekosten.</p>
+<div class="tw"><table>
+<tr><th>Prüfung</th><th>Was gefragt wurde</th><th>Punkte</th></tr>
+<tr><td>Herbst 2021</td><td>Netzteil-Wirkungsgrad, Energiekosten pro Monat, Steckdose 16 A, Energiesparvorschläge</td><td>13</td></tr>
+<tr><td>Frühjahr 2022</td><td>Logische Prozessoren, Cache, GHz → Hz, Upload-Dauer 100 MiB</td><td>9</td></tr>
+<tr><td>Herbst 2022</td><td>Scans pro Tag, Datenvolumen pro Scan (dpi, Farbtiefe) in MiB und pro Tag in TiB</td><td>8</td></tr>
+<tr><td>Frühjahr 2024</td><td>Punktwolke in KiB, Anzahl Farben, Speicherzuwachs in %, Netzteil dimensionieren, Stromkosten, Übertragungsdauer 1 GiB</td><td>21</td></tr>
+<tr><td>Frühjahr 2026</td><td>PoE-Standard und Stromstärke in mA, Video-Datenrate in Mbit/s, Speicher für 4 Kameras in TiB</td><td>13</td></tr>
+</table></div>
+<div class="toc">
+<a href="#z-einh">Einheiten</a><a href="#z-daten">Datenmengen</a><a href="#z-rate">Übertragung</a><a href="#z-strom">Strom &amp; Energie</a><a href="#z-hw">Hardware-Kenngrößen</a><a href="#z-fs">Dateisysteme</a><a href="#z-uefi">BIOS/UEFI</a><a href="#z-netz">Ethernet, LWL, WLAN</a><a href="#z-siegel">Gütesiegel</a><a href="#z-barr">Barrierefreiheit</a><a href="#z-fehler">Typische Fehler</a>
+</div>
+</div>
+
+<div class="box" id="z-einh">
+<h2>1. Einheiten: Bit, Byte, dezimal und binär</h2>
+<p><b>1 Byte = 8 Bit.</b> Kleines b = Bit, großes B = Byte.</p>
+<div class="tw"><table>
+<tr><th>Dezimal (SI)</th><th>Wert</th><th>Binär (IEC)</th><th>Wert</th></tr>
+<tr><td>k (Kilo)</td><td>10³ = 1.000</td><td>Ki (Kibi)</td><td>2¹⁰ = 1.024</td></tr>
+<tr><td>M (Mega)</td><td>10⁶ = 1.000.000</td><td>Mi (Mebi)</td><td>2²⁰ = 1.048.576</td></tr>
+<tr><td>G (Giga)</td><td>10⁹</td><td>Gi (Gibi)</td><td>2³⁰ = 1.073.741.824</td></tr>
+<tr><td>T (Tera)</td><td>10¹²</td><td>Ti (Tebi)</td><td>2⁴⁰ = 1.099.511.627.776</td></tr>
+</table></div>
+<div class="merk"><b>Merksatz:</b> Datenraten (bit/s) und Herstellerangaben sind dezimal. Steht in der Aufgabe KiB, MiB, GiB oder TiB, wird mit 1.024 gerechnet. Rechne immer genau in der Einheit, die die Aufgabe nennt.</div>
+<div class="bsp"><b>Beispiel:</b> Eine „2 TB“-Festplatte hat 2·10¹² Byte. In TiB: 2·10¹² ÷ 2⁴⁰ ≈ <b>1,82 TiB</b>. Deshalb zeigt Windows weniger an.<br><b>Umrechnen:</b> MiB → GiB: ÷ 1.024 · Mbit/s → MB/s: ÷ 8 (100 Mbit/s = 12,5 MB/s)</div>
+</div>
+
+<div class="box" id="z-daten">
+<h2>2. Datenmengen von Bildern, Scans und Videos</h2>
+<h3>Rastergrafik / Foto</h3>
+<div class="merk">Datenmenge in Bit = Breite (px) · Höhe (px) · Farbtiefe (bit) → ÷ 8 = Byte → ÷ 1.024 = KiB → ÷ 1.024 = MiB</div>
+<div class="bsp">1920 × 1080 px, 24 bit: 1920 · 1080 = 2.073.600 px · 24 = 49.766.400 bit ÷ 8 = 6.220.800 Byte ÷ 1.024 ÷ 1.024 ≈ <b>5,93 MiB</b></div>
+<h3>Scan mit dpi (dots per inch)</h3>
+<div class="merk">Pixel je Seite = Länge in Zoll · dpi. <b>1 inch (Zoll) = 2,54 cm.</b></div>
+<div class="bsp"><b>IHK Herbst 2022:</b> 50,80 cm × 30,48 cm, 400 dpi, 16 bit<br>50,80 ÷ 2,54 = 20 inch → 20 · 400 = 8.000 px · 30,48 ÷ 2,54 = 12 inch → 4.800 px<br>8.000 · 4.800 = 38.400.000 px · 16 bit = 614.400.000 bit ÷ 8 = 76.800.000 Byte ÷ 1.024 = 75.000 KiB ÷ 1.024 ≈ <b>73,24 MiB</b> je Scan<br>72.000 Scans · 73,24 MiB = 5.273.280 MiB ÷ 1.024 ÷ 1.024 ≈ 5,03 TiB → aufgerundet <b>6 TiB</b></div>
+<h3>Farbtiefe und Anzahl Farben</h3>
+<div class="tw"><table>
+<tr><th>Farbtiefe</th><th>Farben = 2<sup>n</sup></th><th>Bezeichnung</th></tr>
+<tr><td>1 bit</td><td>2</td><td>Schwarz/Weiß</td></tr>
+<tr><td>8 bit</td><td>256</td><td>Graustufen bzw. 256 Farben</td></tr>
+<tr><td>16 bit</td><td>65.536</td><td>High Color</td></tr>
+<tr><td>24 bit (3 × 8 bit RGB)</td><td>16.777.216</td><td>True Color</td></tr>
+<tr><td>30 bit (3 × 10 bit)</td><td>1.073.741.824</td><td>Deep Color / HDR</td></tr>
+</table></div>
+<h3>Video</h3>
+<div class="merk">Datenrate (bit/s) = Breite · Höhe · Farbtiefe · Bilder pro Sekunde (fps) · Kompressionsfaktor<br>Speicherbedarf = Datenrate · Zeit in Sekunden · Anzahl Quellen</div>
+<div class="bsp"><b>IHK Frühjahr 2026:</b> 1920 × 1080, 24 bit, 30 fps, Komprimierung auf 30 %<br>1920 · 1080 · 24 · 30 = 1.492.992.000 bit/s · 0,3 = 447.897.600 bit/s ÷ 10⁶ ≈ <b>448 Mbit/s</b><br>4 Kameras, 72 h: 448 · 10⁶ bit/s · 4 · 72 · 3.600 s = 464.486.400.000.000 bit ÷ 8 = 58.060.800.000.000 Byte ÷ 2⁴⁰ ≈ 52,81 TiB → aufgerundet <b>53 TiB</b></div>
+<div class="err"><b>Falle:</b> „Komprimierung <b>auf</b> 30 %“ heißt · 0,3. „Komprimierung <b>um</b> 30 %“ heißt · 0,7.</div>
+<h3>Punktwolken, Messwerte, Datensätze</h3>
+<div class="bsp"><b>IHK Frühjahr 2024:</b> 3.840 Punkte, je x, y, z als 32-Bit-Float<br>3.840 · 3 · 32 bit = 368.640 bit ÷ 8 = 46.080 Byte ÷ 1.024 = <b>45 KiB</b><br>Farbe RGB 3 × 8 bit = 24 bit → 2²⁴ = <b>16.777.216 Farben</b><br>Zusatzspeicher je Punkt: 24 bit ÷ 96 bit · 100 = <b>25 %</b></div>
+</div>
+
+<div class="box" id="z-rate">
+<h2>3. Übertragungsraten und Übertragungszeit</h2>
+<div class="merk">Zeit (s) = Datenmenge in Bit ÷ Datenrate in bit/s. Datenmenge immer zuerst in <b>Bit</b> umrechnen.</div>
+<div class="bsp"><b>IHK Frühjahr 2022:</b> 100 MiB bei 40 Mbit/s Upload<br>100 · 1.024 · 1.024 · 8 = 838.860.800 bit ÷ 40.000.000 bit/s = 20,97 s → aufgerundet <b>21 s</b> = 0,35 min</div>
+<div class="bsp"><b>Typ Frühjahr 2024:</b> 1 GiB bei 50 Mbit/s Upload<br>1 · 1.024³ · 8 = 8.589.934.592 bit ÷ 50.000.000 = 171,80 s → <b>172 s = 2 min 52 s</b></div>
+<div class="merk"><b>Download oder Upload?</b> Speichern in der Cloud oder auf einem Server = <b>Upload</b>. Lies die Aufgabe genau: meist ist der kleinere Wert gemeint.</div>
+</div>
+
+<div class="box" id="z-strom">
+<h2>4. Strom, Spannung, Leistung, Wirkungsgrad, Energie, Kosten</h2>
+<div class="tw"><table>
+<tr><th>Größe</th><th>Zeichen</th><th>Einheit</th><th>Formel</th></tr>
+<tr><td>Spannung</td><td>U</td><td>Volt (V)</td><td>U = P ÷ I</td></tr>
+<tr><td>Stromstärke</td><td>I</td><td>Ampere (A)</td><td>I = P ÷ U</td></tr>
+<tr><td>Leistung</td><td>P</td><td>Watt (W)</td><td>P = U · I</td></tr>
+<tr><td>Energie (Arbeit)</td><td>E (W)</td><td>Wattstunde (Wh), kWh</td><td>E = P · t</td></tr>
+<tr><td>Wirkungsgrad</td><td>η (eta)</td><td>% bzw. 0 bis 1</td><td>η = P<sub>ab</sub> ÷ P<sub>zu</sub></td></tr>
+<tr><td>Energiekosten</td><td>K</td><td>EUR</td><td>K = E (kWh) · Preis je kWh</td></tr>
+</table></div>
+<div class="merk"><b>Netzteil-Merksatz:</b> Der PC braucht P<sub>ab</sub>. Aus der Steckdose zieht das Netzteil mehr: <b>P<sub>zu</sub> = P<sub>ab</sub> ÷ η</b>. Die Differenz wird zu Wärme.</div>
+<div class="bsp"><b>IHK Herbst 2021:</b> PC braucht 60 W, Netzteil A η = 43 %, Netzteil B η = 76 %, 9 h/Tag, 20 Tage/Monat, 0,30 EUR/kWh<br>A: 60 ÷ 0,43 = 139,53 W · 9 · 20 = 25.115,4 Wh = 25,12 kWh · 0,30 = <b>7,54 EUR</b><br>B: 60 ÷ 0,76 = 78,95 W · 180 h = 14,21 kWh · 0,30 = <b>4,26 EUR</b><br>Amortisation 100 EUR Mehrpreis: 100 ÷ (7,54 − 4,26) = 30,49 → <b>31 Monate</b> (immer aufrunden)</div>
+<div class="bsp"><b>Steckdose:</b> 230 V · 16 A = <b>3.680 W</b> maximal. Summe der Geräte größer → nicht gleichzeitig betreibbar. Nachweis auch über I = P<sub>gesamt</sub> ÷ 230 V &gt; 16 A.</div>
+<div class="bsp"><b>PoE (IHK 2026):</b> Kamera 24 W → 802.3at (PoE+). I = 24 W ÷ 48 V = 0,5 A = <b>500 mA</b></div>
+<div class="tw"><table>
+<tr><th>PoE-Standard</th><th>Am Switch-Port</th><th>Am Endgerät</th></tr>
+<tr><td>IEEE 802.3af (PoE)</td><td>15,4 W</td><td>12,95 W</td></tr>
+<tr><td>IEEE 802.3at (PoE+)</td><td>30 W</td><td>25,5 W</td></tr>
+<tr><td>IEEE 802.3bt Typ 3 (PoE++)</td><td>60 W</td><td>51 W</td></tr>
+<tr><td>IEEE 802.3bt Typ 4</td><td>90 W</td><td>71,3 W</td></tr>
+</table></div>
+<div class="bsp"><b>Netzteil dimensionieren (IHK 2024):</b> Summe der maximalen Leistungen aller Komponenten (Anzahl beachten!) = 560 W, + 10 % Puffer = 616 W → nächste verfügbare Stufe <b>650 W</b>.<br><b>Stromkosten:</b> 650 W · 50 % Auslastung = 325 W ÷ 0,9 = 361,11 W · 9 h · 200 Tage = 650 kWh · 0,40 EUR = <b>260 EUR</b></div>
+<h3>Energie sparen am IT-Arbeitsplatz</h3>
+<p>Energiesparmodus/Ruhezustand automatisch aktivieren, Monitor nach kurzer Zeit abschalten, schaltbare Steckdosenleiste gegen Standby, effiziente Netzteile (80 PLUS), Geräte mit Energielabel, Thin Clients oder Notebooks statt Desktop, Bildschirmhelligkeit anpassen, nicht benötigte Geräte (Drucker) zentral teilen, Virtualisierung von Servern.</p>
+</div>
+
+<div class="box" id="z-hw">
+<h2>5. Kenngrößen der Hardware</h2>
+<div class="tw"><table>
+<tr><th>Komponente</th><th>Kenngrößen</th><th>Erklärung</th></tr>
+<tr><td>CPU</td><td>Takt (GHz), Kerne, Threads/logische Prozessoren, Cache L1/L2/L3, TDP, Sockel, Befehlssatz, Virtualisierung</td><td>Logische Prozessoren = Threads, die das Betriebssystem sieht. Mit Hyper-Threading/SMT 2 je Kern (16 Kerne → 32 logische). Cache = sehr schneller Zwischenspeicher für häufig benötigte Daten, L1 am kleinsten und schnellsten.</td></tr>
+<tr><td>RAM</td><td>Kapazität (GB), Typ (DDR4/DDR5), Takt (MT/s), Latenz (CL), Kanäle</td><td>Dual Channel: 2 gleiche Module in die Slots laut Handbuch, je ein Modul pro Kanal (z. B. A2 + B2) → doppelte Busbreite.</td></tr>
+<tr><td>Datenspeicher</td><td>Kapazität, Schnittstelle (SATA, NVMe/PCIe), Lese-/Schreibrate (MB/s), IOPS, Zugriffszeit, TBW, MTBF</td><td>HDD: mechanisch, ms Zugriffszeit, günstig pro GB. SATA-SSD: bis ca. 550 MB/s (SATA III = 6 Gbit/s). NVMe-M.2-SSD über PCIe: mehrere GB/s.</td></tr>
+<tr><td>Grafikkarte</td><td>GPU-Takt, VRAM (GB), Speicherbandbreite, Anschlüsse, Leistungsaufnahme</td><td>Für CAD, Video, KI wichtig. Hoher Stromverbrauch → Netzteil beachten.</td></tr>
+<tr><td>Netzwerkkarte</td><td>Datenrate (1/2,5/10 Gbit/s), Anschluss (RJ45, SFP), Duplex, Wake-on-LAN</td><td>LED an der Buchse: leuchtet = Link, blinkt = Datenverkehr.</td></tr>
+<tr><td>Switch</td><td>Portanzahl, Portgeschwindigkeit, Managed/Unmanaged, VLAN, PoE-Budget</td><td>Schicht 2, leitet anhand der MAC-Adresse weiter.</td></tr>
+<tr><td>Router / Gateway</td><td>WAN-Durchsatz, Ports, WLAN-Standard, Firewall/NAT, VPN</td><td>Schicht 3, verbindet Netze anhand der IP-Adresse. Standardgateway = Router-Adresse im eigenen Netz.</td></tr>
+<tr><td>Netzteil</td><td>Nennleistung (W), Wirkungsgrad (80 PLUS), Anschlüsse</td><td>Wirkungsgrad bestimmt Abwärme und Stromkosten.</td></tr>
+</table></div>
+<div class="merk"><b>3,4 GHz</b> = 3,4 · 10⁹ Hz = 3.400.000.000 Hz (Takte pro Sekunde).</div>
+</div>
+
+<div class="box" id="z-fs">
+<h2>6. Dateisysteme</h2>
+<div class="tw"><table>
+<tr><th>Dateisystem</th><th>Einsatz</th><th>Merkmale</th></tr>
+<tr><td>FAT32</td><td>USB-Sticks, Speicherkarten, UEFI-Bootpartition</td><td>Sehr kompatibel, <b>max. Dateigröße 4 GiB</b>, keine Rechteverwaltung, kein Journaling</td></tr>
+<tr><td>NTFS</td><td>Windows</td><td>Rechte (ACL), Journaling, Verschlüsselung (EFS), Komprimierung, Kontingente, sehr große Dateien</td></tr>
+<tr><td>ext4</td><td>Linux</td><td>Journaling, Linux-Rechte (chmod), große Dateien und Partitionen</td></tr>
+<tr><td>APFS</td><td>macOS, iOS</td><td>Für SSD optimiert, Snapshots, Klone, integrierte Verschlüsselung</td></tr>
+</table></div>
+<div class="merk"><b>Journaling</b> protokolliert Änderungen vor dem Schreiben. Nach einem Absturz bleibt das Dateisystem konsistent.</div>
+</div>
+
+<div class="box" id="z-uefi">
+<h2>7. BIOS und UEFI</h2>
+<div class="tw"><table>
+<tr><th></th><th>BIOS (Legacy)</th><th>UEFI</th></tr>
+<tr><td>Partitionstabelle</td><td>MBR, max. 2 TiB, 4 primäre Partitionen</td><td>GPT, Datenträger &gt; 2 TiB, viele Partitionen</td></tr>
+<tr><td>Sicherheit</td><td>–</td><td>Secure Boot: startet nur signierte Bootloader (Schutz vor Bootkits)</td></tr>
+<tr><td>Bedienung</td><td>Text, Tastatur</td><td>Grafisch, Maus, Netzwerkfunktionen</td></tr>
+<tr><td>Start</td><td>langsamer</td><td>schneller</td></tr>
+</table></div>
+<p><b>Typische Einstellungen:</b> Bootreihenfolge, Secure Boot, TPM aktivieren, Virtualisierung (Intel VT-x / AMD-V), Admin-/Bootpasswort, Energieoptionen (Wake-on-LAN, Verhalten nach Stromausfall), RAM-Profil (XMP/EXPO), SATA-Modus (AHCI), Schnittstellen deaktivieren, Lüftersteuerung, Firmware-Update.</p>
+</div>
+
+<div class="box" id="z-netz">
+<h2>8. Ethernet, LWL und WLAN</h2>
+<div class="tw"><table>
+<tr><th>Ethernet-Standard</th><th>Datenrate</th><th>Medium</th><th>Reichweite</th></tr>
+<tr><td>100BASE-TX</td><td>100 Mbit/s</td><td>Twisted Pair Cat5</td><td>100 m</td></tr>
+<tr><td>1000BASE-T</td><td>1 Gbit/s</td><td>Twisted Pair Cat5e</td><td>100 m</td></tr>
+<tr><td>2.5GBASE-T</td><td>2,5 Gbit/s</td><td>Cat5e</td><td>100 m</td></tr>
+<tr><td>10GBASE-T</td><td>10 Gbit/s</td><td>Cat6A (Cat6 nur ca. 55 m)</td><td>100 m</td></tr>
+<tr><td>1000BASE-SX / 10GBASE-SR</td><td>1 / 10 Gbit/s</td><td>LWL Multimode</td><td>einige 100 m</td></tr>
+<tr><td>1000BASE-LX / 10GBASE-LR</td><td>1 / 10 Gbit/s</td><td>LWL Singlemode</td><td>ca. 5–10 km</td></tr>
+</table></div>
+<div class="merk"><b>LWL-Vorteile:</b> hohe Datenraten, große Entfernungen, unempfindlich gegen elektromagnetische Störungen, schwer abhörbar, keine Potenzialprobleme zwischen Gebäuden. <b>Nachteile:</b> teurer, empfindlicher beim Verlegen, Spezialwerkzeug.</div>
+<div class="tw"><table>
+<tr><th>WLAN</th><th>IEEE</th><th>Frequenz</th><th>max. brutto</th></tr>
+<tr><td>Wi-Fi 4</td><td>802.11n</td><td>2,4 + 5 GHz</td><td>600 Mbit/s</td></tr>
+<tr><td>Wi-Fi 5</td><td>802.11ac</td><td>5 GHz</td><td>ca. 6,9 Gbit/s</td></tr>
+<tr><td>Wi-Fi 6 / 6E</td><td>802.11ax</td><td>2,4 + 5 GHz (6E zusätzlich 6 GHz)</td><td>ca. 9,6 Gbit/s</td></tr>
+<tr><td>Wi-Fi 7</td><td>802.11be</td><td>2,4 + 5 + 6 GHz</td><td>ca. 46 Gbit/s</td></tr>
+</table></div>
+<div class="merk"><b>2,4 GHz:</b> größere Reichweite, durchdringt Wände besser, aber wenige Kanäle und störanfällig. <b>5/6 GHz:</b> mehr Datenrate, mehr Kanäle, geringere Reichweite. Die tatsächliche Nettorate liegt deutlich unter dem Bruttowert.</div>
+</div>
+
+<div class="box" id="z-siegel">
+<h2>9. Gütesiegel für Energieeffizienz und Nachhaltigkeit</h2>
+<div class="tw"><table>
+<tr><th>Siegel</th><th>Herkunft</th><th>Bewertet</th></tr>
+<tr><td>EU-Energielabel</td><td>EU, Pflicht z. B. für Monitore</td><td>Energieeffizienzklasse A bis G, Verbrauch</td></tr>
+<tr><td>Energy Star</td><td>USA (EPA)</td><td>Geringer Verbrauch im Betrieb, Standby und Ruhezustand</td></tr>
+<tr><td>Blauer Engel</td><td>Deutschland (Umweltbundesamt)</td><td>Energieverbrauch, Schadstoffe, Lärm, Recyclingfähigkeit, Reparierbarkeit</td></tr>
+<tr><td>TCO Certified</td><td>Schweden</td><td>Ergonomie, Emissionen, Energie, Schadstoffe, soziale Verantwortung in der Produktion</td></tr>
+<tr><td>EPEAT</td><td>USA</td><td>Umweltbilanz über den Lebenszyklus</td></tr>
+<tr><td>80 PLUS</td><td>Netzteile</td><td>Wirkungsgrad bei 20/50/100 % Last</td></tr>
+</table></div>
+<div class="tw"><table>
+<tr><th>80 PLUS (115 V intern)</th><th>Standard</th><th>Bronze</th><th>Silber</th><th>Gold</th><th>Platinum</th><th>Titanium</th></tr>
+<tr><td>Wirkungsgrad bei 50 % Last</td><td>80 %</td><td>85 %</td><td>88 %</td><td>90 %</td><td>92 %</td><td>94 %</td></tr>
+</table></div>
+</div>
+
+<div class="box" id="z-barr">
+<h2>10. Barrierefreier Zugriff</h2>
+<div class="tw"><table>
+<tr><th>Einschränkung</th><th>Einstellungen im Betriebssystem</th><th>Zusätzliche Hardware</th></tr>
+<tr><td>Sehen</td><td>Bildschirmlupe, Skalierung/Schriftgröße, hoher Kontrast, Farbfilter, Sprachausgabe/Screenreader, großer Mauszeiger</td><td>Großer Monitor, Braillezeile, Lautsprecher/Headset</td></tr>
+<tr><td>Hören</td><td>Untertitel, visuelle Benachrichtigung statt Ton, Mono-Audio</td><td>Headset mit Verstärkung</td></tr>
+<tr><td>Motorik</td><td>Einrastfunktion, Anschlagverzögerung, Bildschirmtastatur, Spracheingabe, Maustasten</td><td>Großtastentastatur, Trackball, Fußschalter</td></tr>
+</table></div>
+<p><b>Webseiten:</b> Alternativtexte für Bilder, Bedienung per Tastatur, ausreichender Kontrast, skalierbare Schrift, klare Struktur (Überschriften). Grundlage: WCAG, in Deutschland BITV 2.0 und Barrierefreiheitsstärkungsgesetz.</p>
+</div>
+
+<div class="box" id="z-fehler">
+<h2>11. Typische Fehler und Prüfungstipps</h2>
+<div class="err">Bit und Byte verwechselt: bei Datenraten fast immer Bit, bei Dateigrößen Byte. Faktor 8 nicht vergessen.</div>
+<div class="err">1.000 statt 1.024 (oder umgekehrt): GiB/MiB/TiB binär, Mbit/s dezimal.</div>
+<div class="err">Wirkungsgrad falsch herum: P<sub>zu</sub> = P<sub>ab</sub> ÷ η ist <b>größer</b> als P<sub>ab</sub>. Wer multipliziert, bekommt einen zu kleinen Wert.</div>
+<div class="err">Wh und kWh: Wh ÷ 1.000 = kWh, erst dann mit dem Preis multiplizieren.</div>
+<div class="err">Rundung: „aufrunden“ heißt immer nach oben (52,1 TiB → 53 TiB, 30,2 Monate → 31 Monate). Mit dem eingetragenen gerundeten Ergebnis weiterrechnen.</div>
+<div class="err">Anzahl übersehen: 4 RAM-Module, 2 Lüfter, 4 Kameras. Jede Komponente mit ihrer Stückzahl multiplizieren.</div>
+<div class="merk"><b>Rechenweg angeben:</b> Formel, eingesetzte Werte, Zwischenergebnis mit Einheit, Ergebnis mit Einheit. Folgefehler werden bei richtigem Rechenweg meist nicht doppelt abgezogen.</div>
+</div>
+</section>
+
+<section class="tab" id="karten">
+<div class="box">
+<div class="row" style="justify-content:space-between">
+<div class="stat" id="kStat"></div>
+<div class="row">
+<button class="btn sec" id="kMix">Mischen</button>
+<button class="btn sec" id="kWrong">Nur „nicht gewusst“</button>
+<button class="btn sec" id="kAll">Alle Karten</button>
+<button class="btn sec" id="kReset">Zurücksetzen</button>
+</div>
+</div>
+<div class="bar"><i id="kBar"></i></div>
+<div class="flip" id="kCard"><div class="in"><div class="f" id="kF"></div><div class="b" id="kB"></div></div></div>
+<p class="hint">Karte antippen zum Umdrehen</p>
+<div class="row" style="justify-content:center">
+<button class="btn sec" id="kPrev">◀</button>
+<button class="btn bad" id="kNo">Nicht gewusst</button>
+<button class="btn ok" id="kYes">Gewusst</button>
+<button class="btn sec" id="kNext">▶</button>
+</div>
+</div>
+</section>
+
+<section class="tab" id="quiz">
+<div class="box">
+<div class="row" style="justify-content:space-between">
+<div class="stat" id="qStat"></div>
+<div class="row">
+<button class="btn sec" id="qWrong">Falsche wiederholen</button>
+<button class="btn sec" id="qNew">Neu starten (gemischt)</button>
+</div>
+</div>
+<div class="bar"><i id="qBar"></i></div>
+<div id="qBox"></div>
+<div class="row" style="justify-content:flex-end;margin-top:10px"><button class="btn" id="qNext">Weiter</button></div>
+</div>
+</section>
+
+<section class="tab" id="pruef">
+<div class="box">
+<h2>Prüfungsaufgaben im IHK-Stil</h2>
+<p class="stat">Rechenaufgaben haben bei jedem Klick auf „Neue Zahlen“ eine neue Ausgangslage. Trage Rechenweg und Ergebnisse ein, prüfe deine Zahlen, klappe dann die Musterlösung auf und bewerte dich selbst. Alles wird im Browser gespeichert.</p>
+<div class="row"><button class="btn sec" id="pAllNew">Alle Rechenaufgaben neu würfeln</button><button class="btn sec" id="pReset">Eingaben und Bewertung löschen</button></div>
+</div>
+<div id="pList"></div>
+<div class="sumbox"><div id="pSum"></div><div id="pNote"></div></div>
+</section>
+</main>
+
+<script>
+(function(){
+var store={get:function(k,d){try{var v=localStorage.getItem("ap1_303_"+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set:function(k,v){try{localStorage.setItem("ap1_303_"+k,JSON.stringify(v))}catch(e){}},del:function(k){try{localStorage.removeItem("ap1_303_"+k)}catch(e){}}};
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function rnd(x,d){var f=Math.pow(10,d);return Math.round((x+(x>=0?1:-1)*1e-9)*f)/f}
+function fmt(x,d){if(d===undefined)d=2;return Number(x).toLocaleString("de-DE",{minimumFractionDigits:0,maximumFractionDigits:d})}
+function fmtF(x,d){return Number(x).toLocaleString("de-DE",{minimumFractionDigits:d,maximumFractionDigits:d})}
+function parseNum(s){s=String(s).trim().replace(/\s/g,"").replace(/[^\d,.\-]/g,"");if(!s)return NaN;if(s.indexOf(",")>=0){s=s.replace(/\./g,"").replace(",",".")}else if(/^-?\d{1,3}(\.\d{3})+$/.test(s)){s=s.replace(/\./g,"")}return parseFloat(s)}
+
+var tabs=document.querySelectorAll("#nav button");
+function showTab(t){tabs.forEach(function(b){b.classList.toggle("on",b.dataset.t===t)});document.querySelectorAll("section.tab").forEach(function(s){s.classList.toggle("on",s.id===t)});store.set("tab",t);window.scrollTo(0,0)}
+tabs.forEach(function(b){b.addEventListener("click",function(){showTab(b.dataset.t)})});
+
+var CARDS=[
+["Formel elektrische Leistung","P = U · I<br>Watt = Volt · Ampere"],
+["Formel elektrische Energie","E = P · t<br>z. B. kWh = kW · h"],
+["Wirkungsgrad η","η = P<sub>ab</sub> ÷ P<sub>zu</sub><br>Nutzleistung ÷ aufgenommene Leistung, immer kleiner als 1 (100 %)"],
+["Aufgenommene Leistung eines Netzteils bei bekanntem Wirkungsgrad","P<sub>zu</sub> = P<sub>ab</sub> ÷ η<br>z. B. 60 W ÷ 0,75 = 80 W"],
+["Formel Energiekosten","Kosten = Leistung in kW · Betriebsstunden · Preis je kWh"],
+["Maximale Leistung an einer 16-A-Steckdose (230 V)","230 V · 16 A = 3.680 W"],
+["Stromstärke aus Leistung und Spannung","I = P ÷ U<br>z. B. 24 W ÷ 48 V = 0,5 A = 500 mA"],
+["Wh in kWh umrechnen","÷ 1.000<br>25.115 Wh = 25,115 kWh"],
+["Amortisationsdauer","Mehrkosten ÷ Ersparnis pro Zeitraum<br>Ergebnis immer aufrunden"],
+["Netzteil dimensionieren","Summe der maximalen Leistungsaufnahme aller Komponenten (mit Stückzahl) + Puffer → nächstgrößere verfügbare Netzteilstufe"],
+["80 PLUS","Zertifikat für Netzteile: mindestens 80 % Wirkungsgrad bei 20, 50 und 100 % Last. Stufen: Bronze, Silber, Gold, Platinum, Titanium"],
+["80 PLUS Gold bei 50 % Last","mindestens 90 % Wirkungsgrad (115 V intern)"],
+["Energy Star","US-Label (EPA) für geringen Energieverbrauch im Betrieb, Standby und Ruhezustand"],
+["Blauer Engel","Deutsches Umweltzeichen: Energieverbrauch, Schadstoffe, Lärm, Recyclingfähigkeit"],
+["TCO Certified","Nachhaltigkeitszertifikat für IT-Produkte: Ergonomie, Emissionen, Energie, Schadstoffe und soziale Verantwortung bei der Herstellung"],
+["EU-Energielabel bei Monitoren","Pflichtkennzeichnung mit Effizienzklassen A (beste) bis G"],
+["1 Byte = ? Bit","8 Bit"],
+["Dezimalpräfixe k, M, G, T","10³, 10⁶, 10⁹, 10¹²<br>für Herstellerangaben und Datenraten"],
+["Binärpräfixe Ki, Mi, Gi, Ti","2¹⁰ = 1.024, 2²⁰, 2³⁰, 2⁴⁰"],
+["2 TB in TiB","2 · 10¹² ÷ 2⁴⁰ ≈ 1,82 TiB"],
+["Mbit/s in MB/s","÷ 8<br>100 Mbit/s = 12,5 MB/s"],
+["Formel Übertragungszeit","t = Datenmenge in Bit ÷ Datenrate in bit/s"],
+["Datenmenge eines unkomprimierten Bildes","Breite (px) · Höhe (px) · Farbtiefe (bit) ÷ 8 = Byte"],
+["Datenrate eines Videos","Breite · Höhe · Farbtiefe · fps · Kompressionsfaktor = bit/s"],
+["Pixel aus dpi","Länge in Zoll · dpi<br>1 Zoll (inch) = 2,54 cm"],
+["Anzahl Farben bei n Bit Farbtiefe","2ⁿ<br>24 bit → 16.777.216"],
+["True Color","24 bit = 3 × 8 bit (Rot, Grün, Blau) → 16,7 Mio. Farben"],
+["„Komprimierung auf 30 %“","Datenmenge · 0,3<br>(„um 30 %“ wäre · 0,7)"],
+["3,4 GHz in Hertz","3.400.000.000 Hz"],
+["Logische Prozessoren","Anzahl Threads, die das Betriebssystem als Prozessoren sieht. Mit Hyper-Threading/SMT 2 pro physischem Kern"],
+["Aufgabe des CPU-Cache","Sehr schneller Zwischenspeicher für häufig benötigte Daten/Befehle → weniger langsame RAM-Zugriffe"],
+["Cache-Stufen L1, L2, L3","L1: klein, am schnellsten, je Kern<br>L2: größer<br>L3: am größten, von allen Kernen gemeinsam genutzt"],
+["Dual Channel","2 gleiche RAM-Module laut Handbuch auf beide Kanäle verteilen (z. B. A2 + B2) → doppelte Speicherbandbreite"],
+["Kenngrößen RAM","Kapazität, Typ (DDR4/DDR5), Takt (MT/s), Latenz (CL), Anzahl Kanäle"],
+["SSD gegenüber HDD","schneller, leiser, stoßfest, sparsamer, kurze Zugriffszeit<br>HDD: günstiger pro GB, große Kapazitäten"],
+["M.2-NVMe-SSD gegenüber SATA-SSD","Vorteil: viel höhere Datenrate über PCIe, kein Kabel<br>Nachteil: teurer, wird warm, braucht passenden Slot"],
+["SATA III maximale Datenrate","6 Gbit/s (praktisch ca. 550 MB/s)"],
+["FAT32","Sehr kompatibel, maximale Dateigröße 4 GiB, keine Rechte, kein Journaling"],
+["NTFS","Windows-Dateisystem: Rechte (ACL), Journaling, Verschlüsselung (EFS), Komprimierung, Kontingente"],
+["ext4","Linux-Standard: Journaling, Linux-Rechte, große Dateien"],
+["APFS","Apple File System: SSD-optimiert, Snapshots, Klone, integrierte Verschlüsselung"],
+["Journaling","Änderungen werden vor dem Schreiben protokolliert → konsistentes Dateisystem nach Absturz"],
+["UEFI gegenüber BIOS","GPT mit Datenträgern > 2 TiB, Secure Boot, grafische Oberfläche, schnellerer Start"],
+["Secure Boot","UEFI startet nur digital signierte Bootloader → Schutz vor Bootkits/Rootkits"],
+["Typische UEFI-Einstellungen","Bootreihenfolge, Secure Boot, TPM, Virtualisierung (VT-x/AMD-V), Passwörter, Wake-on-LAN, XMP, SATA-Modus"],
+["1000BASE-T","Gigabit-Ethernet über Twisted Pair, mindestens Cat5e, bis 100 m"],
+["10GBASE-T","10 Gbit/s über Cat6A bis 100 m"],
+["Vorteile Lichtwellenleiter (LWL)","hohe Datenrate, große Distanzen, unempfindlich gegen elektromagnetische Störungen, abhörsicherer, galvanische Trennung"],
+["Multimode vs. Singlemode","Multimode: dicker Kern, kurze Strecken (einige 100 m), günstiger<br>Singlemode: dünner Kern, mehrere km"],
+["Wi-Fi 4 / 5 / 6 / 7","802.11n / 802.11ac / 802.11ax / 802.11be"],
+["Wi-Fi 6E","802.11ax mit zusätzlichem 6-GHz-Band"],
+["2,4 GHz vs. 5 GHz","2,4 GHz: größere Reichweite, wenige Kanäle, störanfällig<br>5 GHz: höhere Datenrate, mehr Kanäle, geringere Reichweite"],
+["Switch","Schicht 2, leitet Frames anhand der MAC-Adresse an den richtigen Port"],
+["Router / Gateway","Schicht 3, verbindet verschiedene Netze anhand von IP-Adressen; Standardgateway = Router im eigenen Netz"],
+["PoE-Standards","802.3af: 15,4 W (12,95 W am Gerät)<br>802.3at (PoE+): 30 W (25,5 W)<br>802.3bt: 60 W / 90 W"],
+["Kenngrößen Netzwerkkarte","Datenrate (1/2,5/10 Gbit/s), Anschluss (RJ45/SFP), Duplex, Wake-on-LAN"],
+["Kenngrößen Grafikkarte","GPU-Takt, Grafikspeicher (VRAM), Speicherbandbreite, Anschlüsse, Leistungsaufnahme"],
+["TDP","Thermal Design Power: Wärmeleistung, die die Kühlung abführen muss; Richtwert für den Verbrauch"],
+["Barrierefreiheit: Einstellungen für Sehbehinderte","Bildschirmlupe, Skalierung, hoher Kontrast, Screenreader/Sprachausgabe, großer Mauszeiger"],
+["Barrierefreiheit: Hilfen bei motorischen Einschränkungen","Einrastfunktion, Anschlagverzögerung, Bildschirmtastatur, Spracheingabe, Großtastentastatur, Trackball"],
+["Standby-Verbrauch vermeiden","schaltbare Steckdosenleiste, Geräte ganz ausschalten, Ruhezustand statt Standby"],
+["Netzwerk-LED an der Buchse","leuchtet dauerhaft: Verbindung (Link) besteht<br>blinkt: Daten werden übertragen"]
+];
+
+var kDone=store.get("kDone",{});
+var kOrder=store.get("kOrder",null);
+var kPos=store.get("kPos",0);
+var kMode=store.get("kMode","all");
+function kInit(){var ids=CARDS.map(function(c,i){return i});if(kMode==="wrong"){ids=ids.filter(function(i){return kDone[i]==="n"})}if(!kOrder||kOrder.length!==ids.length||kOrder.some(function(i){return ids.indexOf(i)<0})){kOrder=ids}if(kPos>=kOrder.length)kPos=0}
+function kSave(){store.set("kDone",kDone);store.set("kOrder",kOrder);store.set("kPos",kPos);store.set("kMode",kMode)}
+function kRender(){kInit();var y=0,n=0;CARDS.forEach(function(c,i){if(kDone[i]==="y")y++;else if(kDone[i]==="n")n++});$("kStat").innerHTML=(kMode==="wrong"?"Modus: nur nicht gewusste · ":"")+"Karte "+(kOrder.length?kPos+1:0)+" von "+kOrder.length+" · gewusst "+y+" · nicht gewusst "+n+" · offen "+(CARDS.length-y-n);$("kBar").style.width=(y/CARDS.length*100)+"%";$("kCard").classList.remove("turn");if(!kOrder.length){$("kF").innerHTML="Keine Karten in diesem Modus. Super!";$("kB").innerHTML="Wechsle zu „Alle Karten“.";return}var c=CARDS[kOrder[kPos]];var st=kDone[kOrder[kPos]];setTimeout(function(){$("kF").innerHTML="<div>"+c[0]+(st?'<br><span class="pill" style="margin-top:8px">'+(st==="y"?"gewusst":"nicht gewusst")+"</span>":"")+"</div>";$("kB").innerHTML="<div>"+c[1]+"</div>"},kAnimating?200:0);kAnimating=false;kSave()}
+var kAnimating=false;
+$("kCard").addEventListener("click",function(){$("kCard").classList.toggle("turn")});
+function kMark(v){if(!kOrder.length)return;kDone[kOrder[kPos]]=v;if(kMode==="wrong"&&v==="y"){kOrder.splice(kPos,1);if(kPos>=kOrder.length)kPos=0}else{kPos=(kPos+1)%kOrder.length}kAnimating=$("kCard").classList.contains("turn");kRender()}
+$("kYes").addEventListener("click",function(){kMark("y")});
+$("kNo").addEventListener("click",function(){kMark("n")});
+$("kNext").addEventListener("click",function(){if(kOrder.length){kPos=(kPos+1)%kOrder.length;kAnimating=$("kCard").classList.contains("turn");kRender()}});
+$("kPrev").addEventListener("click",function(){if(kOrder.length){kPos=(kPos-1+kOrder.length)%kOrder.length;kAnimating=$("kCard").classList.contains("turn");kRender()}});
+$("kMix").addEventListener("click",function(){kInit();kOrder=shuffle(kOrder);kPos=0;kRender()});
+$("kWrong").addEventListener("click",function(){kMode="wrong";kOrder=null;kPos=0;kInit();kOrder=shuffle(kOrder);kRender()});
+$("kAll").addEventListener("click",function(){kMode="all";kOrder=null;kPos=0;kRender()});
+$("kReset").addEventListener("click",function(){kDone={};kMode="all";kOrder=null;kPos=0;kRender()});
+
+var QZ=[
+["Wie viele Bit hat ein Byte?",["8","4","10","16"],0,"1 Byte = 8 Bit. Kleines b steht für Bit, großes B für Byte."],
+["Wie viele Byte sind 1 KiB?",["1.024","1.000","1.000.000","8.192"],0,"Kibi ist ein Binärpräfix: 2¹⁰ = 1.024 Byte."],
+["Wie viele Byte sind 1 MB (dezimal)?",["1.000.000","1.048.576","1.024","1.000"],0,"Mega = 10⁶. Das binäre Gegenstück MiB hat 1.048.576 Byte."],
+["Ein Datenträger hat laut Hersteller 2 TB. Wie viel zeigt das Betriebssystem ungefähr in TiB an?",["1,82 TiB","2,00 TiB","2,20 TiB","1,95 TiB"],0,"2 · 10¹² Byte ÷ 2⁴⁰ ≈ 1,82 TiB."],
+["100 Mbit/s entsprechen wie vielen MB/s?",["12,5 MB/s","100 MB/s","800 MB/s","10 MB/s"],0,"Bit in Byte: ÷ 8. 100 ÷ 8 = 12,5 MB/s."],
+["Wie lange dauert die Übertragung von 1 GiB bei 100 Mbit/s (ohne Overhead)?",["ca. 86 s","ca. 80 s","ca. 10,7 s","ca. 8,6 s"],0,"1 GiB = 1.024³ · 8 = 8.589.934.592 bit ÷ 100.000.000 bit/s ≈ 85,9 s."],
+["Wie groß ist ein unkomprimiertes Bild mit 1920 × 1080 Pixeln und 24 bit Farbtiefe?",["ca. 5,93 MiB","ca. 47,46 MiB","ca. 2,07 MiB","ca. 6,22 MiB"],0,"1920 · 1080 · 24 ÷ 8 = 6.220.800 Byte ÷ 1.048.576 ≈ 5,93 MiB. 6,22 wäre MB (dezimal), nicht MiB."],
+["Wie viele Farben lassen sich mit 16 bit Farbtiefe darstellen?",["65.536","256","16.777.216","32.768"],0,"2¹⁶ = 65.536 (High Color)."],
+["Wie viele Farben ergeben 3 Farbkanäle mit je 8 bit?",["16.777.216","768","65.536","24"],0,"3 · 8 = 24 bit → 2²⁴ = 16.777.216 Farben (True Color)."],
+["Ein Dokument ist 10 Zoll lang und wird mit 300 dpi gescannt. Wie viele Pixel ergibt die Länge?",["3.000","30","762","300"],0,"Zoll · dpi = 10 · 300 = 3.000 Pixel."],
+["Wie viele Zentimeter hat ein Zoll (inch)?",["2,54 cm","2,45 cm","3,00 cm","1,00 cm"],0,"1 inch = 2,54 cm. Zentimeter ÷ 2,54 ergibt Zoll."],
+["Ein Video wird „auf 30 % komprimiert“. Womit multiplizierst du die Rohdatenrate?",["0,3","0,7","1,3","30"],0,"„Auf 30 %“ heißt: es bleiben 30 % übrig. „Um 30 %“ wäre · 0,7."],
+["Wie hoch ist die Rohdatenrate von 1280 × 720 Pixel, 24 bit, 25 fps ohne Kompression?",["552,96 Mbit/s","69,12 Mbit/s","22,12 Mbit/s","552,96 MB/s"],0,"1280 · 720 · 24 · 25 = 552.960.000 bit/s = 552,96 Mbit/s."],
+["Eine Kamera sendet 10 Mbit/s. Welche Datenmenge entsteht in 24 Stunden?",["ca. 100,58 GiB","ca. 864 GiB","ca. 10,8 GiB","ca. 1,08 TiB"],0,"10 · 10⁶ · 86.400 s = 864 · 10⁹ bit ÷ 8 = 108 · 10⁹ Byte ÷ 2³⁰ ≈ 100,58 GiB."],
+["Ein Gerät nimmt bei 230 V einen Strom von 2 A auf. Wie hoch ist die Leistung?",["460 W","115 W","232 W","0,46 W"],0,"P = U · I = 230 V · 2 A = 460 W."],
+["Welche Leistung darf an einer Mehrfachsteckdose mit max. 16 A (230 V) höchstens angeschlossen werden?",["3.680 W","2.300 W","1.600 W","3.200 W"],0,"P = 230 V · 16 A = 3.680 W."],
+["Ein PC braucht 200 W. Das Netzteil hat 80 % Wirkungsgrad. Welche Leistung zieht es aus dem Netz?",["250 W","160 W","220 W","280 W"],0,"P_zu = P_ab ÷ η = 200 ÷ 0,8 = 250 W. Die Differenz von 50 W wird Wärme."],
+["Ein Gerät mit 500 W läuft 8 Stunden. Wie viel Energie verbraucht es?",["4 kWh","4.000 kWh","62,5 kWh","0,4 kWh"],0,"E = P · t = 0,5 kW · 8 h = 4 kWh."],
+["4 kWh kosten bei 0,35 EUR/kWh wie viel?",["1,40 EUR","14,00 EUR","0,14 EUR","11,43 EUR"],0,"4 · 0,35 = 1,40 EUR."],
+["Wie ist der Wirkungsgrad definiert?",["abgegebene Nutzleistung ÷ aufgenommene Leistung","aufgenommene Leistung ÷ Nutzleistung","Verlustleistung ÷ Nutzleistung","Spannung ÷ Strom"],0,"η = P_ab ÷ P_zu. Er ist immer kleiner als 1."],
+["Welchen Mindestwirkungsgrad hat ein 80-PLUS-Gold-Netzteil bei 50 % Last (115 V intern)?",["90 %","80 %","85 %","94 %"],0,"Bronze 85 %, Silber 88 %, Gold 90 %, Platinum 92 %, Titanium 94 %."],
+["Welches Siegel ist das Umweltzeichen der Bundesrepublik Deutschland?",["Blauer Engel","Energy Star","TCO Certified","80 PLUS"],0,"Der Blaue Engel wird vom Umweltbundesamt getragen. Energy Star kommt aus den USA, TCO aus Schweden."],
+["Was bewertet TCO Certified zusätzlich zu Energie und Schadstoffen?",["Ergonomie und soziale Verantwortung in der Produktion","nur die Rechenleistung","den Preis","die Garantiedauer"],0,"TCO Certified prüft u. a. Ergonomie, Emissionen und Arbeitsbedingungen in der Lieferkette."],
+["Welche Skala nutzt das EU-Energielabel für Monitore?",["A bis G","A+++ bis D","1 bis 10","Bronze bis Titanium"],0,"Seit 2021 gilt die neue Skala A (beste) bis G."],
+["Eine Kamera braucht maximal 20 W über PoE. Welcher Standard ist mindestens nötig?",["IEEE 802.3at (PoE+)","IEEE 802.3af","IEEE 802.3ab","IEEE 802.11ax"],0,"802.3af liefert nur 12,95 W am Gerät, 802.3at bis 25,5 W. 802.3ab ist 1000BASE-T, 802.11ax ist WLAN."],
+["Wie viel Leistung steht bei IEEE 802.3af am Endgerät maximal zur Verfügung?",["12,95 W","15,4 W","25,5 W","30 W"],0,"Der Switch liefert 15,4 W, nach Leitungsverlusten kommen 12,95 W am Gerät an."],
+["Wie groß ist der Strom bei 24 W und 48 V?",["500 mA","2.000 mA","50 mA","1.152 mA"],0,"I = P ÷ U = 24 ÷ 48 = 0,5 A = 500 mA."],
+["Der Taskmanager zeigt 16 Kerne und 32 logische Prozessoren. Woran liegt das?",["Hyper-Threading/SMT: je Kern 2 Threads","Es sind 2 CPUs verbaut","Virtualisierung ist aktiviert","Der Cache ist doppelt so groß"],0,"Simultaneous Multithreading lässt jeden Kern 2 Threads parallel bearbeiten. Das OS sieht sie als logische Prozessoren."],
+["Welcher Cache ist am schnellsten?",["L1","L2","L3","RAM"],0,"L1 sitzt direkt am Kern, ist am kleinsten und am schnellsten."],
+["Wozu dient der Cache einer CPU?",["häufig benötigte Daten schnell zwischenzuspeichern","Daten dauerhaft zu sichern","die CPU zu kühlen","die Taktfrequenz zu erhöhen"],0,"Der Cache vermeidet langsame Zugriffe auf den Arbeitsspeicher."],
+["Wie viele Hertz sind 3,4 GHz?",["3.400.000.000 Hz","3.400.000 Hz","340.000.000 Hz","3.400 Hz"],0,"Giga = 10⁹. 3,4 · 10⁹ Hz."],
+["Was ist für Dual Channel beim Einbau von 2 RAM-Modulen wichtig?",["Module laut Handbuch auf beide Kanäle verteilen (z. B. A2 und B2)","Beide Module in Kanal A stecken","Module mit unterschiedlicher Größe nehmen","Nur ein Modul verwenden"],0,"Je ein Modul pro Kanal, idealerweise baugleich, in die vom Handbuch genannten Slots."],
+["Welcher Vorteil hat eine M.2-NVMe-SSD gegenüber einer SATA-SSD?",["deutlich höhere Datenrate über PCIe","geringerer Preis pro GB","größere Kapazität bei HDD-Bauweise","kompatibel mit jedem alten Mainboard"],0,"NVMe nutzt PCIe-Lanes und erreicht mehrere GB/s, SATA ist auf 6 Gbit/s begrenzt."],
+["Welche Datenrate hat SATA III maximal?",["6 Gbit/s","6 GB/s","3 Gbit/s","12 Gbit/s"],0,"SATA III = 6 Gbit/s, praktisch etwa 550 MB/s."],
+["Was spricht für eine HDD statt SSD?",["günstigerer Preis pro Gigabyte","kürzere Zugriffszeit","höhere Stoßfestigkeit","geringere Lautstärke"],0,"HDDs sind pro GB billiger und für große Archive geeignet. Die anderen Punkte sprechen für die SSD."],
+["Eine 6-GiB-Datei lässt sich nicht auf einen USB-Stick kopieren, obwohl genug Platz frei ist. Welches Dateisystem hat der Stick vermutlich?",["FAT32","NTFS","ext4","APFS"],0,"FAT32 erlaubt maximal 4 GiB pro Datei."],
+["Welches Dateisystem bietet unter Windows Zugriffsrechte (ACL) und Verschlüsselung (EFS)?",["NTFS","FAT32","ext4","APFS"],0,"NTFS ist das Windows-Standarddateisystem mit Rechteverwaltung, Journaling und EFS."],
+["Welches Dateisystem ist der Standard bei vielen Linux-Distributionen?",["ext4","NTFS","APFS","FAT16"],0,"ext4 ist das gängige Linux-Dateisystem mit Journaling."],
+["Welches Dateisystem nutzt macOS standardmäßig?",["APFS","ext4","NTFS","FAT32"],0,"Das Apple File System ist für SSDs optimiert und unterstützt Snapshots."],
+["Welche Aussage zu UEFI im Vergleich zum klassischen BIOS ist richtig?",["UEFI unterstützt GPT und Secure Boot","UEFI kann nur MBR","UEFI erlaubt max. 2 TiB Datenträger","UEFI hat keine grafische Oberfläche"],0,"UEFI nutzt GPT (Datenträger > 2 TiB) und bietet Secure Boot."],
+["Wie groß darf ein Datenträger mit MBR-Partitionstabelle höchstens sein?",["2 TiB","4 GiB","16 TiB","unbegrenzt"],0,"MBR verwendet 32-Bit-Sektoradressen → 2 TiB bei 512-Byte-Sektoren."],
+["Was bewirkt Secure Boot?",["Es werden nur digital signierte Bootloader gestartet","Die Festplatte wird verschlüsselt","Der PC startet schneller","Das BIOS-Passwort wird gesetzt"],0,"Secure Boot schützt vor manipulierten Bootloadern (Bootkits)."],
+["Wo aktivierst du Intel VT-x bzw. AMD-V für virtuelle Maschinen?",["im UEFI/BIOS","im Taskmanager","in der Firewall","im Gerätemanager unter Netzwerk"],0,"Die Hardware-Virtualisierung wird in der Firmware (UEFI/BIOS) eingeschaltet."],
+["Welche Kabelkategorie ist für 1000BASE-T mindestens erforderlich?",["Cat5e","Cat3","Cat6A","Cat7"],0,"Gigabit-Ethernet über Kupfer braucht mindestens Cat5e."],
+["Welche Kabelkategorie brauchst du für 10GBASE-T auf 100 m?",["Cat6A","Cat5e","Cat5","Cat6"],0,"Cat6 schafft 10 Gbit/s nur bis etwa 55 m, Cat6A bis 100 m."],
+["Wie lang darf ein Twisted-Pair-Ethernet-Segment maximal sein?",["100 m","185 m","500 m","1.000 m"],0,"Bei BASE-T-Standards gilt: 100 m (90 m fest + 10 m Patchkabel)."],
+["Zwei Gebäude sind 400 m voneinander entfernt. Welches Medium ist geeignet?",["Lichtwellenleiter","Cat6A-Kupferkabel","Cat5e-Kupferkabel","Koaxialkabel nach 10BASE2"],0,"Kupfer endet bei 100 m. LWL überbrückt große Distanzen und trennt die Gebäude galvanisch."],
+["Welcher Vorteil gilt für Lichtwellenleiter?",["unempfindlich gegen elektromagnetische Störungen","billiger als Kupfer","einfach selbst zu crimpen","überträgt Strom für PoE"],0,"Licht wird nicht durch elektromagnetische Felder gestört."],
+["Wofür wird Singlemode-LWL eingesetzt?",["für lange Strecken über mehrere Kilometer","nur für Patchkabel im Rack","für PoE-Geräte","für Strecken unter 10 m"],0,"Singlemode hat einen sehr dünnen Kern und kaum Dispersion → große Reichweiten."],
+["Welcher IEEE-Standard steckt hinter Wi-Fi 6?",["802.11ax","802.11ac","802.11n","802.3at"],0,"Wi-Fi 4 = n, Wi-Fi 5 = ac, Wi-Fi 6 = ax, Wi-Fi 7 = be."],
+["In welchem Frequenzband arbeitet Wi-Fi 5 (802.11ac)?",["nur 5 GHz","nur 2,4 GHz","2,4 und 5 GHz","6 GHz"],0,"802.11ac ist ein reiner 5-GHz-Standard."],
+["Was ist ein Vorteil des 2,4-GHz-Bands gegenüber 5 GHz?",["größere Reichweite","höhere Datenrate","mehr überlappungsfreie Kanäle","weniger Störungen"],0,"Niedrigere Frequenzen durchdringen Wände besser. Dafür ist 2,4 GHz langsamer und störanfälliger."],
+["Auf welcher OSI-Schicht arbeitet ein klassischer Switch?",["Schicht 2","Schicht 1","Schicht 3","Schicht 7"],0,"Der Switch leitet Frames anhand von MAC-Adressen weiter (Sicherungsschicht)."],
+["Welches Gerät verbindet unterschiedliche IP-Netze?",["Router","Switch","Hub","Repeater"],0,"Der Router arbeitet auf Schicht 3 und leitet Pakete anhand der IP-Adresse."],
+["Welche Einstellung hilft einem sehbehinderten Mitarbeiter am meisten?",["Bildschirmlupe und Sprachausgabe","Einrastfunktion","Mono-Audio","Anschlagverzögerung"],0,"Lupe und Screenreader unterstützen beim Sehen. Einrastfunktion und Anschlagverzögerung helfen bei motorischen Einschränkungen."],
+["Die Komponenten eines PCs brauchen zusammen 560 W. Es gibt Netzteile in 50-W-Schritten, Puffer 10 %. Welches Netzteil wählst du?",["650 W","600 W","560 W","700 W"],0,"560 · 1,1 = 616 W → nächste Stufe 650 W. 600 W wäre zu klein."],
+["Ein Netzteil kostet 100 EUR mehr und spart 3,27 EUR pro Monat. Nach wie vielen Monaten hat es sich amortisiert?",["31 Monate","30 Monate","3 Monate","327 Monate"],0,"100 ÷ 3,27 = 30,58 → aufgerundet 31 Monate."],
+["Wie vermeidest du Standby-Verbrauch am Arbeitsplatz am einfachsten?",["schaltbare Steckdosenleiste","höhere Bildschirmhelligkeit","Bildschirmschoner","größeres Netzteil"],0,"Eine abschaltbare Leiste trennt alle Geräte vollständig vom Netz."],
+["Was bedeutet die Angabe TDP bei einer CPU?",["Wärmeleistung, die die Kühlung abführen muss","Taktfrequenz im Turbo","Anzahl der Threads","Größe des L3-Cache"],0,"Thermal Design Power ist ein Richtwert für Kühlung und Verbrauch."],
+["Die LED an der Netzwerkbuchse leuchtet dauerhaft, blinkt aber nie. Was bedeutet das?",["Link besteht, aber es fließen kaum oder keine Daten","Kabel ist defekt","Der DHCP-Server ist erreichbar","Die Netzwerkkarte ist ausgeschaltet"],0,"Dauerlicht = physische Verbindung (Schicht 1). Blinken = Datenverkehr."],
+["Welche Kenngröße beschreibt die Leistung einer Netzwerkkarte am besten?",["Datenrate in Gbit/s","Anzahl der CPU-Kerne","VRAM in GB","Bildwiederholrate in Hz"],0,"Netzwerkkarten unterscheiden sich vor allem in der Datenrate (1, 2,5, 10 Gbit/s) und im Anschluss."]
+];
+
+var qState=store.get("qState",null);
+function qFresh(ids){return{order:shuffle(ids),pos:0,ans:{},opt:{}}}
+if(!qState||!qState.order||qState.order.some(function(i){return i>=QZ.length}))qState=qFresh(QZ.map(function(q,i){return i}));
+function qSave(){store.set("qState",qState)}
+function qRender(){var tot=qState.order.length,done=0,right=0;qState.order.forEach(function(i){if(qState.ans[i]!==undefined){done++;if(qState.ans[i]===QZ[i][2])right++}});$("qStat").textContent="Frage "+Math.min(qState.pos+1,tot)+" von "+tot+" · beantwortet "+done+" · richtig "+right+(done?" ("+Math.round(right/done*100)+" %)":"");$("qBar").style.width=(done/tot*100)+"%";var box=$("qBox");if(qState.pos>=tot){var wrong=qState.order.filter(function(i){return qState.ans[i]!==QZ[i][2]}).length;box.innerHTML='<h2>Auswertung</h2><p>Du hast <b>'+right+' von '+tot+'</b> Fragen richtig beantwortet ('+Math.round(right/tot*100)+' %).</p><p>'+(wrong?'Mit „Falsche wiederholen“ übst du die '+wrong+' falsch beantworteten Fragen noch einmal.':'Alles richtig. Sehr gut!')+'</p>';$("qNext").style.display="none";var best=store.get("qBest",0);if(tot===QZ.length&&right>best)store.set("qBest",right);qSave();return}$("qNext").style.display="";var i=qState.order[qState.pos],q=QZ[i];if(!qState.opt[i])qState.opt[i]=shuffle([0,1,2,3]);var h='<div class="q">'+esc(q[0])+'</div>';qState.opt[i].forEach(function(o){h+='<button class="opt" data-o="'+o+'">'+esc(q[1][o])+'</button>'});h+='<div id="qFb"></div>';box.innerHTML=h;box.querySelectorAll(".opt").forEach(function(b){b.addEventListener("click",function(){qAnswer(i,+b.dataset.o)})});if(qState.ans[i]!==undefined)qShow(i);$("qNext").disabled=qState.ans[i]===undefined;qSave()}
+function qShow(i){var a=qState.ans[i],q=QZ[i];$("qBox").querySelectorAll(".opt").forEach(function(b){var o=+b.dataset.o;b.disabled=true;if(o===q[2])b.classList.add("r");else if(o===a)b.classList.add("w")});var ok=a===q[2];$("qFb").innerHTML='<div class="fb '+(ok?"r":"w")+'"><b>'+(ok?"Richtig.":"Leider falsch. Richtig ist: "+esc(q[1][q[2]]))+'</b><br>'+esc(q[3])+'</div>'}
+function qAnswer(i,o){if(qState.ans[i]!==undefined)return;qState.ans[i]=o;qShow(i);$("qNext").disabled=false;qSave();var tot=qState.order.length,done=0,right=0;qState.order.forEach(function(k){if(qState.ans[k]!==undefined){done++;if(qState.ans[k]===QZ[k][2])right++}});$("qStat").textContent="Frage "+(qState.pos+1)+" von "+tot+" · beantwortet "+done+" · richtig "+right+" ("+Math.round(right/done*100)+" %)";$("qBar").style.width=(done/tot*100)+"%"}
+$("qNext").addEventListener("click",function(){qState.pos++;qRender()});
+$("qNew").addEventListener("click",function(){qState=qFresh(QZ.map(function(q,i){return i}));qRender()});
+$("qWrong").addEventListener("click",function(){var w=qState.order.filter(function(i){return qState.ans[i]!==undefined&&qState.ans[i]!==QZ[i][2]});if(!w.length){$("qBox").insertAdjacentHTML("afterbegin",'<div class="fb r" style="margin-bottom:10px">Keine falsch beantworteten Fragen vorhanden.</div>');return}qState=qFresh(w);qRender()});
+
+function T(text,unit,dec){return{label:text,unit:unit,dec:dec}}
+var GEN={
+energie:{title:"Netzteile vergleichen: Energiekosten und Amortisation",points:10,make:function(){return{pc:pick([45,50,55,60,65,70,75,80,90,100]),ea:pick([0.55,0.6,0.62,0.65,0.68,0.7,0.72,0.75]),eb:pick([0.85,0.87,0.88,0.9,0.92]),h:pick([8,9,10]),d:pick([20,21,22]),pr:pick([0.28,0.3,0.32,0.35,0.38,0.4]),mehr:pick([60,80,100,120,150])}},
+render:function(p){return{intro:"Ein Kunde möchte 30 Büro-PCs beschaffen. Zwei sonst baugleiche Varianten unterscheiden sich nur im Netzteil. PC-A hat ein günstiges Netzteil ohne Zertifikat, PC-B ein Netzteil nach 80 PLUS. PC-B kostet je Gerät "+fmt(p.mehr)+" EUR mehr. Im englischen Datenblatt steht: „Efficiency = useful power output / total power input“.",given:"Durchschnittlicher Leistungsbedarf der PC-Komponenten: "+p.pc+" W · Wirkungsgrad PC-A: "+fmt(p.ea*100,0)+" % · Wirkungsgrad PC-B: "+fmt(p.eb*100,0)+" % · Betrieb: "+p.h+" Stunden pro Tag an "+p.d+" Arbeitstagen pro Monat · Strompreis: "+fmtF(p.pr,2)+" EUR/kWh",subs:[{t:"a) Berechnen Sie für beide PCs die aus dem Stromnetz bezogene Leistung (auf 2 Nachkommastellen) und die Energiekosten pro Monat und PC. Der Rechenweg ist anzugeben.",pt:6},{t:"b) Berechnen Sie, nach wie vielen Monaten sich der Mehrpreis von PC-B amortisiert hat.",pt:4}]}},
+solve:function(p){var PA=rnd(p.pc/p.ea,2),PB=rnd(p.pc/p.eb,2),h=p.h*p.d,EA=rnd(PA*h/1000,2),EB=rnd(PB*h/1000,2),KA=rnd(EA*p.pr,2),KB=rnd(EB*p.pr,2),S=rnd(KA-KB,2),M=Math.ceil(p.mehr/S-1e-9);return{ans:[{l:"Leistung aus dem Netz PC-A",u:"W",v:PA,tol:0.02},{l:"Leistung aus dem Netz PC-B",u:"W",v:PB,tol:0.02},{l:"Energiekosten pro Monat PC-A",u:"EUR",v:KA,tol:0.02},{l:"Energiekosten pro Monat PC-B",u:"EUR",v:KB,tol:0.02},{l:"Amortisation",u:"Monate",v:M,tol:0}],steps:["Formel Wirkungsgrad umstellen: P<sub>zu</sub> = P<sub>ab</sub> ÷ η","PC-A: "+p.pc+" W ÷ "+fmt(p.ea,2)+" = <b>"+fmtF(PA,2)+" W</b>","PC-B: "+p.pc+" W ÷ "+fmt(p.eb,2)+" = <b>"+fmtF(PB,2)+" W</b>","Betriebsstunden pro Monat: "+p.h+" h · "+p.d+" Tage = "+h+" h","Energie PC-A: "+fmtF(PA,2)+" W · "+h+" h = "+fmt(rnd(PA*h,2))+" Wh = "+fmtF(EA,2)+" kWh","Energie PC-B: "+fmtF(PB,2)+" W · "+h+" h = "+fmt(rnd(PB*h,2))+" Wh = "+fmtF(EB,2)+" kWh","Kosten PC-A: "+fmtF(EA,2)+" kWh · "+fmtF(p.pr,2)+" EUR = <b>"+fmtF(KA,2)+" EUR</b>","Kosten PC-B: "+fmtF(EB,2)+" kWh · "+fmtF(p.pr,2)+" EUR = <b>"+fmtF(KB,2)+" EUR</b>","Ersparnis pro Monat: "+fmtF(KA,2)+" − "+fmtF(KB,2)+" = "+fmtF(S,2)+" EUR","Amortisation: "+fmt(p.mehr)+" EUR ÷ "+fmtF(S,2)+" EUR = "+fmt(rnd(p.mehr/S,2))+" → aufgerundet <b>"+M+" Monate</b>"],note:"Bewertung typisch: je Leistung 1 P, je Kosten 2 P (a = 6 P); Formel/Ansatz 2 P, Ergebnis aufgerundet 2 P (b = 4 P)."}}},
+steckdose:{title:"Mehrfachsteckdose: Dürfen alle Geräte gleichzeitig laufen?",points:4,make:function(){return{n:pick([2,3,4]),pc:pick([150,180,200,250]),dr:pick([300,400,500]),k:pick([800,1000,1200]),x:pick([1200,1500,2000,2200]),xn:pick(["ein Heizlüfter","ein mobiles Klimagerät","ein Wasserkocher"])}},
+render:function(p){return{intro:"Bei der Einrichtung eines Büros sollen folgende Geräte an einer einzigen Mehrfachsteckdose mit der Aufschrift „max. 16 A / 230 V“ betrieben werden.",given:p.n+" PCs mit je max. "+p.pc+" W · ein Laserdrucker mit max. "+p.dr+" W · eine Kaffeemaschine mit max. "+p.k+" W · "+p.xn+" mit max. "+p.x+" W",subs:[{t:"Weisen Sie durch eine Rechnung nach, ob alle Geräte gleichzeitig betrieben werden dürfen.",pt:4}]}},
+solve:function(p){var P=p.n*p.pc+p.dr+p.k+p.x,I=rnd(P/230,2),ok=I<=16;return{ans:[{l:"Gesamtleistung",u:"W",v:P,tol:0},{l:"Stromstärke bei 230 V",u:"A",v:I,tol:0.02},{l:"Gleichzeitiger Betrieb erlaubt?",u:"",sel:["Ja","Nein"],v:ok?"Ja":"Nein"}],steps:["Gesamtleistung: "+p.n+" · "+p.pc+" W + "+p.dr+" W + "+p.k+" W + "+p.x+" W = <b>"+fmt(P)+" W</b>","Stromstärke: I = P ÷ U = "+fmt(P)+" W ÷ 230 V = <b>"+fmtF(I,2)+" A</b>","Alternativ: maximal zulässige Leistung 230 V · 16 A = 3.680 W",ok?"<b>"+fmtF(I,2)+" A ≤ 16 A</b> → alle Geräte dürfen gleichzeitig laufen.":"<b>"+fmtF(I,2)+" A &gt; 16 A</b> bzw. "+fmt(P)+" W &gt; 3.680 W → nicht gleichzeitig betreiben (Überlast, Brandgefahr)."],note:"Bewertung typisch: Gesamtleistung 1 P, Strom bzw. Grenzleistung 2 P, Schlussfolgerung 1 P."}}},
+video:{title:"Videoüberwachung: Datenrate und Speicherbedarf",points:9,make:function(){var r=pick([[1280,720],[1920,1080],[2560,1440],[3840,2160]]);return{w:r[0],h:r[1],fps:pick([15,25,30]),c:pick([10,15,20,25,30,40]),n:pick([2,3,4,6,8]),t:pick([24,48,72,168])}},
+render:function(p){return{intro:"Für die Überwachung einer Lagerhalle werden IP-Kameras eingerichtet. Das Bild soll als Live-Stream über das Netzwerk übertragen und aufgezeichnet werden.",given:"Auflösung: "+p.w+" × "+p.h+" Pixel · Bildrate: "+p.fps+" fps · Farbtiefe: 24 bit · Komprimierung auf "+p.c+" % · Anzahl Kameras: "+p.n+" · Aufbewahrung: "+p.t+" Stunden",subs:[{t:"a) Berechnen Sie die erforderliche Datenübertragungsrate einer Kamera in Mbit/s. Runden Sie auf volle Mbit/s. Der Rechenweg ist anzugeben.",pt:4},{t:"b) Berechnen Sie die notwendige Speicherkapazität für alle Kameras in TiB. Runden Sie das Ergebnis auf. Der Rechenweg ist anzugeben.",pt:5}]}},
+solve:function(p){var raw=p.w*p.h*24*p.fps,cb=raw*p.c/100,M=Math.round(cb/1e6),s=p.t*3600,bits=M*1e6*p.n*s,by=bits/8,T=by/Math.pow(2,40),TU=Math.ceil(T-1e-9);return{ans:[{l:"Datenrate je Kamera",u:"Mbit/s",v:M,tol:0},{l:"Speicherkapazität aufgerundet",u:"TiB",v:TU,tol:0}],steps:["Pixel je Bild: "+p.w+" · "+p.h+" = "+fmt(p.w*p.h),"Bit je Bild: "+fmt(p.w*p.h)+" · 24 bit = "+fmt(p.w*p.h*24)+" bit","Rohdatenrate: "+fmt(p.w*p.h*24)+" bit · "+p.fps+" fps = "+fmt(raw)+" bit/s","Komprimierung auf "+p.c+" %: "+fmt(raw)+" · "+fmt(p.c/100,2)+" = "+fmt(cb)+" bit/s","In Mbit/s (÷ 1.000.000): "+fmt(cb/1e6,2)+" → gerundet <b>"+M+" Mbit/s</b>","Aufnahmezeit: "+p.t+" h · 3.600 s = "+fmt(s)+" s","Datenmenge: "+M+" · 10⁶ bit/s · "+fmt(s)+" s · "+p.n+" Kameras = "+fmt(bits)+" bit","In Byte: ÷ 8 = "+fmt(by)+" Byte","In TiB: ÷ 1.024⁴ = "+fmt(T,2)+" TiB → aufgerundet <b>"+TU+" TiB</b>"],note:"Mbit/s ist dezimal (10⁶), TiB binär (2⁴⁰). Wer durchgehend mit 1.024 rechnet, bekommt eine leicht andere Zahl; entscheidend ist ein nachvollziehbarer, einheitlicher Rechenweg."}}},
+upload:{title:"Datensicherung in die Cloud: Übertragungsdauer",points:6,make:function(){var s=pick([[250,"MiB"],[500,"MiB"],[750,"MiB"],[1,"GiB"],[2,"GiB"],[3,"GiB"],[4,"GiB"]]);return{v:s[0],u:s[1],down:pick([100,250,500]),up:pick([10,20,40,50])}},
+render:function(p){return{intro:"Ein Mitarbeiter im Außendienst möchte eine Projektdatei über seinen Internetanschluss auf dem Firmenserver in der Cloud speichern. Ein Speedtest liefert die unten stehenden Werte.",given:"Dateigröße: "+fmt(p.v)+" "+p.u+" · Speedtest: Download "+p.down+" Mbit/s, Upload "+p.up+" Mbit/s",subs:[{t:"Berechnen Sie die Übertragungsdauer. Runden Sie auf volle Sekunden auf und geben Sie das Ergebnis zusätzlich in Minuten und Sekunden an. Der Rechenweg ist anzugeben.",pt:6}]}},
+solve:function(p){var f=p.u==="MiB"?Math.pow(2,20):Math.pow(2,30),by=p.v*f,bits=by*8,t=bits/(p.up*1e6),S=Math.ceil(t-1e-9),m=Math.floor(S/60),s=S%60;return{ans:[{l:"Dauer gesamt",u:"s",v:S,tol:0},{l:"davon Minuten",u:"min",v:m,tol:0},{l:"und Sekunden",u:"s",v:s,tol:0}],steps:["Speichern auf einem Server = <b>Upload</b> → "+p.up+" Mbit/s","Datenmenge in Byte: "+fmt(p.v)+" "+p.u+" · "+(p.u==="MiB"?"1.024²":"1.024³")+" = "+fmt(by)+" Byte","In Bit: · 8 = "+fmt(bits)+" bit","Datenrate: "+p.up+" Mbit/s = "+fmt(p.up*1e6)+" bit/s","Zeit: "+fmt(bits)+" ÷ "+fmt(p.up*1e6)+" = "+fmt(t,2)+" s → aufgerundet <b>"+S+" s</b>","Umrechnen: "+S+" ÷ 60 = "+m+" Rest "+s+" → <b>"+m+" min "+s+" s</b>"],note:"Bewertung typisch: richtige Datenrate (Upload) 1 P, Umrechnung in Bit 2 P, Division 1 P, Rundung und Darstellung 2 P."}}},
+scan:{title:"Qualitätskontrolle per Scanner: Datenvolumen",points:8,make:function(){return{iw:pick([4,6,8,10,12,20]),il:pick([6,8,10,12]),dpi:pick([150,200,300,400,600]),bit:pick([8,16,24]),n:pick([500,1000,2000,5000])}},
+render:function(p){return{intro:"Zur Qualitätssicherung wird jedes produzierte Bauteil gescannt. Die Scans werden für Auswertungen einen Tag lang gespeichert.",given:"Erfasste Fläche: "+fmtF(p.iw*2.54,2)+" cm × "+fmtF(p.il*2.54,2)+" cm · Auflösung: "+p.dpi+" dpi × "+p.dpi+" dpi · Farbtiefe: "+p.bit+" bit · Scans pro Tag: "+fmt(p.n)+" · 1 inch = 2,54 cm",subs:[{t:"a) Ermitteln Sie die Anzahl der Pixel pro Scan.",pt:2},{t:"b) Ermitteln Sie das Datenvolumen pro Scan in MiB (2 Nachkommastellen). Der Rechenweg ist anzugeben.",pt:4},{t:"c) Ermitteln Sie das Datenvolumen pro Tag in GiB (2 Nachkommastellen). Rechnen Sie mit dem gerundeten Ergebnis aus b) weiter.",pt:2}]}},
+solve:function(p){var pw=p.iw*p.dpi,pl=p.il*p.dpi,px=pw*pl,bits=px*p.bit,by=bits/8,mib=rnd(by/Math.pow(2,20),2),gib=rnd(mib*p.n/1024,2);return{ans:[{l:"Pixel pro Scan",u:"Pixel",v:px,tol:0},{l:"Volumen pro Scan",u:"MiB",v:mib,tol:0.01},{l:"Volumen pro Tag",u:"GiB",v:gib,tol:0.02}],steps:["Breite: "+fmtF(p.iw*2.54,2)+" cm ÷ 2,54 = "+p.iw+" inch · "+p.dpi+" dpi = "+fmt(pw)+" Pixel","Länge: "+fmtF(p.il*2.54,2)+" cm ÷ 2,54 = "+p.il+" inch · "+p.dpi+" dpi = "+fmt(pl)+" Pixel","Pixel: "+fmt(pw)+" · "+fmt(pl)+" = <b>"+fmt(px)+"</b>","Bit: "+fmt(px)+" · "+p.bit+" bit = "+fmt(bits)+" bit","Byte: ÷ 8 = "+fmt(by)+" Byte","KiB: ÷ 1.024 = "+fmt(by/1024,2)+" KiB","MiB: ÷ 1.024 = <b>"+fmtF(mib,2)+" MiB</b>","Pro Tag: "+fmtF(mib,2)+" MiB · "+fmt(p.n)+" = "+fmt(rnd(mib*p.n,2))+" MiB ÷ 1.024 = <b>"+fmtF(gib,2)+" GiB</b>"],note:"Bewertung in den Lösungshinweisen Herbst 2022: Pixel 1 P, Bit 1 P, Byte 1 P, KiB 0,5 P, MiB 0,5 P."}}},
+poe:{title:"PoE-Switch für ein Endgerät auswählen",points:4,make:function(){return{dev:pick(["eine IP-Kamera mit Heizung und IR-Beleuchtung","einen WLAN-Accesspoint","ein IP-Telefon mit Display","einen Zugangskontroll-Leser"]),P:pick([4.5,6.5,8,9.5,11,12.5,14,16,18,20,22,24,25])}},
+render:function(p){return{intro:"Für "+p.dev+" soll ein passender PoE-Switch beschafft werden. Die maximale Leistungsaufnahme laut Datenblatt beträgt "+fmt(p.P,1)+" W. Die Versorgungsspannung beträgt 48 V. Formel: P = U · I.",given:"Leistungsaufnahme 0,44–12,95 W: IEEE 802.3af · 12,95–25,50 W: IEEE 802.3at",subs:[{t:"Wählen Sie den passenden IEEE-802-Standard aus und berechnen Sie die zu erwartende maximale Stromstärke in mA (ganze Zahl).",pt:4}]}},
+solve:function(p){var std=p.P<=12.95?"IEEE 802.3af":"IEEE 802.3at",I=Math.round(p.P/48*1000);return{ans:[{l:"Standard",u:"",sel:["IEEE 802.3af","IEEE 802.3at","IEEE 802.3ab","IEEE 802.11ac"],v:std},{l:"Stromstärke",u:"mA",v:I,tol:1}],steps:[fmt(p.P,1)+" W liegt im Bereich "+(p.P<=12.95?"bis 12,95 W":"12,95–25,50 W")+" → <b>"+std+"</b>"+(p.P<=12.95?"":" (PoE+)"),"Formel umstellen: I = P ÷ U","I = "+fmt(p.P,1)+" W ÷ 48 V = "+fmt(p.P/48,4)+" A","In mA: · 1.000 = <b>"+I+" mA</b>"],note:"Bewertung typisch: Standard 1 P, Formel umgestellt 1 P, Ergebnis mit Einheit 2 P."}}},
+netzteil:{title:"CAD-Arbeitsplatz: Netzteil dimensionieren und Stromkosten",points:7,make:function(){var o;do{o={mb:pick([20,25,30,35]),cpu:pick([65,95,125,172,253]),cool:pick([6,8,12,15]),ram:pick([4,5,6]),ramN:pick([2,4]),gpu:pick([150,200,250,310,450]),ssd:pick([5,6,8]),ssdN:pick([1,2]),fan:pick([3,5,8]),fanN:pick([2,3,4]),buf:pick([10,15,20]),load:pick([40,50,60]),eta:pick([0.85,0.88,0.9,0.92]),days:pick([200,210,220]),h:pick([8,9]),pr:pick([0.3,0.35,0.4])};var s=o.mb+o.cpu+o.cool+o.ram*o.ramN+o.gpu+o.ssd*o.ssdN+o.fan*o.fanN}while(s*(1+o.buf/100)>1200);return o},
+render:function(p){return{intro:"Für einen CAD-Rechner soll das Netzteil ausgewählt werden. Verfügbar sind Netzteile von 400 W bis 1.200 W in 50-W-Schritten. Zur ermittelten Leistungsaufnahme ist ein Puffer von "+p.buf+" % hinzuzurechnen.",given:"Mainboard "+p.mb+" W (1×) · Prozessor "+p.cpu+" W (1×) · Prozessorkühler "+p.cool+" W (1×) · RAM-Modul "+p.ram+" W ("+p.ramN+"×) · Grafikkarte "+p.gpu+" W (1×) · M.2-SSD "+p.ssd+" W ("+p.ssdN+"×) · Gehäuselüfter "+p.fan+" W ("+p.fanN+"×)<br>Betrieb: "+p.days+" Arbeitstage zu je "+p.h+" Stunden · Netzteil im Schnitt zu "+p.load+" % ausgelastet · Wirkungsgrad "+fmt(p.eta*100,0)+" % · Strompreis "+fmtF(p.pr,2)+" EUR/kWh",subs:[{t:"a) Berechnen Sie die Leistungsaufnahme mit Puffer und nennen Sie das ausgewählte Netzteil.",pt:4},{t:"b) Berechnen Sie die jährlichen Stromkosten (2 Nachkommastellen).",pt:3}]}},
+solve:function(p){var S=p.mb+p.cpu+p.cool+p.ram*p.ramN+p.gpu+p.ssd*p.ssdN+p.fan*p.fanN,B=rnd(S*(1+p.buf/100),2),N=Math.max(400,Math.ceil(B/50-1e-9)*50),Po=N*p.load/100,Pi=rnd(Po/p.eta,2),E=rnd(Pi*p.h*p.days/1000,2),K=rnd(E*p.pr,2);return{ans:[{l:"Summe ohne Puffer",u:"W",v:S,tol:0},{l:"Mit Puffer",u:"W",v:B,tol:0.5},{l:"Gewähltes Netzteil",u:"W",v:N,tol:0},{l:"Stromkosten pro Jahr",u:"EUR",v:K,tol:0.1}],steps:["Summe: "+p.mb+" + "+p.cpu+" + "+p.cool+" + "+p.ram+"·"+p.ramN+" + "+p.gpu+" + "+p.ssd+"·"+p.ssdN+" + "+p.fan+"·"+p.fanN+" = <b>"+S+" W</b>","Mit Puffer: "+S+" W · "+fmt(1+p.buf/100,2)+" = <b>"+fmt(B,2)+" W</b>","Nächste verfügbare Stufe (50-W-Schritte): <b>"+N+" W</b>","Abgegebene Leistung bei "+p.load+" %: "+N+" W · "+fmt(p.load/100,2)+" = "+fmt(Po,2)+" W","Aufgenommene Leistung: "+fmt(Po,2)+" W ÷ "+fmt(p.eta,2)+" = "+fmtF(Pi,2)+" W","Energie: "+fmtF(Pi,2)+" W · "+p.h+" h · "+p.days+" Tage = "+fmt(rnd(Pi*p.h*p.days,2))+" Wh = "+fmtF(E,2)+" kWh","Kosten: "+fmtF(E,2)+" kWh · "+fmtF(p.pr,2)+" EUR = <b>"+fmtF(K,2)+" EUR</b>"],note:"Typischer Fehler: Stückzahlen bei RAM, SSD und Lüftern vergessen oder den Wirkungsgrad multiplizieren statt dividieren."}}},
+punkte:{title:"3D-Daten eines Kunden: Speicherbedarf",points:8,make:function(){return{n:pick([1024,2048,3840,5000,8192,10000]),b:pick([32,64]),c:pick([8,10])}},
+render:function(p){return{intro:"Ein Kunde sendet die Daten eines Bauteils als Punktwolke im PLY-Format. Jeder Punkt wird durch x-, y- und z-Koordinaten bestimmt.",given:"Anzahl Punkte: "+fmt(p.n)+" · jede Koordinate als "+p.b+"-Bit-Float-Wert · später zusätzlich Farbe im RGB-Farbraum mit "+p.c+" Bit je Farbkanal · Header und Farbcodierung werden in a) nicht berücksichtigt",subs:[{t:"a) Berechnen Sie den Speicherbedarf der Koordinaten in KiB (2 Nachkommastellen).",pt:3},{t:"b) Berechnen Sie, wie viele verschiedene Farben sich darstellen lassen.",pt:2},{t:"c) Berechnen Sie, wie viel Prozent Speicher pro Punkt zusätzlich für die Farbwerte benötigt werden.",pt:3}]}},
+solve:function(p){var bits=p.n*3*p.b,by=bits/8,K=rnd(by/1024,2),F=Math.pow(2,3*p.c),pc=rnd(3*p.c/(3*p.b)*100,2);return{ans:[{l:"Speicherbedarf",u:"KiB",v:K,tol:0.01},{l:"Anzahl Farben",u:"Farben",v:F,tol:0},{l:"Zusätzlicher Speicher",u:"%",v:pc,tol:0.01}],steps:["Bit: "+fmt(p.n)+" Punkte · 3 Koordinaten · "+p.b+" bit = "+fmt(bits)+" bit","Byte: ÷ 8 = "+fmt(by)+" Byte","KiB: ÷ 1.024 = <b>"+fmtF(K,2)+" KiB</b>","Farbtiefe: 3 Kanäle · "+p.c+" bit = "+3*p.c+" bit","Farben: 2^"+3*p.c+" = <b>"+fmt(F)+"</b>","Speicher je Punkt bisher: 3 · "+p.b+" = "+3*p.b+" bit, zusätzlich "+3*p.c+" bit","Anteil: "+3*p.c+" ÷ "+3*p.b+" · 100 = <b>"+fmt(pc,2)+" %</b>"],note:"Bewertung typisch: Ansatz und Ergebnis je Teilaufgabe; bei a) Bit → Byte → KiB je Schritt."}}}
+};
+
+var TXT=[
+{id:"t_cpu",title:"CPU-Kenngrößen im Taskmanager",points:4,intro:"Sie testen einen neu eingerichteten PC. Der Taskmanager zeigt unter „Leistung → CPU“: Basisgeschwindigkeit 3,60 GHz · Kerne: 8 · Logische Prozessoren: 16 · Virtualisierung: Aktiviert · L1-Cache: 640 KB · L2-Cache: 10,0 MB · L3-Cache: 24,0 MB",subs:[{t:"a) Erläutern Sie den Begriff „Logische Prozessoren“ anhand der Anzeige.",pt:2},{t:"b) Beschreiben Sie allgemein die Aufgabe eines Cache-Speichers.",pt:2}],sol:"<b>a)</b> Logische Prozessoren sind die Ausführungseinheiten (Threads), die das Betriebssystem sieht. Durch Hyper-Threading/SMT bearbeitet jeder der 8 physischen Kerne zwei Threads gleichzeitig, daher 16 logische Prozessoren. (Begriff 1 P, Bezug 8 → 16 durch SMT 1 P)<br><b>b)</b> Der Cache ist ein kleiner, sehr schneller Zwischenspeicher in der CPU. Er hält häufig benötigte Daten und Befehle bereit, damit die CPU nicht auf den langsameren Arbeitsspeicher warten muss. Das erhöht die Verarbeitungsgeschwindigkeit. (Zwischenspeicher 1 P, Zweck/Geschwindigkeit 1 P)"},
+{id:"t_fs",title:"Datei lässt sich nicht kopieren",points:4,intro:"Ein Kunde möchte eine 6,2 GiB große Videodatei auf eine neue externe 1-TB-SSD kopieren. Windows meldet: „Die Datei ist zu groß für das Zieldateisystem.“ Auf der SSD sind 930 GiB frei.",subs:[{t:"a) Erläutern Sie die Ursache der Meldung.",pt:2},{t:"b) Nennen Sie ein geeignetes Dateisystem für die SSD, wenn sie nur an Windows-PCs genutzt wird, und einen Vorteil dieses Dateisystems.",pt:2}],sol:"<b>a)</b> Die SSD ist mit FAT32 formatiert. FAT32 erlaubt maximal 4 GiB pro Datei, die 6,2 GiB große Datei überschreitet diese Grenze, obwohl genug Platz frei ist. (2 P)<br><b>b)</b> NTFS (1 P). Vorteil z. B.: keine 4-GiB-Grenze, Zugriffsrechte, Journaling, Verschlüsselung mit EFS (1 P)."},
+{id:"t_uefi",title:"Einstellungen im UEFI",points:5,intro:"Sie richten zehn neue Arbeitsplatzrechner ein. Auf ihnen sollen später virtuelle Maschinen laufen, und das System soll vor manipulierten Bootloadern geschützt sein.",subs:[{t:"a) Nennen Sie drei Einstellungen, die Sie im UEFI vor der Installation prüfen bzw. vornehmen.",pt:3},{t:"b) Erläutern Sie die Funktion „Secure Boot“.",pt:2}],sol:"<b>a)</b> je 1 P, z. B.: Bootreihenfolge (USB/Netzwerk für Installation), Virtualisierung (Intel VT-x / AMD-V) aktivieren, Secure Boot aktivieren, TPM aktivieren, UEFI-/Admin-Passwort setzen, SATA-Modus AHCI, Wake-on-LAN, nicht benötigte Schnittstellen deaktivieren, Datum/Uhrzeit, Firmware aktualisieren.<br><b>b)</b> Secure Boot prüft beim Start die digitale Signatur des Bootloaders und startet nur Software, deren Signatur in der Firmware hinterlegt/vertrauenswürdig ist (1 P). So können Schadprogramme wie Bootkits sich nicht vor dem Betriebssystem einnisten (1 P)."},
+{id:"t_siegel",title:"Gütesiegel beim Monitorkauf",points:4,intro:"Ein Kunde vergleicht zwei Monitore. Auf den Verpackungen findet er unterschiedliche Siegel und fragt Sie, worauf er achten soll.",subs:[{t:"Beschreiben Sie zwei Gütesiegel, die die Energieeffizienz bzw. Nachhaltigkeit eines Monitors kennzeichnen.",pt:4}],sol:"Je Siegel 2 P (Name 1 P, Beschreibung 1 P), z. B.:<br>• <b>EU-Energielabel</b>: Pflichtangabe mit Effizienzklassen A bis G und Verbrauch in kWh/1000 h.<br>• <b>Blauer Engel</b>: deutsches Umweltzeichen, geringer Energieverbrauch, wenig Schadstoffe, recyclinggerecht.<br>• <b>TCO Certified</b>: Ergonomie, Energie, Schadstoffe und soziale Verantwortung in der Produktion.<br>• <b>Energy Star</b>: geringer Verbrauch im Betrieb und Standby."},
+{id:"t_barr",title:"Barrierefreier Arbeitsplatz",points:4,intro:"Eine neue Mitarbeiterin hat eine starke Sehbehinderung. Ihr Arbeitsplatz soll so eingerichtet werden, dass sie mit dem Standard-PC arbeiten kann.",subs:[{t:"Nennen Sie vier Einstellungen oder Hilfsmittel, die ihr die Arbeit erleichtern.",pt:4}],sol:"Je 1 P, z. B.: Bildschirmlupe, Skalierung/größere Schrift, Kontrastmodus bzw. Farbfilter, größerer Mauszeiger, Sprachausgabe/Screenreader, Spracheingabe, großer Monitor, Braillezeile, Headset/Lautsprecher, Tastatur mit großen kontrastreichen Tasten."},
+{id:"t_netz",title:"Gebäudeverbindung und WLAN",points:4,intro:"Ein Kunde möchte ein 400 m entferntes Lagergebäude an sein Netzwerk anbinden und dort einen neuen Accesspoint montieren.",subs:[{t:"a) Entscheiden Sie, ob Sie Kupferkabel (Cat6A) oder Lichtwellenleiter verwenden, und begründen Sie Ihre Wahl.",pt:2},{t:"b) Nennen Sie einen aktuellen WLAN-Standard (IEEE-Bezeichnung) für den Accesspoint und einen Vorteil gegenüber 802.11n.",pt:2}],sol:"<b>a)</b> Lichtwellenleiter (1 P), da Twisted-Pair-Kupfer nur bis 100 m zulässig ist; außerdem unempfindlich gegen elektromagnetische Störungen und keine Potenzialunterschiede zwischen den Gebäuden (1 P).<br><b>b)</b> z. B. IEEE 802.11ax (Wi-Fi 6) oder 802.11be (Wi-Fi 7) (1 P). Vorteil: höhere Datenrate, mehr gleichzeitige Clients (OFDMA, MU-MIMO), bessere Effizienz in dichten Umgebungen, WPA3-Pflicht (1 P)."},
+{id:"t_spar",title:"Energiekosten am Arbeitsplatz senken",points:3,intro:"Die Geschäftsleitung möchte die Stromkosten der 40 Büroarbeitsplätze senken.",subs:[{t:"Machen Sie drei Vorschläge zur Senkung der Energiekosten eines IT-Arbeitsplatzes.",pt:3}],sol:"Je 1 P, z. B.: Energiesparpläne/Ruhezustand automatisch aktivieren, Monitor nach wenigen Minuten abschalten, schaltbare Steckdosenleiste gegen Standby-Verbrauch, effiziente Netzteile (80 PLUS Gold), Geräte mit gutem Energielabel beschaffen, Thin Clients/Notebooks statt Desktop-PCs, Bildschirmhelligkeit reduzieren, zentrale Netzwerkdrucker statt Einzelgeräte, Mitarbeiter sensibilisieren."},
+{id:"t_ssd",title:"Englisches Datenblatt einer SSD",points:4,intro:"Für die CAD-Arbeitsplätze liegt folgendes Datenblatt vor:<br><i>Interface: PCIe 4.0 x4, NVMe 2.0 · Sequential Read: up to 7,000 MB/s · Sequential Write: up to 5,000 MB/s · Endurance: 600 TBW · MTBF: 1.5 million hours · Form factor: M.2 2280</i>",subs:[{t:"Erläutern Sie zwei Kenngrößen aus dem Datenblatt in deutscher Sprache.",pt:4}],sol:"Je Kenngröße 2 P, z. B.:<br>• <b>Sequential Read/Write</b>: maximale Lese-/Schreibrate beim Zugriff auf zusammenhängende Daten, hier bis 7.000 bzw. 5.000 MB/s.<br>• <b>Interface PCIe 4.0 x4, NVMe</b>: Anbindung über 4 PCIe-4.0-Lanes mit dem NVMe-Protokoll, deutlich schneller als SATA (6 Gbit/s).<br>• <b>TBW (Terabytes Written)</b>: Datenmenge, die laut Hersteller insgesamt geschrieben werden kann, hier 600 TB; Maß für die Lebensdauer.<br>• <b>MTBF</b>: mittlere Betriebsdauer zwischen Ausfällen, hier 1,5 Mio. Stunden; statistischer Zuverlässigkeitswert.<br>• <b>M.2 2280</b>: Bauform 22 mm breit, 80 mm lang."}
+];
+
+var GORDER=["energie","video","upload","scan","netzteil","punkte","poe","steckdose"];
+var pData=store.get("pData",{});
+var pIn=store.get("pIn",{});
+var pSelf=store.get("pSelf",{});
+var pOpen=store.get("pOpen",{});
+function pSave(){store.set("pData",pData);store.set("pIn",pIn);store.set("pSelf",pSelf);store.set("pOpen",pOpen)}
+function ensure(k){if(!pData[k])pData[k]=GEN[k].make()}
+function inputVal(key){return pIn[key]===undefined?"":pIn[key]}
+function selfSel(id,max){var v=pSelf[id];var h='<div class="self"><b>Selbstbewertung:</b><select data-self="'+id+'"><option value="">– Punkte –</option>';for(var i=0;i<=max;i+=0.5){h+='<option value="'+i+'"'+(v!==undefined&&+v===i?" selected":"")+'>'+fmt(i,1)+' von '+max+'</option>'}return h+'</select></div>'}
+function pRender(){var L=$("pList"),h="",nr=1;GORDER.forEach(function(k){ensure(k);var g=GEN[k],p=pData[k],r=g.render(p),s=g.solve(p);h+='<div class="task" id="task_'+k+'"><h3>'+nr+++'. '+esc(g.title)+'<span>'+g.points+' Punkte</span></h3><p>'+r.intro+'</p><div class="given">'+r.given+'</div>';r.subs.forEach(function(sb,j){h+='<div class="sub"><span class="pt">'+sb.pt+' P</span>'+sb.t+'</div>'});h+='<textarea data-in="'+k+'_weg" placeholder="Rechenweg">'+esc(inputVal(k+"_weg"))+'</textarea>';s.ans.forEach(function(a,j){var key=k+"_a"+j;h+='<div class="ans"><label for="in_'+key+'">'+esc(a.l)+'</label>';if(a.sel){h+='<select id="in_'+key+'" data-in="'+key+'"><option value="">wählen</option>'+a.sel.map(function(o){return'<option'+(inputVal(key)===o?" selected":"")+'>'+esc(o)+'</option>'}).join("")+'</select>'}else{h+='<input id="in_'+key+'" data-in="'+key+'" inputmode="decimal" autocomplete="off" value="'+esc(inputVal(key))+'">'}h+='<span class="u">'+esc(a.u)+'</span></div>'});h+='<div class="row" style="margin-top:8px"><button class="btn" data-check="'+k+'">Ergebnisse prüfen</button><button class="btn sec" data-new="'+k+'">Neue Zahlen</button></div><div data-res="'+k+'"></div><details data-det="'+k+'"'+(pOpen[k]?" open":"")+'><summary>Musterlösung mit Rechenweg</summary><ol class="steps">'+s.steps.map(function(x){return"<li>"+x+"</li>"}).join("")+'</ol><p><b>Ergebnisse:</b> '+s.ans.map(function(a){return esc(a.l)+": <b>"+(a.sel?esc(a.v):fmt(a.v,2))+" "+esc(a.u)+"</b>"}).join(" · ")+'</p><p class="stat">'+esc(s.note)+'</p></details>'+selfSel(k,g.points)+'</div>'});TXT.forEach(function(t){h+='<div class="task" id="task_'+t.id+'"><h3>'+nr+++'. '+esc(t.title)+'<span>'+t.points+' Punkte</span></h3><p>'+t.intro+'</p>';t.subs.forEach(function(sb,j){var key=t.id+"_"+j;h+='<div class="sub"><span class="pt">'+sb.pt+' P</span>'+esc(sb.t)+'</div><textarea data-in="'+key+'" placeholder="Ihre Antwort">'+esc(inputVal(key))+'</textarea>'});h+='<details data-det="'+t.id+'"'+(pOpen[t.id]?" open":"")+'><summary>Musterlösung und Bewertung</summary><p>'+t.sol+'</p></details>'+selfSel(t.id,t.points)+'</div>'});L.innerHTML=h;pSave();pSum()}
+function pCheck(k){var s=GEN[k].solve(pData[k]),ok=0;s.ans.forEach(function(a,j){var el=$("in_"+k+"_a"+j),val=el.value,good;if(a.sel){good=val===a.v}else{var n=parseNum(val);good=!isNaN(n)&&Math.abs(n-a.v)<=a.tol+1e-9}el.classList.remove("r","w");el.classList.add(good?"r":"w");if(good)ok++});document.querySelector('[data-res="'+k+'"]').innerHTML='<div class="fb '+(ok===s.ans.length?"r":"w")+'">'+ok+" von "+s.ans.length+" Ergebnissen richtig."+(ok===s.ans.length?" Prüfe noch deinen Rechenweg in der Musterlösung.":" Vergleiche deinen Rechenweg mit der Musterlösung.")+'</div>'}
+function pSum(){var max=0,got=0,rated=0,mr=0;GORDER.forEach(function(k){max+=GEN[k].points;if(pSelf[k]!==undefined&&pSelf[k]!==""){got+=+pSelf[k];rated++;mr+=GEN[k].points}});TXT.forEach(function(t){max+=t.points;if(pSelf[t.id]!==undefined&&pSelf[t.id]!==""){got+=+pSelf[t.id];rated++;mr+=t.points}});var tot=GORDER.length+TXT.length;$("pSum").innerHTML="Selbstbewertung: <b>"+fmt(got,1)+" von "+mr+" P</b> ("+rated+" von "+tot+" Aufgaben bewertet, gesamt "+max+" P)";if(!mr){$("pNote").textContent="";return}var pc=got/mr*100,n=pc>=92?1:pc>=81?2:pc>=67?3:pc>=50?4:pc>=30?5:6;$("pNote").innerHTML=fmt(pc,1)+" % → IHK-Note <b>"+n+"</b>"}
+$("pList").addEventListener("input",function(e){var k=e.target.dataset.in;if(k){pIn[k]=e.target.value;pSave()}});
+$("pList").addEventListener("change",function(e){var s=e.target.dataset.self;if(s!==undefined){pSelf[s]=e.target.value;pSave();pSum()}var k=e.target.dataset.in;if(k){pIn[k]=e.target.value;pSave()}});
+$("pList").addEventListener("toggle",function(e){var d=e.target.dataset&&e.target.dataset.det;if(d){pOpen[d]=e.target.open;pSave()}},true);
+$("pList").addEventListener("click",function(e){var c=e.target.dataset.check,n=e.target.dataset["new"];if(c)pCheck(c);if(n){pData[n]=GEN[n].make();Object.keys(pIn).forEach(function(x){if(x.indexOf(n+"_")===0)delete pIn[x]});delete pSelf[n];pOpen[n]=false;pSave();pRender();var el=$("task_"+n);if(el)el.scrollIntoView({block:"start"})}});
+$("pAllNew").addEventListener("click",function(){GORDER.forEach(function(k){pData[k]=GEN[k].make();Object.keys(pIn).forEach(function(x){if(x.indexOf(k+"_")===0)delete pIn[x]});delete pSelf[k];pOpen[k]=false});pSave();pRender()});
+$("pReset").addEventListener("click",function(){pIn={};pSelf={};pOpen={};pSave();pRender()});
+
+kRender();qRender();pRender();
+showTab(store.get("tab","zettel"));
+
+})();
+</script>
+</body>
+</html>

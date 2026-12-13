@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AP1 · 2.03 Kundenberatung + 2.04 Informationen präsentieren</title>
+<style>
+:root{--bg:#f4f6f9;--card:#fff;--ink:#1d2430;--mut:#5b6575;--line:#dde2ea;--acc:#1f5fbf;--acc2:#e8f0fc;--ok:#1d8a4e;--okb:#e5f5ec;--bad:#c0392b;--badb:#fbeaea;--warn:#a86400;--warnb:#fff4e0}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;font-size:16px}
+header{background:#14213d;color:#fff;padding:14px 16px 0}
+header h1{margin:0;font-size:1.15rem;font-weight:650}
+header p{margin:2px 0 10px;color:#c8d1e0;font-size:.85rem}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav button{flex:1 1 0;white-space:nowrap;background:transparent;border:0;color:#c8d1e0;padding:10px 14px;font-size:.95rem;border-bottom:3px solid transparent;cursor:pointer;font-weight:600}
+nav button.on{color:#fff;border-bottom-color:#7fb0ff}
+main{max-width:920px;margin:0 auto;padding:16px}
+section.tab{display:none}
+section.tab.on{display:block}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+h2{font-size:1.15rem;margin:0 0 10px}
+h3{font-size:1rem;margin:16px 0 6px}
+table{border-collapse:collapse;width:100%;font-size:.9rem;margin:8px 0}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#eef2f7}
+.tw{overflow-x:auto}
+.merk{background:var(--acc2);border-left:4px solid var(--acc);padding:8px 12px;border-radius:6px;margin:8px 0}
+.err{background:var(--badb);border-left:4px solid var(--bad);padding:8px 12px;border-radius:6px;margin:8px 0}
+.bsp{background:#f7f9fc;border:1px dashed #b9c4d6;padding:8px 12px;border-radius:6px;margin:8px 0;font-size:.93rem}
+code,.mono{font-family:ui-monospace,Consolas,monospace;font-size:.9em}
+.toc{display:flex;flex-wrap:wrap;gap:6px}
+.toc a{background:var(--acc2);color:var(--acc);text-decoration:none;padding:4px 10px;border-radius:14px;font-size:.85rem}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:9px 14px;font-size:.92rem;cursor:pointer;font-weight:600}
+.btn.sec{background:#e4e9f1;color:var(--ink)}
+.btn.ok{background:var(--ok)}
+.btn.bad{background:var(--bad)}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.stat{font-size:.88rem;color:var(--mut)}
+.bar{height:8px;background:#e4e9f1;border-radius:4px;overflow:hidden;margin:8px 0}
+.bar>i{display:block;height:100%;background:var(--ok);width:0}
+.flip{perspective:1200px;margin:12px 0;cursor:pointer;user-select:none}
+.flip .in{position:relative;min-height:210px;transition:transform .45s;transform-style:preserve-3d}
+.flip.turn .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px;padding:20px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:1.05rem;border:1px solid var(--line)}
+.flip .f{background:#fff;font-weight:650}
+.flip .b{background:#fffdf3;transform:rotateY(180deg)}
+.hint{font-size:.8rem;color:var(--mut);text-align:center}
+.q{font-weight:650;margin-bottom:10px}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:6px 0;font-size:.95rem;cursor:pointer;color:var(--ink)}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt.r{background:var(--okb);border-color:var(--ok)}
+.opt.w{background:var(--badb);border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.fb{margin-top:10px;padding:10px 12px;border-radius:8px;font-size:.93rem}
+.fb.r{background:var(--okb)}
+.fb.w{background:var(--badb)}
+.task{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+.task h3{margin-top:0;display:flex;justify-content:space-between;gap:10px}
+.task h3 span{white-space:nowrap;color:var(--mut);font-weight:600}
+.given{background:#f7f9fc;border-radius:8px;padding:8px 12px;margin:8px 0;font-size:.93rem}
+.sub{margin:10px 0}
+.sub .pt{float:right;color:var(--mut);font-size:.85rem;margin-left:8px}
+textarea{width:100%;min-height:80px;border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit;font-size:.93rem;resize:vertical}
+.ans{display:grid;grid-template-columns:1fr 190px 40px;gap:6px;align-items:center;margin:4px 0;font-size:.92rem}
+.ans input,.ans select{padding:7px 8px;border:1px solid var(--line);border-radius:6px;font:inherit;width:100%}
+.ans input.r,.ans select.r{border-color:var(--ok);background:var(--okb)}
+.ans input.w,.ans select.w{border-color:var(--bad);background:var(--badb)}
+.ans .u{color:var(--mut);font-size:.85rem}
+.ans.wide{grid-template-columns:1fr 2fr 40px}
+.con{background:#0f172a;color:#e2e8f0;font-family:ui-monospace,Consolas,monospace;font-size:.72rem;white-space:pre-wrap;overflow-wrap:anywhere;padding:10px;border-radius:6px;margin:4px 0;line-height:1.4}
+.mono{font-family:ui-monospace,Consolas,monospace;word-break:break-all}
+details{margin-top:10px;border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:#fcfcfd}
+details summary{cursor:pointer;font-weight:650;color:var(--acc)}
+.steps{margin:8px 0;padding-left:20px;overflow-wrap:anywhere}
+.task details p{overflow-wrap:anywhere}
+.steps li{margin:4px 0}
+.self{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:.9rem}
+.self select{padding:6px;border-radius:6px;border:1px solid var(--line);font:inherit}
+.sumbox{position:sticky;bottom:0;background:#14213d;color:#fff;border-radius:10px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:10px}
+.pill{display:inline-block;padding:2px 8px;border-radius:10px;font-size:.78rem;font-weight:650;background:var(--warnb);color:var(--warn)}
+@media (max-width:560px){nav button{padding:10px 6px;font-size:.86rem}.sumbox{padding:8px 12px;font-size:.85rem}main{padding:10px}.box,.task{padding:12px}.ans{grid-template-columns:1fr 1fr;}.ans .u{grid-column:2}.ans.wide{grid-template-columns:1fr}.ans.wide .u{display:none}th,td{padding:5px}}
+</style>
+</head>
+<body>
+<header>
+<h1>AP1 · Kategorie 2.03 – Kundenberatung, mit 2.04 Informationen aufbereiten und präsentieren</h1>
+<p>Fragenkomplex 02 · 2.03 in 2 von 7 Prüfungen (30 P) · 2.04 in 2 von 7 Prüfungen (16 P) · 4-Ohren-Modell, Sender-Empfänger, Nutzenargumentation, englische Texte, Präsentation</p>
+<nav id="nav">
+<button data-t="zettel" class="on">Lernzettel</button>
+<button data-t="karten">Lernkarten</button>
+<button data-t="quiz">Quiz</button>
+<button data-t="pruef">Prüfungsaufgaben</button>
+</nav>
+</header>
+<main>
+
+<section class="tab on" id="zettel">
+<div class="box">
+<h2>Worum geht es?</h2>
+<p><b>Katalog 2.03:</b> Zielgerichtete Methoden zur Kundenberatung kennen und beurteilen: situationsgerechte Kundenkommunikation, Kommunikationsmodelle (4-Ohren-Modell, Sender-Empfänger-Modell), Kundenbedarf ermitteln und Angebote unterbreiten, Interpretation englischsprachiger Texte.<br><b>Katalog 2.04:</b> Informationen aufbereiten und präsentieren sowie Quellen auswerten: technische und kaufmännische Texte in deutscher und englischer Sprache, Präsentation und Medienkompetenz.<br>Laut Katalog ausdrücklich <b>ohne</b> Fragetechnik.</p>
+<div class="tw"><table>
+<tr><th>Prüfung</th><th>Was gefragt wurde</th><th>Punkte</th></tr>
+<tr><td>Frühjahr 2022</td><td>Präsentationsfolie mit drei Botschaften, Leistungsangebote kundenorientiert formulieren, Informationen für ein Angebot, englischer Text zu Workspace-Management</td><td>29</td></tr>
+<tr><td>Herbst 2023</td><td>Englischer Text zur Preisgestaltung, 4-Ohren-Modell, E-Mail-Argumente für eine kostenpflichtige Hotline</td><td>14</td></tr>
+<tr><td>Frühjahr 2024</td><td>Drei Möglichkeiten, Informationen über ein unbekanntes Dateiformat zu bekommen</td><td>3</td></tr>
+</table></div>
+<div class="merk">Englische Texte kommen auch in anderen Aufgaben vor (F 2022 CPU-Einbau, H 2021 Manual, F 2026 Daisy Chaining und Change Management). Die Antworten sind immer auf Deutsch zu schreiben.</div>
+<div class="toc">
+<a href="#z-sem">Sender-Empfänger</a><a href="#z-4o">4-Ohren-Modell</a><a href="#z-komm">Kundenkommunikation</a><a href="#z-ang">Bedarf und Angebot</a><a href="#z-nutzen">Nutzenargumentation</a><a href="#z-engl">Englische Texte</a><a href="#z-quell">Quellen</a><a href="#z-texte">Texte und E-Mails</a><a href="#z-praes">Präsentation</a><a href="#z-fehler">Typische Fehler</a>
+</div>
+</div>
+
+<div class="box" id="z-sem">
+<h2>1. Sender-Empfänger-Modell</h2>
+<div class="tw"><table>
+<tr><th>Element</th><th>Bedeutung</th><th>Beispiel Hotline</th></tr>
+<tr><td>Sender</td><td>schickt die Nachricht</td><td>Kunde am Telefon</td></tr>
+<tr><td>Codierung</td><td>Gedanken in Zeichen, Worte, Gesten übersetzen</td><td>Kunde beschreibt sein Problem in eigenen Worten</td></tr>
+<tr><td>Nachricht</td><td>der übermittelte Inhalt</td><td>„Mein Bildschirm bleibt schwarz.“</td></tr>
+<tr><td>Kanal (Medium)</td><td>Übertragungsweg</td><td>Telefon, E-Mail, Ticket, Chat</td></tr>
+<tr><td>Störung</td><td>alles, was die Übertragung oder das Verstehen behindert</td><td>Lärm, Funkloch, Fachbegriffe, Zeitdruck, Ärger</td></tr>
+<tr><td>Decodierung</td><td>Zeichen beim Empfänger wieder deuten</td><td>Technikerin versteht, was gemeint ist</td></tr>
+<tr><td>Empfänger</td><td>nimmt die Nachricht auf und deutet sie</td><td>Technikerin im Support</td></tr>
+<tr><td>Rückmeldung (Feedback)</td><td>Empfänger zeigt, wie er verstanden hat</td><td>„Habe ich richtig verstanden, dass …?“</td></tr>
+</table></div>
+<div class="merk">Missverständnisse entstehen, wenn Sender und Empfänger einen unterschiedlichen Zeichenvorrat haben (z. B. Fachsprache gegen Alltagssprache). Gegenmittel: verständlich formulieren und Rückmeldung einholen.</div>
+</div>
+
+<div class="box" id="z-4o">
+<h2>2. 4-Ohren-Modell (Schulz von Thun)</h2>
+<p>Jede Nachricht hat vier Seiten. Der Sender spricht mit „vier Schnäbeln“, der Empfänger hört mit „vier Ohren“.</p>
+<div class="tw"><table>
+<tr><th>Seite</th><th>Frage</th></tr>
+<tr><td>Sachinhalt (Sachaspekt)</td><td>Worüber informiere ich? Daten, Fakten</td></tr>
+<tr><td>Selbstoffenbarung (Selbstaussage)</td><td>Was gebe ich von mir preis? Gefühle, Stimmung</td></tr>
+<tr><td>Beziehung</td><td>Was halte ich von dir, wie stehen wir zueinander?</td></tr>
+<tr><td>Appell</td><td>Wozu will ich dich bringen?</td></tr>
+</table></div>
+<div class="bsp"><b>H 2023 e (4 P):</b> Ein Kunde sagt nach einer Preiserhöhung: „Die Service-Preise sind ihr Geld nicht wert!“<br><b>Sachaspekt:</b> Der Preis ist im Verhältnis zur Leistung zu hoch.<br><b>Selbstaussage:</b> Ich bin verärgert und enttäuscht über die Preiserhöhung.<br><b>Beziehungsaspekt:</b> Ich fühle mich von Ihnen als Kunde nicht fair behandelt.<br><b>Appell:</b> Senken Sie die Preise oder verbessern Sie die Leistung!<br>(Kein offizieller Lösungshinweis vorhanden, sinngemäße Antworten zählen.)</div>
+<div class="merk">Im Kundengespräch auf dem <b>Sachohr</b> antworten und das <b>Appellohr</b> ernst nehmen: Die Sache klären und eine Lösung anbieten, statt auf dem Beziehungsohr beleidigt zu reagieren.</div>
+</div>
+
+<div class="box" id="z-komm">
+<h2>3. Situationsgerechte Kundenkommunikation</h2>
+<div class="tw"><table>
+<tr><th>Technik</th><th>So geht es</th><th>Beispiel</th></tr>
+<tr><td>Aktives Zuhören</td><td>ausreden lassen, zugewandt sein, mit eigenen Worten zusammenfassen</td><td>„Sie meinen also, seit dem Update startet das Programm nicht mehr?“</td></tr>
+<tr><td>Ich-Botschaft</td><td>eigene Sicht schildern statt Vorwürfe</td><td>„Ich kann den Fehler so noch nicht nachvollziehen.“ statt „Sie haben das falsch gemacht.“</td></tr>
+<tr><td>Positiv formulieren</td><td>sagen, was geht, nicht nur, was nicht geht</td><td>„Am Donnerstag kann ein Techniker kommen.“ statt „Morgen geht nicht.“</td></tr>
+<tr><td>Sie-Standpunkt</td><td>aus Sicht des Kunden und seines Nutzens sprechen</td><td>„Sie erreichen uns jetzt rund um die Uhr.“</td></tr>
+<tr><td>Verständliche Sprache</td><td>Fachbegriffe vermeiden oder erklären</td><td>„der kleine Kasten mit den Lichtern, Ihr Router“</td></tr>
+</table></div>
+<p><b>Beschwerden:</b> ruhig und sachlich bleiben, zuhören, Verständnis zeigen, sich ggf. entschuldigen, Lösung anbieten, verbindlich zusagen (Termin), später nachfassen.</p>
+<p><b>Kanal wählen:</b> Telefon für Dringendes und Rückfragen, E-Mail für Nachvollziehbares und Dokumentation, Ticket für Nachverfolgung, persönlich für Beratung und schwierige Gespräche.</p>
+</div>
+
+<div class="box" id="z-ang">
+<h2>4. Kundenbedarf ermitteln und Angebote unterbreiten</h2>
+<div class="tw"><table>
+<tr><th>Information</th><th>Wofür wird sie für das Angebot benötigt?</th></tr>
+<tr><td>Räumliche Gegebenheiten</td><td>Bestimmung der Entfernungen, um den logistischen Aufwand abschätzen zu können (Beispiel der IHK)</td></tr>
+<tr><td>Lastenheft</td><td>enthält die Anforderungen des Kunden, daraus folgen Leistungsumfang und Aufwand</td></tr>
+<tr><td>Geplanter Zeitrahmen</td><td>Personal- und Terminplanung, prüfen, ob der Auftrag in der Zeit machbar ist</td></tr>
+<tr><td>Ergebnisse der Ist-Analyse</td><td>Ausgangslage, vorhandene Systeme, was weiter genutzt werden kann</td></tr>
+<tr><td>Budget</td><td>Kostenrahmen, in dem die Lösung liegen muss</td></tr>
+</table></div>
+<p><b>Formale Angaben im Angebot</b> (F 2022 cb): Anschrift, Ansprechpartner, Datum und Bezug auf die Anfrage, Angebotsnummer, Gültigkeit bzw. Bindefrist, Liefer- und Zahlungsbedingungen.</p>
+<p>Den Kundenbedarf ermittelt man z. B. durch Gespräch, Besichtigung vor Ort, Auswertung vorhandener Unterlagen und Daten oder eine Befragung. Mehr zur Bedarfsanalyse steht bei 2.02.</p>
+</div>
+
+<div class="box" id="z-nutzen">
+<h2>5. Nutzenargumentation</h2>
+<p>Kunden kaufen kein Merkmal, sondern einen <b>Nutzen</b>. Kette: <b>Merkmal → Vorteil → Nutzen für genau diesen Kunden</b>, in ganzen Sätzen und im Sie-Standpunkt.</p>
+<div class="bsp"><b>F 2022 b (9 P), Beispiel der IHK:</b> Industrie 4.0: „Wir optimieren Ihren Produktionsprozess durch Nutzung intelligenter Informations- und Kommunikationstechnik. Angestrebt wird die Schaffung einer möglichst hohen Flexibilität durch eine weitgehend selbstorganisierte Produktion.“<br>Weitere Beispiele: <b>Cloud-Hosting:</b> Sie brauchen keine eigenen Server, zahlen nur, was Sie nutzen, und können an allen Standorten weltweit zugreifen. <b>Migrationsunterstützung:</b> Wir ziehen Ihre Daten und Programme auf die neuen Systeme um, ohne dass Ihre Produktion stillsteht. <b>DSGVO-Beratung:</b> Wir machen Ihre Datenverarbeitung rechtssicher, damit Sie Bußgelder und Imageschäden vermeiden.</div>
+<div class="bsp"><b>H 2023 f (4 P):</b> E-Mail zur kostenpflichtigen Nacht-Hotline, z. B.: „Ab sofort erreichen Sie unsere Experten auch zwischen 20 und 6 Uhr, sodass Ihr Betrieb auch nachts ohne lange Ausfälle weiterläuft.“ „Sie zahlen nur die Minuten, die Sie wirklich nutzen, ohne Grundgebühr, zu einem einheitlichen Minutenpreis.“</div>
+</div>
+
+<div class="box" id="z-engl">
+<h2>6. Englische Texte verstehen</h2>
+<ol><li>Zuerst die deutsche Frage lesen: Was genau ist gesucht (z. B. „vier Aspekte“, „eine Gefahr“)?</li><li>Den Text nach Signalwörtern absuchen: Aufzählungen, „if … then“, „because“, „on the other hand“, „such as“.</li><li>Nur so viele Punkte nennen wie gefragt, auf Deutsch und mit Bezug zum Text.</li></ol>
+<div class="tw"><table>
+<tr><th>Englisch</th><th>Deutsch</th><th>Englisch</th><th>Deutsch</th></tr>
+<tr><td>lever</td><td>Hebel</td><td>socket</td><td>Sockel</td></tr>
+<tr><td>to align</td><td>ausrichten</td><td>to force</td><td>mit Gewalt drücken</td></tr>
+<tr><td>prerequisite</td><td>Voraussetzung</td><td>inventory</td><td>Inventarisierung</td></tr>
+<tr><td>to cover costs</td><td>Kosten decken</td><td>subsequent</td><td>nachfolgend</td></tr>
+<tr><td>to support</td><td>unterstützen</td><td>approach</td><td>Ansatz, Vorgehen</td></tr>
+<tr><td>power supply unit</td><td>Netzteil</td><td>thermal paste</td><td>Wärmeleitpaste</td></tr>
+<tr><td>troubleshooting</td><td>Fehlersuche</td><td>default settings</td><td>Standardeinstellungen</td></tr>
+<tr><td>to deploy</td><td>bereitstellen, ausrollen</td><td>backward compatible</td><td>abwärtskompatibel</td></tr>
+</table></div>
+<div class="bsp"><b>H 2023 d (6 P):</b> Text zur Preisgestaltung von Services. Zu hohe Preise: Kunden lehnen ab, keine Verkäufe. Zu niedrige Preise: Kosten werden nicht gedeckt. Vier Aspekte: Kosten berechnen, Kunden kennen, den Markt beobachten, ein Preismodell wählen.</div>
+<div class="bsp"><b>F 2022 4a (4 P):</b> Leistungsmerkmale einer Workspace-Management-Software laut Text: automatische Installation und Konfiguration (Softwareverteilung über Agent), Patchmanagement, Lizenzmanagement, Inventarisierung aus der Ferne (z. B. über SNMP), laufende Aktualisierung des Datenbestands.</div>
+</div>
+
+<div class="box" id="z-quell">
+<h2>7. Informationen beschaffen und Quellen bewerten</h2>
+<div class="tw"><table>
+<tr><th>Quelle</th><th>Gut für</th></tr>
+<tr><td>Hersteller: Datenblatt, Handbuch, Support-Website</td><td>verbindliche technische Daten, Anleitungen, Fehlercodes</td></tr>
+<tr><td>Offizielle Spezifikation, Norm</td><td>genauer Aufbau eines Formats oder Protokolls</td></tr>
+<tr><td>Fachforum, Community</td><td>Erfahrungen und Lösungen anderer Anwender</td></tr>
+<tr><td>Online-Lexikon, Fachzeitschrift</td><td>Überblick, Begriffe, Tests</td></tr>
+<tr><td>Kollegen, Ausbilder, Kunde selbst</td><td>schnelle Auskunft, Rückfrage beim Absender der Datei</td></tr>
+</table></div>
+<div class="bsp"><b>F 2024 3a (3 P):</b> Drei Möglichkeiten für Informationen über das unbekannte PLY-Format: Internetrecherche (Suchmaschine, Online-Lexikon), Dokumentation bzw. Spezifikation des Formats, Fachforen, Kunden fragen, Kollegen oder Fachliteratur.</div>
+<div class="merk"><b>Quellen prüfen:</b> Wer ist der Autor bzw. Herausgeber? Wie aktuell? Objektiv oder Werbung? Durch andere Quellen bestätigt? Quellen immer angeben, Urheberrecht von Bildern und Texten beachten.</div>
+</div>
+
+<div class="box" id="z-texte">
+<h2>8. Technische und kaufmännische Texte</h2>
+<div class="tw"><table>
+<tr><th>Textart</th><th>Typischer Inhalt</th></tr>
+<tr><td>Datenblatt</td><td>technische Daten, Anschlüsse, Leistungsaufnahme</td></tr>
+<tr><td>Handbuch, Anleitung</td><td>Schritte, Warnhinweise, Fehlerbehebung</td></tr>
+<tr><td>Angebot</td><td>Leistung, Menge, Preis, Liefer- und Zahlungsbedingungen, Gültigkeit</td></tr>
+<tr><td>Geschäfts-E-Mail</td><td>aussagekräftiger Betreff, Anrede, Anliegen zuerst, ganze Sätze, nächster Schritt, Gruß, Signatur</td></tr>
+</table></div>
+</div>
+
+<div class="box" id="z-praes">
+<h2>9. Präsentation und Medienkompetenz</h2>
+<div class="tw"><table>
+<tr><th>Regel</th><th>Warum</th></tr>
+<tr><td>Wenige Stichpunkte je Folie (etwa 5 bis 7)</td><td>Publikum hört zu statt zu lesen</td></tr>
+<tr><td>Eine Botschaft je Stichpunkt</td><td>Aussage bleibt hängen</td></tr>
+<tr><td>Große Schrift, starke Kontraste</td><td>auch hinten lesbar</td></tr>
+<tr><td>Einheitliches Layout, Corporate Design</td><td>professioneller Eindruck</td></tr>
+<tr><td>Diagramme statt Zahlentabellen</td><td>Entwicklungen auf einen Blick</td></tr>
+<tr><td>Quellen angeben, Bildrechte beachten</td><td>Urheberrecht, Glaubwürdigkeit</td></tr>
+<tr><td>Frei sprechen, Folien nur zur Unterstützung</td><td>Kontakt zum Publikum</td></tr>
+</table></div>
+<p>Aufbau: <b>Einleitung</b> (Begrüßung, Thema, Ziel), <b>Hauptteil</b> (Kernaussagen), <b>Schluss</b> (Zusammenfassung, nächster Schritt, Fragen).</p>
+<div class="bsp"><b>F 2022 a (9 P):</b> Folie zur Unternehmensdarstellung der AllRound AG (gegründet 1985, 720 Mitarbeitende, weltweite Niederlassungen, Anbieter größerer internationaler IT-Projekte). Botschaften für den Kunden Rullix GmbH (weltweite Standorte, Projekt soll extern vergeben werden):<br>• <b>720 Mitarbeitende</b> → genug Kapazität, um das Projekt komplett zu übernehmen.<br>• <b>Weltweite Niederlassungen</b> → Betreuung vor Ort an allen Standorten.<br>• <b>Spezialist für große, internationale IT-Projekte</b> → Erfahrung genau mit solchen Aufträgen.<br>Die Krise und den Wechsel der Geschäftsführung erwähnt man nicht, sie hinterlassen keinen guten Eindruck.</div>
+</div>
+
+<div class="box" id="z-fehler">
+<h2>10. Typische Fehler und Prüfungstipps</h2>
+<div class="err">Beim 4-Ohren-Modell nur den Satz wiederholen: Jede Seite braucht eine eigene Deutung.</div>
+<div class="err">Merkmale aufzählen statt Nutzen formulieren: Die IHK verlangt „auftrags- und nutzenbezogen“ und „in ganzen Sätzen“.</div>
+<div class="err">Englische Fragen auf Englisch beantworten oder mehr Punkte nennen als gefragt.</div>
+<div class="err">Auf einer Werbefolie negative Informationen (Krise) verwenden.</div>
+<div class="err">Vorwürfe an den Kunden („Sie haben …“) statt Ich-Botschaft und Lösung.</div>
+<div class="merk">Situation aus dem Aufgabentext immer aufgreifen: Firmenname, Kundenwunsch, Zahlen. So wird die Antwort konkret und bekommt volle Punkte.</div>
+</div>
+</section>
+
+
+<section class="tab" id="karten">
+<div class="box">
+<div class="row" style="justify-content:space-between">
+<div class="stat" id="kStat"></div>
+<div class="row">
+<button class="btn sec" id="kMix">Mischen</button>
+<button class="btn sec" id="kWrong">Nur „nicht gewusst“</button>
+<button class="btn sec" id="kAll">Alle Karten</button>
+<button class="btn sec" id="kReset">Zurücksetzen</button>
+</div>
+</div>
+<div class="bar"><i id="kBar"></i></div>
+<div class="flip" id="kCard"><div class="in"><div class="f" id="kF"></div><div class="b" id="kB"></div></div></div>
+<p class="hint">Karte antippen zum Umdrehen</p>
+<div class="row" style="justify-content:center">
+<button class="btn sec" id="kPrev">◀</button>
+<button class="btn bad" id="kNo">Nicht gewusst</button>
+<button class="btn ok" id="kYes">Gewusst</button>
+<button class="btn sec" id="kNext">▶</button>
+</div>
+</div>
+</section>
+
+<section class="tab" id="quiz">
+<div class="box">
+<div class="row" style="justify-content:space-between">
+<div class="stat" id="qStat"></div>
+<div class="row">
+<button class="btn sec" id="qWrong">Falsche wiederholen</button>
+<button class="btn sec" id="qNew">Neu starten (gemischt)</button>
+</div>
+</div>
+<div class="bar"><i id="qBar"></i></div>
+<div id="qBox"></div>
+<div class="row" style="justify-content:flex-end;margin-top:10px"><button class="btn" id="qNext">Weiter</button></div>
+</div>
+</section>
+
+<section class="tab" id="pruef">
+<div class="box">
+<h2>Prüfungsaufgaben im IHK-Stil</h2>
+<p class="stat">Die Aufgaben 1 bis 9 bekommen bei jedem Klick auf „Neue Variante“ andere Daten und Fälle. Trage deine Ergebnisse ein, prüfe sie, klappe dann die Musterlösung auf und bewerte dich selbst. Alles wird im Browser gespeichert.</p>
+<div class="row"><button class="btn sec" id="pAllNew">Alle Aufgaben 1 bis 9 neu</button><button class="btn sec" id="pReset">Eingaben und Bewertung löschen</button></div>
+</div>
+<div id="pList"></div>
+<div class="sumbox"><div id="pSum"></div><div id="pNote"></div></div>
+</section>
+</main>
+
+<script>
+(function(){
+var store={get:function(k,d){try{var v=localStorage.getItem("ap1_203_"+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set:function(k,v){try{localStorage.setItem("ap1_203_"+k,JSON.stringify(v))}catch(e){}},del:function(k){try{localStorage.removeItem("ap1_203_"+k)}catch(e){}}};
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function rnd(x,d){var f=Math.pow(10,d);return Math.round((x+(x>=0?1:-1)*1e-9)*f)/f}
+function fmt(x,d){if(d===undefined)d=2;return Number(x).toLocaleString("de-DE",{minimumFractionDigits:0,maximumFractionDigits:d})}
+function fmtF(x,d){return Number(x).toLocaleString("de-DE",{minimumFractionDigits:d,maximumFractionDigits:d})}
+function parseNum(s){s=String(s).trim().replace(/\s/g,"").replace(/[^\d,.\-]/g,"");if(!s)return NaN;if(s.indexOf(",")>=0){s=s.replace(/\./g,"").replace(",",".")}else if(/^-?\d{1,3}(\.\d{3})+$/.test(s)){s=s.replace(/\./g,"")}return parseFloat(s)}
+
+var tabs=document.querySelectorAll("#nav button");
+function showTab(t){tabs.forEach(function(b){b.classList.toggle("on",b.dataset.t===t)});document.querySelectorAll("section.tab").forEach(function(s){s.classList.toggle("on",s.id===t)});store.set("tab",t);window.scrollTo(0,0)}
+tabs.forEach(function(b){b.addEventListener("click",function(){showTab(b.dataset.t)})});
+
+var CARDS=[
+["Sender-Empfänger-Modell: Elemente","Sender, Codierung, Nachricht, Kanal, Störung, Decodierung, Empfänger, Rückmeldung"],
+["Codierung","Der Sender übersetzt seine Gedanken in Zeichen, Worte oder Gesten"],
+["Decodierung","Der Empfänger deutet die empfangenen Zeichen"],
+["Kanal (Medium)","Übertragungsweg der Nachricht, z. B. Telefon, E-Mail, Ticket, Chat"],
+["Störungen in der Kommunikation","Lärm, Funkloch, Fachbegriffe, Zeitdruck, Ärger, unterschiedlicher Zeichenvorrat"],
+["Rückmeldung (Feedback)","Der Empfänger zeigt, wie er die Nachricht verstanden hat, z. B. durch Zusammenfassen"],
+["Warum entstehen Missverständnisse zwischen Kunde und Techniker?","Unterschiedlicher Zeichenvorrat, z. B. Alltagssprache gegen Fachsprache"],
+["4-Ohren-Modell: Von wem?","Friedemann Schulz von Thun"],
+["Die vier Seiten einer Nachricht","Sachinhalt, Selbstoffenbarung, Beziehung, Appell"],
+["Sachinhalt","Worüber informiere ich? Daten und Fakten"],
+["Selbstoffenbarung (Selbstaussage)","Was gebe ich von mir preis? Gefühle und Stimmung des Sprechers"],
+["Beziehungsseite","Was halte ich von dir, wie stehen wir zueinander?"],
+["Appell","Wozu will ich dich bringen?"],
+["H 2023 e: „Die Service-Preise sind ihr Geld nicht wert!“ – Appell","Senken Sie die Preise oder verbessern Sie die Leistung!"],
+["H 2023 e: „Die Service-Preise sind ihr Geld nicht wert!“ – Selbstaussage","Ich bin verärgert und enttäuscht über die Preiserhöhung"],
+["Auf welchem Ohr reagiert man bei Kundenbeschwerden am besten?","Auf dem Sachohr, den Appell ernst nehmen und eine Lösung anbieten"],
+["Aktives Zuhören","Ausreden lassen, zugewandt sein, mit eigenen Worten zusammenfassen"],
+["Ich-Botschaft","Eigene Sicht schildern statt Vorwurf: „Ich kann den Fehler noch nicht nachvollziehen.“"],
+["Positiv formulieren","Sagen, was geht: „Am Donnerstag kann ein Techniker kommen.“"],
+["Sie-Standpunkt","Aus Sicht des Kunden und seines Nutzens formulieren"],
+["Verständliche Sprache","Fachbegriffe vermeiden oder erklären, kurze Sätze"],
+["Verhalten bei Beschwerden","Ruhig bleiben, zuhören, Verständnis zeigen, entschuldigen, Lösung anbieten, verbindlich zusagen, nachfassen"],
+["Telefon als Kanal","Für Dringendes und Rückfragen, schnell, aber nicht dokumentiert"],
+["E-Mail als Kanal","Schriftlich, nachvollziehbar, dokumentiert, nicht für sehr Dringendes"],
+["Aufbau einer Geschäfts-E-Mail","Aussagekräftiger Betreff, Anrede, Anliegen zuerst, ganze Sätze, nächster Schritt, Gruß, Signatur"],
+["Nutzenargumentation","Merkmal → Vorteil → Nutzen für den Kunden, in ganzen Sätzen"],
+["F 2022 b: Was verlangt die IHK bei den Leistungsangeboten?","Auftrags- und nutzenbezogen erläutern, in ganzen Sätzen"],
+["Nutzen von Cloud-Hosting","Keine eigenen Server, Zahlung nach Nutzung, Zugriff von allen Standorten"],
+["Nutzen von Migrationsunterstützung","Umzug von Daten und Programmen auf neue Systeme ohne Stillstand"],
+["Nutzen von DSGVO-Beratung","Rechtssichere Datenverarbeitung, keine Bußgelder und Imageschäden"],
+["Remarketing von IT-Geräten","Wiedervermarktung gebrauchter Geräte nach sicherer Datenlöschung, Erlös für den Kunden"],
+["F 2022 c: Warum braucht man das Lastenheft für ein Angebot?","Es enthält die Anforderungen des Kunden, daraus folgen Leistungsumfang und Aufwand"],
+["F 2022 c: Warum braucht man den Zeitrahmen für ein Angebot?","Für Personal- und Terminplanung, um die Machbarkeit zu prüfen"],
+["F 2022 c: Warum braucht man die Ist-Analyse für ein Angebot?","Sie zeigt die Ausgangslage und was weiter genutzt werden kann"],
+["F 2022 c: Beispiel der IHK – Räumliche Gegebenheiten","Bestimmung der Entfernungen, um den logistischen Aufwand abschätzen zu können"],
+["Formale Angaben in einem Angebot","Anschrift, Ansprechpartner, Datum, Bezug auf die Anfrage, Angebotsnummer, Gültigkeit, Liefer- und Zahlungsbedingungen"],
+["Vorgehen bei englischen Texten","Deutsche Frage zuerst lesen, Signalwörter suchen, auf Deutsch und nur so viele Punkte wie gefragt antworten"],
+["H 2023 d: Gefahr bei zu hohen Service-Preisen","Kunden lehnen ab, keine Verkäufe"],
+["H 2023 d: Gefahr bei zu niedrigen Service-Preisen","Die Kosten werden nicht gedeckt"],
+["H 2023 d: Vier Aspekte zur Preisbestimmung","Kosten berechnen, Kunden kennen, Markt beobachten, Preismodell wählen"],
+["F 2022 4a: Leistungsmerkmale Workspace-Management","Softwareverteilung, Patchmanagement, Lizenzmanagement, Inventarisierung aus der Ferne"],
+["F 2022 2a: Drei Schritte CPU-Einbau","Hebel anheben, CPU einsetzen, Hebel herunterdrücken"],
+["lever","Hebel"],["socket","Sockel"],["to align","ausrichten"],["prerequisite","Voraussetzung"],["subsequent","nachfolgend"],["to cover costs","Kosten decken"],["troubleshooting","Fehlersuche"],["backward compatible","abwärtskompatibel"],["retention period","Aufbewahrungsfrist"],["to deploy","bereitstellen, ausrollen"],
+["F 2024 3a: Informationen über ein unbekanntes Dateiformat","Internetrecherche, Spezifikation, Fachforen, Fachliteratur, Kollegen, beim Kunden nachfragen"],
+["Kriterien zur Bewertung einer Quelle","Autor bzw. Herausgeber, Aktualität, Objektivität, Bestätigung durch andere Quellen"],
+["Verbindliche technische Daten findet man …","im Datenblatt und Handbuch des Herstellers oder in der Spezifikation"],
+["Medienkompetenz","Informationen gezielt suchen, kritisch bewerten, Quellen angeben, Urheberrecht beachten"],
+["Regeln für Präsentationsfolien","Wenige Stichpunkte, eine Botschaft je Punkt, große Schrift, Kontrast, einheitliches Layout, Diagramme, Quellen"],
+["Aufbau einer Präsentation","Einleitung (Thema, Ziel), Hauptteil (Kernaussagen), Schluss (Zusammenfassung, nächster Schritt)"],
+["F 2022 a: Was gehört nicht auf die Werbefolie der AllRound AG?","Krise und Wechsel der Geschäftsführung"],
+["F 2022 a: Drei Botschaften für die Rullix GmbH","720 Mitarbeitende (Kapazität), weltweite Niederlassungen (Betreuung vor Ort), Spezialist für internationale IT-Projekte"],
+["Diagramm oder Tabelle?","Entwicklungen und Vergleiche besser als Diagramm, genaue Einzelwerte als Tabelle"],
+["Was ist laut Katalog in 2.03 ausgenommen?","Fragetechnik"]
+];
+var kDone=store.get("kDone",{});
+var kOrder=store.get("kOrder",null);
+var kPos=store.get("kPos",0);
+var kMode=store.get("kMode","all");
+function kInit(){var ids=CARDS.map(function(c,i){return i});if(kMode==="wrong"){ids=ids.filter(function(i){return kDone[i]==="n"})}if(!kOrder||kOrder.length!==ids.length||kOrder.some(function(i){return ids.indexOf(i)<0})){kOrder=ids}if(kPos>=kOrder.length)kPos=0}
+function kSave(){store.set("kDone",kDone);store.set("kOrder",kOrder);store.set("kPos",kPos);store.set("kMode",kMode)}
+function kRender(){kInit();var y=0,n=0;CARDS.forEach(function(c,i){if(kDone[i]==="y")y++;else if(kDone[i]==="n")n++});$("kStat").innerHTML=(kMode==="wrong"?"Modus: nur nicht gewusste · ":"")+"Karte "+(kOrder.length?kPos+1:0)+" von "+kOrder.length+" · gewusst "+y+" · nicht gewusst "+n+" · offen "+(CARDS.length-y-n);$("kBar").style.width=(y/CARDS.length*100)+"%";$("kCard").classList.remove("turn");if(!kOrder.length){$("kF").innerHTML="Keine Karten in diesem Modus. Super!";$("kB").innerHTML="Wechsle zu „Alle Karten“.";return}var c=CARDS[kOrder[kPos]];var st=kDone[kOrder[kPos]];setTimeout(function(){$("kF").innerHTML="<div>"+c[0]+(st?'<br><span class="pill" style="margin-top:8px">'+(st==="y"?"gewusst":"nicht gewusst")+"</span>":"")+"</div>";$("kB").innerHTML="<div>"+c[1]+"</div>"},kAnimating?200:0);kAnimating=false;kSave()}
+var kAnimating=false;
+$("kCard").addEventListener("click",function(){$("kCard").classList.toggle("turn")});
+function kMark(v){if(!kOrder.length)return;kDone[kOrder[kPos]]=v;if(kMode==="wrong"&&v==="y"){kOrder.splice(kPos,1);if(kPos>=kOrder.length)kPos=0}else{kPos=(kPos+1)%kOrder.length}kAnimating=$("kCard").classList.contains("turn");kRender()}
+$("kYes").addEventListener("click",function(){kMark("y")});
+$("kNo").addEventListener("click",function(){kMark("n")});
+$("kNext").addEventListener("click",function(){if(kOrder.length){kPos=(kPos+1)%kOrder.length;kAnimating=$("kCard").classList.contains("turn");kRender()}});
+$("kPrev").addEventListener("click",function(){if(kOrder.length){kPos=(kPos-1+kOrder.length)%kOrder.length;kAnimating=$("kCard").classList.contains("turn");kRender()}});
+$("kMix").addEventListener("click",function(){kInit();kOrder=shuffle(kOrder);kPos=0;kRender()});
+$("kWrong").addEventListener("click",function(){kMode="wrong";kOrder=null;kPos=0;kInit();kOrder=shuffle(kOrder);kRender()});
+$("kAll").addEventListener("click",function(){kMode="all";kOrder=null;kPos=0;kRender()});
+$("kReset").addEventListener("click",function(){kDone={};kMode="all";kOrder=null;kPos=0;kRender()});
+
+var QZ=[
+["Wer hat das 4-Ohren-Modell entwickelt?",["Friedemann Schulz von Thun","Paul Watzlawick","Claude Shannon","Abraham Maslow"],0,"Auch Kommunikationsquadrat genannt."],
+["Welche vier Seiten hat eine Nachricht im 4-Ohren-Modell?",["Sachinhalt, Selbstoffenbarung, Beziehung, Appell","Sender, Empfänger, Kanal, Störung","Inhalt, Form, Ton, Ziel","Daten, Fakten, Zahlen, Bilder"],0,"Sender-Empfänger-Elemente gehören zum anderen Modell."],
+["„Ich bin enttäuscht.“ ist welche Seite?",["Selbstoffenbarung","Sachinhalt","Appell","Beziehung"],0,"Der Sprecher gibt etwas über sich preis."],
+["„Tauschen Sie den Monitor aus!“ ist welche Seite?",["Appell","Beziehung","Sachinhalt","Selbstoffenbarung"],0,"Er will etwas erreichen."],
+["„Ihr lasst eure Kunden im Stich.“ ist welche Seite?",["Beziehung","Sachinhalt","Appell","Selbstoffenbarung"],0,"Es geht darum, was er vom anderen hält."],
+["„Der Drucker druckt nicht.“ ist welche Seite?",["Sachinhalt","Appell","Beziehung","Selbstoffenbarung"],0,"Eine reine Information."],
+["Auf welche Seite sollte man bei einer Beschwerde vor allem eingehen?",["Sachinhalt und Appell","nur die Beziehung","gar keine","nur die Selbstoffenbarung"],0,"Sachlich klären und eine Lösung anbieten."],
+["Was ist im Sender-Empfänger-Modell die Codierung?",["der Sender übersetzt Gedanken in Zeichen","der Empfänger deutet Zeichen","der Übertragungsweg","eine Störung"],0,"Die Deutung ist die Decodierung."],
+["Was ist ein Kanal im Sender-Empfänger-Modell?",["der Übertragungsweg, z. B. Telefon","der Inhalt der Nachricht","die Rückmeldung","der Empfänger"],0,"Auch Medium genannt."],
+["Welches Beispiel ist eine Störung?",["Fachbegriffe, die der Kunde nicht kennt","eine Rückmeldung","eine Zusammenfassung","ein klarer Betreff"],0,"Störungen behindern Übertragung oder Verständnis."],
+["Wodurch lassen sich Missverständnisse am besten erkennen?",["Rückmeldung (Feedback)","lauter sprechen","mehr Fachbegriffe","schneller sprechen"],0,"Der Empfänger zeigt, wie er verstanden hat."],
+["Warum verstehen Kunde und Techniker „Rechner geht nicht“ oft unterschiedlich?",["unterschiedlicher Zeichenvorrat","zu kurze Nachricht","falsches Telefon","fehlender Appell"],0,"Alltagssprache gegen Fachsprache."],
+["Was ist aktives Zuhören?",["ausreden lassen und mit eigenen Worten zusammenfassen","schnell eine Lösung nennen","nebenbei Tickets bearbeiten","den Kunden unterbrechen, um Zeit zu sparen"],0,"Zeigt Interesse und sichert das Verständnis."],
+["Welche Formulierung ist eine Ich-Botschaft?",["„Ich kann den Fehler noch nicht nachvollziehen.“","„Sie haben das falsch gemacht.“","„Das ist Ihr Problem.“","„Man macht das so nicht.“"],0,"Keine Vorwürfe."],
+["Welche Formulierung ist positiv?",["„Am Donnerstag kann ein Techniker kommen.“","„Morgen geht nicht.“","„Das geht leider gar nicht.“","„Da kann ich nichts machen.“"],0,"Sagen, was geht."],
+["Was bedeutet Sie-Standpunkt?",["aus Sicht und Nutzen des Kunden formulieren","den Kunden siezen","nur über das eigene Unternehmen sprechen","Fachbegriffe verwenden"],0,"„Sie erreichen uns jetzt rund um die Uhr.“"],
+["Was gehört nicht zu einem guten Beschwerdegespräch?",["dem Kunden die Schuld geben","zuhören","Verständnis zeigen","Lösung anbieten"],0,"Vorwürfe verschärfen den Konflikt."],
+["Welcher Kanal passt für eine dringende Störungsmeldung am Abend?",["Telefon oder SMS","Brief","Newsletter","Flyer"],0,"Die Information muss sofort ankommen."],
+["Welcher Kanal passt für eine neue Preisliste?",["E-Mail oder Brief","kurzer Anruf ohne Unterlagen","Chat-Nachricht ohne Anhang","Aushang im eigenen Büro"],0,"Schriftlich und dokumentiert."],
+["Was steht in einer Geschäfts-E-Mail ganz oben?",["aussagekräftiger Betreff","die Signatur","der Gruß","ein Smiley"],0,"Der Empfänger sieht sofort, worum es geht."],
+["Was ist die Kette der Nutzenargumentation?",["Merkmal → Vorteil → Nutzen","Preis → Rabatt → Skonto","Sender → Kanal → Empfänger","Ist → Soll → Ist"],0,"Der Kunde kauft den Nutzen."],
+["Welche Aussage ist nutzenbezogen?",["„Sie brauchen keine eigenen Server mehr.“","„Wir haben 500 Server.“","„Unser Rechenzentrum ist groß.“","„Wir nutzen moderne Technik.“"],0,"Sie-Standpunkt mit konkretem Vorteil."],
+["F 2022 b: Wie sollen die Leistungsangebote erläutert werden?",["auftrags- und nutzenbezogen in ganzen Sätzen","in Stichpunkten","nur mit Fachbegriffen","mit Preisangabe"],0,"So steht es in der Aufgabenstellung."],
+["Was ist Remarketing von IT-Geräten?",["Wiedervermarktung gebrauchter Geräte","Werbung für neue Geräte","Reparatur von Geräten","Leasing von Geräten"],0,"Nach sicherer Datenlöschung."],
+["F 2022 c: Warum wird das Lastenheft für das Angebot benötigt?",["es enthält die Anforderungen des Kunden","es enthält die Rechnung","es ist der Vertrag","es beschreibt die Lösung des Auftragnehmers"],0,"Die Lösung beschreibt das Pflichtenheft."],
+["F 2022 c: Wofür braucht man die Ergebnisse der Ist-Analyse?",["um die Ausgangslage und weiter nutzbare Systeme zu kennen","für die Bankverbindung","für die Schriftart","für den Gerichtsstand"],0,"Daraus folgt, was neu beschafft werden muss."],
+["Welche Angabe ist eine formale Information im Angebot?",["Ansprechpartner","Leistungsumfang","Lastenheft","Ist-Analyse"],0,"Auch Datum, Angebotsnummer, Gültigkeit."],
+["Wie beantwortet man Fragen zu englischen Texten in der IHK-Prüfung?",["auf Deutsch","auf Englisch","als Übersetzung des ganzen Textes","mit Stichworten aus dem Text ohne Bezug"],0,"Die Fragen sind deutsch gestellt."],
+["H 2023 d: Welche Gefahr besteht bei zu niedrigen Preisen?",["die Kosten werden nicht gedeckt","Kunden lehnen ab","keine Verkäufe","der Markt wächst"],0,"„you will not cover your costs“"],
+["H 2023 d: Welche Gefahr besteht bei zu hohen Preisen?",["Kunden lehnen ab, keine Verkäufe","Kosten werden nicht gedeckt","zu viele Kunden","Gewinn steigt immer"],0,"„rejected by customers and fail to find sales“"],
+["H 2023 d: Welcher Punkt steht nicht in der Liste?",["Werbung schalten","Kosten berechnen","Kunden kennen","Markt beobachten"],0,"Der vierte Punkt ist „Preismodell wählen“."],
+["Was bedeutet „lever“?",["Hebel","Sockel","Kühler","Kabel"],0,"F 2022 CPU-Einbau."],
+["Was bedeutet „to align“?",["ausrichten","befestigen","anheben","verbiegen"],0,"Pfeil auf CPU am Pfeil des Sockels ausrichten."],
+["Was bedeutet „prerequisite“?",["Voraussetzung","Vorschau","Vorrang","Vorlage"],0,"F 2022 Workspace-Management-Text."],
+["Was bedeutet „subsequent monitor“?",["nachfolgender Monitor","erster Monitor","externer Monitor","defekter Monitor"],0,"F 2026 Daisy-Chaining-Text."],
+["Was bedeutet „to cover costs“?",["Kosten decken","Kosten verstecken","Kosten senken","Kosten erhöhen"],0,"H 2023 Preistext."],
+["Was bedeutet „troubleshooting“?",["Fehlersuche","Fehlerursache","Problemverursacher","Ärger"],0,"Typische Überschrift im Handbuch."],
+["Was bedeutet „retention period“?",["Aufbewahrungsfrist","Rückgabefrist","Kündigungsfrist","Laufzeit"],0,"Typisch bei Backup-Angeboten."],
+["Was bedeutet „backward compatible“?",["abwärtskompatibel","rückwärts eingebaut","veraltet","nicht kompatibel"],0,"Neues Gerät funktioniert mit älterem Standard."],
+["F 2022 4a: Welches Merkmal nennt der Workspace-Management-Text?",["Patchmanagement","Videoschnitt","Buchhaltung","Telefonie"],0,"Dazu Softwareverteilung, Lizenzmanagement, Inventarisierung."],
+["F 2022 4a: Wie erfolgt die Inventarisierung laut Text?",["aus der Ferne, z. B. über SNMP","einmal jährlich von Hand","per Post","gar nicht"],0,"„done remotely“"],
+["F 2022 2a: Was darf man beim Einsetzen der CPU nicht?",["sie mit Gewalt hineindrücken","den Hebel anheben","die Pfeile ausrichten","den Hebel herunterdrücken"],0,"„Do not force the CPU into the socket“"],
+["F 2024 3a: Welche Möglichkeit liefert Informationen über ein unbekanntes Dateiformat?",["Spezifikation oder Internetrecherche","Datei löschen","Datei umbenennen","Datei ausdrucken"],0,"Auch Fachforen, Kollegen, Kunde fragen."],
+["Wo findet man verbindliche technische Daten einer Grafikkarte?",["im Datenblatt des Herstellers","in einem Forum","in einer Werbeanzeige","in sozialen Medien"],0,"Herstellerangaben sind verbindlich."],
+["Wofür eignet sich ein Fachforum besonders?",["Erfahrungen anderer Anwender","verbindliche Spezifikationen","Rechnungen","Verträge"],0,"Lösungen müssen aber geprüft werden."],
+["Welches Kriterium hilft, eine Quelle zu bewerten?",["Aktualität","Schriftgröße","Anzahl der Bilder","Farbe der Website"],0,"Dazu Autor, Objektivität, Bestätigung."],
+["Was gehört zur Medienkompetenz?",["Quellen kritisch prüfen und angeben","jede Quelle ungeprüft übernehmen","Bilder ohne Rechte verwenden","nur eine Quelle nutzen"],0,"Urheberrecht beachten."],
+["Wie viele Stichpunkte sollte eine Folie etwa haben?",["5 bis 7","15 bis 20","1","so viele wie möglich"],0,"Das Publikum soll zuhören."],
+["Was ist bei Farben auf Folien wichtig?",["starker Kontrast","möglichst viele Farben","gelb auf weiß","jede Folie anders"],0,"Lesbarkeit."],
+["Wie stellt man eine Umsatzentwicklung über Jahre am besten dar?",["als Diagramm","als lange Zahlentabelle","als Fließtext","gar nicht"],0,"Entwicklungen auf einen Blick."],
+["Was gehört in den Schluss einer Präsentation?",["Zusammenfassung und nächster Schritt","neue Themen","die Begrüßung","das Inhaltsverzeichnis"],0,"Einleitung, Hauptteil, Schluss."],
+["F 2022 a: Was sollte nicht auf die Folie zur Unternehmensdarstellung?",["die Krise des Unternehmens","720 Mitarbeitende","weltweite Niederlassungen","seit 1985 am Markt"],0,"Ziel ist ein möglichst guter Eindruck."],
+["F 2022 a: Wie viele Botschaften soll ein Stichpunkt vermitteln?",["eine","drei","keine","so viele wie möglich"],0,"„jeder einzelne Stichpunkt eine Botschaft“"],
+["Was bedeutet „Corporate Design“ auf Folien?",["einheitliches Erscheinungsbild des Unternehmens","möglichst kreatives Design","Firmenvertrag","Unternehmensgröße"],0,"Logo, Farben, Schriften."],
+["Was ist laut Prüfungskatalog bei 2.03 nicht prüfungsrelevant?",["Fragetechnik","4-Ohren-Modell","Sender-Empfänger-Modell","englische Texte"],0,"„Ohne Fragetechnik“"]
+];
+var qState=store.get("qState",null);
+function qFresh(ids){return{order:shuffle(ids),pos:0,ans:{},opt:{}}}
+if(!qState||!qState.order||qState.order.some(function(i){return i>=QZ.length}))qState=qFresh(QZ.map(function(q,i){return i}));
+function qSave(){store.set("qState",qState)}
+function qRender(){var tot=qState.order.length,done=0,right=0;qState.order.forEach(function(i){if(qState.ans[i]!==undefined){done++;if(qState.ans[i]===QZ[i][2])right++}});$("qStat").textContent="Frage "+Math.min(qState.pos+1,tot)+" von "+tot+" · beantwortet "+done+" · richtig "+right+(done?" ("+Math.round(right/done*100)+" %)":"");$("qBar").style.width=(done/tot*100)+"%";var box=$("qBox");if(qState.pos>=tot){var wrong=qState.order.filter(function(i){return qState.ans[i]!==QZ[i][2]}).length;box.innerHTML='<h2>Auswertung</h2><p>Du hast <b>'+right+' von '+tot+'</b> Fragen richtig beantwortet ('+Math.round(right/tot*100)+' %).</p><p>'+(wrong?'Mit „Falsche wiederholen“ übst du die '+wrong+' falsch beantworteten Fragen noch einmal.':'Alles richtig. Sehr gut!')+'</p>';$("qNext").style.display="none";var best=store.get("qBest",0);if(tot===QZ.length&&right>best)store.set("qBest",right);qSave();return}$("qNext").style.display="";var i=qState.order[qState.pos],q=QZ[i];if(!qState.opt[i])qState.opt[i]=shuffle([0,1,2,3]);var h='<div class="q">'+esc(q[0])+'</div>';qState.opt[i].forEach(function(o){h+='<button class="opt" data-o="'+o+'">'+esc(q[1][o])+'</button>'});h+='<div id="qFb"></div>';box.innerHTML=h;box.querySelectorAll(".opt").forEach(function(b){b.addEventListener("click",function(){qAnswer(i,+b.dataset.o)})});if(qState.ans[i]!==undefined)qShow(i);$("qNext").disabled=qState.ans[i]===undefined;qSave()}
+function qShow(i){var a=qState.ans[i],q=QZ[i];$("qBox").querySelectorAll(".opt").forEach(function(b){var o=+b.dataset.o;b.disabled=true;if(o===q[2])b.classList.add("r");else if(o===a)b.classList.add("w")});var ok=a===q[2];$("qFb").innerHTML='<div class="fb '+(ok?"r":"w")+'"><b>'+(ok?"Richtig.":"Leider falsch. Richtig ist: "+esc(q[1][q[2]]))+'</b><br>'+esc(q[3])+'</div>'}
+function qAnswer(i,o){if(qState.ans[i]!==undefined)return;qState.ans[i]=o;qShow(i);$("qNext").disabled=false;qSave();var tot=qState.order.length,done=0,right=0;qState.order.forEach(function(k){if(qState.ans[k]!==undefined){done++;if(qState.ans[k]===QZ[k][2])right++}});$("qStat").textContent="Frage "+(qState.pos+1)+" von "+tot+" · beantwortet "+done+" · richtig "+right+" ("+Math.round(right/done*100)+" %)";$("qBar").style.width=(done/tot*100)+"%"}
+$("qNext").addEventListener("click",function(){qState.pos++;qRender()});
+$("qNew").addEventListener("click",function(){qState=qFresh(QZ.map(function(q,i){return i}));qRender()});
+$("qWrong").addEventListener("click",function(){var w=qState.order.filter(function(i){return qState.ans[i]!==undefined&&qState.ans[i]!==QZ[i][2]});if(!w.length){$("qBox").insertAdjacentHTML("afterbegin",'<div class="fb r" style="margin-bottom:10px">Keine falsch beantworteten Fragen vorhanden.</div>');return}qState=qFresh(w);qRender()});
+
+function tbl(head,rows){return'<div class="tw"><table><tr>'+head.map(function(h){return"<th>"+h+"</th>"}).join("")+"</tr>"+rows.map(function(r){return"<tr>"+r.map(function(c){return"<td>"+c+"</td>"}).join("")+"</tr>"}).join("")+"</table></div>"}
+function ri(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function zuord(o){return{title:o.title,points:o.n,make:function(){return{i:shuffle(o.pool.map(function(x,k){return k})).slice(0,o.n)}},render:function(p){return{intro:o.intro,given:o.head+"<br>"+p.i.map(function(k,j){return(j+1)+". "+esc(o.pool[k][0])}).join("<br>"),subs:[{t:o.task,pt:o.n}]}},solve:function(p){return{ans:p.i.map(function(k,j){return{l:(j+1)+". "+o.pool[k][0],u:"",sel:o.opts,v:o.pool[k][1]}}),steps:p.i.map(function(k){return esc(o.pool[k][0])+" → <b>"+esc(o.pool[k][1])+"</b>"+(o.pool[k][2]?": "+esc(o.pool[k][2]):"")}),note:o.note}}}}
+function idx(n){var a=[];for(var i=0;i<n;i++)a.push(i);return a}
+var ASP=["Sachinhalt","Selbstoffenbarung","Beziehung","Appell"];
+var OHR=[["Kunde nach einer Preiserhöhung: „Die Service-Preise sind ihr Geld nicht wert!“","Der Preis ist im Verhältnis zur Leistung zu hoch.","Ich bin verärgert und enttäuscht über die Preiserhöhung.","Ich fühle mich von Ihnen als Kunde nicht fair behandelt.","Senken Sie die Preise oder verbessern Sie die Leistung!"],["Kollegin zum IT-Support: „Der Drucker ist schon wieder kaputt.“","Der Drucker funktioniert erneut nicht.","Ich bin genervt, weil ich nicht drucken kann.","Ihr kümmert euch nicht richtig um die Geräte.","Repariert den Drucker sofort oder tauscht ihn aus!"],["Kunde am Telefon: „Ihre Hotline ist nachts nie erreichbar.“","Zwischen 20 und 6 Uhr nimmt niemand ab.","Ich bin verärgert, weil ich nachts Hilfe brauche.","Ihr lasst eure Kunden im Stich.","Richten Sie eine Nachtbereitschaft ein!"],["Kunde per E-Mail: „Ihr Angebot kam erst nach drei Wochen.“","Zwischen Anfrage und Angebot lagen drei Wochen.","Ich bin ungeduldig und unzufrieden.","Ich bin Ihnen als Kunde offenbar nicht wichtig.","Antworten Sie künftig schneller!"],["Anwenderin: „Das neue Programm verstehe ich überhaupt nicht.“","Die Bedienung der neuen Software ist unklar.","Ich fühle mich überfordert und unsicher.","Ich traue dir zu, dass du mir helfen kannst.","Erklär es mir bitte noch einmal!"],["Kunde: „Bei Ihrer Konkurrenz laufen die Updates automatisch.“","Beim Mitbewerber werden Updates automatisch installiert.","Mich stört der Aufwand mit den manuellen Updates.","Sie sind schlechter als die Konkurrenz.","Bieten Sie automatische Updates an, sonst wechsle ich!"],["Kunde: „Der neue Monitor flackert ständig.“","Das Bild des Monitors flackert.","Das Flackern stört mich und strengt meine Augen an.","Sie haben mir ein schlechtes Gerät verkauft.","Tauschen Sie den Monitor aus!"]];
+var SEN=[["Der Kunde formuliert sein Problem in eigenen Worten.","Codierung"],["Die Technikerin deutet die Schilderung des Kunden.","Decodierung"],["Telefon, E-Mail oder Chat, über die die Nachricht übertragen wird.","Kanal"],["Lärm im Großraumbüro, ein Funkloch oder unbekannte Fachbegriffe.","Störung"],["Der Techniker fasst zusammen: „Sie meinen also, dass …“","Rückmeldung (Feedback)"],["Der Kunde, der beim Support anruft.","Sender"],["Die Supportmitarbeiterin, die den Anruf annimmt.","Empfänger"],["„Mein Bildschirm bleibt nach dem Einschalten schwarz.“","Nachricht"]];
+var VOC=[["lever","Hebel"],["socket","Sockel"],["to align","ausrichten"],["to force","mit Gewalt drücken"],["to secure","sichern, befestigen"],["prerequisite","Voraussetzung"],["software distribution","Softwareverteilung"],["inventory","Inventarisierung"],["license management","Lizenzverwaltung"],["pricing","Preisgestaltung"],["to cover costs","Kosten decken"],["subsequent","nachfolgend"],["comparison operator","Vergleichsoperator"],["greater than","größer als"],["approach","Ansatz, Vorgehensweise"],["power supply unit","Netzteil"],["thermal paste","Wärmeleitpaste"],["storage device","Datenträger"],["troubleshooting","Fehlersuche"],["user manual","Benutzerhandbuch"],["power consumption","Stromverbrauch"],["feature","Funktion, Merkmal"],["to deploy","bereitstellen, ausrollen"],["backward compatible","abwärtskompatibel"],["default settings","Standardeinstellungen"],["to enable","aktivieren"],["to disable","deaktivieren"],["requirement","Anforderung"],["service desk","Benutzerservice, Anlaufstelle"],["to restore","wiederherstellen"],["encrypted","verschlüsselt"],["retention period","Aufbewahrungsfrist"],["refresh rate","Bildwiederholfrequenz"],["height-adjustable","höhenverstellbar"],["to charge","aufladen"],["to cancel","kündigen, stornieren"]];
+var TXL=[{t:"Docking station",x:"The docking station connects your notebook to up to two external monitors, a wired network and USB devices using a single USB-C cable. It also charges the notebook with up to 90 watts. To use two monitors, your notebook must support DisplayPort Alt Mode over USB-C. Do not cover the ventilation slots while the device is in use. Firmware updates can be installed with the manufacturer's update tool. Do not disconnect the cable during the update.",s:[["Das Notebook wird mit nur einem Kabel an die Dockingstation angeschlossen.",1,"„using a single USB-C cable“"],["Die Dockingstation lädt das Notebook mit bis zu 90 Watt.",1,"„charges the notebook with up to 90 watts“"],["Zwei Monitore funktionieren mit jedem Notebook mit USB-C.",0,"Das Notebook muss DisplayPort Alt Mode über USB-C unterstützen."],["Die Lüftungsschlitze dürfen während des Betriebs abgedeckt werden.",0,"„Do not cover the ventilation slots“"],["Während des Firmware-Updates darf das Kabel abgezogen werden.",0,"„Do not disconnect the cable during the update“"],["Die Firmware wird mit dem Update-Programm des Herstellers aktualisiert.",1,"„with the manufacturer's update tool“"]]},
+{t:"Password policy",x:"Passwords must be at least 12 characters long and must not contain your user name. Use a password manager instead of writing passwords on paper. Multi-factor authentication is mandatory for all remote access. If you suspect that your password has been compromised, change it immediately and inform the IT service desk. The IT department will never ask for your password by e-mail or phone.",s:[["Ein Passwort muss mindestens 12 Zeichen lang sein.",1,"„at least 12 characters long“"],["Das Passwort darf den Benutzernamen enthalten.",0,"„must not contain your user name“"],["Für jeden Fernzugriff ist eine Mehr-Faktor-Authentifizierung Pflicht.",1,"„mandatory for all remote access“"],["Die IT-Abteilung fragt Passwörter gelegentlich telefonisch ab.",0,"„will never ask for your password by e-mail or phone“"],["Bei Verdacht auf ein gestohlenes Passwort genügt es, den Service Desk zu informieren.",0,"Das Passwort muss außerdem sofort geändert werden."],["Statt Passwörter auf Papier zu notieren, soll ein Passwortmanager genutzt werden.",1,"„Use a password manager instead of writing passwords on paper“"]]},
+{t:"Service desk e-mail",x:"Thank you for contacting our service desk. Your ticket number is 4711. Our first-level support will contact you within two hours during business hours (Monday to Friday, 8 a.m. to 6 p.m.). Critical incidents affecting the entire network are forwarded directly to second-level support. Please do not open a new ticket for the same issue; reply to this e-mail instead. You can check the status of your ticket at any time in the customer portal.",s:[["Der First-Level-Support meldet sich während der Geschäftszeiten innerhalb von zwei Stunden.",1,"„within two hours during business hours“"],["Der Support ist auch samstags erreichbar.",0,"Geschäftszeiten sind Montag bis Freitag."],["Kritische Störungen des ganzen Netzwerks gehen direkt an den Second-Level-Support.",1,"„forwarded directly to second-level support“"],["Für dasselbe Problem soll ein neues Ticket eröffnet werden.",0,"„do not open a new ticket … reply to this e-mail instead“"],["Der Ticketstatus kann jederzeit im Kundenportal eingesehen werden.",1,"„at any time in the customer portal“"],["Die Ticketnummer muss telefonisch erfragt werden.",0,"Sie steht in der E-Mail: 4711."]]},
+{t:"Monitor product description",x:"The 27-inch monitor offers a resolution of 2560 × 1440 pixels and a refresh rate of 75 Hz. It is height-adjustable by up to 130 mm and can be rotated into portrait mode. The built-in USB-C port delivers up to 65 W of power, so a notebook can be charged while it is connected. The monitor consumes 0.3 W in standby mode, and its housing is made of 85 % recycled plastic.",s:[["Der Monitor ist um bis zu 130 mm höhenverstellbar.",1,"„height-adjustable by up to 130 mm“"],["Die Bildwiederholfrequenz beträgt 144 Hz.",0,"Sie beträgt 75 Hz."],["Der Monitor kann ins Hochformat gedreht werden.",1,"„rotated into portrait mode“"],["Ein angeschlossenes Notebook kann über USB-C mit bis zu 65 W geladen werden.",1,"„delivers up to 65 W of power“"],["Im Standby verbraucht der Monitor 3 W.",0,"Es sind 0,3 W."],["Das Gehäuse besteht vollständig aus neuem Kunststoff.",0,"85 % recycelter Kunststoff."]]},
+{t:"Cloud backup offer",x:"Our cloud backup service stores encrypted copies of your data in two data centers located in Germany. Backups run automatically every night, and you can restore single files yourself through the web portal. Data is kept for 30 days; longer retention periods are available at an extra charge. The monthly price depends on the amount of storage used. The contract can be cancelled at the end of any month.",s:[["Die Daten werden verschlüsselt in zwei Rechenzentren in Deutschland gespeichert.",1,"„encrypted copies … in two data centers located in Germany“"],["Die Sicherung läuft jede Stunde.",0,"Sie läuft jede Nacht."],["Einzelne Dateien kann der Kunde selbst über das Webportal wiederherstellen.",1,"„restore single files yourself“"],["Eine längere Aufbewahrung als 30 Tage ist kostenlos.",0,"„at an extra charge“"],["Der Monatspreis hängt vom genutzten Speicher ab.",1,"„depends on the amount of storage used“"],["Der Vertrag hat eine Mindestlaufzeit von zwei Jahren.",0,"Er ist zum Ende jedes Monats kündbar."]]}];
+var RF=["richtig","falsch"];
+var FORM=[["Ein Kunde fragt, warum die Reparatur so lange dauert. Sie wissen es gerade nicht.","„Ich kläre das sofort für Sie und melde mich bis 14 Uhr zurück.“","„Keine Ahnung, das ist nicht meine Abteilung.“","„Da müssen Sie sich gedulden wie alle anderen auch.“"],["Der Kunde hat das Gerät falsch angeschlossen.","„Lassen Sie uns gemeinsam prüfen, ob das Kabel im richtigen Anschluss steckt.“","„Sie haben das falsch angeschlossen.“","„Das steht doch alles im Handbuch.“"],["Der Wunschtermin des Kunden ist nicht möglich.","„Am Donnerstag um 9 Uhr kann ein Techniker bei Ihnen sein.“","„Morgen geht nicht.“","„Wir sind ausgebucht, rufen Sie nächste Woche wieder an.“"],["Ein Kunde ist verärgert über einen Serverausfall.","„Ich verstehe, dass der Ausfall Ihre Arbeit stört. Ich kümmere mich jetzt sofort darum.“","„Beruhigen Sie sich erst einmal.“","„Bei uns läuft alles, das muss an Ihnen liegen.“"],["Eine Kundin kennt keine Fachbegriffe.","„Der kleine Kasten mit den blinkenden Lichtern ist Ihr Router. Ziehen Sie bitte kurz seinen Stromstecker.“","„Rebooten Sie mal das CPE und erneuern Sie das DHCP-Lease.“","„Das ist Grundwissen, das sollten Sie eigentlich kennen.“"],["Ein Kunde beschwert sich über die gestiegenen Servicepreise.","„Dafür erreichen Sie uns jetzt rund um die Uhr, und Störungen werden innerhalb von 2 Stunden bearbeitet.“","„Alles wird teurer, da kann ich nichts machen.“","„Dann suchen Sie sich doch einen anderen Anbieter.“"],["Ihrem Unternehmen ist bei einer Lieferung ein Fehler passiert.","„Leider ist uns ein Fehler unterlaufen. Die richtige Ware ist bereits unterwegs und kommt morgen bei Ihnen an.“","„Fehler passieren nun mal.“","„Der Lagermitarbeiter hat falsch gepackt, nicht ich.“"],["Ein Kunde schildert sein Problem sehr ausführlich.","„Habe ich Sie richtig verstanden: Seit dem Update startet das Programm nicht mehr?“","„Kommen Sie bitte auf den Punkt.“","„Ja, ja, das kenne ich schon.“"]];
+var NUT=[["24/7-Hotline","Sie erreichen uns auch nachts und am Wochenende, Störungen werden sofort aufgenommen."],["Cloud-Hosting","Sie brauchen keine eigenen Server und zahlen nur, was Sie nutzen."],["Migrationsunterstützung","Ihre Daten und Programme ziehen ohne Stillstand auf das neue System um."],["Beratung zu DSGVO und BDSG","Ihre Datenverarbeitung wird rechtssicher, Sie vermeiden Bußgelder."],["Remarketing von IT-Geräten","Sie erhalten für Ihre Altgeräte noch Geld, und die Daten werden sicher gelöscht."],["Webhosting","Ihre Website ist schnell und zuverlässig erreichbar, um die Technik kümmern wir uns."],["Patchmanagement","Ihre Rechner sind automatisch aktuell und besser vor Angriffen geschützt."],["Big Data","Sie erkennen in Ihren Verkaufsdaten Trends und können besser planen."],["Fernwartung","Wir helfen Ihnen in Minuten, ohne dass ein Techniker anfahren muss."]];
+var ANG=[["Lastenheft","Enthält die Anforderungen des Kunden, daraus folgen Leistungsumfang und Aufwand."],["Geplanter Zeitrahmen","Bestimmt Personal- und Terminplanung, ob der Auftrag in der Zeit machbar ist."],["Ergebnisse der Ist-Analyse","Zeigen die Ausgangslage und welche vorhandenen Systeme weiter genutzt werden können."],["Räumliche Gegebenheiten","Bestimmung der Entfernungen, um den logistischen Aufwand abschätzen zu können."],["Budget des Kunden","Zeigt, in welchem Kostenrahmen die Lösung liegen muss."],["Anzahl der Arbeitsplätze","Bestimmt die Menge an Hardware, Lizenzen und Installationsaufwand."],["Ansprechpartner beim Kunden","Wird für Rückfragen und Abstimmungen benötigt."]];
+var FOL=[["Eine Folie enthält 15 Zeilen Fließtext.","Wenige Stichpunkte je Folie"],["Die Schrift ist in der letzten Reihe nicht lesbar.","Große, gut lesbare Schrift"],["Gelbe Schrift auf weißem Hintergrund.","Kontrastreiche Farben"],["Jede Folie hat ein anderes Design und andere Farben.","Einheitliches Layout (Corporate Design)"],["Ein Stichpunkt enthält drei verschiedene Aussagen.","Eine Botschaft je Stichpunkt"],["Ein Foto aus dem Internet wird ohne Herkunft gezeigt.","Quellen und Bildrechte beachten"],["Die Vortragende liest jede Folie Wort für Wort vor.","Frei sprechen, Folien unterstützen nur"],["Die Umsatzentwicklung über fünf Jahre steht als lange Zahlentabelle auf der Folie.","Diagramm statt Zahlentabelle"]];
+var QUE=[["Technische Daten und Anschlüsse einer neuen Grafikkarte","Datenblatt des Herstellers"],["Schritt-für-Schritt-Anleitung zum Einbau eines Mainboards","Handbuch (Manual)"],["Bedeutung eines Fehlercodes, den ein Drucker anzeigt","Support-Website des Herstellers"],["Erfahrungen anderer Anwender mit einem seltenen Problem","Fachforum, Community"],["Verbindlicher Aufbau eines Dateiformats","Offizielle Spezifikation"],["Aktuelle Preise eines Monitors bei mehreren Händlern","Preisvergleichsportal"],["Erster Überblick über einen unbekannten Fachbegriff","Online-Lexikon"]];
+var GEN={
+ohren:{title:"4-Ohren-Modell anwenden",points:4,make:function(){return{s:ri(0,OHR.length-1),o:shuffle([0,1,2,3])}},
+render:function(p){return{intro:"Ordnen Sie die möglichen Deutungen einer Aussage den vier Seiten einer Nachricht nach Schulz von Thun zu (vgl. IHK H 2023 e).",given:"<b>"+esc(OHR[p.s][0])+"</b><br>"+p.o.map(function(k,j){return(j+1)+". "+esc(OHR[p.s][k+1])}).join("<br>"),subs:[{t:"Ordnen Sie jede Deutung einer Seite der Nachricht zu.",pt:4}]}},
+solve:function(p){return{ans:p.o.map(function(k,j){return{l:(j+1)+". "+OHR[p.s][k+1],u:"",sel:ASP,v:ASP[k]}}),steps:[0,1,2,3].map(function(k){return"<b>"+ASP[k]+"</b>: "+esc(OHR[p.s][k+1])}),note:"Sachinhalt = Fakten, Selbstoffenbarung = Gefühle des Sprechers, Beziehung = was er vom anderen hält, Appell = was er erreichen will."}}},
+sender:zuord({title:"Sender-Empfänger-Modell",n:5,pool:SEN,opts:["Sender","Empfänger","Nachricht","Codierung","Decodierung","Kanal","Störung","Rückmeldung (Feedback)"],intro:"Ein Kunde ruft wegen eines Problems beim Support an.",head:"Vorgänge im Gespräch:",task:"Ordnen Sie jeden Vorgang dem passenden Element des Sender-Empfänger-Modells zu.",note:"Rückmeldung verhindert Missverständnisse durch unterschiedlichen Zeichenvorrat."}),
+formul:{title:"Situationsgerecht formulieren",points:4,make:function(){return{i:shuffle(idx(FORM.length)).slice(0,4),o:[0,1,2,3].map(function(){return shuffle([1,2,3])})}},
+render:function(p){return{intro:"Im Kundenkontakt kommt es auf die Formulierung an.",given:"Situationen:<br>"+p.i.map(function(k,j){return(j+1)+". "+esc(FORM[k][0])}).join("<br>"),subs:[{t:"Wählen Sie für jede Situation die kundenorientierte Antwort.",pt:4}]}},
+solve:function(p){var T=["Lösung und verbindliche Zusage","Ich-Botschaft und gemeinsame Lösung statt Vorwurf","positiv formulieren: sagen, was geht","Verständnis zeigen, sachlich bleiben, handeln","verständliche Sprache ohne Fachbegriffe","Sie-Standpunkt: Nutzen der Preiserhöhung nennen","Fehler eingestehen und Lösung nennen","aktives Zuhören: mit eigenen Worten zusammenfassen"];return{ans:p.i.map(function(k,j){return{l:(j+1)+". "+FORM[k][0],u:"",sel:p.o[j].map(function(x){return FORM[k][x]}),v:FORM[k][1]}}),steps:p.i.map(function(k){return esc(FORM[k][1])+" → <b>"+T[k]+"</b>"}),note:"Keine Vorwürfe, keine Ausreden, immer eine Lösung oder einen nächsten Schritt nennen."}}},
+nutzen:zuord({title:"Leistungen nutzenbezogen erklären",n:4,pool:NUT,opts:NUT.map(function(x){return x[1]}),intro:"Die Leistungsangebote eines IT-Systemhauses sollen dem Kunden nutzenbezogen erläutert werden (vgl. IHK F 2022 b).",head:"Leistungsangebote:",task:"Ordnen Sie jedem Leistungsangebot die passende Nutzenaussage zu.",note:"In der Prüfung wird der Satz selbst formuliert: Merkmal → Vorteil → Nutzen für den Kunden."}),
+angebot:zuord({title:"Informationen für ein Angebot",n:4,pool:ANG,opts:ANG.map(function(x){return x[1]}),intro:"Für ein großes IT-Projekt soll ein Angebot erstellt werden (vgl. IHK F 2022 ca).",head:"Informationen:",task:"Ordnen Sie jeder Information zu, warum sie für das Angebot benötigt wird.",note:"Das Beispiel „Räumliche Gegebenheiten“ stammt aus der IHK-Aufgabe."}),
+vokabel:{title:"Englische Fachbegriffe",points:5,make:function(){var i=shuffle(idx(VOC.length)).slice(0,5);return{i:i,o:i.map(function(k){return shuffle([k].concat(shuffle(idx(VOC.length).filter(function(x){return x!==k})).slice(0,3)))})}},
+render:function(p){return{intro:"In englischen Handbüchern und Datenblättern kommen typische Fachbegriffe vor (vgl. IHK F 2022, H 2023, F 2026).",given:"Begriffe:<br>"+p.i.map(function(k,j){return(j+1)+". <i>"+esc(VOC[k][0])+"</i>"}).join("<br>"),subs:[{t:"Wählen Sie jeweils die deutsche Bedeutung.",pt:5}]}},
+solve:function(p){return{ans:p.i.map(function(k,j){return{l:(j+1)+". "+VOC[k][0],u:"",sel:p.o[j].map(function(x){return VOC[x][1]}),v:VOC[k][1]}}),steps:p.i.map(function(k){return"<i>"+esc(VOC[k][0])+"</i> = <b>"+esc(VOC[k][1])+"</b>"}),note:"Die vollständige Liste steht im Lernzettel unter „Englische Texte“ und auf den Lernkarten."}}},
+lesen:{title:"Englischen Text auswerten",points:4,make:function(){var k=ri(0,TXL.length-1);return{k:k,q:shuffle(idx(TXL[k].s.length)).slice(0,4)}},
+render:function(p){var T=TXL[p.k];return{intro:"Übungstext (kein IHK-Original): <b>"+T.t+"</b>",given:"<i>"+esc(T.x)+"</i><br><br>Aussagen:<br>"+p.q.map(function(k,j){return(j+1)+". "+esc(T.s[k][0])}).join("<br>"),subs:[{t:"Prüfen Sie anhand des Textes, ob die Aussagen richtig oder falsch sind.",pt:4}]}},
+solve:function(p){var T=TXL[p.k];return{ans:p.q.map(function(k,j){return{l:(j+1)+". "+T.s[k][0],u:"",sel:RF,v:RF[T.s[k][1]?0:1]}}),steps:p.q.map(function(k){return esc(T.s[k][0])+" → <b>"+RF[T.s[k][1]?0:1]+"</b>: "+esc(T.s[k][2])}),note:"In der Prüfung werden die Antworten auf Deutsch und nah am Text formuliert."}}},
+folie:zuord({title:"Folien richtig gestalten",n:5,pool:FOL,opts:["Wenige Stichpunkte je Folie","Große, gut lesbare Schrift","Kontrastreiche Farben","Einheitliches Layout (Corporate Design)","Eine Botschaft je Stichpunkt","Quellen und Bildrechte beachten","Frei sprechen, Folien unterstützen nur","Diagramm statt Zahlentabelle"],intro:"Eine Präsentation für einen Neukunden wird überarbeitet (vgl. IHK F 2022 a).",head:"Probleme:",task:"Ordnen Sie jedem Problem die Gestaltungsregel zu, die es behebt.",note:"Jeder Stichpunkt transportiert genau eine Botschaft."}),
+quellen:zuord({title:"Passende Informationsquelle wählen",n:5,pool:QUE,opts:["Datenblatt des Herstellers","Handbuch (Manual)","Support-Website des Herstellers","Fachforum, Community","Offizielle Spezifikation","Preisvergleichsportal","Online-Lexikon"],intro:"Für verschiedene Aufgaben werden Informationen gesucht (vgl. IHK F 2024 3a).",head:"Gesuchte Information:",task:"Ordnen Sie jeder Information die am besten geeignete Quelle zu.",note:"Verbindliche Angaben immer beim Hersteller oder in der Spezifikation prüfen."})
+};
+var TXT=[
+{id:"t_folie",title:"Präsentationsfolie mit Botschaften",points:9,intro:"Die AllRound AG ist ein 1985 gegründetes IT-Systemhaus mit 720 Mitarbeitenden in weltweiten Niederlassungen. Nach einer Krise, einem Wechsel in der Geschäftsführung und einer Neuausrichtung bietet sie größere und internationale IT-Projekte an. Die Rullix GmbH hat weltweit mehrere Standorte und will die Aktualisierung ihrer IT-Gesamtkonzeption extern vergeben. Auf der Folie steht bereits: „Seit 1985 am Markt“.",subs:[{t:"a) Vermerken Sie im Notizbereich drei inhaltliche Botschaften, die Sie in der Präsentationsfolie zum Ausdruck bringen wollen.",pt:6},{t:"b) Ergänzen Sie den Folienbereich um die drei zur Botschaft passenden Aufzählungspunkte.",pt:3}],sol:"<b>a)</b> je 2 P, z. B.: Mit 720 Mitarbeitenden haben wir die Kapazität, Ihr Projekt vollständig zu übernehmen. Durch unsere weltweiten Niederlassungen betreuen wir alle Ihre Standorte vor Ort. Als Spezialist für größere und internationale IT-Projekte bringen wir genau die Erfahrung mit, die Ihr Vorhaben braucht. (Vorgegebenes Beispiel der IHK: Beständigkeit durch über 35 Jahre Marktpräsenz.)<br><b>b)</b> je 1 P: „720 Mitarbeitende“, „Weltweite Niederlassungen“, „Spezialist für internationale IT-Projekte“.<br>Krise und Wechsel der Geschäftsführung gehören nicht auf die Folie (vgl. IHK F 2022 a, ohne offiziellen Lösungshinweis)."},
+{id:"t_nutzen",title:"Leistungsangebote überzeugend formulieren",points:9,intro:"Aus dem Portfolio der AllRound AG: Industrie 4.0, Support in Prozess- und IT-Management, Migrationsunterstützung, Big Data, Cloud-Hosting in allen Varianten, Beratung zu DSGVO und BDSG, Webhosting, Remarketing von IT-Geräten. Vorgegebenes Beispiel: „Industrie 4.0: Wir optimieren Ihren Produktionsprozess durch Nutzung intelligenter Informations- und Kommunikationstechnik …“",subs:[{t:"Wählen Sie drei Begriffe aus und beschreiben Sie diese dem zukünftigen Kunden so, dass die Leistungsangebote möglichst auftrags- und nutzenbezogen erläutert werden (in ganzen Sätzen).",pt:9}],sol:"je 3 P, z. B.: <b>Cloud-Hosting:</b> Wir betreiben Ihre Anwendungen in sicheren Rechenzentren. So brauchen Sie keine eigenen Server und Ihre Mitarbeitenden an allen Standorten weltweit greifen auf dieselben Daten zu. <b>Migrationsunterstützung:</b> Wir übertragen Ihre Daten und Programme auf die neuen Systeme und planen den Umstieg so, dass Ihre Produktion weiterläuft. <b>Beratung zu DSGVO und BDSG:</b> Wir prüfen Ihre Datenverarbeitung und setzen die gesetzlichen Vorgaben um, damit Sie Bußgelder und Imageschäden vermeiden. <b>Remarketing:</b> Wir nehmen Ihre Altgeräte zurück, löschen die Daten zertifiziert und vermarkten die Geräte weiter, sodass Sie noch einen Erlös erzielen (vgl. IHK F 2022 b)."},
+{id:"t_info",title:"Informationen für das Angebot",points:7,intro:"Die AllRound AG soll ein Angebot für die komplette Neuorganisation der Verwaltung und der IT-Gesamtkonzeption der Rullix GmbH erstellen. Beispiel: Räumliche Gegebenheiten → Bestimmung der Entfernungen, um den logistischen Aufwand abschätzen zu können.",subs:[{t:"a) Schildern Sie analog zum Beispiel, warum Lastenheft, geplanter Zeitrahmen und Ergebnisse der Ist-Analyse für die Erstellung des Angebots benötigt werden.",pt:6},{t:"b) Welche formale Information könnte neben der Adresse noch erforderlich sein?",pt:1}],sol:"<b>a)</b> je 2 P: <b>Lastenheft:</b> beschreibt die Anforderungen des Kunden, daraus ergeben sich Leistungsumfang, Aufwand und Preis. <b>Geplanter Zeitrahmen:</b> zeigt, wie viel Personal in welchem Zeitraum eingeplant werden muss und ob der Termin machbar ist. <b>Ergebnisse der Ist-Analyse:</b> zeigen die vorhandene Ausstattung und Schwachstellen, also was neu beschafft und was weiter genutzt werden kann.<br><b>b)</b> 1 P, z. B. Ansprechpartner, Firmenname mit Rechtsform, Telefon bzw. E-Mail, Datum und Zeichen der Anfrage, Kundennummer (vgl. IHK F 2022 c)."},
+{id:"t_preis",title:"Englischer Text: Service-Preise",points:6,intro:"Original aus IHK H 2023 d: „It is important to pay attention to the prices you set for your services, because they can determine the success of your business. If you price your services too high, you may be rejected by customers and fail to find sales, no matter how good they are. On the other hand, if you set your prices too low, you will not cover your costs. There is no set method for pricing services. Here are four points they should consider for service pricing: Calculate your costs. Know your customers. Look at the market. Choose a pricing model.“",subs:[{t:"a) Benennen Sie eine Gefahr bei zu hohen Service-Preisen.",pt:1},{t:"b) Benennen Sie eine Gefahr bei zu niedrigen Service-Preisen.",pt:1},{t:"c) Nennen Sie die vier im Text genannten Aspekte zur Preisbestimmung.",pt:4}],sol:"<b>a)</b> Kunden lehnen das Angebot ab, es kommen keine Verkäufe zustande, egal wie gut die Leistung ist (1 P).<br><b>b)</b> Die Kosten werden nicht gedeckt (1 P).<br><b>c)</b> je 1 P: Kosten berechnen; Kunden kennen; den Markt beobachten; ein Preismodell wählen."},
+{id:"t_4o",title:"4-Ohren-Modell",points:4,intro:"Nach einer Preiserhöhung ruft ein Kunde an und sagt: „Die Service-Preise sind ihr Geld nicht wert!“",subs:[{t:"Beurteilen Sie diese Aussage nach dem 4-Ohren-Modell (Sachaspekt, Selbstaussage, Beziehungsaspekt, Appell).",pt:4}],sol:"je 1 P: <b>Sachaspekt:</b> Die Leistung ist den Preis nicht wert. <b>Selbstaussage:</b> Ich bin verärgert bzw. enttäuscht. <b>Beziehungsaspekt:</b> Ich fühle mich von Ihnen nicht fair behandelt, Sie nutzen Ihre Kunden aus. <b>Appell:</b> Senken Sie die Preise oder bieten Sie mehr Leistung (vgl. IHK H 2023 e)."},
+{id:"t_mail",title:"Argumente für die kostenpflichtige Hotline",points:4,intro:"Die Hotline wird um die Zeit zwischen 20 und 6 Uhr erweitert. Dieser Service wird zu einem einheitlichen Minutenpreis angeboten.",subs:[{t:"Formulieren Sie in ganzen Sätzen zwei überzeugende Argumente, die als Text für eine E-Mail an die Kunden verwendet werden können.",pt:4}],sol:"je 2 P, z. B.: „Ab sofort erreichen Sie unsere Experten auch zwischen 20 und 6 Uhr. So läuft Ihr Betrieb auch bei Störungen in der Nacht ohne lange Ausfälle weiter.“ „Sie zahlen nur die Minuten, die Sie tatsächlich nutzen, zu einem einheitlichen Minutenpreis, egal ob Ihr Anliegen im First-, Second- oder Third-Level-Support gelöst wird.“ „Ihr Anruf wird direkt an den passenden Spezialisten weitergeleitet, damit Ihr Problem schnell gelöst ist.“ (vgl. IHK H 2023 f)"},
+{id:"t_quelle",title:"Informationen über ein unbekanntes Format",points:3,intro:"Ein Kunde sendet Daten für ein Bauteil im PLY-Format. Das Format ist Ihnen nicht bekannt.",subs:[{t:"Nennen Sie drei Möglichkeiten, um Informationen über das unbekannte Dateiformat zu erhalten.",pt:3}],sol:"je 1 P: Internetrecherche mit Suchmaschine oder Online-Lexikon; Dokumentation bzw. Spezifikation des Dateiformats; Fachforen und Communities; Fachliteratur; Kollegen oder Ausbilder fragen; beim Kunden nachfragen; Hersteller der Software, die das Format erzeugt (vgl. IHK F 2024 3a)."},
+{id:"t_wms",title:"Englischer Text: Workspace-Management",points:4,intro:"Original aus IHK F 2022 4a (gekürzt): „Workspace management systems prepare the PC by installation and configuration, so that the user can immediately work with the programs. … The packages are installed and configured by a software distribution agent, which must be located on each PC. The patch management controls the administration and automatic installation of patches and updates. The integrated license management combines the data of available and actually used licenses … The data collection during the inventory is done remotely. It can also make use of proven network management tools such as SNMP … The data stock can be continuously updated by the automatic collection and not only once a year.“",subs:[{t:"Nennen Sie vier Leistungsmerkmale einer Workspace-Management-Software anhand des Textes.",pt:4}],sol:"je 1 P: automatische Installation und Konfiguration der Programme (Softwareverteilung über einen Agenten); Patchmanagement (automatische Installation von Patches und Updates); Lizenzmanagement (verfügbare und genutzte Lizenzen abgleichen, Über- und Unterlizenzierung vermeiden); Inventarisierung aus der Ferne, z. B. über SNMP; laufende automatische Aktualisierung des Datenbestands."},
+{id:"t_cpu",title:"Englischer Text: CPU einbauen",points:5,intro:"Original aus IHK F 2022 2a: „To fit the processor in the socket, first lift the lever. The CPU fits in only one correct orientation. Make sure the arrow on top of the processor is aligned with the arrow on the processor socket. Do not force the CPU into the socket to prevent bending the connectors on the socket and damaging the CPU. Gently push the processor into place. Push the lever down to secure the processor.“",subs:[{t:"a) Nennen Sie die drei Schritte für den Einbau der CPU.",pt:3},{t:"b) Beschreiben Sie, welche beiden Punkte bei Schritt 2 besonders zu beachten sind.",pt:2}],sol:"<b>a)</b> je 1 P: 1. Hebel am Sockel anheben. 2. CPU in den Sockel einsetzen. 3. Hebel herunterdrücken, um die CPU zu sichern.<br><b>b)</b> je 1 P: Die CPU passt nur in einer Ausrichtung, der Pfeil auf der CPU muss am Pfeil des Sockels ausgerichtet sein. Die CPU darf nicht mit Gewalt eingesetzt werden, nur sanft hineindrücken, sonst verbiegen die Kontakte und die CPU wird beschädigt."},
+{id:"t_cm",title:"Englischer Text: Change Management",points:3,intro:"Original aus IHK F 2026 3ea: „Change management (CM) is a discipline that focuses on managing changes within an organization. Change management involves implementing approaches to prepare and support individuals, teams, and leaders in making organizational change. Change management is useful when organizations are considering major changes such as restructure, redirecting or redefining resources, updating or refining business process and systems, or introducing or updating digital technology.“",subs:[{t:"Benennen Sie drei Beispiele aus dem Text, in denen Change Management für Unternehmen nützlich sein kann.",pt:3}],sol:"je 1 P: Umstrukturierung des Unternehmens; Umverteilung oder Neudefinition von Ressourcen; Aktualisierung bzw. Verbesserung von Geschäftsprozessen und Systemen; Einführung oder Aktualisierung digitaler Technik."},
+{id:"t_sem",title:"Sender-Empfänger-Modell",points:4,intro:"Ein Kunde beschreibt am Telefon: „Mein Rechner geht nicht.“ Die Supportmitarbeiterin versteht darunter, dass der PC nicht startet. Tatsächlich meint der Kunde, dass das Internet nicht funktioniert.",subs:[{t:"a) Erläutern Sie anhand des Sender-Empfänger-Modells, wie das Missverständnis entstanden ist.",pt:2},{t:"b) Beschreiben Sie zwei Maßnahmen, mit denen die Mitarbeiterin solche Missverständnisse vermeiden kann.",pt:2}],sol:"<b>a)</b> Der Kunde (Sender) codiert sein Problem in Alltagssprache. Die Mitarbeiterin (Empfängerin) decodiert die Nachricht mit ihrem Fachwissen anders, weil beide einen unterschiedlichen Zeichenvorrat haben. Zusätzlich fehlt beim Telefon der Blick auf das Gerät (Kanal) (2 P).<br><b>b)</b> je 1 P: Rückmeldung geben bzw. aktiv zuhören („Habe ich richtig verstanden, dass …?“); den Kunden das Fehlerbild genau beschreiben lassen, z. B. was auf dem Bildschirm steht; Fernwartung nutzen, um selbst zu sehen; einfache, verständliche Begriffe verwenden."},
+{id:"t_beschw",title:"Beschwerdegespräch führen",points:4,intro:"Ein Kunde ruft verärgert an, weil sein Server zum zweiten Mal in einer Woche ausgefallen ist.",subs:[{t:"Beschreiben Sie vier Verhaltensweisen für ein erfolgreiches Beschwerdegespräch.",pt:4}],sol:"je 1 P: ruhig und sachlich bleiben, nicht persönlich angegriffen fühlen; ausreden lassen und aktiv zuhören; Verständnis zeigen und sich für die Unannehmlichkeiten entschuldigen; Ich-Botschaften statt Vorwürfe; eine konkrete Lösung anbieten und verbindlich zusagen (Termin, Rückruf); Gespräch dokumentieren (Ticket); später nachfassen, ob das Problem gelöst ist."},
+{id:"t_praes",title:"Regeln für Präsentationsfolien",points:4,intro:"Sie bereiten eine Präsentation für ein Erstgespräch mit einem Neukunden vor.",subs:[{t:"Nennen Sie vier Regeln für die Gestaltung von Präsentationsfolien.",pt:4}],sol:"je 1 P: wenige Stichpunkte je Folie; je Stichpunkt eine Botschaft; große, gut lesbare Schrift; kontrastreiche Farben; einheitliches Layout im Corporate Design; Diagramme und Bilder statt langer Tabellen; Quellen angeben und Bildrechte beachten; Folien nur zur Unterstützung, frei sprechen."},
+{id:"t_kanal",title:"Kommunikationskanal wählen",points:4,intro:"Ein IT-Dienstleister muss seinen Kunden (a) über eine kurzfristige Wartung heute Abend und (b) über eine geänderte Preisliste ab dem nächsten Quartal informieren.",subs:[{t:"Wählen Sie für a und b je einen geeigneten Kommunikationskanal und begründen Sie Ihre Wahl.",pt:4}],sol:"<b>a)</b> z. B. Telefon, SMS oder Statusseite bzw. Push-Nachricht (1 P), weil die Information dringend ist und die Kunden sie sofort erhalten müssen (1 P).<br><b>b)</b> z. B. E-Mail oder Brief (1 P), weil die Information schriftlich, nachvollziehbar und dokumentiert vorliegen muss und keine Eile besteht (1 P). Andere schlüssig begründete Kanäle sind ebenfalls richtig."}
+];
+var GORDER=["ohren","sender","formul","nutzen","angebot","vokabel","lesen","folie","quellen"];
+var pData=store.get("pData",{});
+var pIn=store.get("pIn",{});
+var pSelf=store.get("pSelf",{});
+var pOpen=store.get("pOpen",{});
+function pSave(){store.set("pData",pData);store.set("pIn",pIn);store.set("pSelf",pSelf);store.set("pOpen",pOpen)}
+function ensure(k){if(!pData[k])pData[k]=GEN[k].make()}
+function inputVal(key){return pIn[key]===undefined?"":pIn[key]}
+function selfSel(id,max){var v=pSelf[id];var h='<div class="self"><b>Selbstbewertung:</b><select data-self="'+id+'"><option value="">– Punkte –</option>';for(var i=0;i<=max;i+=0.5){h+='<option value="'+i+'"'+(v!==undefined&&+v===i?" selected":"")+'>'+fmt(i,1)+' von '+max+'</option>'}return h+'</select></div>'}
+function pRender(){var L=$("pList"),h="",nr=1;GORDER.forEach(function(k){ensure(k);var g=GEN[k],p=pData[k],r=g.render(p),s=g.solve(p);h+='<div class="task" id="task_'+k+'"><h3>'+nr+++'. '+esc(g.title)+'<span>'+g.points+' Punkte</span></h3><p>'+r.intro+'</p><div class="given">'+r.given+'</div>';r.subs.forEach(function(sb,j){h+='<div class="sub"><span class="pt">'+sb.pt+' P</span>'+sb.t+'</div>'});h+='<textarea data-in="'+k+'_weg" placeholder="Lösungsweg / Notizen">'+esc(inputVal(k+"_weg"))+'</textarea>';s.ans.forEach(function(a,j){var key=k+"_a"+j;h+='<div class="ans'+(a.txt||(a.sel&&a.sel.some(function(o){return o.length>22}))?" wide":"")+'"><label for="in_'+key+'">'+esc(a.l)+'</label>';if(a.sel){h+='<select id="in_'+key+'" data-in="'+key+'"><option value="">wählen</option>'+a.sel.map(function(o){return'<option'+(inputVal(key)===o?" selected":"")+'>'+esc(o)+'</option>'}).join("")+'</select>'}else{h+='<input id="in_'+key+'" data-in="'+key+'" '+(a.txt?'spellcheck="false" autocapitalize="off"':'inputmode="decimal"')+' autocomplete="off" value="'+esc(inputVal(key))+'">'}h+='<span class="u">'+esc(a.u)+'</span></div>'});h+='<div class="row" style="margin-top:8px"><button class="btn" data-check="'+k+'">Ergebnisse prüfen</button><button class="btn sec" data-new="'+k+'">Neue Variante</button></div><div data-res="'+k+'"></div><details data-det="'+k+'"'+(pOpen[k]?" open":"")+'><summary>Musterlösung mit Lösungsweg</summary><ol class="steps">'+s.steps.map(function(x){return"<li>"+x+"</li>"}).join("")+'</ol><p><b>Ergebnisse:</b> '+s.ans.map(function(a){return esc(a.l)+": <b>"+(a.sel||a.txt?esc(a.v):a.u==="€"?fmtF(a.v,2):fmt(a.v,2))+" "+esc(a.u)+"</b>"}).join(" · ")+'</p><p class="stat">'+esc(s.note)+'</p></details>'+selfSel(k,g.points)+'</div>'});TXT.forEach(function(t){h+='<div class="task" id="task_'+t.id+'"><h3>'+nr+++'. '+esc(t.title)+'<span>'+t.points+' Punkte</span></h3><p>'+t.intro+'</p>';t.subs.forEach(function(sb,j){var key=t.id+"_"+j;h+='<div class="sub"><span class="pt">'+sb.pt+' P</span>'+esc(sb.t)+'</div><textarea data-in="'+key+'" placeholder="Ihre Antwort">'+esc(inputVal(key))+'</textarea>'});h+='<details data-det="'+t.id+'"'+(pOpen[t.id]?" open":"")+'><summary>Musterlösung und Bewertung</summary><p>'+t.sol+'</p></details>'+selfSel(t.id,t.points)+'</div>'});L.innerHTML=h;pSave();pSum()}
+function pCheck(k){var s=GEN[k].solve(pData[k]),ok=0;s.ans.forEach(function(a,j){var el=$("in_"+k+"_a"+j),val=el.value,good;if(a.chk){good=a.chk(val)}else if(a.sel){good=val===a.v}else{var n=parseNum(val);good=!isNaN(n)&&Math.abs(n-a.v)<=a.tol+1e-9}el.classList.remove("r","w");el.classList.add(good?"r":"w");if(good)ok++});document.querySelector('[data-res="'+k+'"]').innerHTML='<div class="fb '+(ok===s.ans.length?"r":"w")+'">'+ok+" von "+s.ans.length+" Ergebnissen richtig."+(ok===s.ans.length?" Prüfe noch deinen Lösungsweg in der Musterlösung.":" Vergleiche deinen Lösungsweg mit der Musterlösung.")+'</div>'}
+function pSum(){var max=0,got=0,rated=0,mr=0;GORDER.forEach(function(k){max+=GEN[k].points;if(pSelf[k]!==undefined&&pSelf[k]!==""){got+=+pSelf[k];rated++;mr+=GEN[k].points}});TXT.forEach(function(t){max+=t.points;if(pSelf[t.id]!==undefined&&pSelf[t.id]!==""){got+=+pSelf[t.id];rated++;mr+=t.points}});var tot=GORDER.length+TXT.length;$("pSum").innerHTML="Selbstbewertung: <b>"+fmt(got,1)+" von "+mr+" P</b> ("+rated+" von "+tot+" Aufgaben bewertet, gesamt "+max+" P)";if(!mr){$("pNote").textContent="";return}var pc=got/mr*100,n=pc>=92?1:pc>=81?2:pc>=67?3:pc>=50?4:pc>=30?5:6;$("pNote").innerHTML=fmt(pc,1)+" % → IHK-Note <b>"+n+"</b>"}
+$("pList").addEventListener("input",function(e){var k=e.target.dataset.in;if(k){pIn[k]=e.target.value;pSave()}});
+$("pList").addEventListener("change",function(e){var s=e.target.dataset.self;if(s!==undefined){pSelf[s]=e.target.value;pSave();pSum()}var k=e.target.dataset.in;if(k){pIn[k]=e.target.value;pSave()}});
+$("pList").addEventListener("toggle",function(e){var d=e.target.dataset&&e.target.dataset.det;if(d){pOpen[d]=e.target.open;pSave()}},true);
+$("pList").addEventListener("click",function(e){var c=e.target.dataset.check,n=e.target.dataset["new"];if(c)pCheck(c);if(n){pData[n]=GEN[n].make();Object.keys(pIn).forEach(function(x){if(x.indexOf(n+"_")===0)delete pIn[x]});delete pSelf[n];pOpen[n]=false;pSave();pRender();var el=$("task_"+n);if(el)el.scrollIntoView({block:"start"})}});
+$("pAllNew").addEventListener("click",function(){GORDER.forEach(function(k){pData[k]=GEN[k].make();Object.keys(pIn).forEach(function(x){if(x.indexOf(k+"_")===0)delete pIn[x]});delete pSelf[k];pOpen[k]=false});pSave();pRender()});
+$("pReset").addEventListener("click",function(){pIn={};pSelf={};pOpen={};pSave();pRender()});
+
+kRender();qRender();pRender();
+showTab(store.get("tab","zettel"));
+
+})();
+</script>
+</body>
+</html>
