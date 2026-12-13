@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AP1 · 2.01 Markt, 2.02 Bedarfsanalyse, 2.05 Marketing</title>
+<style>
+:root{--bg:#f4f6f9;--card:#fff;--ink:#1d2430;--mut:#5b6575;--line:#dde2ea;--acc:#1f5fbf;--acc2:#e8f0fc;--ok:#1d8a4e;--okb:#e5f5ec;--bad:#c0392b;--badb:#fbeaea;--warn:#a86400;--warnb:#fff4e0}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;font-size:16px}
+header{background:#14213d;color:#fff;padding:14px 16px 0}
+header h1{margin:0;font-size:1.15rem;font-weight:650}
+header p{margin:2px 0 10px;color:#c8d1e0;font-size:.85rem}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav button{flex:1 1 0;white-space:nowrap;background:transparent;border:0;color:#c8d1e0;padding:10px 14px;font-size:.95rem;border-bottom:3px solid transparent;cursor:pointer;font-weight:600}
+nav button.on{color:#fff;border-bottom-color:#7fb0ff}
+main{max-width:920px;margin:0 auto;padding:16px}
+section.tab{display:none}
+section.tab.on{display:block}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+h2{font-size:1.15rem;margin:0 0 10px}
+h3{font-size:1rem;margin:16px 0 6px}
+table{border-collapse:collapse;width:100%;font-size:.9rem;margin:8px 0}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#eef2f7}
+.tw{overflow-x:auto}
+.merk{background:var(--acc2);border-left:4px solid var(--acc);padding:8px 12px;border-radius:6px;margin:8px 0}
+.err{background:var(--badb);border-left:4px solid var(--bad);padding:8px 12px;border-radius:6px;margin:8px 0}
+.bsp{background:#f7f9fc;border:1px dashed #b9c4d6;padding:8px 12px;border-radius:6px;margin:8px 0;font-size:.93rem}
+code,.mono{font-family:ui-monospace,Consolas,monospace;font-size:.9em}
+.toc{display:flex;flex-wrap:wrap;gap:6px}
+.toc a{background:var(--acc2);color:var(--acc);text-decoration:none;padding:4px 10px;border-radius:14px;font-size:.85rem}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:9px 14px;font-size:.92rem;cursor:pointer;font-weight:600}
+.btn.sec{background:#e4e9f1;color:var(--ink)}
+.btn.ok{background:var(--ok)}
+.btn.bad{background:var(--bad)}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.stat{font-size:.88rem;color:var(--mut)}
+.bar{height:8px;background:#e4e9f1;border-radius:4px;overflow:hidden;margin:8px 0}
+.bar>i{display:block;height:100%;background:var(--ok);width:0}
+.flip{perspective:1200px;margin:12px 0;cursor:pointer;user-select:none}
+.flip .in{position:relative;min-height:210px;transition:transform .45s;transform-style:preserve-3d}
+.flip.turn .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px;padding:20px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:1.05rem;border:1px solid var(--line)}
+.flip .f{background:#fff;font-weight:650}
+.flip .b{background:#fffdf3;transform:rotateY(180deg)}
+.hint{font-size:.8rem;color:var(--mut);text-align:center}
+.q{font-weight:650;margin-bottom:10px}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:6px 0;font-size:.95rem;cursor:pointer;color:var(--ink)}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt.r{background:var(--okb);border-color:var(--ok)}
+.opt.w{background:var(--badb);border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.fb{margin-top:10px;padding:10px 12px;border-radius:8px;font-size:.93rem}
+.fb.r{background:var(--okb)}
+.fb.w{background:var(--badb)}
+.task{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+.task h3{margin-top:0;display:flex;justify-content:space-between;gap:10px}
+.task h3 span{white-space:nowrap;color:var(--mut);font-weight:600}
+.given{background:#f7f9fc;border-radius:8px;padding:8px 12px;margin:8px 0;font-size:.93rem}
+.sub{margin:10px 0}
+.sub .pt{float:right;color:var(--mut);font-size:.85rem;margin-left:8px}
+textarea{width:100%;min-height:80px;border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit;font-size:.93rem;resize:vertical}
+.ans{display:grid;grid-template-columns:1fr 190px 40px;gap:6px;align-items:center;margin:4px 0;font-size:.92rem}
+.ans input,.ans select{padding:7px 8px;border:1px solid var(--line);border-radius:6px;font:inherit;width:100%}
+.ans input.r,.ans select.r{border-color:var(--ok);background:var(--okb)}
+.ans input.w,.ans select.w{border-color:var(--bad);background:var(--badb)}
+.ans .u{color:var(--mut);font-size:.85rem}
+.ans.wide{grid-template-columns:1fr 2fr 40px}
+.con{background:#0f172a;color:#e2e8f0;font-family:ui-monospace,Consolas,monospace;font-size:.72rem;white-space:pre-wrap;overflow-wrap:anywhere;padding:10px;border-radius:6px;margin:4px 0;line-height:1.4}
+.mono{font-family:ui-monospace,Consolas,monospace;word-break:break-all}
+details{margin-top:10px;border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:#fcfcfd}
+details summary{cursor:pointer;font-weight:650;color:var(--acc)}
+.steps{margin:8px 0;padding-left:20px;overflow-wrap:anywhere}
+.task details p{overflow-wrap:anywhere}
+.steps li{margin:4px 0}
+.self{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:.9rem}
+.self select{padding:6px;border-radius:6px;border:1px solid var(--line);font:inherit}
+.sumbox{position:sticky;bottom:0;background:#14213d;color:#fff;border-radius:10px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:10px}
+.pill{display:inline-block;padding:2px 8px;border-radius:10px;font-size:.78rem;font-weight:650;background:var(--warnb);color:var(--warn)}
+@media (max-width:560px){nav button{padding:10px 6px;font-size:.86rem}.sumbox{padding:8px 12px;font-size:.85rem}main{padding:10px}.box,.task{padding:12px}.ans{grid-template-columns:1fr 1fr;}.ans .u{grid-column:2}.ans.wide{grid-template-columns:1fr}.ans.wide .u{display:none}th,td{padding:5px}}
+</style>
+</head>
+<body>
+<header>
+<h1>AP1 · Kategorien 2.01, 2.02, 2.05 – Marktsituation, Bedarfsanalyse, Marketing und Vertrieb</h1>
+<p>Fragenkomplex 02 · 2.01 und 2.02 je in 1 von 7 Prüfungen (2 P und 3 P) · 2.05 bisher nicht gefragt · Marktformen, Käufer-/Verkäufermarkt, Zielgruppe, Befragung, Nutzwertanalyse, Vertriebsformen</p>
+<nav id="nav">
+<button data-t="zettel" class="on">Lernzettel</button>
+<button data-t="karten">Lernkarten</button>
+<button data-t="quiz">Quiz</button>
+<button data-t="pruef">Prüfungsaufgaben</button>
+</nav>
+</header>
+<main>
+
+<section class="tab on" id="zettel">
+<div class="box">
+<h2>Worum geht es?</h2>
+<p><b>Katalog 2.01:</b> Marktsituationen bewerten: Marktformen (z. B. Monopol, Oligopol, Polypol), Käufer- und Verkäufermarkt, Zielgruppendefinition und -abgrenzung, quantitative und qualitative Angebotsbewertung.<br><b>Katalog 2.02:</b> Zielgruppengerechte Bedarfsanalyse: eigene Datenerhebung (z. B. Kundenbefragung), Auswertung vorhandener Daten (z. B. Anforderungen an Büroarbeitsplätze).<br><b>Katalog 2.05:</b> Marketingaktivitäten unterstützen: Nutzwertanalyse, Vertriebsformen (direkter und indirekter Vertrieb).<br>Laut Katalog ohne Online-Schulungen bzw. Homepage und ohne Fragetechnik.</p>
+<div class="tw"><table>
+<tr><th>Prüfung</th><th>Was gefragt wurde</th><th>Punkte</th></tr>
+<tr><td>Herbst 2022</td><td>Aktuelle und künftige Marktform (2.01)</td><td>2</td></tr>
+<tr><td>Herbst 2023</td><td>Drei Methoden einer Bedarfsanalyse (2.02)</td><td>3</td></tr>
+</table></div>
+<div class="merk">2.05 wurde bisher nicht gefragt. Die Nutzwertanalyse kam aber als Angebotsvergleich mehrfach vor (siehe Seite 3.04).</div>
+<div class="toc">
+<a href="#z-mf">Marktformen</a><a href="#z-kv">Käufer- und Verkäufermarkt</a><a href="#z-zg">Zielgruppe</a><a href="#z-ab">Angebotsbewertung</a><a href="#z-bed">Bedarfsanalyse</a><a href="#z-ausw">Befragung auswerten</a><a href="#z-nwa">Nutzwertanalyse</a><a href="#z-vt">Vertriebsformen</a><a href="#z-fehler">Typische Fehler</a>
+</div>
+</div>
+
+<div class="box" id="z-mf">
+<h2>1. Marktformen (2.01)</h2>
+<p>Die Marktform richtet sich nach der Zahl der Anbieter (bei vielen Nachfragern):</p>
+<div class="tw"><table>
+<tr><th>Marktform</th><th>Anbieter</th><th>Folgen</th><th>Beispiel</th></tr>
+<tr><td>Monopol</td><td>einer</td><td>Anbieter bestimmt den Preis weitgehend, Käufer ohne Ausweichmöglichkeit</td><td>einziger Wasserversorger einer Stadt, Hersteller mit Patent</td></tr>
+<tr><td>Oligopol</td><td>wenige</td><td>Anbieter beobachten sich gegenseitig, Preisänderungen lösen Reaktionen aus</td><td>wenige große Mobilfunknetzbetreiber</td></tr>
+<tr><td>Polypol</td><td>viele</td><td>starker Wettbewerb, einzelner Anbieter hat kaum Einfluss auf den Preis</td><td>viele IT-Systemhäuser in einer Großstadt</td></tr>
+</table></div>
+<p>Steht nur ein Nachfrager vielen Anbietern gegenüber, spricht man vom <b>Nachfragemonopol</b>, bei wenigen Nachfragern vom <b>Nachfrageoligopol</b>.</p>
+<div class="bsp"><b>H 2022 a (2 P), Lösungshinweis der IHK:</b> „Wenige Anbieter, aber viele Nachfrager“ → <b>Oligopol</b>. „Immer mehr Anbieter drängen auf den Markt“ → künftig <b>Polypol</b>.</div>
+</div>
+
+<div class="box" id="z-kv">
+<h2>2. Käufermarkt und Verkäufermarkt (2.01)</h2>
+<div class="tw"><table>
+<tr><th></th><th>Käufermarkt</th><th>Verkäufermarkt</th></tr>
+<tr><td>Lage</td><td>Angebot größer als Nachfrage</td><td>Nachfrage größer als Angebot</td></tr>
+<tr><td>Macht</td><td>beim Käufer</td><td>beim Verkäufer</td></tr>
+<tr><td>Preise</td><td>sinken, Rabatte, Sonderangebote</td><td>steigen, Lieferzeiten werden länger</td></tr>
+<tr><td>Folgen für Anbieter</td><td>Marketing, Service und Beratung wichtig, um Kunden zu gewinnen</td><td>Kunden kommen von selbst, Zuteilung knapper Ware</td></tr>
+<tr><td>IT-Beispiel</td><td>Überangebot an Monitoren, Händler unterbieten sich</td><td>Chipmangel, Grafikkarten ausverkauft, lange Wartezeiten</td></tr>
+</table></div>
+</div>
+
+<div class="box" id="z-zg">
+<h2>3. Zielgruppen definieren und abgrenzen (2.01)</h2>
+<p>Eine <b>Zielgruppe</b> ist eine Gruppe von Kunden mit ähnlichen Merkmalen und Bedürfnissen, die gezielt angesprochen wird. Abgrenzung heißt: festlegen, wer nicht dazugehört.</p>
+<div class="tw"><table>
+<tr><th>Merkmal</th><th>Privatkunden</th><th>Geschäftskunden</th></tr>
+<tr><td>soziodemografisch</td><td>Alter, Einkommen, Beruf, Bildung</td><td>Branche, Unternehmensgröße, Umsatz</td></tr>
+<tr><td>geografisch</td><td>Wohnort, Region</td><td>Standort, Einzugsgebiet</td></tr>
+<tr><td>psychografisch</td><td>Einstellungen, Interessen, z. B. technikbegeistert, umweltbewusst</td><td>Innovationsfreude, Sicherheitsbedürfnis</td></tr>
+<tr><td>Kaufverhalten</td><td>Online- oder Ladenkäufer, Preis- oder Qualitätsorientierung</td><td>Bestellmenge, Stammkunde, Rahmenvertrag</td></tr>
+</table></div>
+<div class="bsp">Ein Systemhaus, das Software für Handwerksbetriebe herstellt (H 2023), hat als Zielgruppe: Handwerksbetriebe (Branche) mit 5 bis 50 Mitarbeitenden (Größe) in der Region (geografisch). Abgrenzung: keine Industrie, keine Privatkunden.</div>
+</div>
+
+<div class="box" id="z-ab">
+<h2>4. Quantitative und qualitative Angebotsbewertung (2.01)</h2>
+<div class="tw"><table>
+<tr><th>quantitativ (in Zahlen, meist Geld)</th><th>qualitativ (nicht direkt in Geld messbar)</th></tr>
+<tr><td>Listenpreis, Rabatt, Skonto, Bezugskosten, Bezugspreis, Wartungskosten, Energiekosten</td><td>Qualität, Service, Lieferzeit und Zuverlässigkeit des Lieferanten, Garantie, Ruf, Umweltverträglichkeit, Erreichbarkeit</td></tr>
+</table></div>
+<p>Der <b>quantitative Vergleich</b> sucht das preisgünstigste Angebot (Rechnungen auf der Seite 3.04). Der <b>qualitative Vergleich</b> bezieht weitere Kriterien ein, oft mit einer <b>Nutzwertanalyse</b>.</p>
+</div>
+
+<div class="box" id="z-bed">
+<h2>5. Bedarfsanalyse (2.02)</h2>
+<div class="tw"><table>
+<tr><th>Art</th><th>Bedeutung</th><th>Methoden</th></tr>
+<tr><td>Eigene Datenerhebung (Primärerhebung)</td><td>neue Daten für genau diesen Zweck sammeln</td><td>Kundenbefragung per Fragebogen oder online, Interview, Beobachtung am Arbeitsplatz, Workshop mit Anwendern</td></tr>
+<tr><td>Auswertung vorhandener Daten (Sekundärerhebung)</td><td>bereits vorliegende Daten nutzen</td><td>Inventarliste, Ticket- und Störungsstatistik, Lizenzübersicht, Verkaufszahlen, Beschwerden, Branchenstudien, Vorschriften zu Büroarbeitsplätzen</td></tr>
+</table></div>
+<div class="tw"><table>
+<tr><th>Methode</th><th>Vorteil</th><th>Nachteil</th></tr>
+<tr><td>Fragebogen, Online-Umfrage</td><td>viele Personen, günstig, leicht auszuwerten</td><td>geringe Rücklaufquote, keine Rückfragen</td></tr>
+<tr><td>Interview</td><td>tiefe Einblicke, Rückfragen möglich</td><td>zeitaufwendig, wenige Personen</td></tr>
+<tr><td>Beobachtung</td><td>zeigt tatsächliches Verhalten</td><td>aufwendig, Beobachtete verhalten sich evtl. anders</td></tr>
+<tr><td>Vorhandene Daten</td><td>schnell und günstig</td><td>evtl. veraltet oder nicht passend</td></tr>
+</table></div>
+<div class="bsp"><b>H 2023 c (3 P):</b> Drei Methoden für eine Bedarfsanalyse, um die Kundenbedürfnisse zu ermitteln, z. B. Kundenbefragung (Fragebogen, Online-Umfrage), persönliches Interview, Auswertung von Beschwerden und Störungsmeldungen, Beobachtung, Workshop mit Kunden. (Kein offizieller Lösungshinweis.)</div>
+<div class="merk"><b>Anforderungen an Büroarbeitsplätze</b> ergeben sich z. B. aus der Arbeitsstättenverordnung (Bildschirmarbeitsplätze), aus der Inventarliste (Alter der Geräte), aus Ticketstatistiken (häufige Probleme) und aus der Befragung der Mitarbeitenden.</div>
+</div>
+
+<div class="box" id="z-ausw">
+<h2>6. Befragung auswerten</h2>
+<div class="merk">Anteil in % = Anzahl der Antworten / Anzahl der Befragten · 100<br>Rücklaufquote = zurückerhaltene Fragebögen / verteilte Fragebögen · 100</div>
+<div class="bsp">200 Fragebögen verteilt, 160 zurück: Rücklaufquote 80 %. Davon 56 „sehr zufrieden“: 56 / 160 · 100 = 35 %.</div>
+</div>
+
+<div class="box" id="z-nwa">
+<h2>7. Nutzwertanalyse (2.05)</h2>
+<ol><li>Kriterien festlegen (z. B. Preis, Leistung, Service, Lieferzeit)</li><li>Kriterien gewichten (Summe 100 % bzw. 1)</li><li>Jede Alternative je Kriterium mit Punkten bewerten (z. B. 1 bis 10)</li><li>Punkte · Gewichtung = Teilnutzen</li><li>Teilnutzen addieren = Nutzwert; höchster Nutzwert gewinnt</li></ol>
+<div class="bsp">Preis 40 %, Leistung 30 %, Service 20 %, Lieferzeit 10 %. Angebot A: 6, 8, 7, 9 Punkte → 0,4 · 6 + 0,3 · 8 + 0,2 · 7 + 0,1 · 9 = 2,4 + 2,4 + 1,4 + 0,9 = <b>7,1</b>.</div>
+<p><b>Vorteil:</b> auch qualitative Kriterien vergleichbar, Entscheidung nachvollziehbar. <b>Nachteil:</b> Gewichtung und Punkte sind subjektiv.</p>
+</div>
+
+<div class="box" id="z-vt">
+<h2>8. Vertriebsformen (2.05)</h2>
+<div class="tw"><table>
+<tr><th></th><th>Direkter Vertrieb</th><th>Indirekter Vertrieb</th></tr>
+<tr><td>Weg</td><td>Hersteller verkauft selbst an den Endkunden</td><td>über Zwischenhändler (Großhandel, Distributor, Fachhändler, Elektronikmarkt)</td></tr>
+<tr><td>Beispiele</td><td>Außendienst, eigener Onlineshop, eigene Filialen, Telefonverkauf</td><td>Systemhaus als Reseller, Distributor, Elektronikmarkt</td></tr>
+<tr><td>Vorteile</td><td>direkter Kundenkontakt, keine Händlermarge, volle Kontrolle über Preis und Beratung</td><td>große Reichweite, Händler übernehmen Lager, Beratung und Service</td></tr>
+<tr><td>Nachteile</td><td>eigener Vertriebsapparat teuer, begrenzte Reichweite</td><td>Händlermarge, weniger Kontrolle und Kundenkontakt</td></tr>
+</table></div>
+</div>
+
+<div class="box" id="z-fehler">
+<h2>9. Typische Fehler und Prüfungstipps</h2>
+<div class="err">Oligopol und Polypol verwechseln: Oligopol = wenige Anbieter, Polypol = viele.</div>
+<div class="err">Käufermarkt als Markt mit vielen Käufern erklären: Entscheidend ist, dass das Angebot größer ist als die Nachfrage.</div>
+<div class="err">Bei der Nutzwertanalyse Gewichtung vergessen oder Prozent nicht durch 100 teilen.</div>
+<div class="err">Prozentanteile auf die verteilten statt auf die zurückerhaltenen Fragebögen beziehen.</div>
+<div class="merk">Bei Methodenfragen (H 2023 c) verschiedene Methoden nennen, nicht dreimal Varianten einer Befragung.</div>
+</div>
+</section>
+
+
+<section class="tab" id="karten">
+<div class="box">
+<div class="row" style="justify-content:space-between">
+<div class="stat" id="kStat"></div>
+<div class="row">
+<button class="btn sec" id="kMix">Mischen</button>
+<button class="btn sec" id="kWrong">Nur „nicht gewusst“</button>
+<button class="btn sec" id="kAll">Alle Karten</button>
+<button class="btn sec" id="kReset">Zurücksetzen</button>
+</div>
+</div>
+<div class="bar"><i id="kBar"></i></div>
+<div class="flip" id="kCard"><div class="in"><div class="f" id="kF"></div><div class="b" id="kB"></div></div></div>
+<p class="hint">Karte antippen zum Umdrehen</p>
+<div class="row" style="justify-content:center">
+<button class="btn sec" id="kPrev">◀</button>
+<button class="btn bad" id="kNo">Nicht gewusst</button>
+<button class="btn ok" id="kYes">Gewusst</button>
+<button class="btn sec" id="kNext">▶</button>
+</div>
+</div>
+</section>
+
+<section class="tab" id="quiz">
+<div class="box">
+<div class="row" style="justify-content:space-between">
+<div class="stat" id="qStat"></div>
+<div class="row">
+<button class="btn sec" id="qWrong">Falsche wiederholen</button>
+<button class="btn sec" id="qNew">Neu starten (gemischt)</button>
+</div>
+</div>
+<div class="bar"><i id="qBar"></i></div>
+<div id="qBox"></div>
+<div class="row" style="justify-content:flex-end;margin-top:10px"><button class="btn" id="qNext">Weiter</button></div>
+</div>
+</section>
+
+<section class="tab" id="pruef">
+<div class="box">
+<h2>Prüfungsaufgaben im IHK-Stil</h2>
+<p class="stat">Die Aufgaben 1 bis 8 bekommen bei jedem Klick auf „Neue Variante“ andere Daten und Fälle. Trage deine Ergebnisse ein, prüfe sie, klappe dann die Musterlösung auf und bewerte dich selbst. Alles wird im Browser gespeichert.</p>
+<div class="row"><button class="btn sec" id="pAllNew">Alle Aufgaben 1 bis 8 neu</button><button class="btn sec" id="pReset">Eingaben und Bewertung löschen</button></div>
+</div>
+<div id="pList"></div>
+<div class="sumbox"><div id="pSum"></div><div id="pNote"></div></div>
+</section>
+</main>
+
+<script>
+(function(){
+var store={get:function(k,d){try{var v=localStorage.getItem("ap1_201_"+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set:function(k,v){try{localStorage.setItem("ap1_201_"+k,JSON.stringify(v))}catch(e){}},del:function(k){try{localStorage.removeItem("ap1_201_"+k)}catch(e){}}};
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function rnd(x,d){var f=Math.pow(10,d);return Math.round((x+(x>=0?1:-1)*1e-9)*f)/f}
+function fmt(x,d){if(d===undefined)d=2;return Number(x).toLocaleString("de-DE",{minimumFractionDigits:0,maximumFractionDigits:d})}
+function fmtF(x,d){return Number(x).toLocaleString("de-DE",{minimumFractionDigits:d,maximumFractionDigits:d})}
+function parseNum(s){s=String(s).trim().replace(/\s/g,"").replace(/[^\d,.\-]/g,"");if(!s)return NaN;if(s.indexOf(",")>=0){s=s.replace(/\./g,"").replace(",",".")}else if(/^-?\d{1,3}(\.\d{3})+$/.test(s)){s=s.replace(/\./g,"")}return parseFloat(s)}
+
+var tabs=document.querySelectorAll("#nav button");
+function showTab(t){tabs.forEach(function(b){b.classList.toggle("on",b.dataset.t===t)});document.querySelectorAll("section.tab").forEach(function(s){s.classList.toggle("on",s.id===t)});store.set("tab",t);window.scrollTo(0,0)}
+tabs.forEach(function(b){b.addEventListener("click",function(){showTab(b.dataset.t)})});
+
+var CARDS=[
+["Monopol","Ein Anbieter, viele Nachfrager; Anbieter bestimmt den Preis weitgehend"],
+["Oligopol","Wenige Anbieter, viele Nachfrager; Anbieter beobachten sich gegenseitig"],
+["Polypol","Viele Anbieter, viele Nachfrager; starker Wettbewerb"],
+["H 2022 a: Wenige Anbieter, viele Nachfrager","Oligopol"],
+["H 2022 a: Immer mehr Anbieter drängen auf den Markt","Künftig Polypol"],
+["Nachfragemonopol","Ein Nachfrager steht vielen Anbietern gegenüber"],
+["Folgen eines Monopols für Kunden","Hohe Preise, Abhängigkeit, wenig Innovation und Service"],
+["Käufermarkt","Angebot größer als Nachfrage, Macht beim Käufer, Preise sinken"],
+["Verkäufermarkt","Nachfrage größer als Angebot, Macht beim Verkäufer, Preise steigen"],
+["IT-Beispiel Verkäufermarkt","Chipmangel: Grafikkarten ausverkauft, lange Lieferzeiten"],
+["Was müssen Anbieter im Käufermarkt tun?","Mit Service, Beratung, Werbung und Rabatten um Kunden werben"],
+["Zielgruppe","Kundengruppe mit ähnlichen Merkmalen und Bedürfnissen, die gezielt angesprochen wird"],
+["Zielgruppenabgrenzung","Festlegen, wer nicht zur Zielgruppe gehört"],
+["Soziodemografische Merkmale","Alter, Einkommen, Beruf; bei Firmen Branche und Größe"],
+["Geografische Merkmale","Wohnort, Region, Standort, Einzugsgebiet"],
+["Psychografische Merkmale","Einstellungen und Interessen, z. B. technikbegeistert, umweltbewusst"],
+["Merkmale des Kaufverhaltens","Online- oder Ladenkauf, Preisorientierung, Stammkunde, Bestellmenge"],
+["Quantitative Angebotsbewertung","Vergleich in Zahlen bzw. Geld, z. B. Preis, Rabatt, Bezugskosten"],
+["Qualitative Angebotsbewertung","Nicht direkt in Geld messbar, z. B. Qualität, Service, Lieferzeit, Zuverlässigkeit"],
+["Beispiele quantitativer Kriterien","Listenpreis, Rabatt, Skonto, Bezugskosten, Wartungs- und Energiekosten"],
+["Beispiele qualitativer Kriterien","Service, Garantie, Ruf, Lieferzuverlässigkeit, Umweltverträglichkeit"],
+["Eigene Datenerhebung (Primärerhebung)","Neue Daten für genau diesen Zweck erheben, z. B. Kundenbefragung"],
+["Auswertung vorhandener Daten (Sekundärerhebung)","Vorliegende Daten nutzen, z. B. Inventarliste, Ticketstatistik"],
+["H 2023 c: Methoden der Bedarfsanalyse","Befragung, Interview, Beobachtung, Auswertung von Beschwerden und Tickets, Workshop"],
+["Vorteil Fragebogen","Viele Personen, günstig, leicht auszuwerten"],
+["Nachteil Fragebogen","Niedrige Rücklaufquote, keine Rückfragen"],
+["Vorteil Interview","Tiefe Einblicke, Rückfragen möglich"],
+["Nachteil Interview","Zeitaufwendig, nur wenige Personen"],
+["Vorteil Beobachtung","Zeigt das tatsächliche Verhalten"],
+["Vorteil vorhandener Daten","Schnell und günstig verfügbar"],
+["Nachteil vorhandener Daten","Eventuell veraltet oder nicht passend"],
+["Quellen für Anforderungen an Büroarbeitsplätze","Arbeitsstättenverordnung, Inventarliste, Ticketstatistik, Mitarbeiterbefragung"],
+["Rücklaufquote","Zurückerhaltene / verteilte Fragebögen · 100"],
+["Anteil einer Antwort","Anzahl der Antwort / zurückerhaltene Fragebögen · 100"],
+["200 verteilt, 160 zurück: Rücklaufquote?","80 %"],
+["Schritte der Nutzwertanalyse","Kriterien festlegen, gewichten, Punkte vergeben, Punkte · Gewicht, addieren"],
+["Teilnutzen","Punkte · Gewichtung eines Kriteriums"],
+["Nutzwert","Summe aller Teilnutzen einer Alternative"],
+["Vorteil Nutzwertanalyse","Auch qualitative Kriterien werden vergleichbar, Entscheidung nachvollziehbar"],
+["Nachteil Nutzwertanalyse","Gewichtung und Punkte sind subjektiv"],
+["Gewichtung 40 %, Punkte 6","Teilnutzen 2,4"],
+["Direkter Vertrieb","Hersteller verkauft selbst an den Endkunden"],
+["Indirekter Vertrieb","Verkauf über Zwischenhändler wie Distributor, Fachhändler, Systemhaus"],
+["Beispiele direkter Vertrieb","Außendienst, eigener Onlineshop, eigene Filialen, Telefonverkauf"],
+["Beispiele indirekter Vertrieb","Systemhaus als Reseller, Distributor, Elektronikmarkt, Großhandel"],
+["Vorteil direkter Vertrieb","Direkter Kundenkontakt, keine Händlermarge, Kontrolle über Preis und Beratung"],
+["Nachteil direkter Vertrieb","Eigener Vertriebsapparat teuer, begrenzte Reichweite"],
+["Vorteil indirekter Vertrieb","Große Reichweite, Händler übernehmen Lager, Beratung und Service"],
+["Nachteil indirekter Vertrieb","Händlermarge, weniger Kontrolle und Kundenkontakt"],
+["Was ist laut Katalog in FK02 ausgenommen?","Online-Schulungen bzw. Homepage und Fragetechnik"]
+];
+var kDone=store.get("kDone",{});
+var kOrder=store.get("kOrder",null);
+var kPos=store.get("kPos",0);
+var kMode=store.get("kMode","all");
+function kInit(){var ids=CARDS.map(function(c,i){return i});if(kMode==="wrong"){ids=ids.filter(function(i){return kDone[i]==="n"})}if(!kOrder||kOrder.length!==ids.length||kOrder.some(function(i){return ids.indexOf(i)<0})){kOrder=ids}if(kPos>=kOrder.length)kPos=0}
+function kSave(){store.set("kDone",kDone);store.set("kOrder",kOrder);store.set("kPos",kPos);store.set("kMode",kMode)}
+function kRender(){kInit();var y=0,n=0;CARDS.forEach(function(c,i){if(kDone[i]==="y")y++;else if(kDone[i]==="n")n++});$("kStat").innerHTML=(kMode==="wrong"?"Modus: nur nicht gewusste · ":"")+"Karte "+(kOrder.length?kPos+1:0)+" von "+kOrder.length+" · gewusst "+y+" · nicht gewusst "+n+" · offen "+(CARDS.length-y-n);$("kBar").style.width=(y/CARDS.length*100)+"%";$("kCard").classList.remove("turn");if(!kOrder.length){$("kF").innerHTML="Keine Karten in diesem Modus. Super!";$("kB").innerHTML="Wechsle zu „Alle Karten“.";return}var c=CARDS[kOrder[kPos]];var st=kDone[kOrder[kPos]];setTimeout(function(){$("kF").innerHTML="<div>"+c[0]+(st?'<br><span class="pill" style="margin-top:8px">'+(st==="y"?"gewusst":"nicht gewusst")+"</span>":"")+"</div>";$("kB").innerHTML="<div>"+c[1]+"</div>"},kAnimating?200:0);kAnimating=false;kSave()}
+var kAnimating=false;
+$("kCard").addEventListener("click",function(){$("kCard").classList.toggle("turn")});
+function kMark(v){if(!kOrder.length)return;kDone[kOrder[kPos]]=v;if(kMode==="wrong"&&v==="y"){kOrder.splice(kPos,1);if(kPos>=kOrder.length)kPos=0}else{kPos=(kPos+1)%kOrder.length}kAnimating=$("kCard").classList.contains("turn");kRender()}
+$("kYes").addEventListener("click",function(){kMark("y")});
+$("kNo").addEventListener("click",function(){kMark("n")});
+$("kNext").addEventListener("click",function(){if(kOrder.length){kPos=(kPos+1)%kOrder.length;kAnimating=$("kCard").classList.contains("turn");kRender()}});
+$("kPrev").addEventListener("click",function(){if(kOrder.length){kPos=(kPos-1+kOrder.length)%kOrder.length;kAnimating=$("kCard").classList.contains("turn");kRender()}});
+$("kMix").addEventListener("click",function(){kInit();kOrder=shuffle(kOrder);kPos=0;kRender()});
+$("kWrong").addEventListener("click",function(){kMode="wrong";kOrder=null;kPos=0;kInit();kOrder=shuffle(kOrder);kRender()});
+$("kAll").addEventListener("click",function(){kMode="all";kOrder=null;kPos=0;kRender()});
+$("kReset").addEventListener("click",function(){kDone={};kMode="all";kOrder=null;kPos=0;kRender()});
+
+var QZ=[
+["Wenige Anbieter, viele Nachfrager. Welche Marktform?",["Oligopol","Monopol","Polypol","Nachfragemonopol"],0,"H 2022 a, Lösungshinweis der IHK."],
+["Immer mehr Anbieter drängen auf den Markt. Wohin entwickelt er sich?",["Polypol","Monopol","Oligopol","Nachfragemonopol"],0,"H 2022 a, Lösungshinweis der IHK."],
+["Ein einziger Anbieter, viele Nachfrager. Welche Marktform?",["Monopol","Oligopol","Polypol","Käufermarkt"],0,"Der Anbieter bestimmt den Preis weitgehend."],
+["Hunderte IT-Systemhäuser in einer Großstadt. Welche Marktform?",["Polypol","Oligopol","Monopol","Nachfrageoligopol"],0,"Viele Anbieter."],
+["Was ist typisch für ein Oligopol?",["Anbieter beobachten sich und reagieren auf Preisänderungen","ein einziger Anbieter","unendlich viele Anbieter","keine Nachfrager"],0,"Wenige große Anbieter."],
+["Was ist typisch für ein Polypol?",["starker Wettbewerb, geringer Preiseinfluss des Einzelnen","Preisdiktat des Anbieters","Abhängigkeit der Kunden","nur ein Nachfrager"],0,"Viele Anbieter."],
+["Ein Nachfrager, viele Anbieter. Welche Marktform?",["Nachfragemonopol","Angebotsmonopol","Polypol","Oligopol"],0,"Der Nachfrager hat die Macht."],
+["Welche Folge hat ein Monopol für Kunden?",["hohe Preise und Abhängigkeit","besonders niedrige Preise","große Auswahl","starker Wettbewerb"],0,"Keine Ausweichmöglichkeit."],
+["Was ist ein Käufermarkt?",["Angebot größer als Nachfrage","Nachfrage größer als Angebot","Markt mit nur einem Käufer","Markt ohne Verkäufer"],0,"Macht beim Käufer."],
+["Was ist ein Verkäufermarkt?",["Nachfrage größer als Angebot","Angebot größer als Nachfrage","Markt mit vielen Verkäufern","Wochenmarkt"],0,"Preise steigen."],
+["Grafikkarten sind wegen Chipmangels ausverkauft. Marktlage?",["Verkäufermarkt","Käufermarkt","Polypol","Gleichgewicht"],0,"Nachfrage übersteigt Angebot."],
+["Händler unterbieten sich mit Rabatten auf Monitore. Marktlage?",["Käufermarkt","Verkäufermarkt","Monopol","Nachfragemonopol"],0,"Angebot übersteigt Nachfrage."],
+["Was ist im Käufermarkt für Anbieter besonders wichtig?",["Service, Beratung und Werbung","Ware zuteilen","Preise erhöhen","Lieferzeiten verlängern"],0,"Um Kunden muss geworben werden."],
+["Was ist eine Zielgruppe?",["Kunden mit ähnlichen Merkmalen und Bedürfnissen","alle Menschen","nur Bestandskunden","die eigenen Mitarbeitenden"],0,"Sie wird gezielt angesprochen."],
+["„Handwerksbetriebe mit 5 bis 50 Mitarbeitenden“ ist welches Merkmal?",["soziodemografisch","geografisch","psychografisch","Kaufverhalten"],0,"Branche und Größe."],
+["„Kunden im Umkreis von 50 km“ ist welches Merkmal?",["geografisch","psychografisch","soziodemografisch","Kaufverhalten"],0,"Region."],
+["„Technikbegeisterte Kunden“ ist welches Merkmal?",["psychografisch","geografisch","soziodemografisch","Kaufverhalten"],0,"Einstellungen und Interessen."],
+["„Stammkunden mit Rahmenvertrag“ ist welches Merkmal?",["Kaufverhalten","psychografisch","geografisch","soziodemografisch"],0,"Wie und wie oft gekauft wird."],
+["Was bedeutet Zielgruppenabgrenzung?",["festlegen, wer nicht dazugehört","Kunden aussperren","Preise erhöhen","Werbung einstellen"],0,"Zielgruppe klar umreißen."],
+["Welches Kriterium ist quantitativ?",["Rabatt von 5 %","Freundlichkeit der Beratung","Ruf des Herstellers","Zuverlässigkeit"],0,"In Geld messbar."],
+["Welches Kriterium ist qualitativ?",["Erreichbarkeit des Supports","Listenpreis","Bezugskosten","Wartungskosten"],0,"Nicht direkt in Geld messbar."],
+["Womit vergleicht man qualitative Kriterien oft?",["Nutzwertanalyse","Bezugskalkulation","Netzplan","Gantt-Diagramm"],0,"Mit Gewichtung und Punkten."],
+["Was ist eine eigene Datenerhebung?",["neue Daten für den Zweck sammeln, z. B. Befragung","vorhandene Statistiken lesen","Inventarliste auswerten","Branchenstudie lesen"],0,"Auch Primärerhebung."],
+["Die Inventarliste wird ausgewertet. Was ist das?",["Auswertung vorhandener Daten","eigene Datenerhebung","Beobachtung","Interview"],0,"Sekundärerhebung."],
+["Welche ist eine Methode der Bedarfsanalyse?",["Kundenbefragung","Netzplan","Leasing","RAID"],0,"H 2023 c."],
+["Vorteil eines Fragebogens?",["viele Personen günstig erreichbar","Rückfragen möglich","immer hohe Rücklaufquote","tiefe Einblicke"],0,"Leicht auszuwerten."],
+["Nachteil eines Interviews?",["zeitaufwendig","keine Rückfragen","geringe Tiefe","immer anonym"],0,"Nur wenige Personen."],
+["Vorteil einer Beobachtung?",["zeigt tatsächliches Verhalten","sehr günstig","keine Planung nötig","viele Personen gleichzeitig"],0,"Aber aufwendig."],
+["Nachteil vorhandener Daten?",["evtl. veraltet oder unpassend","teuer","zeitaufwendig","nicht verfügbar"],0,"Sie wurden für einen anderen Zweck erhoben."],
+["Woraus ergeben sich Anforderungen an Bildschirmarbeitsplätze?",["Arbeitsstättenverordnung","Handelsregister","Werbeprospekt","Kontoauszug"],0,"Dazu Inventarliste und Befragung."],
+["300 Fragebögen verteilt, 240 zurück. Rücklaufquote?",["80 %","75 %","60 %","125 %"],0,"240 / 300."],
+["240 zurück, davon 60 „sehr zufrieden“. Anteil?",["25 %","20 %","60 %","40 %"],0,"60 / 240."],
+["Worauf bezieht man Anteile einzelner Antworten?",["zurückerhaltene Fragebögen","verteilte Fragebögen","alle Kunden","Anzahl der Fragen"],0,"Die Rücklaufquote bezieht sich auf die verteilten."],
+["Was ist der erste Schritt der Nutzwertanalyse?",["Kriterien festlegen","Punkte addieren","Sieger wählen","Preise vergleichen"],0,"Dann gewichten."],
+["Gewichtung 30 %, Punkte 8. Teilnutzen?",["2,4","24","0,8","3,8"],0,"0,3 · 8."],
+["Wie hoch ist die Summe aller Gewichtungen?",["100 %","50 %","beliebig","10 %"],0,"Bzw. 1."],
+["Welches Angebot gewinnt bei der Nutzwertanalyse?",["das mit dem höchsten Nutzwert","das günstigste","das mit den meisten Kriterien","das erste"],0,"Summe der Teilnutzen."],
+["Nachteil der Nutzwertanalyse?",["Gewichtung und Punkte sind subjektiv","nur Preise vergleichbar","sehr teuer","nicht nachvollziehbar"],0,"Ergebnis kann gelenkt werden."],
+["Was ist direkter Vertrieb?",["Hersteller verkauft selbst an Endkunden","Verkauf über Großhandel","Verkauf über Elektronikmarkt","Verkauf über Distributor"],0,"Z. B. Außendienst."],
+["Was ist indirekter Vertrieb?",["Verkauf über Zwischenhändler","Verkauf im eigenen Onlineshop","Verkauf durch eigenen Außendienst","Verkauf in eigenen Filialen"],0,"Z. B. Systemhaus als Reseller."],
+["Ein Systemhaus verkauft Notebooks eines Herstellers weiter. Vertriebsform aus Sicht des Herstellers?",["indirekt","direkt","Monopol","Leasing"],0,"Das Systemhaus ist Zwischenhändler."],
+["Vorteil des direkten Vertriebs?",["keine Händlermarge","große Reichweite ohne Aufwand","Händler übernehmen Service","kein eigenes Personal nötig"],0,"Dazu direkter Kundenkontakt."],
+["Vorteil des indirekten Vertriebs?",["große Reichweite","volle Preiskontrolle","direkter Kundenkontakt","keine Händlermarge"],0,"Händler übernehmen Lager und Beratung."],
+["Nachteil des indirekten Vertriebs?",["weniger Kontrolle über Preis und Beratung","eigener Außendienst teuer","geringe Reichweite","kein Lager beim Händler"],0,"Dazu Händlermarge."],
+["Was ist laut Katalog in FK02 nicht prüfungsrelevant?",["Fragetechnik","Marktformen","Nutzwertanalyse","Vertriebsformen"],0,"Auch Online-Schulungen bzw. Homepage."],
+["Was ist eine Primärerhebung?",["eigene Datenerhebung","Auswertung vorhandener Daten","Statistik des Bundesamts","Branchenstudie"],0,"Neue Daten für den Zweck."],
+["Ein Workshop mit Anwendern dient der …",["eigenen Datenerhebung","Auswertung vorhandener Daten","Nachkalkulation","Vertragsgestaltung"],0,"Neue Informationen werden gesammelt."],
+["Was beschreibt ein Nachfrageoligopol?",["wenige Nachfrager, viele Anbieter","wenige Anbieter, viele Nachfrager","ein Anbieter","viele Anbieter und Nachfrager"],0,"Z. B. wenige große Autohersteller kaufen bei vielen Zulieferern."],
+["Welche Aussage zum Verkäufermarkt stimmt?",["Lieferzeiten werden länger","Preise sinken","Rabatte nehmen zu","Käufer haben die Macht"],0,"Knappheit."],
+["Eine Branchenstudie eines Fachverbands auszuwerten ist …",["Auswertung vorhandener Daten","eigene Datenerhebung","Beobachtung","Interview"],0,"Sekundärerhebung."]
+];
+var qState=store.get("qState",null);
+function qFresh(ids){return{order:shuffle(ids),pos:0,ans:{},opt:{}}}
+if(!qState||!qState.order||qState.order.some(function(i){return i>=QZ.length}))qState=qFresh(QZ.map(function(q,i){return i}));
+function qSave(){store.set("qState",qState)}
+function qRender(){var tot=qState.order.length,done=0,right=0;qState.order.forEach(function(i){if(qState.ans[i]!==undefined){done++;if(qState.ans[i]===QZ[i][2])right++}});$("qStat").textContent="Frage "+Math.min(qState.pos+1,tot)+" von "+tot+" · beantwortet "+done+" · richtig "+right+(done?" ("+Math.round(right/done*100)+" %)":"");$("qBar").style.width=(done/tot*100)+"%";var box=$("qBox");if(qState.pos>=tot){var wrong=qState.order.filter(function(i){return qState.ans[i]!==QZ[i][2]}).length;box.innerHTML='<h2>Auswertung</h2><p>Du hast <b>'+right+' von '+tot+'</b> Fragen richtig beantwortet ('+Math.round(right/tot*100)+' %).</p><p>'+(wrong?'Mit „Falsche wiederholen“ übst du die '+wrong+' falsch beantworteten Fragen noch einmal.':'Alles richtig. Sehr gut!')+'</p>';$("qNext").style.display="none";var best=store.get("qBest",0);if(tot===QZ.length&&right>best)store.set("qBest",right);qSave();return}$("qNext").style.display="";var i=qState.order[qState.pos],q=QZ[i];if(!qState.opt[i])qState.opt[i]=shuffle([0,1,2,3]);var h='<div class="q">'+esc(q[0])+'</div>';qState.opt[i].forEach(function(o){h+='<button class="opt" data-o="'+o+'">'+esc(q[1][o])+'</button>'});h+='<div id="qFb"></div>';box.innerHTML=h;box.querySelectorAll(".opt").forEach(function(b){b.addEventListener("click",function(){qAnswer(i,+b.dataset.o)})});if(qState.ans[i]!==undefined)qShow(i);$("qNext").disabled=qState.ans[i]===undefined;qSave()}
+function qShow(i){var a=qState.ans[i],q=QZ[i];$("qBox").querySelectorAll(".opt").forEach(function(b){var o=+b.dataset.o;b.disabled=true;if(o===q[2])b.classList.add("r");else if(o===a)b.classList.add("w")});var ok=a===q[2];$("qFb").innerHTML='<div class="fb '+(ok?"r":"w")+'"><b>'+(ok?"Richtig.":"Leider falsch. Richtig ist: "+esc(q[1][q[2]]))+'</b><br>'+esc(q[3])+'</div>'}
+function qAnswer(i,o){if(qState.ans[i]!==undefined)return;qState.ans[i]=o;qShow(i);$("qNext").disabled=false;qSave();var tot=qState.order.length,done=0,right=0;qState.order.forEach(function(k){if(qState.ans[k]!==undefined){done++;if(qState.ans[k]===QZ[k][2])right++}});$("qStat").textContent="Frage "+(qState.pos+1)+" von "+tot+" · beantwortet "+done+" · richtig "+right+" ("+Math.round(right/done*100)+" %)";$("qBar").style.width=(done/tot*100)+"%"}
+$("qNext").addEventListener("click",function(){qState.pos++;qRender()});
+$("qNew").addEventListener("click",function(){qState=qFresh(QZ.map(function(q,i){return i}));qRender()});
+$("qWrong").addEventListener("click",function(){var w=qState.order.filter(function(i){return qState.ans[i]!==undefined&&qState.ans[i]!==QZ[i][2]});if(!w.length){$("qBox").insertAdjacentHTML("afterbegin",'<div class="fb r" style="margin-bottom:10px">Keine falsch beantworteten Fragen vorhanden.</div>');return}qState=qFresh(w);qRender()});
+
+function tbl(head,rows){return'<div class="tw"><table><tr>'+head.map(function(h){return"<th>"+h+"</th>"}).join("")+"</tr>"+rows.map(function(r){return"<tr>"+r.map(function(c){return"<td>"+c+"</td>"}).join("")+"</tr>"}).join("")+"</table></div>"}
+function ri(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function zuord(o){return{title:o.title,points:o.n,make:function(){return{i:shuffle(o.pool.map(function(x,k){return k})).slice(0,o.n)}},render:function(p){return{intro:o.intro,given:o.head+"<br>"+p.i.map(function(k,j){return(j+1)+". "+esc(o.pool[k][0])}).join("<br>"),subs:[{t:o.task,pt:o.n}]}},solve:function(p){return{ans:p.i.map(function(k,j){return{l:(j+1)+". "+o.pool[k][0],u:"",sel:o.opts,v:o.pool[k][1]}}),steps:p.i.map(function(k){return esc(o.pool[k][0])+" → <b>"+esc(o.pool[k][1])+"</b>"+(o.pool[k][2]?": "+esc(o.pool[k][2]):"")}),note:o.note}}}}
+var KRIT=["Preis","Leistung","Service","Lieferzeit","Garantie","Energieverbrauch"];
+var GEW=[[40,30,20,10],[35,25,25,15],[30,30,20,20],[50,20,20,10],[45,25,20,10]];
+var ANG=["Angebot A","Angebot B","Angebot C"];
+var ZUF=["sehr zufrieden","zufrieden","weniger zufrieden","unzufrieden"];
+var MF=[["Eine Stadt hat nur einen einzigen Wasserversorger.","Monopol"],["Ein Hersteller besitzt das Patent und ist der einzige Anbieter eines Spezialchips.","Monopol"],["Für das Schienennetz eines Landes gibt es nur einen Betreiber.","Monopol"],["Wenige Anbieter stehen vielen Nachfragern gegenüber.","Oligopol"],["Drei große Mobilfunknetzbetreiber teilen sich den Markt.","Oligopol"],["Zwei große Anbieter stellen fast alle Smartphone-Betriebssysteme.","Oligopol"],["Immer mehr Anbieter drängen auf den Markt, bis es sehr viele sind.","Polypol"],["In einer Großstadt bieten Hunderte IT-Systemhäuser ihre Dienste an.","Polypol"],["Sehr viele Online-Händler verkaufen USB-Sticks.","Polypol"]];
+var KV=[["Wegen Chipmangels sind Grafikkarten monatelang ausverkauft.","Verkäufermarkt"],["Händler können die Preise für knappe Notebooks erhöhen und haben lange Lieferzeiten.","Verkäufermarkt"],["Die Nachfrage nach Fachkräften ist viel größer als das Angebot.","Verkäufermarkt"],["Die Lager sind voller Monitore, Händler unterbieten sich mit Rabatten.","Käufermarkt"],["Kunden können zwischen vielen gleichwertigen Angeboten wählen und Preise verhandeln.","Käufermarkt"],["Anbieter investieren viel in Service und Werbung, um Kunden zu gewinnen.","Käufermarkt"]];
+var BEW=[["Listenpreis je Gerät","quantitativ"],["Rabatt von 5 %","quantitativ"],["Bezugskosten (Fracht, Verpackung)","quantitativ"],["Jährliche Wartungskosten","quantitativ"],["Stromkosten pro Jahr","quantitativ"],["Freundlichkeit und Kompetenz der Beratung","qualitativ"],["Zuverlässigkeit des Lieferanten","qualitativ"],["Ruf des Herstellers","qualitativ"],["Umweltverträglichkeit der Produktion","qualitativ"],["Erreichbarkeit des Supports","qualitativ"]];
+var ERH=[["Fragebogen an alle Mitarbeitenden zu ihren Arbeitsplätzen","Eigene Datenerhebung"],["Interview mit der Abteilungsleitung","Eigene Datenerhebung"],["Beobachtung der Arbeitsabläufe am Empfang","Eigene Datenerhebung"],["Workshop mit ausgewählten Anwendern","Eigene Datenerhebung"],["Auswertung der Inventarliste mit dem Alter der PCs","Auswertung vorhandener Daten"],["Auswertung der Störungsmeldungen im Ticketsystem","Auswertung vorhandener Daten"],["Lizenzübersicht der eingesetzten Software","Auswertung vorhandener Daten"],["Branchenstudie eines Fachverbands","Auswertung vorhandener Daten"],["Vorgaben der Arbeitsstättenverordnung zu Bildschirmarbeitsplätzen","Auswertung vorhandener Daten"]];
+var ZG=[["Handwerksbetriebe mit 5 bis 50 Mitarbeitenden","soziodemografisch"],["Studierende zwischen 18 und 25 Jahren","soziodemografisch"],["Privatkunden mit hohem Einkommen","soziodemografisch"],["Unternehmen im Umkreis von 50 km","geografisch"],["Kunden in Norddeutschland","geografisch"],["Technikbegeisterte, die neue Geräte sofort ausprobieren","psychografisch"],["Umweltbewusste Kunden, die auf Nachhaltigkeit achten","psychografisch"],["Kunden, die regelmäßig online bestellen","Kaufverhalten"],["Stammkunden mit Rahmenvertrag","Kaufverhalten"],["Preisbewusste Käufer, die vor allem Angebote vergleichen","Kaufverhalten"]];
+var VT=[["Der Hersteller verkauft über seinen eigenen Onlineshop.","direkter Vertrieb"],["Ein Außendienstmitarbeiter des Herstellers besucht Firmenkunden.","direkter Vertrieb"],["Der Hersteller betreibt eigene Filialen.","direkter Vertrieb"],["Telefonverkauf durch das eigene Callcenter","direkter Vertrieb"],["Ein Systemhaus verkauft die Geräte des Herstellers weiter.","indirekter Vertrieb"],["Ein Distributor beliefert Fachhändler.","indirekter Vertrieb"],["Die Geräte stehen im Regal eines Elektronikmarkts.","indirekter Vertrieb"],["Ein Großhändler lagert die Ware und liefert an Einzelhändler.","indirekter Vertrieb"]];
+var GEN={
+nwa:{title:"Nutzwertanalyse",points:5,make:function(){var o,v;do{o={k:shuffle([0,1,2,3,4,5]).slice(0,4),w:shuffle(pick(GEW).slice()),s:[0,1,2].map(function(){return[0,0,0,0].map(function(){return ri(1,10)})})};v=o.s.map(function(r){return r.reduce(function(a,x,i){return a+x*o.w[i]},0)});var m=Math.max.apply(null,v)}while(v.filter(function(x){return x===m}).length>1);return o},
+render:function(p){return{intro:"Für neue Arbeitsplatzrechner liegen drei Angebote vor. Sie werden mit einer Nutzwertanalyse verglichen (Punkte 1 = schlecht bis 10 = sehr gut).",given:tbl(["Kriterium","Gewicht","A","B","C"],p.k.map(function(k,i){return[KRIT[k],p.w[i]+" %",p.s[0][i],p.s[1][i],p.s[2][i]]})),subs:[{t:"a) Berechnen Sie den Nutzwert jedes Angebots.",pt:3},{t:"b) Welches Angebot sollte gewählt werden?",pt:2}]}},
+solve:function(p){var v=p.s.map(function(r){return r.reduce(function(a,x,i){return a+x*p.w[i]/100},0)}),m=v.indexOf(Math.max.apply(null,v));return{ans:ANG.map(function(n,j){return{l:"a) Nutzwert "+n,u:"",v:v[j],tol:0.001}}).concat([{l:"b) Auswahl",u:"",sel:ANG,v:ANG[m]}]),steps:ANG.map(function(n,j){return n+": "+p.s[j].map(function(x,i){return fmt(p.w[i]/100,2)+" · "+x}).join(" + ")+" = <b>"+fmt(v[j],2)+"</b>"}).concat(["Höchster Nutzwert: <b>"+ANG[m]+"</b>"]),note:"Gewichtung in Prozent durch 100 teilen. Die Nutzwertanalyse macht auch qualitative Kriterien vergleichbar, bleibt aber subjektiv."}}},
+befragung:{title:"Mitarbeiterbefragung auswerten",points:5,make:function(){var n=ri(10,40)*10,r=Math.round(n*ri(50,95)/100),a=ri(1,r-3),b=ri(1,r-a-2),c=ri(1,r-a-b-1);return{n:n,c:shuffle([a,b,c,r-a-b-c])}},
+render:function(p){var r=p.c[0]+p.c[1]+p.c[2]+p.c[3];return{intro:"Zur Bedarfsanalyse für neue Büroarbeitsplätze wurden <b>"+p.n+" Fragebögen</b> verteilt. Frage: „Wie zufrieden sind Sie mit der Ausstattung Ihres Arbeitsplatzes?“",given:tbl(["Antwort","Anzahl"],ZUF.map(function(z,i){return[z,p.c[i]]}).concat([["zurückerhalten gesamt",r]])),subs:[{t:"a) Berechnen Sie die Rücklaufquote.",pt:1},{t:"b) Berechnen Sie den Anteil der Antworten „sehr zufrieden“ und „zufrieden“ zusammen sowie den Anteil „unzufrieden“, jeweils bezogen auf die zurückerhaltenen Fragebögen (2 Nachkommastellen).",pt:4}]}},
+solve:function(p){var r=p.c[0]+p.c[1]+p.c[2]+p.c[3],q=r/p.n*100,z=(p.c[0]+p.c[1])/r*100,u=p.c[3]/r*100;return{ans:[{l:"a) Rücklaufquote",u:"%",v:q,tol:0.006},{l:"b) sehr zufrieden + zufrieden",u:"%",v:z,tol:0.006},{l:"b) unzufrieden",u:"%",v:u,tol:0.006}],steps:["Rücklaufquote: "+r+" / "+p.n+" · 100 = <b>"+fmtF(q,2)+" %</b>","Zufrieden gesamt: ("+p.c[0]+" + "+p.c[1]+") / "+r+" · 100 = <b>"+fmtF(z,2)+" %</b>","Unzufrieden: "+p.c[3]+" / "+r+" · 100 = <b>"+fmtF(u,2)+" %</b>"],note:"Anteile beziehen sich auf die zurückerhaltenen Fragebögen, die Rücklaufquote auf die verteilten."}}},
+markt:zuord({title:"Marktformen erkennen",n:5,pool:MF,opts:["Monopol","Oligopol","Polypol"],intro:"Für verschiedene Märkte soll die Marktform bestimmt werden, jeweils mit vielen Nachfragern (vgl. IHK H 2022 a).",head:"Marktsituationen:",task:"Ordnen Sie jeder Situation die Marktform zu.",note:"IHK H 2022: wenige Anbieter, viele Nachfrager = Oligopol; immer mehr Anbieter = Polypol."}),
+kv:zuord({title:"Käufer- oder Verkäufermarkt?",n:5,pool:KV,opts:["Käufermarkt","Verkäufermarkt"],intro:"Die Marktlage bei IT-Produkten ändert sich (Katalog 2.01).",head:"Situationen:",task:"Ordnen Sie jeder Situation die Marktlage zu.",note:"Käufermarkt: Angebot größer als Nachfrage. Verkäufermarkt: Nachfrage größer als Angebot."}),
+bewert:zuord({title:"Quantitative und qualitative Kriterien",n:6,pool:BEW,opts:["quantitativ","qualitativ"],intro:"Mehrere Lieferantenangebote sollen verglichen werden (Katalog 2.01).",head:"Kriterien:",task:"Ordnen Sie jedes Kriterium zu.",note:"Quantitativ = in Zahlen bzw. Geld messbar; qualitativ = nicht direkt in Geld messbar."}),
+erhebung:zuord({title:"Eigene Erhebung oder vorhandene Daten?",n:5,pool:ERH,opts:["Eigene Datenerhebung","Auswertung vorhandener Daten"],intro:"Für die Bedarfsanalyse neuer Büroarbeitsplätze werden Informationen gesammelt (Katalog 2.02).",head:"Vorgehen:",task:"Ordnen Sie jedes Vorgehen zu.",note:"Eigene Datenerhebung = Primärerhebung, vorhandene Daten = Sekundärerhebung."}),
+zielgruppe:zuord({title:"Zielgruppenmerkmale",n:5,pool:ZG,opts:["soziodemografisch","geografisch","psychografisch","Kaufverhalten"],intro:"Ein Systemhaus beschreibt seine Zielgruppen (Katalog 2.01).",head:"Merkmale:",task:"Ordnen Sie jedes Merkmal der Merkmalsart zu.",note:"Bei Firmen zählen Branche und Größe zu den soziodemografischen Merkmalen."}),
+vertrieb:zuord({title:"Direkter oder indirekter Vertrieb?",n:5,pool:VT,opts:["direkter Vertrieb","indirekter Vertrieb"],intro:"Ein Hersteller von Notebooks prüft seine Vertriebswege (Katalog 2.05).",head:"Vertriebswege:",task:"Ordnen Sie jeden Vertriebsweg zu.",note:"Indirekt = über Zwischenhändler."})
+};
+var TXT=[
+{id:"t_mf",title:"Marktform bestimmen",points:2,intro:"Die Marktsituation der Package AG ist aktuell gekennzeichnet durch wenige Anbieter, aber viele Nachfrager. Es ist festzustellen, dass immer mehr Anbieter auf den Markt drängen.",subs:[{t:"a) Nennen Sie die aktuell vorliegende Marktform.",pt:1},{t:"b) Nennen Sie die Marktform, mit der die Package AG künftig rechnen sollte.",pt:1}],sol:"Lösungshinweis der IHK: <b>a)</b> Oligopol (1 P). <b>b)</b> Polypol (1 P) (vgl. IHK H 2022 a)."},
+{id:"t_bed",title:"Methoden der Bedarfsanalyse",points:3,intro:"Ein Systemhaus will seine Servicequalität verbessern und ist unsicher, ob die geplanten Maßnahmen ausreichen.",subs:[{t:"Nennen Sie drei Methoden für eine Bedarfsanalyse, um die Kundenbedürfnisse zu identifizieren.",pt:3}],sol:"je 1 P: Kundenbefragung per Fragebogen oder Online-Umfrage; persönliches oder telefonisches Interview; Auswertung von Beschwerden, Störungsmeldungen und Tickets; Beobachtung; Workshop mit Kunden; Analyse der Angebote von Wettbewerbern (vgl. IHK H 2023 c, ohne offiziellen Lösungshinweis)."},
+{id:"t_kv",title:"Käufermarkt und Verkäufermarkt",points:4,intro:"Nach einem Chipmangel sind die Lager der Händler nun wieder voll.",subs:[{t:"Erläutern Sie die Begriffe Käufermarkt und Verkäufermarkt und ordnen Sie die beiden Situationen zu.",pt:4}],sol:"<b>Verkäufermarkt</b> (2 P): Die Nachfrage ist größer als das Angebot, Verkäufer haben die Macht, Preise steigen, lange Lieferzeiten. Das war die Lage während des Chipmangels.<br><b>Käufermarkt</b> (2 P): Das Angebot ist größer als die Nachfrage, Käufer haben die Macht, Preise sinken, Händler werben mit Rabatten und Service. Das ist die Lage bei vollen Lagern."},
+{id:"t_mono",title:"Folgen eines Monopols",points:2,intro:"Für eine Spezialsoftware gibt es nur einen einzigen Anbieter.",subs:[{t:"Beschreiben Sie zwei mögliche Folgen für die Kunden.",pt:2}],sol:"je 1 P: Der Anbieter kann hohe Preise durchsetzen; Kunden haben keine Ausweichmöglichkeit und sind abhängig (Lock-in); wenig Anreiz für Innovation und guten Service; Kunden haben bei Vertragsbedingungen kaum Verhandlungsmacht."},
+{id:"t_zg",title:"Zielgruppe definieren",points:3,intro:"Ein Systemhaus hat eine Software zur Auftragsverwaltung für Handwerksbetriebe entwickelt und will sie vermarkten.",subs:[{t:"Beschreiben Sie die Zielgruppe anhand von drei Merkmalen und grenzen Sie sie ab.",pt:3}],sol:"z. B. (je 1 P): <b>Branche:</b> Handwerksbetriebe, z. B. Elektro, Sanitär, Schreiner. <b>Größe:</b> 5 bis 50 Mitarbeitende, ohne eigene IT-Abteilung. <b>Region:</b> Kunden im Umkreis, damit Vor-Ort-Service möglich ist. Abgrenzung: keine Industriebetriebe, keine Privatkunden."},
+{id:"t_befr",title:"Fragebogen oder Interview",points:4,intro:"Für die Bedarfsanalyse neuer Büroarbeitsplätze sollen die Mitarbeitenden befragt werden.",subs:[{t:"Nennen Sie je einen Vor- und Nachteil eines Fragebogens und eines persönlichen Interviews.",pt:4}],sol:"je 1 P: <b>Fragebogen:</b> Vorteil: viele Personen erreichbar, günstig, leicht auszuwerten, anonym möglich. Nachteil: niedrige Rücklaufquote, keine Rückfragen, Fragen werden evtl. missverstanden.<br><b>Interview:</b> Vorteil: tiefe Einblicke, Rückfragen möglich. Nachteil: zeitaufwendig und teuer, nur wenige Personen, Antworten schwerer vergleichbar."},
+{id:"t_vorh",title:"Vorhandene Daten auswerten",points:3,intro:"Bevor neue Büroarbeitsplätze geplant werden, sollen vorhandene Daten ausgewertet werden.",subs:[{t:"Nennen Sie drei vorhandene Datenquellen und was man daraus erkennt.",pt:3}],sol:"je 1 P: <b>Inventarliste:</b> Alter und Ausstattung der Geräte, Austauschbedarf. <b>Ticketsystem:</b> häufige Störungen und Probleme. <b>Lizenzübersicht:</b> eingesetzte Software und Anzahl Lizenzen. <b>Stellenplan:</b> Anzahl und Art der Arbeitsplätze. <b>Arbeitsstättenverordnung:</b> Anforderungen an Bildschirmarbeitsplätze."},
+{id:"t_vt",title:"Direkter und indirekter Vertrieb",points:4,intro:"Ein Hersteller von Business-Notebooks überlegt, ob er über eigene Außendienstmitarbeiter oder über Systemhäuser als Händler verkauft.",subs:[{t:"Beschreiben Sie beide Vertriebsformen und nennen Sie je einen Vorteil.",pt:4}],sol:"<b>Direkter Vertrieb</b> (2 P): Der Hersteller verkauft selbst über seinen Außendienst an die Firmenkunden. Vorteil: direkter Kundenkontakt, keine Händlermarge, volle Kontrolle über Preis und Beratung.<br><b>Indirekter Vertrieb</b> (2 P): Systemhäuser kaufen beim Hersteller und verkaufen weiter. Vorteil: große Reichweite, Händler übernehmen Beratung, Installation und Service vor Ort."},
+{id:"t_nwa",title:"Nutzwertanalyse beurteilen",points:4,intro:"Die Geschäftsleitung möchte Angebote nicht nur nach dem Preis, sondern mit einer Nutzwertanalyse vergleichen.",subs:[{t:"a) Beschreiben Sie das Vorgehen einer Nutzwertanalyse.",pt:3},{t:"b) Nennen Sie einen Nachteil der Methode.",pt:1}],sol:"<b>a)</b> Kriterien festlegen und gewichten (Summe 100 %), jede Alternative je Kriterium mit Punkten bewerten, Punkte mit der Gewichtung multiplizieren und addieren; die Alternative mit dem höchsten Nutzwert wird gewählt (3 P).<br><b>b)</b> Gewichtung und Punktvergabe sind subjektiv und können das Ergebnis lenken (1 P)."},
+{id:"t_ab",title:"Quantitative und qualitative Angebotsbewertung",points:4,intro:"Für 20 Monitore liegen drei Angebote vor.",subs:[{t:"Erläutern Sie den Unterschied zwischen quantitativer und qualitativer Angebotsbewertung mit je zwei Kriterien.",pt:4}],sol:"<b>Quantitativ</b> (2 P): Vergleich in Zahlen bzw. Geld, z. B. Listenpreis, Rabatt, Bezugskosten, Bezugspreis, Wartungs- und Energiekosten.<br><b>Qualitativ</b> (2 P): Kriterien, die nicht direkt in Geld messbar sind, z. B. Qualität, Lieferzeit, Zuverlässigkeit und Service des Lieferanten, Garantie, Umweltverträglichkeit. Sie werden oft mit einer Nutzwertanalyse bewertet."}
+];
+var GORDER=["nwa","befragung","markt","kv","bewert","erhebung","zielgruppe","vertrieb"];
+var pData=store.get("pData",{});
+var pIn=store.get("pIn",{});
+var pSelf=store.get("pSelf",{});
+var pOpen=store.get("pOpen",{});
+function pSave(){store.set("pData",pData);store.set("pIn",pIn);store.set("pSelf",pSelf);store.set("pOpen",pOpen)}
+function ensure(k){if(!pData[k])pData[k]=GEN[k].make()}
+function inputVal(key){return pIn[key]===undefined?"":pIn[key]}
+function selfSel(id,max){var v=pSelf[id];var h='<div class="self"><b>Selbstbewertung:</b><select data-self="'+id+'"><option value="">– Punkte –</option>';for(var i=0;i<=max;i+=0.5){h+='<option value="'+i+'"'+(v!==undefined&&+v===i?" selected":"")+'>'+fmt(i,1)+' von '+max+'</option>'}return h+'</select></div>'}
+function pRender(){var L=$("pList"),h="",nr=1;GORDER.forEach(function(k){ensure(k);var g=GEN[k],p=pData[k],r=g.render(p),s=g.solve(p);h+='<div class="task" id="task_'+k+'"><h3>'+nr+++'. '+esc(g.title)+'<span>'+g.points+' Punkte</span></h3><p>'+r.intro+'</p><div class="given">'+r.given+'</div>';r.subs.forEach(function(sb,j){h+='<div class="sub"><span class="pt">'+sb.pt+' P</span>'+sb.t+'</div>'});h+='<textarea data-in="'+k+'_weg" placeholder="Lösungsweg / Notizen">'+esc(inputVal(k+"_weg"))+'</textarea>';s.ans.forEach(function(a,j){var key=k+"_a"+j;h+='<div class="ans'+(a.txt||(a.sel&&a.sel.some(function(o){return o.length>22}))?" wide":"")+'"><label for="in_'+key+'">'+esc(a.l)+'</label>';if(a.sel){h+='<select id="in_'+key+'" data-in="'+key+'"><option value="">wählen</option>'+a.sel.map(function(o){return'<option'+(inputVal(key)===o?" selected":"")+'>'+esc(o)+'</option>'}).join("")+'</select>'}else{h+='<input id="in_'+key+'" data-in="'+key+'" '+(a.txt?'spellcheck="false" autocapitalize="off"':'inputmode="decimal"')+' autocomplete="off" value="'+esc(inputVal(key))+'">'}h+='<span class="u">'+esc(a.u)+'</span></div>'});h+='<div class="row" style="margin-top:8px"><button class="btn" data-check="'+k+'">Ergebnisse prüfen</button><button class="btn sec" data-new="'+k+'">Neue Variante</button></div><div data-res="'+k+'"></div><details data-det="'+k+'"'+(pOpen[k]?" open":"")+'><summary>Musterlösung mit Lösungsweg</summary><ol class="steps">'+s.steps.map(function(x){return"<li>"+x+"</li>"}).join("")+'</ol><p><b>Ergebnisse:</b> '+s.ans.map(function(a){return esc(a.l)+": <b>"+(a.sel||a.txt?esc(a.v):a.u==="€"?fmtF(a.v,2):fmt(a.v,2))+" "+esc(a.u)+"</b>"}).join(" · ")+'</p><p class="stat">'+esc(s.note)+'</p></details>'+selfSel(k,g.points)+'</div>'});TXT.forEach(function(t){h+='<div class="task" id="task_'+t.id+'"><h3>'+nr+++'. '+esc(t.title)+'<span>'+t.points+' Punkte</span></h3><p>'+t.intro+'</p>';t.subs.forEach(function(sb,j){var key=t.id+"_"+j;h+='<div class="sub"><span class="pt">'+sb.pt+' P</span>'+esc(sb.t)+'</div><textarea data-in="'+key+'" placeholder="Ihre Antwort">'+esc(inputVal(key))+'</textarea>'});h+='<details data-det="'+t.id+'"'+(pOpen[t.id]?" open":"")+'><summary>Musterlösung und Bewertung</summary><p>'+t.sol+'</p></details>'+selfSel(t.id,t.points)+'</div>'});L.innerHTML=h;pSave();pSum()}
+function pCheck(k){var s=GEN[k].solve(pData[k]),ok=0;s.ans.forEach(function(a,j){var el=$("in_"+k+"_a"+j),val=el.value,good;if(a.chk){good=a.chk(val)}else if(a.sel){good=val===a.v}else{var n=parseNum(val);good=!isNaN(n)&&Math.abs(n-a.v)<=a.tol+1e-9}el.classList.remove("r","w");el.classList.add(good?"r":"w");if(good)ok++});document.querySelector('[data-res="'+k+'"]').innerHTML='<div class="fb '+(ok===s.ans.length?"r":"w")+'">'+ok+" von "+s.ans.length+" Ergebnissen richtig."+(ok===s.ans.length?" Prüfe noch deinen Lösungsweg in der Musterlösung.":" Vergleiche deinen Lösungsweg mit der Musterlösung.")+'</div>'}
+function pSum(){var max=0,got=0,rated=0,mr=0;GORDER.forEach(function(k){max+=GEN[k].points;if(pSelf[k]!==undefined&&pSelf[k]!==""){got+=+pSelf[k];rated++;mr+=GEN[k].points}});TXT.forEach(function(t){max+=t.points;if(pSelf[t.id]!==undefined&&pSelf[t.id]!==""){got+=+pSelf[t.id];rated++;mr+=t.points}});var tot=GORDER.length+TXT.length;$("pSum").innerHTML="Selbstbewertung: <b>"+fmt(got,1)+" von "+mr+" P</b> ("+rated+" von "+tot+" Aufgaben bewertet, gesamt "+max+" P)";if(!mr){$("pNote").textContent="";return}var pc=got/mr*100,n=pc>=92?1:pc>=81?2:pc>=67?3:pc>=50?4:pc>=30?5:6;$("pNote").innerHTML=fmt(pc,1)+" % → IHK-Note <b>"+n+"</b>"}
+$("pList").addEventListener("input",function(e){var k=e.target.dataset.in;if(k){pIn[k]=e.target.value;pSave()}});
+$("pList").addEventListener("change",function(e){var s=e.target.dataset.self;if(s!==undefined){pSelf[s]=e.target.value;pSave();pSum()}var k=e.target.dataset.in;if(k){pIn[k]=e.target.value;pSave()}});
+$("pList").addEventListener("toggle",function(e){var d=e.target.dataset&&e.target.dataset.det;if(d){pOpen[d]=e.target.open;pSave()}},true);
+$("pList").addEventListener("click",function(e){var c=e.target.dataset.check,n=e.target.dataset["new"];if(c)pCheck(c);if(n){pData[n]=GEN[n].make();Object.keys(pIn).forEach(function(x){if(x.indexOf(n+"_")===0)delete pIn[x]});delete pSelf[n];pOpen[n]=false;pSave();pRender();var el=$("task_"+n);if(el)el.scrollIntoView({block:"start"})}});
+$("pAllNew").addEventListener("click",function(){GORDER.forEach(function(k){pData[k]=GEN[k].make();Object.keys(pIn).forEach(function(x){if(x.indexOf(k+"_")===0)delete pIn[x]});delete pSelf[k];pOpen[k]=false});pSave();pRender()});
+$("pReset").addEventListener("click",function(){pIn={};pSelf={};pOpen={};pSave();pRender()});
+
+kRender();qRender();pRender();
+showTab(store.get("tab","zettel"));
+
+})();
+</script>
+</body>
+</html>

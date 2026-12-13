@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AP1 · 1.02 Machbarkeit und Wirtschaftlichkeit + 1.03 Support und Störungsmanagement</title>
+<style>
+:root{--bg:#f4f6f9;--card:#fff;--ink:#1d2430;--mut:#5b6575;--line:#dde2ea;--acc:#1f5fbf;--acc2:#e8f0fc;--ok:#1d8a4e;--okb:#e5f5ec;--bad:#c0392b;--badb:#fbeaea;--warn:#a86400;--warnb:#fff4e0}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;font-size:16px}
+header{background:#14213d;color:#fff;padding:14px 16px 0}
+header h1{margin:0;font-size:1.15rem;font-weight:650}
+header p{margin:2px 0 10px;color:#c8d1e0;font-size:.85rem}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav button{flex:1 1 0;white-space:nowrap;background:transparent;border:0;color:#c8d1e0;padding:10px 14px;font-size:.95rem;border-bottom:3px solid transparent;cursor:pointer;font-weight:600}
+nav button.on{color:#fff;border-bottom-color:#7fb0ff}
+main{max-width:920px;margin:0 auto;padding:16px}
+section.tab{display:none}
+section.tab.on{display:block}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+h2{font-size:1.15rem;margin:0 0 10px}
+h3{font-size:1rem;margin:16px 0 6px}
+table{border-collapse:collapse;width:100%;font-size:.9rem;margin:8px 0}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#eef2f7}
+.tw{overflow-x:auto}
+.merk{background:var(--acc2);border-left:4px solid var(--acc);padding:8px 12px;border-radius:6px;margin:8px 0}
+.err{background:var(--badb);border-left:4px solid var(--bad);padding:8px 12px;border-radius:6px;margin:8px 0}
+.bsp{background:#f7f9fc;border:1px dashed #b9c4d6;padding:8px 12px;border-radius:6px;margin:8px 0;font-size:.93rem}
+code,.mono{font-family:ui-monospace,Consolas,monospace;font-size:.9em}
+.toc{display:flex;flex-wrap:wrap;gap:6px}
+.toc a{background:var(--acc2);color:var(--acc);text-decoration:none;padding:4px 10px;border-radius:14px;font-size:.85rem}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:9px 14px;font-size:.92rem;cursor:pointer;font-weight:600}
+.btn.sec{background:#e4e9f1;color:var(--ink)}
+.btn.ok{background:var(--ok)}
+.btn.bad{background:var(--bad)}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.stat{font-size:.88rem;color:var(--mut)}
+.bar{height:8px;background:#e4e9f1;border-radius:4px;overflow:hidden;margin:8px 0}
+.bar>i{display:block;height:100%;background:var(--ok);width:0}
+.flip{perspective:1200px;margin:12px 0;cursor:pointer;user-select:none}
+.flip .in{position:relative;min-height:210px;transition:transform .45s;transform-style:preserve-3d}
+.flip.turn .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px;padding:20px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:1.05rem;border:1px solid var(--line)}
+.flip .f{background:#fff;font-weight:650}
+.flip .b{background:#fffdf3;transform:rotateY(180deg)}
+.hint{font-size:.8rem;color:var(--mut);text-align:center}
+.q{font-weight:650;margin-bottom:10px}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:6px 0;font-size:.95rem;cursor:pointer;color:var(--ink)}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt.r{background:var(--okb);border-color:var(--ok)}
+.opt.w{background:var(--badb);border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.fb{margin-top:10px;padding:10px 12px;border-radius:8px;font-size:.93rem}
+.fb.r{background:var(--okb)}
+.fb.w{background:var(--badb)}
+.task{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+.task h3{margin-top:0;display:flex;justify-content:space-between;gap:10px}
+.task h3 span{white-space:nowrap;color:var(--mut);font-weight:600}
+.given{background:#f7f9fc;border-radius:8px;padding:8px 12px;margin:8px 0;font-size:.93rem}
+.sub{margin:10px 0}
+.sub .pt{float:right;color:var(--mut);font-size:.85rem;margin-left:8px}
+textarea{width:100%;min-height:80px;border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit;font-size:.93rem;resize:vertical}
+.ans{display:grid;grid-template-columns:1fr 190px 40px;gap:6px;align-items:center;margin:4px 0;font-size:.92rem}
+.ans input,.ans select{padding:7px 8px;border:1px solid var(--line);border-radius:6px;font:inherit;width:100%}
+.ans input.r,.ans select.r{border-color:var(--ok);background:var(--okb)}
+.ans input.w,.ans select.w{border-color:var(--bad);background:var(--badb)}
+.ans .u{color:var(--mut);font-size:.85rem}
+.ans.wide{grid-template-columns:1fr 2fr 40px}
+.con{background:#0f172a;color:#e2e8f0;font-family:ui-monospace,Consolas,monospace;font-size:.72rem;white-space:pre-wrap;overflow-wrap:anywhere;padding:10px;border-radius:6px;margin:4px 0;line-height:1.4}
+.mono{font-family:ui-monospace,Consolas,monospace;word-break:break-all}
+details{margin-top:10px;border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:#fcfcfd}
+details summary{cursor:pointer;font-weight:650;color:var(--acc)}
+.steps{margin:8px 0;padding-left:20px;overflow-wrap:anywhere}
+.task details p{overflow-wrap:anywhere}
+.steps li{margin:4px 0}
+.self{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:.9rem}
+.self select{padding:6px;border-radius:6px;border:1px solid var(--line);font:inherit}
+.sumbox{position:sticky;bottom:0;background:#14213d;color:#fff;border-radius:10px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:10px}
+.pill{display:inline-block;padding:2px 8px;border-radius:10px;font-size:.78rem;font-weight:650;background:var(--warnb);color:var(--warn)}
+@media (max-width:560px){nav button{padding:10px 6px;font-size:.86rem}.sumbox{padding:8px 12px;font-size:.85rem}main{padding:10px}.box,.task{padding:12px}.ans{grid-template-columns:1fr 1fr;}.ans .u{grid-column:2}.ans.wide{grid-template-columns:1fr}.ans.wide .u{display:none}th,td{padding:5px}}
+</style>
+</head>
+<body>
+<header>
+<h1>AP1 · Kategorie 1.02 – Machbarkeit und Wirtschaftlichkeit von Projekten, mit 1.03 Support und Störungsmanagement</h1>
+<p>Fragenkomplex 01 · 1.02 in 3 von 7 Prüfungen (20 P) · 1.03 in 1 von 7 Prüfungen (6 P) · Stundensatz, Budget, Vor- und Nachkalkulation, Stakeholder, Risiko, Support-Level, Ticketsystem</p>
+<nav id="nav">
+<button data-t="zettel" class="on">Lernzettel</button>
+<button data-t="karten">Lernkarten</button>
+<button data-t="quiz">Quiz</button>
+<button data-t="pruef">Prüfungsaufgaben</button>
+</nav>
+</header>
+<main>
+
+<section class="tab on" id="zettel">
+<div class="box">
+<h2>Worum geht es?</h2>
+<p><b>Katalog 1.02:</b> Machbarkeit und Wirtschaftlichkeit von Projekten beurteilen: Machbarkeitsanalyse mithilfe einer Budgetvorgabe, Vor- und Nachkalkulation, Einfluss der Stakeholder, Risikoanalyse.<br><b>Katalog 1.03:</b> Arbeitsaufgaben in Geschäfts- und Leistungsprozessen planen und durchführen: Kundenkommunikation, Fehlermanagement, Störungsmanagement, Bearbeitungsstatus z. B. im Ticketsystem, KI-Unterstützung, Support- und Serviceanfragen (First-, Second-, Third-Level-Support).<br>Laut Katalog ohne betriebswirtschaftliche Kennzahlen.</p>
+<div class="tw"><table>
+<tr><th>Prüfung</th><th>Was gefragt wurde</th><th>Punkte</th></tr>
+<tr><td>Herbst 2021</td><td>Kosten für die Migration von 20 Postfächern durch einen Subunternehmer</td><td>2</td></tr>
+<tr><td>Herbst 2022</td><td>Drei Stakeholder mit Einfluss, Vor- und Nachteile eines externen Projektberaters, effektiver Stundensatz interner Fachkräfte</td><td>13</td></tr>
+<tr><td>Herbst 2023</td><td>Kritik am Ablauf der Störungsmeldungen und Maßnahmen (1.03), einheitlicher Minutenpreis für eine Nacht-Hotline</td><td>11</td></tr>
+</table></div>
+<div class="toc">
+<a href="#z-mach">Machbarkeit</a><a href="#z-kalk">Vor- und Nachkalkulation</a><a href="#z-satz">Stundensatz</a><a href="#z-stake">Stakeholder</a><a href="#z-ext">Externer Berater</a><a href="#z-risk">Risikoanalyse</a><a href="#z-sup">Support-Level</a><a href="#z-stoe">Störungsmanagement</a><a href="#z-ticket">Ticketsystem</a><a href="#z-ki">KI im Support</a><a href="#z-hot">Hotline-Preis</a><a href="#z-fehler">Typische Fehler</a>
+</div>
+</div>
+
+<div class="box" id="z-mach">
+<h2>1. Machbarkeitsanalyse</h2>
+<p>Vor dem Projektstart wird geprüft, ob das Projekt durchführbar ist.</p>
+<div class="tw"><table>
+<tr><th>Aspekt</th><th>Frage</th></tr>
+<tr><td>wirtschaftlich</td><td>Reicht das Budget? Lohnt sich das Projekt?</td></tr>
+<tr><td>technisch</td><td>Gibt es die Technik, passt sie zur vorhandenen IT?</td></tr>
+<tr><td>personell</td><td>Gibt es genug Personal mit dem nötigen Know-how?</td></tr>
+<tr><td>zeitlich</td><td>Ist der Termin zu halten?</td></tr>
+<tr><td>rechtlich</td><td>Datenschutz, Verträge, Lizenzen, Arbeitsrecht</td></tr>
+</table></div>
+<div class="merk"><b>Mit Budgetvorgabe:</b> alle Kosten vorkalkulieren (Material, Personal, Zuschläge) und mit dem Budget vergleichen. Liegt die Summe darüber, ist das Projekt so nicht machbar: Umfang kürzen, günstigere Alternativen, Budget erhöhen oder in Stufen umsetzen.</div>
+</div>
+
+<div class="box" id="z-kalk">
+<h2>2. Vor- und Nachkalkulation</h2>
+<div class="tw"><table>
+<tr><th></th><th>Vorkalkulation</th><th>Nachkalkulation</th></tr>
+<tr><td>Zeitpunkt</td><td>vor dem Projekt bzw. Angebot</td><td>nach dem Projekt</td></tr>
+<tr><td>Grundlage</td><td>geplante Mengen, Stunden, Preise</td><td>tatsächliche (Ist-)Werte</td></tr>
+<tr><td>Zweck</td><td>Preis bzw. Budget festlegen, Machbarkeit prüfen</td><td>Soll-Ist-Vergleich, Abweichungen erkennen, Erfahrungen für künftige Kalkulationen</td></tr>
+</table></div>
+<div class="merk">Abweichung = Ist − Plan<br>Abweichung in % = (Ist − Plan) / Plan · 100</div>
+<div class="bsp"><b>H 2021 3ba:</b> 20 Postfächer · 2 h · 130 €/h = <b>5.200 €</b>.</div>
+</div>
+
+<div class="box" id="z-satz">
+<h2>3. Effektiver Stundensatz</h2>
+<div class="merk">Produktive Tage = Arbeitstage − Urlaub − Krankheit − Feiertage<br>Produktive Stunden = produktive Tage · Stunden pro Tag<br>Effektiver Stundensatz = Jahreskosten / produktive Stunden</div>
+<div class="bsp"><b>H 2022 e (5 P), Lösungshinweis der IHK:</b> 140.000 € / ((260 − 30 − 5 − 5) · 7,8) = <b>81,59 €</b>. Das externe Personal kostet 85 €, die internen Fachkräfte sind also günstiger.</div>
+</div>
+
+<div class="box" id="z-stake">
+<h2>4. Stakeholder</h2>
+<p>Stakeholder sind alle Personen und Gruppen, die ein Interesse am Projekt haben oder von ihm betroffen sind. Sie können das Projekt fördern oder behindern.</p>
+<div class="tw"><table>
+<tr><th>Stakeholder</th><th>Einfluss</th></tr>
+<tr><td>Anteilseigner, Geschäftsleitung</td><td>Bereitschaft zur Finanzierung, Freigabe, Ziele</td></tr>
+<tr><td>Mitarbeitende</td><td>Akzeptanz bei der Durchführung und Nutzung</td></tr>
+<tr><td>Lieferanten</td><td>Liefertermine, Schnittstellen, z. B. automatisierte Bestellungen</td></tr>
+<tr><td>Kunden</td><td>Anforderungen, Abnahme, Zufriedenheit</td></tr>
+<tr><td>Betriebsrat</td><td>Mitbestimmung, z. B. bei Leistungs- und Verhaltenskontrolle durch IT</td></tr>
+<tr><td>Behörden, Gesetzgeber</td><td>Vorgaben wie Datenschutz, Genehmigungen</td></tr>
+</table></div>
+<div class="bsp"><b>H 2022 c (3 P), Lösungshinweis der IHK:</b> Anteilseigner: Bereitschaft zur Finanzierung des Projekts. Mitarbeiter: Akzeptanz des Projekts bei der Durchführung. Lieferanten: Realisierbarkeit vollautomatisierter Bestellungen.</div>
+</div>
+
+<div class="box" id="z-ext">
+<h2>5. Externer Projektberater</h2>
+<div class="bsp"><b>H 2022 d (5 P), Lösungshinweis der IHK:</b><br><b>Vorteile:</b> mehr Erfahrung des externen Beraters aufgrund dessen Spezialisierung; geringere Zusatzbelastung des Personals; normkonforme Lösungen; höhere Methodenkompetenz; bessere Risikoeinschätzung.<br><b>Nachteile:</b> zusätzliche Kosten; Know-how außerhalb des Unternehmens; Abhängigkeit von externen Stellen; fehlende Kenntnisse über interne Abläufe und Strukturen; mehr Schnittstellen in der Kommunikation; zusätzlicher Aufwand mit Datenschutz, z. B. Zutrittskontrolle.</div>
+</div>
+
+<div class="box" id="z-risk">
+<h2>6. Risikoanalyse</h2>
+<ol><li>Risiken erkennen (z. B. Lieferverzug, Personalausfall, Budgetüberschreitung, Datenverlust)</li><li>Risiken bewerten: Eintrittswahrscheinlichkeit und Schadenshöhe</li><li>Maßnahmen festlegen</li><li>Risiken laufend überwachen</li></ol>
+<div class="merk">Risikowert (erwarteter Schaden) = Eintrittswahrscheinlichkeit · Schadenshöhe<br>Beispiel: 20 % · 15.000 € = 3.000 €</div>
+<div class="tw"><table>
+<tr><th>Strategie</th><th>Beispiel</th></tr>
+<tr><td>vermeiden</td><td>riskante Technik nicht einsetzen</td></tr>
+<tr><td>vermindern</td><td>Backup, Puffer im Zeitplan, Vertretungsregel</td></tr>
+<tr><td>übertragen</td><td>Versicherung, Vertragsstrafe, Auslagerung</td></tr>
+<tr><td>akzeptieren</td><td>kleine Risiken bewusst tragen</td></tr>
+</table></div>
+</div>
+
+<div class="box" id="z-sup">
+<h2>7. Support-Level</h2>
+<div class="tw"><table>
+<tr><th>Level</th><th>Aufgabe</th><th>Beispiel</th></tr>
+<tr><td>First-Level</td><td>erste Anlaufstelle: Anfrage annehmen, Ticket erfassen, einfache und bekannte Probleme sofort lösen, sonst weiterleiten</td><td>Passwort zurücksetzen, Drucker neu verbinden</td></tr>
+<tr><td>Second-Level</td><td>Spezialisten mit tieferem Fachwissen, Fernwartung, Analyse</td><td>Netzwerkfehler, Serverprobleme, Softwarekonfiguration</td></tr>
+<tr><td>Third-Level</td><td>Hersteller oder Entwickler, Fehler im Produkt selbst</td><td>Programmfehler beheben, Patch, Hardwaredefekt beim Hersteller</td></tr>
+</table></div>
+<p>Weiterleiten an die nächste Stufe heißt <b>Eskalation</b>. Ziel: möglichst viele Anfragen schon im First-Level lösen.</p>
+</div>
+
+<div class="box" id="z-stoe">
+<h2>8. Störungs- und Fehlermanagement</h2>
+<div class="tw"><table>
+<tr><th>Begriff</th><th>Bedeutung</th><th>Beispiel</th></tr>
+<tr><td>Störung (Incident)</td><td>ungeplante Unterbrechung oder Beeinträchtigung, Ziel: schnell wiederherstellen</td><td>„Ich komme nicht ins E-Mail-Programm.“</td></tr>
+<tr><td>Fehler, Problem</td><td>Ursache einer oder mehrerer Störungen, Ziel: dauerhaft beseitigen</td><td>fehlerhaftes Update löst bei 30 Nutzern Abstürze aus</td></tr>
+<tr><td>Serviceanfrage</td><td>Wunsch nach einer Standardleistung, keine Störung</td><td>neues Headset, Zugang zu einem Laufwerk</td></tr>
+</table></div>
+<p><b>Ablauf Störungsmanagement:</b> 1. erfassen (Ticket) → 2. klassifizieren und priorisieren → 3. Diagnose und Bearbeitung, ggf. eskalieren → 4. lösen und testen → 5. Rückmeldung an den Kunden, dokumentieren und schließen.</p>
+<div class="merk"><b>Kundenkommunikation bei Störungen:</b> Eingang bestätigen (Ticketnummer), über Status und voraussichtliche Lösung informieren, bei Verzögerung rechtzeitig melden, Lösung erklären und Zufriedenheit abfragen.</div>
+</div>
+
+<div class="box" id="z-ticket">
+<h2>9. Ticketsystem</h2>
+<p>Ein Ticket enthält z. B. Nummer, Melder, Zeitpunkt, Beschreibung, Kategorie, Priorität, Bearbeiter und <b>Status</b> (neu, in Bearbeitung, wartet auf Rückmeldung, gelöst, geschlossen).</p>
+<div class="tw"><table>
+<tr><th>Vorteile</th></tr>
+<tr><td>keine Anfrage geht verloren; Bearbeitungsstatus jederzeit sichtbar, auch für den Kunden; Priorisierung und Zuweisung an Bearbeiter; Weiterleitung an Second-/Third-Level; Dokumentation und Wissensdatenbank; Auswertungen, z. B. Bearbeitungszeiten, häufige Fehler</td></tr>
+</table></div>
+<div class="bsp"><b>H 2023 b (6 P):</b> Störungsmeldungen kommen per E-Mail, werden in einer Tabellenkalkulation verwaltet, die Planung erfolgt nur freitags, Servicezeit Mo–Fr 8–17 Uhr.<br><b>Kritik</b> (je 2 P): Meldungen können untergehen, kein einheitliches Format und kein Status für den Kunden; dringende Störungen warten bis zur Planung am Freitag; außerhalb der Servicezeit keine Hilfe; Tabelle ist fehleranfällig und nicht gleichzeitig bearbeitbar.<br><b>Maßnahmen</b> (je 1 P): Ticketsystem mit Webformular bzw. Self-Service-Portal; tägliche Priorisierung bzw. sofortige Einstufung; Hotline bzw. erweiterte Servicezeiten (24/7); Support-Level einführen. (Kein offizieller Lösungshinweis vorhanden.)</div>
+</div>
+
+<div class="box" id="z-ki">
+<h2>10. KI-Unterstützung im Support</h2>
+<div class="tw"><table>
+<tr><th>Einsatz</th><th>Vorteil</th><th>Nachteil, Risiko</th></tr>
+<tr><td>Chatbot beantwortet Standardfragen</td><td>rund um die Uhr, entlastet First-Level</td><td>falsche Antworten, unpersönlich</td></tr>
+<tr><td>Tickets automatisch kategorisieren und zuweisen</td><td>schnellere Bearbeitung</td><td>Fehlklassifizierung</td></tr>
+<tr><td>Lösungsvorschläge aus der Wissensdatenbank</td><td>gleichbleibende Qualität</td><td>Datenschutz bei Kundendaten, Kontrolle nötig</td></tr>
+</table></div>
+</div>
+
+<div class="box" id="z-hot">
+<h2>11. Einheitlicher Minutenpreis (Hotline)</h2>
+<div class="merk">Bereitschaftskosten = Stunden · Summe der Stundensätze<br>Anrufkosten = Σ (Minuten · Minutensatz) je Level<br>Minutenpreis = Gesamtkosten / Gesamtminuten, auf den nächsten Cent aufrunden</div>
+<div class="bsp"><b>H 2023 e (5 P):</b> 20–6 Uhr = 10 h. Bereitschaft: 10 · (12 + 15 + 20) = 470 €. Anrufe: 150 · 0,50 + 100 · 1,00 + 50 · 1,50 = 250 €. Gesamt 720 €. Minuten: 150 + 100 + 50 = 300. Preis: 720 / 300 = <b>2,40 € je Minute</b>.<br>Hierzu gibt es keinen offiziellen Lösungshinweis. Diese Lösung zählt die Gesprächsminuten aller drei Level als abrechenbare Minuten.</div>
+</div>
+
+<div class="box" id="z-fehler">
+<h2>12. Typische Fehler und Prüfungstipps</h2>
+<div class="err">Beim Stundensatz durch alle 260 Arbeitstage teilen: Urlaub, Krankheit und Feiertage müssen abgezogen werden.</div>
+<div class="err">Den Minutenpreis normal runden: In H 2023 war „auf den nächsten Cent aufrunden“ verlangt.</div>
+<div class="err">Stakeholder nur nennen: Gefragt ist auch deren Einfluss auf das Projekt.</div>
+<div class="err">First-Level-Support nur als „Telefonannahme“ beschreiben: Er löst auch einfache Probleme selbst.</div>
+<div class="err">Störung und Fehlerursache verwechseln.</div>
+<div class="merk">Rechenweg immer vollständig hinschreiben, mit Einheiten. Auch bei falschem Ergebnis gibt es Punkte für den Weg.</div>
+</div>
+</section>
+
+
+<section class="tab" id="karten">
+<div class="box">
+<div class="row" style="justify-content:space-between">
+<div class="stat" id="kStat"></div>
+<div class="row">
+<button class="btn sec" id="kMix">Mischen</button>
+<button class="btn sec" id="kWrong">Nur „nicht gewusst“</button>
+<button class="btn sec" id="kAll">Alle Karten</button>
+<button class="btn sec" id="kReset">Zurücksetzen</button>
+</div>
+</div>
+<div class="bar"><i id="kBar"></i></div>
+<div class="flip" id="kCard"><div class="in"><div class="f" id="kF"></div><div class="b" id="kB"></div></div></div>
+<p class="hint">Karte antippen zum Umdrehen</p>
+<div class="row" style="justify-content:center">
+<button class="btn sec" id="kPrev">◀</button>
+<button class="btn bad" id="kNo">Nicht gewusst</button>
+<button class="btn ok" id="kYes">Gewusst</button>
+<button class="btn sec" id="kNext">▶</button>
+</div>
+</div>
+</section>
+
+<section class="tab" id="quiz">
+<div class="box">
+<div class="row" style="justify-content:space-between">
+<div class="stat" id="qStat"></div>
+<div class="row">
+<button class="btn sec" id="qWrong">Falsche wiederholen</button>
+<button class="btn sec" id="qNew">Neu starten (gemischt)</button>
+</div>
+</div>
+<div class="bar"><i id="qBar"></i></div>
+<div id="qBox"></div>
+<div class="row" style="justify-content:flex-end;margin-top:10px"><button class="btn" id="qNext">Weiter</button></div>
+</div>
+</section>
+
+<section class="tab" id="pruef">
+<div class="box">
+<h2>Prüfungsaufgaben im IHK-Stil</h2>
+<p class="stat">Die Aufgaben 1 bis 9 bekommen bei jedem Klick auf „Neue Variante“ andere Daten und Fälle. Trage deine Ergebnisse ein, prüfe sie, klappe dann die Musterlösung auf und bewerte dich selbst. Alles wird im Browser gespeichert.</p>
+<div class="row"><button class="btn sec" id="pAllNew">Alle Aufgaben 1 bis 9 neu</button><button class="btn sec" id="pReset">Eingaben und Bewertung löschen</button></div>
+</div>
+<div id="pList"></div>
+<div class="sumbox"><div id="pSum"></div><div id="pNote"></div></div>
+</section>
+</main>
+
+<script>
+(function(){
+var store={get:function(k,d){try{var v=localStorage.getItem("ap1_102_"+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set:function(k,v){try{localStorage.setItem("ap1_102_"+k,JSON.stringify(v))}catch(e){}},del:function(k){try{localStorage.removeItem("ap1_102_"+k)}catch(e){}}};
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function rnd(x,d){var f=Math.pow(10,d);return Math.round((x+(x>=0?1:-1)*1e-9)*f)/f}
+function fmt(x,d){if(d===undefined)d=2;return Number(x).toLocaleString("de-DE",{minimumFractionDigits:0,maximumFractionDigits:d})}
+function fmtF(x,d){return Number(x).toLocaleString("de-DE",{minimumFractionDigits:d,maximumFractionDigits:d})}
+function parseNum(s){s=String(s).trim().replace(/\s/g,"").replace(/[^\d,.\-]/g,"");if(!s)return NaN;if(s.indexOf(",")>=0){s=s.replace(/\./g,"").replace(",",".")}else if(/^-?\d{1,3}(\.\d{3})+$/.test(s)){s=s.replace(/\./g,"")}return parseFloat(s)}
+
+var tabs=document.querySelectorAll("#nav button");
+function showTab(t){tabs.forEach(function(b){b.classList.toggle("on",b.dataset.t===t)});document.querySelectorAll("section.tab").forEach(function(s){s.classList.toggle("on",s.id===t)});store.set("tab",t);window.scrollTo(0,0)}
+tabs.forEach(function(b){b.addEventListener("click",function(){showTab(b.dataset.t)})});
+
+var CARDS=[
+["Machbarkeitsanalyse","Prüfung vor Projektstart, ob das Projekt wirtschaftlich, technisch, personell, zeitlich und rechtlich durchführbar ist"],
+["Machbarkeit mit Budgetvorgabe","Alle Kosten vorkalkulieren und mit dem Budget vergleichen"],
+["Was tun, wenn das Budget nicht reicht?","Umfang kürzen, günstigere Alternativen, Budget erhöhen, in Stufen umsetzen"],
+["Wirtschaftliche Machbarkeit","Reicht das Budget, lohnt sich das Projekt?"],
+["Technische Machbarkeit","Gibt es die Technik und passt sie zur vorhandenen IT?"],
+["Personelle Machbarkeit","Gibt es genug Personal mit dem nötigen Know-how?"],
+["Vorkalkulation","Vor dem Projekt mit geplanten Werten: Preis bzw. Budget festlegen, Machbarkeit prüfen"],
+["Nachkalkulation","Nach dem Projekt mit Ist-Werten: Soll-Ist-Vergleich, Abweichungen analysieren"],
+["Formel Abweichung in %","(Ist − Plan) / Plan · 100"],
+["Nutzen der Nachkalkulation","Abweichungen erkennen, Ursachen klären, künftige Kalkulationen verbessern"],
+["H 2021 3ba: 20 Postfächer, 2 h, 130 €/h","5.200 €"],
+["Produktive Tage","Arbeitstage − Urlaub − Krankheit − Feiertage"],
+["Effektiver Stundensatz","Jahreskosten / (produktive Tage · Stunden pro Tag)"],
+["H 2022 e: Effektiver Stundensatz (140.000 €, 260 Tage, 30 Urlaub, 5 krank, 5 Feiertage, 7,8 h)","140.000 / (220 · 7,8) = 81,59 €"],
+["H 2022 e: Intern 81,59 € oder extern 85 €?","Interne Fachkräfte sind günstiger"],
+["Stakeholder","Alle Personen und Gruppen mit Interesse am Projekt oder davon betroffen"],
+["H 2022 c: Einfluss der Anteilseigner","Bereitschaft zur Finanzierung des Projekts"],
+["H 2022 c: Einfluss der Mitarbeiter","Akzeptanz des Projekts bei der Durchführung"],
+["H 2022 c: Einfluss der Lieferanten","Realisierbarkeit vollautomatisierter Bestellungen"],
+["Einfluss des Betriebsrats","Mitbestimmung, z. B. bei Systemen zur Leistungs- und Verhaltenskontrolle"],
+["Einfluss der Kunden","Anforderungen, Abnahme, Zufriedenheit"],
+["H 2022 d: Vorteile eines externen Projektberaters","Mehr Erfahrung durch Spezialisierung, geringere Belastung des Personals, normkonforme Lösungen, Methodenkompetenz, bessere Risikoeinschätzung"],
+["H 2022 d: Nachteile eines externen Projektberaters","Zusätzliche Kosten, Know-how außerhalb, Abhängigkeit, fehlende Kenntnis interner Abläufe, mehr Schnittstellen, Datenschutzaufwand"],
+["Schritte der Risikoanalyse","Risiken erkennen, bewerten, Maßnahmen festlegen, überwachen"],
+["Risikowert","Eintrittswahrscheinlichkeit · Schadenshöhe"],
+["20 % · 15.000 € Schaden","Risikowert 3.000 €"],
+["Risikostrategien","Vermeiden, vermindern, übertragen, akzeptieren"],
+["Risiko übertragen","Z. B. Versicherung, Vertragsstrafe, Auslagerung an Dienstleister"],
+["Risiko vermindern","Z. B. Backup, Zeitpuffer, Vertretungsregel"],
+["First-Level-Support","Erste Anlaufstelle: Anfragen annehmen, Ticket erfassen, einfache Probleme lösen, sonst weiterleiten"],
+["Second-Level-Support","Spezialisten für komplexere Probleme, z. B. per Fernwartung"],
+["Third-Level-Support","Hersteller oder Entwickler, beheben Fehler im Produkt"],
+["Eskalation","Weiterleiten einer Anfrage an die nächste Support-Stufe"],
+["Störung (Incident)","Ungeplante Unterbrechung oder Beeinträchtigung, Ziel: schnell wiederherstellen"],
+["Problem (Fehlerursache)","Ursache einer oder mehrerer Störungen, Ziel: dauerhaft beseitigen"],
+["Serviceanfrage","Wunsch nach einer Standardleistung, z. B. neues Headset"],
+["Ablauf Störungsmanagement","Erfassen, klassifizieren und priorisieren, Diagnose und Bearbeitung, lösen und testen, Rückmeldung und schließen"],
+["Inhalte eines Tickets","Nummer, Melder, Zeitpunkt, Beschreibung, Kategorie, Priorität, Bearbeiter, Status"],
+["Statuswerte eines Tickets","Neu, in Bearbeitung, wartet auf Rückmeldung, eskaliert, gelöst, geschlossen"],
+["Vorteile Ticketsystem","Nichts geht verloren, Status sichtbar, Priorisierung, Weiterleitung, Dokumentation, Auswertungen"],
+["Kundenkommunikation bei Störungen","Eingang bestätigen, Status und Lösungszeit nennen, bei Verzögerung melden, Lösung erklären"],
+["H 2023 b: Kritik an E-Mail und Tabelle","Meldungen gehen unter, kein Status, uneinheitlich, fehleranfällig"],
+["H 2023 b: Kritik an Planung nur freitags","Dringende Störungen warten zu lange, keine sofortige Priorisierung"],
+["H 2023 b: Maßnahmen für bessere Servicequalität","Ticketsystem, tägliche Priorisierung, erweiterte Servicezeiten, Support-Level"],
+["KI im Support: Einsatz","Chatbot für Standardfragen, automatische Kategorisierung, Lösungsvorschläge"],
+["KI im Support: Risiken","Falsche Antworten, Fehlklassifizierung, Datenschutz, unpersönlich, Kontrolle nötig"],
+["Formel einheitlicher Minutenpreis","Gesamtkosten (Bereitschaft + Anrufe) / Gesamtminuten, aufrunden"],
+["Bereitschaftskosten","Stunden · Summe der Stundensätze aller Bereitschaftskräfte"],
+["H 2023 e: Bereitschaft 20–6 Uhr mit 12, 15, 20 €/h","10 h · 47 € = 470 €"],
+["H 2023 e: Anrufkosten","150 · 0,50 + 100 · 1,00 + 50 · 1,50 = 250 €"],
+["H 2023 e: Minutenpreis","720 € / 300 min = 2,40 €"],
+["„Auf den nächsten Cent aufrunden“","Immer nach oben, z. B. 2,413 € → 2,42 €"],
+["Was ist laut Katalog bei 1.0x ausgenommen?","Betriebswirtschaftliche Kennzahlen"]
+];
+var kDone=store.get("kDone",{});
+var kOrder=store.get("kOrder",null);
+var kPos=store.get("kPos",0);
+var kMode=store.get("kMode","all");
+function kInit(){var ids=CARDS.map(function(c,i){return i});if(kMode==="wrong"){ids=ids.filter(function(i){return kDone[i]==="n"})}if(!kOrder||kOrder.length!==ids.length||kOrder.some(function(i){return ids.indexOf(i)<0})){kOrder=ids}if(kPos>=kOrder.length)kPos=0}
+function kSave(){store.set("kDone",kDone);store.set("kOrder",kOrder);store.set("kPos",kPos);store.set("kMode",kMode)}
+function kRender(){kInit();var y=0,n=0;CARDS.forEach(function(c,i){if(kDone[i]==="y")y++;else if(kDone[i]==="n")n++});$("kStat").innerHTML=(kMode==="wrong"?"Modus: nur nicht gewusste · ":"")+"Karte "+(kOrder.length?kPos+1:0)+" von "+kOrder.length+" · gewusst "+y+" · nicht gewusst "+n+" · offen "+(CARDS.length-y-n);$("kBar").style.width=(y/CARDS.length*100)+"%";$("kCard").classList.remove("turn");if(!kOrder.length){$("kF").innerHTML="Keine Karten in diesem Modus. Super!";$("kB").innerHTML="Wechsle zu „Alle Karten“.";return}var c=CARDS[kOrder[kPos]];var st=kDone[kOrder[kPos]];setTimeout(function(){$("kF").innerHTML="<div>"+c[0]+(st?'<br><span class="pill" style="margin-top:8px">'+(st==="y"?"gewusst":"nicht gewusst")+"</span>":"")+"</div>";$("kB").innerHTML="<div>"+c[1]+"</div>"},kAnimating?200:0);kAnimating=false;kSave()}
+var kAnimating=false;
+$("kCard").addEventListener("click",function(){$("kCard").classList.toggle("turn")});
+function kMark(v){if(!kOrder.length)return;kDone[kOrder[kPos]]=v;if(kMode==="wrong"&&v==="y"){kOrder.splice(kPos,1);if(kPos>=kOrder.length)kPos=0}else{kPos=(kPos+1)%kOrder.length}kAnimating=$("kCard").classList.contains("turn");kRender()}
+$("kYes").addEventListener("click",function(){kMark("y")});
+$("kNo").addEventListener("click",function(){kMark("n")});
+$("kNext").addEventListener("click",function(){if(kOrder.length){kPos=(kPos+1)%kOrder.length;kAnimating=$("kCard").classList.contains("turn");kRender()}});
+$("kPrev").addEventListener("click",function(){if(kOrder.length){kPos=(kPos-1+kOrder.length)%kOrder.length;kAnimating=$("kCard").classList.contains("turn");kRender()}});
+$("kMix").addEventListener("click",function(){kInit();kOrder=shuffle(kOrder);kPos=0;kRender()});
+$("kWrong").addEventListener("click",function(){kMode="wrong";kOrder=null;kPos=0;kInit();kOrder=shuffle(kOrder);kRender()});
+$("kAll").addEventListener("click",function(){kMode="all";kOrder=null;kPos=0;kRender()});
+$("kReset").addEventListener("click",function(){kDone={};kMode="all";kOrder=null;kPos=0;kRender()});
+
+var QZ=[
+["Was prüft eine Machbarkeitsanalyse?",["ob ein Projekt durchführbar ist","wer das Projekt leitet","die Schriftart der Doku","den Gewinn nach 10 Jahren"],0,"Wirtschaftlich, technisch, personell, zeitlich, rechtlich."],
+["Wie prüft man die Machbarkeit mit Budgetvorgabe?",["Vorkalkulation mit dem Budget vergleichen","Nachkalkulation abwarten","Stakeholder befragen","Gantt-Diagramm zeichnen"],0,"Liegt die Summe über dem Budget, ist das Projekt so nicht machbar."],
+["Was ist kein Aspekt der Machbarkeit?",["Lieblingsfarbe des Kunden","wirtschaftlich","technisch","personell"],0,"Dazu kommen zeitlich und rechtlich."],
+["Das Budget reicht nicht. Was ist keine sinnvolle Lösung?",["trotzdem starten und hoffen","Umfang kürzen","günstigere Geräte wählen","in Stufen umsetzen"],0,"Oder das Budget erhöhen lassen."],
+["Wann wird die Vorkalkulation erstellt?",["vor dem Projekt","nach dem Projekt","während der Abnahme","nie"],0,"Mit geplanten Werten."],
+["Womit rechnet die Nachkalkulation?",["mit Ist-Werten","mit Schätzungen","mit dem Budget","mit Marktpreisen von morgen"],0,"Soll-Ist-Vergleich."],
+["Plan 10.000 €, Ist 11.000 €. Abweichung in %?",["+10 %","−10 %","+9,09 %","+1 %"],0,"1.000 / 10.000 · 100."],
+["Wozu dient die Nachkalkulation vor allem?",["Abweichungen erkennen und künftige Kalkulationen verbessern","Angebotspreis festlegen","Budget beantragen","Stakeholder identifizieren"],0,"Lessons Learned."],
+["H 2021: 20 Postfächer · 2 h · 130 €/h = ?",["5.200 €","2.600 €","260 €","10.400 €"],0,"40 h · 130 €."],
+["Wie berechnet man die produktiven Tage?",["Arbeitstage − Urlaub − Krankheit − Feiertage","Arbeitstage + Urlaub","365 − Wochenenden","Arbeitstage · Stunden"],0,"H 2022 e."],
+["H 2022 e: Produktive Tage bei 260 − 30 − 5 − 5?",["220","230","225","260"],0,"220 · 7,8 = 1.716 h."],
+["H 2022 e: Effektiver Stundensatz?",["81,59 €","53,85 €","85,00 €","63,64 €"],0,"140.000 / 1.716."],
+["H 2022 e: Intern 81,59 € gegen extern 85 €. Ergebnis?",["intern ist günstiger","extern ist günstiger","gleich teuer","nicht vergleichbar"],0,"81,59 < 85."],
+["Was sind Stakeholder?",["Personen und Gruppen mit Interesse am Projekt","nur die Projektleitung","nur Kunden","nur Aktionäre"],0,"Sie können fördern oder behindern."],
+["H 2022 c: Welcher Einfluss gehört zu den Anteilseignern?",["Bereitschaft zur Finanzierung","Akzeptanz bei der Durchführung","vollautomatisierte Bestellungen","Datenschutzaufsicht"],0,"Lösungshinweis der IHK."],
+["H 2022 c: Welcher Einfluss gehört zu den Mitarbeitern?",["Akzeptanz des Projekts","Finanzierung","Lieferfähigkeit","Gesetzgebung"],0,"Lösungshinweis der IHK."],
+["Welcher Stakeholder hat bei Systemen zur Leistungskontrolle ein Mitbestimmungsrecht?",["Betriebsrat","Lieferant","Kunde","Bank"],0,"Mitbestimmung bei technischen Überwachungseinrichtungen."],
+["H 2022 d: Welcher ist ein Vorteil eines externen Beraters?",["mehr Erfahrung durch Spezialisierung","zusätzliche Kosten","Abhängigkeit","fehlende Kenntnis interner Abläufe"],0,"Die anderen sind Nachteile."],
+["H 2022 d: Welcher ist ein Nachteil eines externen Beraters?",["Know-how bleibt außerhalb des Unternehmens","normkonforme Lösungen","Methodenkompetenz","bessere Risikoeinschätzung"],0,"Lösungshinweis der IHK."],
+["Wie berechnet man den Risikowert?",["Eintrittswahrscheinlichkeit · Schadenshöhe","Schaden − Wahrscheinlichkeit","Schaden / Anzahl Risiken","Wahrscheinlichkeit + Schaden"],0,"Erwarteter Schaden."],
+["30 % · 20.000 € Schaden = ?",["6.000 €","600 €","60.000 €","2.000 €"],0,"0,3 · 20.000."],
+["Welches Risiko zuerst behandeln?",["das mit dem höchsten Risikowert","das mit dem höchsten Schaden immer","das zuletzt erkannte","das günstigste"],0,"Wahrscheinlichkeit und Schaden zusammen."],
+["Eine Versicherung abschließen ist welche Risikostrategie?",["übertragen","vermeiden","vermindern","akzeptieren"],0,"Der Schaden wird auf andere übertragen."],
+["Ein Backup vor der Migration ist welche Strategie?",["vermindern","übertragen","vermeiden","akzeptieren"],0,"Der Schaden wird kleiner."],
+["Was ist kein Schritt der Risikoanalyse?",["Risiken ignorieren","Risiken erkennen","Risiken bewerten","Maßnahmen festlegen"],0,"Danach überwachen."],
+["Wer ist die erste Anlaufstelle für Kundenanfragen?",["First-Level-Support","Second-Level-Support","Third-Level-Support","Geschäftsleitung"],0,"Er löst Einfaches selbst."],
+["Wer setzt ein vergessenes Passwort zurück?",["First-Level-Support","Third-Level-Support","Hersteller","Betriebsrat"],0,"Bekanntes Standardproblem."],
+["Wer analysiert per Fernwartung ein komplexes Serverproblem?",["Second-Level-Support","First-Level-Support","Kunde","Lieferant"],0,"Spezialisten mit tieferem Fachwissen."],
+["Wer behebt einen Programmfehler im Quellcode?",["Third-Level-Support (Hersteller, Entwickler)","First-Level-Support","Second-Level-Support","Ticketsystem"],0,"Fehler im Produkt selbst."],
+["Was bedeutet Eskalation im Support?",["Weiterleitung an die nächste Stufe","Ticket löschen","Kunden beschweren sich","Preiserhöhung"],0,"Z. B. von First- an Second-Level."],
+["Was ist eine Störung (Incident)?",["ungeplante Unterbrechung eines Dienstes","Wunsch nach neuem Headset","geplante Wartung","Ursachenanalyse"],0,"Ziel: schnell wiederherstellen."],
+["Ein neuer Mitarbeiter braucht ein E-Mail-Konto. Was ist das?",["Serviceanfrage","Störung","Problem","Eskalation"],0,"Standardleistung."],
+["30 Rechner stürzen seit einem Update ab, die Ursache soll beseitigt werden. Was ist das?",["Problem (Fehlerursache)","Serviceanfrage","einzelne Störung","Change"],0,"Ziel: dauerhaft beseitigen."],
+["Was ist der erste Schritt im Störungsmanagement?",["Störung erfassen (Ticket anlegen)","Ticket schließen","Lösung testen","Kunden informieren, dass alles gelöst ist"],0,"Danach klassifizieren und priorisieren."],
+["Was ist der letzte Schritt im Störungsmanagement?",["Rückmeldung, dokumentieren, Ticket schließen","Ticket anlegen","priorisieren","Diagnose"],0,"Der Kunde bestätigt die Lösung."],
+["Was zeigt der Bearbeitungsstatus eines Tickets?",["den aktuellen Stand der Bearbeitung","den Preis","den Lieferanten","die Projektphase"],0,"Z. B. neu, in Bearbeitung, gelöst."],
+["Welcher Statuswert ist typisch für Tickets?",["wartet auf Rückmeldung","bezahlt","geliefert","abgeschrieben"],0,"Der Kunde muss etwas liefern."],
+["Welcher ist ein Vorteil eines Ticketsystems?",["keine Meldung geht verloren","man braucht keinen Support mehr","Störungen entstehen nicht mehr","Kunden müssen nie informiert werden"],0,"Dazu Status, Priorisierung, Doku."],
+["H 2023 b: Was ist ein Kritikpunkt an der Planung nur freitags?",["dringende Störungen warten zu lange","zu viele Tickets","zu hohe Preise","zu viel Personal"],0,"Keine sofortige Priorisierung."],
+["H 2023 b: Welche Maßnahme verbessert die Servicequalität?",["Ticketsystem einführen","Meldungen nur per Brief","Planung monatlich","Servicezeit verkürzen"],0,"Auch tägliche Priorisierung, erweiterte Servicezeiten."],
+["Was sollte der Kunde direkt nach seiner Störungsmeldung erhalten?",["Eingangsbestätigung mit Ticketnummer","Rechnung","Vertrag","Lizenzschlüssel"],0,"Dann Status und voraussichtliche Lösung."],
+["Welche ist eine sinnvolle KI-Unterstützung im Support?",["Tickets automatisch kategorisieren","Kundendaten ungeprüft veröffentlichen","alle Tickets löschen","Support abschaffen"],0,"Ergebnisse müssen kontrolliert werden."],
+["Welches ist ein Risiko von KI-Chatbots im Support?",["falsche Antworten","rund um die Uhr erreichbar","Entlastung des First-Level","schnellere Antworten"],0,"Die anderen sind Vorteile."],
+["H 2023 e: Wie viele Stunden dauert die Bereitschaft von 20 bis 6 Uhr?",["10","14","8","12"],0,"4 h bis Mitternacht + 6 h."],
+["H 2023 e: Bereitschaftskosten bei 12 + 15 + 20 €/h für 10 h?",["470 €","47 €","4.700 €","270 €"],0,"10 · 47 €."],
+["H 2023 e: Gesamtkosten 720 €, 300 Minuten. Minutenpreis?",["2,40 €","4,80 €","0,42 €","2,04 €"],0,"720 / 300."],
+["„Auf den nächsten Cent aufrunden“: 1,8312 € wird zu …",["1,84 €","1,83 €","1,80 €","1,90 €"],0,"Immer nach oben."],
+["Was gehört nicht in die Kosten eines einheitlichen Minutenpreises (H 2023)?",["Nachbereitungszeiten, laut Aufgabe ausgeschlossen","Bereitschaftskosten","Anrufkosten First-Level","Anrufkosten Third-Level"],0,"Weitere Kosten sollten nicht berücksichtigt werden."],
+["Welcher Zuschlag deckt Unvorhergesehenes in der Vorkalkulation?",["Risikozuschlag","Skonto","Rabatt","Gewinnabzug"],0,"Wird prozentual auf die Kosten gerechnet."],
+["Material 10.000 €, Personal 5.000 €, Zuschlag 10 %. Gesamt?",["16.500 €","15.000 €","16.000 €","15.500 €"],0,"15.000 · 1,1."],
+["Budget 16.000 €, Kosten 16.500 €. Ergebnis?",["Budget reicht nicht, 500 € fehlen","Budget reicht","1.650 € übrig","genau passend"],0,"16.000 − 16.500 = −500."],
+["Welche Kennzahlen sind laut Katalog bei 1.0x ausgenommen?",["betriebswirtschaftliche Kennzahlen","Pufferzeiten","Stundensätze","Risikowerte"],0,"„ohne Betriebswirt. Kennzahlen“"]
+];
+var qState=store.get("qState",null);
+function qFresh(ids){return{order:shuffle(ids),pos:0,ans:{},opt:{}}}
+if(!qState||!qState.order||qState.order.some(function(i){return i>=QZ.length}))qState=qFresh(QZ.map(function(q,i){return i}));
+function qSave(){store.set("qState",qState)}
+function qRender(){var tot=qState.order.length,done=0,right=0;qState.order.forEach(function(i){if(qState.ans[i]!==undefined){done++;if(qState.ans[i]===QZ[i][2])right++}});$("qStat").textContent="Frage "+Math.min(qState.pos+1,tot)+" von "+tot+" · beantwortet "+done+" · richtig "+right+(done?" ("+Math.round(right/done*100)+" %)":"");$("qBar").style.width=(done/tot*100)+"%";var box=$("qBox");if(qState.pos>=tot){var wrong=qState.order.filter(function(i){return qState.ans[i]!==QZ[i][2]}).length;box.innerHTML='<h2>Auswertung</h2><p>Du hast <b>'+right+' von '+tot+'</b> Fragen richtig beantwortet ('+Math.round(right/tot*100)+' %).</p><p>'+(wrong?'Mit „Falsche wiederholen“ übst du die '+wrong+' falsch beantworteten Fragen noch einmal.':'Alles richtig. Sehr gut!')+'</p>';$("qNext").style.display="none";var best=store.get("qBest",0);if(tot===QZ.length&&right>best)store.set("qBest",right);qSave();return}$("qNext").style.display="";var i=qState.order[qState.pos],q=QZ[i];if(!qState.opt[i])qState.opt[i]=shuffle([0,1,2,3]);var h='<div class="q">'+esc(q[0])+'</div>';qState.opt[i].forEach(function(o){h+='<button class="opt" data-o="'+o+'">'+esc(q[1][o])+'</button>'});h+='<div id="qFb"></div>';box.innerHTML=h;box.querySelectorAll(".opt").forEach(function(b){b.addEventListener("click",function(){qAnswer(i,+b.dataset.o)})});if(qState.ans[i]!==undefined)qShow(i);$("qNext").disabled=qState.ans[i]===undefined;qSave()}
+function qShow(i){var a=qState.ans[i],q=QZ[i];$("qBox").querySelectorAll(".opt").forEach(function(b){var o=+b.dataset.o;b.disabled=true;if(o===q[2])b.classList.add("r");else if(o===a)b.classList.add("w")});var ok=a===q[2];$("qFb").innerHTML='<div class="fb '+(ok?"r":"w")+'"><b>'+(ok?"Richtig.":"Leider falsch. Richtig ist: "+esc(q[1][q[2]]))+'</b><br>'+esc(q[3])+'</div>'}
+function qAnswer(i,o){if(qState.ans[i]!==undefined)return;qState.ans[i]=o;qShow(i);$("qNext").disabled=false;qSave();var tot=qState.order.length,done=0,right=0;qState.order.forEach(function(k){if(qState.ans[k]!==undefined){done++;if(qState.ans[k]===QZ[k][2])right++}});$("qStat").textContent="Frage "+(qState.pos+1)+" von "+tot+" · beantwortet "+done+" · richtig "+right+" ("+Math.round(right/done*100)+" %)";$("qBar").style.width=(done/tot*100)+"%"}
+$("qNext").addEventListener("click",function(){qState.pos++;qRender()});
+$("qNew").addEventListener("click",function(){qState=qFresh(QZ.map(function(q,i){return i}));qRender()});
+$("qWrong").addEventListener("click",function(){var w=qState.order.filter(function(i){return qState.ans[i]!==undefined&&qState.ans[i]!==QZ[i][2]});if(!w.length){$("qBox").insertAdjacentHTML("afterbegin",'<div class="fb r" style="margin-bottom:10px">Keine falsch beantworteten Fragen vorhanden.</div>');return}qState=qFresh(w);qRender()});
+
+function tbl(head,rows){return'<div class="tw"><table><tr>'+head.map(function(h){return"<th>"+h+"</th>"}).join("")+"</tr>"+rows.map(function(r){return"<tr>"+r.map(function(c){return"<td>"+c+"</td>"}).join("")+"</tr>"}).join("")+"</table></div>"}
+function ri(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function zuord(o){return{title:o.title,points:o.n,make:function(){return{i:shuffle(o.pool.map(function(x,k){return k})).slice(0,o.n)}},render:function(p){return{intro:o.intro,given:o.head+"<br>"+p.i.map(function(k,j){return(j+1)+". "+esc(o.pool[k][0])}).join("<br>"),subs:[{t:o.task,pt:o.n}]}},solve:function(p){return{ans:p.i.map(function(k,j){return{l:(j+1)+". "+o.pool[k][0],u:"",sel:o.opts,v:o.pool[k][1]}}),steps:p.i.map(function(k){return esc(o.pool[k][0])+" → <b>"+esc(o.pool[k][1])+"</b>"+(o.pool[k][2]?": "+esc(o.pool[k][2]):"")}),note:o.note}}}}
+function eur(x){return fmtF(x,2)+" €"}
+var SG=["interne Fachkräfte","externes Personal"];
+var BU=["Budget reicht","Budget reicht nicht"];
+var LV=["First-Level","Second-Level","Third-Level"];
+var HW=[["Notebook",800,1400],["Monitor",150,350],["Dockingstation",120,250],["Office-Lizenz je Platz",80,200]];
+var RN=["Lieferverzug der Hardware","Ausfall eines Projektmitarbeiters","Datenverlust bei der Migration","Budgetüberschreitung","Inkompatible Altsoftware","Verzögerte Freigabe durch die Geschäftsleitung"];
+var TST=["Störung erfassen (Ticket anlegen)","Klassifizieren und priorisieren","Diagnose und Bearbeitung, ggf. eskalieren","Lösung umsetzen und testen","Rückmeldung an den Kunden, dokumentieren, Ticket schließen"];
+var STK=[["Entscheiden über die Bereitschaft, das Projekt zu finanzieren.","Anteilseigner"],["Ihre Akzeptanz entscheidet, ob das neue System im Alltag genutzt wird.","Mitarbeitende"],["Von ihnen hängt ab, ob vollautomatisierte Bestellungen realisierbar sind.","Lieferanten"],["Muss bei der Einführung eines Systems mitbestimmen, das Leistung und Verhalten der Beschäftigten überwachen kann.","Betriebsrat"],["Gibt die Projektziele vor und erteilt die Freigabe für den Start.","Geschäftsleitung"],["Ihre Anforderungen bestimmen den Leistungsumfang, sie nehmen das Ergebnis ab.","Kunden"],["Die Datenschutzaufsicht prüft, ob die Verarbeitung personenbezogener Daten zulässig ist.","Behörden"],["Liefern die Hardware, ein Lieferverzug verschiebt den Rollout.","Lieferanten"],["Schulungsbedarf und Widerstand gegen Veränderungen beeinflussen den Zeitplan.","Mitarbeitende"]];
+var SUP=[["Nimmt den Anruf an, erfasst das Ticket und setzt ein vergessenes Passwort zurück.","First-Level"],["Verbindet einen Netzwerkdrucker nach Anleitung aus der Wissensdatenbank neu.","First-Level"],["Ist die erste Anlaufstelle für alle Anfragen an die Hotline.","First-Level"],["Analysiert per Fernwartung, warum ein Server sporadisch nicht erreichbar ist.","Second-Level"],["Ein Netzwerkspezialist richtet die VLAN-Konfiguration des Switches neu ein.","Second-Level"],["Untersucht ein komplexes Problem, das die Hotline nicht lösen konnte.","Second-Level"],["Der Softwarehersteller behebt einen Programmfehler und liefert einen Patch.","Third-Level"],["Die Entwickler ändern den Quellcode, weil die Software falsch rechnet.","Third-Level"],["Der Hersteller tauscht im Rahmen der Garantie ein defektes Mainboard.","Third-Level"]];
+var ANF=[["Eine Mitarbeiterin kann sich seit heute Morgen nicht mehr am PC anmelden.","Störung"],["Der Drucker im 2. OG druckt nur leere Seiten.","Störung"],["Das ERP-System ist für die ganze Abteilung nicht erreichbar.","Störung"],["Ein neuer Mitarbeiter braucht ein Notebook und ein E-Mail-Konto.","Serviceanfrage"],["Ein Kollege bittet um Zugriff auf das Laufwerk der Buchhaltung.","Serviceanfrage"],["Für einen Arbeitsplatz wird ein zweiter Monitor bestellt.","Serviceanfrage"],["Seit einem Treiberupdate stürzen 30 Rechner regelmäßig ab, die Ursache soll dauerhaft beseitigt werden.","Problem (Fehlerursache)"],["Mehrere Tickets zu WLAN-Abbrüchen gehen auf denselben Access Point zurück, dessen Ursache untersucht wird.","Problem (Fehlerursache)"]];
+var GEN={
+stdsatz:{title:"Effektiver Stundensatz: intern oder extern?",points:5,make:function(){var o,e;do{o={a:pick([250,252,260]),u:pick([25,28,30]),k:ri(4,12),f:ri(5,11),h:pick([7.5,7.8,8]),j:ri(50,160)*1000};e=o.j/((o.a-o.u-o.k-o.f)*o.h);o.x=Math.round(e*pick([0.85,0.9,1.1,1.15]))}while(Math.abs(o.x-e)<0.5);return o},
+render:function(p){return{intro:"Für ein Projekt kann vergleichbares Personal eines externen Beraters zu einem effektiven Stundensatz von <b>"+eur(p.x)+"</b> beauftragt werden. Berechnen Sie den effektiven Stundensatz der internen Fachkräfte (vgl. IHK H 2022 e).",given:tbl(["Angabe","Wert"],[["Arbeitstage pro Jahr",p.a],["Stunden pro Tag",fmt(p.h,1)],["Urlaubstage pro Jahr",p.u],["Krankheitstage pro Jahr",p.k],["Feiertage pro Jahr",p.f],["Jahreskosten eines Arbeitnehmers",eur(p.j)]]),subs:[{t:"a) Ermitteln Sie die produktiven Tage und Stunden pro Jahr.",pt:2},{t:"b) Berechnen Sie den effektiven Stundensatz (2 Nachkommastellen).",pt:2},{t:"c) Wer ist günstiger?",pt:1}]}},
+solve:function(p){var d=p.a-p.u-p.k-p.f,s=d*p.h,e=p.j/s;return{ans:[{l:"a) produktive Tage",u:"Tage",v:d,tol:0},{l:"a) produktive Stunden",u:"h",v:s,tol:0.01},{l:"b) effektiver Stundensatz",u:"€/h",v:e,tol:0.006},{l:"c) günstiger",u:"",sel:SG,v:SG[e<p.x?0:1]}],steps:["Produktive Tage: "+p.a+" − "+p.u+" − "+p.k+" − "+p.f+" = <b>"+d+"</b>","Produktive Stunden: "+d+" · "+fmt(p.h,1)+" = <b>"+fmt(s,1)+" h</b>","Stundensatz: "+eur(p.j)+" / "+fmt(s,1)+" h = <b>"+fmtF(e,2)+" €/h</b>",fmtF(e,2)+" € "+(e<p.x?"<":">")+" "+eur(p.x)+" → <b>"+SG[e<p.x?0:1]+"</b> günstiger"],note:"IHK H 2022 e: 140.000 € / ((260 − 30 − 5 − 5) · 7,8) = 81,59 €."}}},
+hotline:{title:"Einheitlicher Minutenpreis für die Hotline",points:5,make:function(){return{v:pick([20,21,22]),b:[ri(10,14),ri(15,18),ri(19,25)],m:[pick([0.4,0.5,0.6]),pick([0.8,1,1.2]),pick([1.3,1.5,1.8])],t:[ri(10,20)*10,ri(5,9)*10,ri(2,4)*10]}},
+render:function(p){return{intro:"Die Hotline wird um die Zeit von <b>"+p.v+":00 bis 06:00 Uhr</b> erweitert. Für First-, Second- und Third-Level-Support ist jeweils ein Mitarbeiter in Bereitschaft. Jeder Anruf geht zuerst an den First-Level und wird ggf. weitergeleitet. Der Service soll zu einem einheitlichen Minutenpreis angeboten werden, der die Kosten exakt deckt. Runden Sie auf den nächsten Cent auf (vgl. IHK H 2023 2e).",given:tbl(["","First-Level","Second-Level","Third-Level"],[["Stundensatz Bereitschaft",eur(p.b[0]),eur(p.b[1]),eur(p.b[2])],["Minutensatz bei Anruf",eur(p.m[0]),eur(p.m[1]),eur(p.m[2])],["Anrufminuten pro Nacht",p.t[0],p.t[1],p.t[2]]]),subs:[{t:"a) Berechnen Sie die Bereitschafts- und Anrufkosten pro Nacht.",pt:2},{t:"b) Berechnen Sie die Gesamtkosten und die Gesamtminuten.",pt:1},{t:"c) Berechnen Sie den einheitlichen Minutenpreis.",pt:2}]}},
+solve:function(p){var h=24-p.v+6,B=h*(p.b[0]+p.b[1]+p.b[2]),A=p.t[0]*p.m[0]+p.t[1]*p.m[1]+p.t[2]*p.m[2],G=B+A,M=p.t[0]+p.t[1]+p.t[2],P=Math.ceil(G/M*100-1e-9)/100;return{ans:[{l:"a) Bereitschaftskosten",u:"€",v:B,tol:0.01},{l:"a) Anrufkosten",u:"€",v:A,tol:0.01},{l:"b) Gesamtkosten",u:"€",v:G,tol:0.01},{l:"b) Gesamtminuten",u:"min",v:M,tol:0},{l:"c) Minutenpreis",u:"€",v:P,tol:0.001}],steps:["Bereitschaft: "+p.v+" bis 6 Uhr = "+h+" h · ("+p.b.join(" + ")+") € = <b>"+eur(B)+"</b>","Anrufe: "+[0,1,2].map(function(i){return p.t[i]+" · "+fmtF(p.m[i],2)}).join(" + ")+" = <b>"+eur(A)+"</b>","Gesamt: "+eur(B)+" + "+eur(A)+" = <b>"+eur(G)+"</b>; Minuten: "+p.t.join(" + ")+" = <b>"+M+"</b>","Preis: "+eur(G)+" / "+M+" = "+fmt(G/M,4)+" → aufgerundet <b>"+fmtF(P,2)+" € je Minute</b>"],note:"Original H 2023: 10 h · 47 € = 470 €, Anrufe 250 €, 720 € / 300 min = 2,40 €. Kein offizieller Lösungshinweis; gezählt werden die Gesprächsminuten aller drei Level."}}},
+vorkalk:{title:"Machbarkeit mit Budgetvorgabe",points:6,make:function(){var o,T;do{o={n:ri(5,30),p:HW.map(function(x){return ri(x[1]/10,x[2]/10)*10}),hp:pick([2,2.5,3]),s:pick([65,75,85,95]),z:pick([5,10,15])};var M=o.n*(o.p[0]+o.p[1]+o.p[2]+o.p[3]),P=o.n*o.hp*o.s;T=(M+P)*(1+o.z/100);o.B=Math.round(T*(1+pick([-0.12,-0.08,-0.05,0.04,0.07,0.1]))/500)*500}while(Math.abs(o.B-T)<1);return o},
+render:function(p){return{intro:"Für <b>"+p.n+" neue Arbeitsplätze</b> steht ein Budget von <b>"+eur(p.B)+"</b> zur Verfügung. Je Arbeitsplatz werden ein Notebook, ein Monitor, eine Dockingstation und eine Office-Lizenz benötigt. Die Einrichtung dauert <b>"+fmt(p.hp,1)+" Stunden je Platz</b> zu <b>"+eur(p.s)+"</b> pro Stunde. Auf Material und Personal wird ein Zuschlag von <b>"+p.z+" %</b> für Risiko und Gemeinkosten gerechnet.",given:tbl(["Position","Preis je Stück"],HW.map(function(x,i){return[x[0],eur(p.p[i])]})),subs:[{t:"a) Berechnen Sie die Material- und Personalkosten.",pt:2},{t:"b) Berechnen Sie den Zuschlag und die Gesamtkosten.",pt:2},{t:"c) Ermitteln Sie die Differenz zum Budget (Budget − Kosten) und beurteilen Sie die Machbarkeit.",pt:2}]}},
+solve:function(p){var e=p.p[0]+p.p[1]+p.p[2]+p.p[3],M=p.n*e,P=p.n*p.hp*p.s,Z=(M+P)*p.z/100,T=M+P+Z,D=p.B-T;return{ans:[{l:"a) Materialkosten",u:"€",v:M,tol:0.01},{l:"a) Personalkosten",u:"€",v:P,tol:0.01},{l:"b) Zuschlag",u:"€",v:Z,tol:0.01},{l:"b) Gesamtkosten",u:"€",v:T,tol:0.01},{l:"c) Differenz zum Budget",u:"€",v:D,tol:0.01},{l:"c) Ergebnis",u:"",sel:BU,v:BU[D>=0?0:1]}],steps:["Material je Platz: "+p.p.map(function(x){return fmtF(x,2)}).join(" + ")+" = "+eur(e)+"; · "+p.n+" = <b>"+eur(M)+"</b>","Personal: "+p.n+" · "+fmt(p.hp,1)+" h · "+eur(p.s)+" = <b>"+eur(P)+"</b>","Zuschlag: ("+eur(M)+" + "+eur(P)+") · "+p.z+" % = <b>"+eur(Z)+"</b>","Gesamt: <b>"+eur(T)+"</b>","Differenz: "+eur(p.B)+" − "+eur(T)+" = <b>"+eur(D)+"</b> → <b>"+BU[D>=0?0:1]+"</b>"+(D<0?". Lösungen: Umfang kürzen, günstigere Geräte, Budget erhöhen oder in Stufen umsetzen.":"")],note:"Machbarkeitsanalyse mit Budgetvorgabe (Katalog 1.02): Vorkalkulation mit dem Budget vergleichen."}}},
+nachkalk:{title:"Nachkalkulation: Soll-Ist-Vergleich",points:5,make:function(){var o;do{o={hp:ri(40,120),s:pick([60,70,80,90]),mp:ri(20,80)*100};o.hi=o.hp+ri(-10,30);o.mi=o.mp+ri(-10,20)*50}while(o.hi*o.s+o.mi===o.hp*o.s+o.mp||o.hi===o.hp);return o},
+render:function(p){return{intro:"Nach Abschluss eines Projekts wird nachkalkuliert. Der Stundensatz beträgt <b>"+eur(p.s)+"</b>.",given:tbl(["Position","Plan (Vorkalkulation)","Ist"],[["Arbeitsstunden",p.hp+" h",p.hi+" h"],["Material",eur(p.mp),eur(p.mi)]]),subs:[{t:"a) Berechnen Sie die Plan- und die Istkosten.",pt:2},{t:"b) Berechnen Sie die Abweichung in Euro und in Prozent der Plankosten (2 Nachkommastellen).",pt:3}]}},
+solve:function(p){var P=p.hp*p.s+p.mp,I=p.hi*p.s+p.mi,A=I-P,Q=A/P*100;return{ans:[{l:"a) Plankosten",u:"€",v:P,tol:0.01},{l:"a) Istkosten",u:"€",v:I,tol:0.01},{l:"b) Abweichung",u:"€",v:A,tol:0.01},{l:"b) Abweichung",u:"%",v:Q,tol:0.006}],steps:["Plan: "+p.hp+" h · "+eur(p.s)+" + "+eur(p.mp)+" = <b>"+eur(P)+"</b>","Ist: "+p.hi+" h · "+eur(p.s)+" + "+eur(p.mi)+" = <b>"+eur(I)+"</b>","Abweichung: "+eur(I)+" − "+eur(P)+" = <b>"+eur(A)+"</b> ("+(A>0?"teurer als geplant":"günstiger als geplant")+")","In Prozent: "+fmtF(A,2)+" / "+fmtF(P,2)+" · 100 = <b>"+fmtF(Q,2)+" %</b>"],note:"Ursachen der Abweichung analysieren und für künftige Vorkalkulationen nutzen (Lessons Learned)."}}},
+risiko:{title:"Risikoanalyse: erwarteter Schaden",points:5,make:function(){var o,v;do{o={i:shuffle([0,1,2,3,4,5]).slice(0,4),w:[0,0,0,0].map(function(){return ri(1,12)*5}),s:[0,0,0,0].map(function(){return ri(4,100)*500})};v=o.w.map(function(w,j){return w*o.s[j]/100});var mx=Math.max.apply(null,v)}while(v.filter(function(x){return x===mx}).length>1);return o},
+render:function(p){return{intro:"Für ein Projekt zur Einführung neuer Arbeitsplätze wurden vier Risiken bewertet.",given:tbl(["Risiko","Eintrittswahrscheinlichkeit","Schadenshöhe"],p.i.map(function(k,j){return[RN[k],p.w[j]+" %",eur(p.s[j])]})),subs:[{t:"a) Berechnen Sie für jedes Risiko den Risikowert (erwarteter Schaden).",pt:4},{t:"b) Welches Risiko sollte zuerst mit Maßnahmen behandelt werden?",pt:1}]}},
+solve:function(p){var v=p.w.map(function(w,j){return w*p.s[j]/100}),m=v.indexOf(Math.max.apply(null,v)),o=p.i.map(function(k){return RN[k]});return{ans:p.i.map(function(k,j){return{l:"a) "+RN[k],u:"€",v:v[j],tol:0.01}}).concat([{l:"b) zuerst behandeln",u:"",sel:o,v:o[m]}]),steps:p.i.map(function(k,j){return RN[k]+": "+p.w[j]+" % · "+eur(p.s[j])+" = <b>"+eur(v[j])+"</b>"}).concat(["Höchster Risikowert: <b>"+o[m]+"</b>"]),note:"Risikowert = Eintrittswahrscheinlichkeit · Schadenshöhe. Maßnahmen: vermeiden, vermindern, übertragen, akzeptieren."}}},
+stake:zuord({title:"Stakeholder und ihr Einfluss",n:5,pool:STK,opts:["Anteilseigner","Geschäftsleitung","Mitarbeitende","Kunden","Lieferanten","Betriebsrat","Behörden"],intro:"Für ein Projekt zur Automatisierung der Bestellprozesse werden die Stakeholder analysiert (vgl. IHK H 2022 c).",head:"Einfluss auf das Projekt:",task:"Ordnen Sie jedem Einfluss die Stakeholdergruppe zu.",note:"IHK-Lösung H 2022: Anteilseigner – Finanzierung, Mitarbeiter – Akzeptanz, Lieferanten – vollautomatisierte Bestellungen."}),
+support:zuord({title:"Support-Level zuordnen",n:5,pool:SUP,opts:LV,intro:"Ein Systemhaus organisiert seinen Support in drei Stufen (Katalog 1.03).",head:"Tätigkeiten:",task:"Ordnen Sie jede Tätigkeit dem Support-Level zu.",note:"First-Level löst Einfaches selbst, Second-Level sind Spezialisten, Third-Level Hersteller bzw. Entwickler."}),
+anfrage:zuord({title:"Störung, Serviceanfrage oder Problem?",n:5,pool:ANF,opts:["Störung","Serviceanfrage","Problem (Fehlerursache)"],intro:"Im Ticketsystem gehen verschiedene Meldungen ein.",head:"Meldungen:",task:"Ordnen Sie jede Meldung der passenden Art zu.",note:"Störung: schnell wiederherstellen. Problem: Ursache dauerhaft beseitigen. Serviceanfrage: Standardleistung."}),
+ticket:{title:"Ablauf des Störungsmanagements",points:5,make:function(){return{o:shuffle([0,1,2,3,4])}},
+render:function(p){return{intro:"Eine Störungsmeldung wird im Ticketsystem bearbeitet.",given:"Schritte (ungeordnet):<br>"+p.o.map(function(k,j){return(j+1)+". "+TST[k]}).join("<br>"),subs:[{t:"Bringen Sie die Schritte in die richtige Reihenfolge.",pt:5}]}},
+solve:function(p){var o=["1. Schritt","2. Schritt","3. Schritt","4. Schritt","5. Schritt"];return{ans:p.o.map(function(k){return{l:TST[k],u:"",sel:o,v:o[k]}}),steps:TST.map(function(s,i){return(i+1)+". <b>"+s+"</b>"}),note:"Der Bearbeitungsstatus im Ticket (neu, in Bearbeitung, gelöst, geschlossen) zeigt dem Kunden jederzeit den Stand."}}}
+};
+var TXT=[
+{id:"t_stake",title:"Stakeholder beschreiben",points:3,intro:"Die Package AG will ihre Abläufe bis hin zu vollautomatisierten Bestellungen bei Lieferanten verbessern. „Stakeholder“ beeinflussen die Machbarkeit von Projekten.",subs:[{t:"Beschreiben Sie drei Gruppen von Stakeholdern mit deren Einfluss auf das Projekt.",pt:3}],sol:"Lösungshinweis der IHK, je 1 P, z. B.: <b>Anteilseigner:</b> Bereitschaft zur Finanzierung des Projekts. <b>Mitarbeiter:</b> Akzeptanz des Projekts bei der Durchführung. <b>Lieferanten:</b> Realisierbarkeit vollautomatisierter Bestellungen (vgl. IHK H 2022 c)."},
+{id:"t_ext",title:"Externer Projektberater",points:5,intro:"In der Projektgruppe wird die Einbindung eines externen Projektberaters diskutiert.",subs:[{t:"Nennen Sie insgesamt fünf Vor- und/oder Nachteile, z. B. zwei Vorteile und drei Nachteile.",pt:5}],sol:"Lösungshinweis der IHK, je 1 P: <b>Vorteile:</b> mehr Erfahrung des externen Beraters aufgrund dessen Spezialisierung; geringere Zusatzbelastung des Personals; normkonforme Lösungen; höhere Methodenkompetenz; bessere Risikoeinschätzung. <b>Nachteile:</b> zusätzliche Kosten; Know-how außerhalb des Unternehmens; Abhängigkeit von externen Stellen; fehlende Kenntnisse über interne Abläufe und Strukturen; mehr Schnittstellen in der Kommunikation; zusätzlicher Aufwand mit Datenschutz, z. B. Zutrittskontrolle (vgl. IHK H 2022 d)."},
+{id:"t_krit",title:"Kritik am Ablauf der Störungsmeldungen",points:6,intro:"Störungsmeldungen müssen per E-Mail gesendet werden und werden in einer Tabellenkalkulation verwaltet. Einmal pro Woche, am Freitag, erfolgt die Arbeitsplanung. Das Serviceteam arbeitet montags bis freitags von 8 bis 17 Uhr.",subs:[{t:"a) Beschreiben Sie zwei Kritikpunkte an diesem Ablauf.",pt:4},{t:"b) Nennen Sie zwei geeignete Maßnahmen, um die Servicequalität zu verbessern.",pt:2}],sol:"<b>a)</b> je 2 P: Dringende Störungen werden unter Umständen erst nach der Planung am Freitag bearbeitet, es gibt keine sofortige Priorisierung. E-Mails können übersehen werden, Angaben sind uneinheitlich, der Kunde sieht keinen Bearbeitungsstatus. Die Tabellenkalkulation ist fehleranfällig und kaum von mehreren gleichzeitig nutzbar. Außerhalb der Servicezeit (abends, Wochenende) bekommt der Kunde keine Hilfe.<br><b>b)</b> je 1 P: Ticketsystem mit Webformular bzw. Kundenportal; tägliche bzw. sofortige Priorisierung; Hotline bzw. erweiterte Servicezeiten (24/7); Support-Level einführen; Wissensdatenbank bzw. Chatbot für Standardfragen (vgl. IHK H 2023 b, ohne offiziellen Lösungshinweis)."},
+{id:"t_level",title:"Support-Level erläutern",points:3,intro:"Ein Systemhaus führt einen dreistufigen Support ein.",subs:[{t:"Erläutern Sie die Aufgaben von First-, Second- und Third-Level-Support.",pt:3}],sol:"je 1 P: <b>First-Level:</b> erste Anlaufstelle, nimmt Anfragen an, erfasst Tickets, löst einfache und bekannte Probleme sofort, leitet sonst weiter. <b>Second-Level:</b> Spezialisten mit tieferem Fachwissen analysieren und lösen komplexere Probleme, z. B. per Fernwartung oder vor Ort. <b>Third-Level:</b> Hersteller bzw. Entwickler beheben Fehler im Produkt selbst, z. B. durch Patches."},
+{id:"t_ticket",title:"Vorteile eines Ticketsystems",points:4,intro:"Die Störungsmeldungen sollen künftig über ein Ticketsystem laufen.",subs:[{t:"Nennen Sie vier Vorteile eines Ticketsystems.",pt:4}],sol:"je 1 P: keine Meldung geht verloren; einheitliche Erfassung aller Angaben; Bearbeitungsstatus jederzeit sichtbar, auch für den Kunden; Priorisierung und Zuweisung an Bearbeiter; einfache Weiterleitung an Second- und Third-Level; Dokumentation und Wissensdatenbank; Auswertungen, z. B. Bearbeitungszeiten und häufige Fehler; Nachweis für SLA."},
+{id:"t_status",title:"Bearbeitungsstatus und Kundenkommunikation",points:4,intro:"Ein Kunde meldet eine Störung über das Kundenportal.",subs:[{t:"a) Nennen Sie drei mögliche Statuswerte eines Tickets.",pt:2},{t:"b) Beschreiben Sie zwei Informationen, die der Kunde während der Bearbeitung erhalten sollte.",pt:2}],sol:"<b>a)</b> z. B. neu, in Bearbeitung, wartet auf Rückmeldung des Kunden, weitergeleitet (eskaliert), gelöst, geschlossen (2 P für drei Werte).<br><b>b)</b> je 1 P: Eingangsbestätigung mit Ticketnummer; aktueller Status und Ansprechpartner; voraussichtliche Lösungszeit bzw. rechtzeitige Info bei Verzögerung; Erklärung der Lösung und Bitte um Bestätigung."},
+{id:"t_ki",title:"KI-Unterstützung im Support",points:4,intro:"Das Systemhaus überlegt, KI im Support einzusetzen.",subs:[{t:"Beschreiben Sie zwei Einsatzmöglichkeiten von KI im Support und nennen Sie zwei Risiken.",pt:4}],sol:"<b>Einsatz</b> (je 1 P): Chatbot beantwortet Standardfragen rund um die Uhr; Tickets werden automatisch kategorisiert, priorisiert und zugewiesen; KI schlägt Lösungen aus der Wissensdatenbank vor; Zusammenfassung langer Tickets.<br><b>Risiken</b> (je 1 P): falsche oder erfundene Antworten; Fehlklassifizierung; Datenschutz bei Kundendaten; unpersönlich, Kunden fühlen sich nicht ernst genommen; Ergebnisse müssen kontrolliert werden."},
+{id:"t_mach",title:"Machbarkeitsanalyse",points:4,intro:"Vor dem Start eines Projekts zur Neuausstattung von 40 Arbeitsplätzen soll die Machbarkeit geprüft werden.",subs:[{t:"Nennen Sie vier Aspekte, die bei einer Machbarkeitsanalyse geprüft werden, mit je einem Beispiel.",pt:4}],sol:"je 1 P: <b>wirtschaftlich:</b> reicht das Budget von z. B. 60.000 €? <b>technisch:</b> passt die neue Hardware zur vorhandenen Infrastruktur? <b>personell:</b> sind genug Techniker mit Know-how verfügbar? <b>zeitlich:</b> ist der Rollout bis zum Termin zu schaffen? <b>rechtlich:</b> Datenschutz, Lizenzen, Mitbestimmung des Betriebsrats."},
+{id:"t_kalk",title:"Vor- und Nachkalkulation",points:4,intro:"Für ein Projekt werden eine Vor- und eine Nachkalkulation erstellt.",subs:[{t:"Erläutern Sie den Unterschied und den Nutzen beider Kalkulationen.",pt:4}],sol:"<b>Vorkalkulation</b> (2 P): vor dem Projekt mit geplanten Mengen, Stunden und Preisen; dient der Preisfindung bzw. dem Angebot und der Prüfung, ob das Budget reicht.<br><b>Nachkalkulation</b> (2 P): nach dem Projekt mit den tatsächlichen Ist-Werten; Soll-Ist-Vergleich zeigt Abweichungen, deren Ursachen werden analysiert und für künftige Kalkulationen genutzt."},
+{id:"t_risk",title:"Risikoanalyse durchführen",points:4,intro:"Für ein Migrationsprojekt soll eine Risikoanalyse erstellt werden.",subs:[{t:"a) Beschreiben Sie das Vorgehen bei einer Risikoanalyse.",pt:2},{t:"b) Nennen Sie zwei Strategien zum Umgang mit Risiken mit je einem Beispiel.",pt:2}],sol:"<b>a)</b> Risiken erkennen (z. B. Datenverlust, Lieferverzug, Personalausfall), nach Eintrittswahrscheinlichkeit und Schadenshöhe bewerten (Risikowert = Wahrscheinlichkeit · Schaden), nach Wert sortieren, Maßnahmen festlegen und laufend überwachen (2 P).<br><b>b)</b> je 1 P: <b>vermeiden</b> (riskante Technik nicht einsetzen), <b>vermindern</b> (Backup vor der Migration, Zeitpuffer), <b>übertragen</b> (Versicherung, Vertragsstrafe mit dem Lieferanten), <b>akzeptieren</b> (geringe Risiken bewusst tragen)."},
+{id:"t_mig",title:"Kosten einer Migration",points:2,intro:"Ein Subunternehmer migriert 20 Postfächer. Er verlangt 130 €/h, eine Migration dauert im Schnitt zwei Stunden.",subs:[{t:"Berechnen Sie die Gesamtkosten der Migration.",pt:2}],sol:"20 · 2 h · 130 €/h = <b>5.200 €</b> (vgl. IHK H 2021 3ba)."}
+];
+var GORDER=["stdsatz","hotline","vorkalk","nachkalk","risiko","stake","support","anfrage","ticket"];
+var pData=store.get("pData",{});
+var pIn=store.get("pIn",{});
+var pSelf=store.get("pSelf",{});
+var pOpen=store.get("pOpen",{});
+function pSave(){store.set("pData",pData);store.set("pIn",pIn);store.set("pSelf",pSelf);store.set("pOpen",pOpen)}
+function ensure(k){if(!pData[k])pData[k]=GEN[k].make()}
+function inputVal(key){return pIn[key]===undefined?"":pIn[key]}
+function selfSel(id,max){var v=pSelf[id];var h='<div class="self"><b>Selbstbewertung:</b><select data-self="'+id+'"><option value="">– Punkte –</option>';for(var i=0;i<=max;i+=0.5){h+='<option value="'+i+'"'+(v!==undefined&&+v===i?" selected":"")+'>'+fmt(i,1)+' von '+max+'</option>'}return h+'</select></div>'}
+function pRender(){var L=$("pList"),h="",nr=1;GORDER.forEach(function(k){ensure(k);var g=GEN[k],p=pData[k],r=g.render(p),s=g.solve(p);h+='<div class="task" id="task_'+k+'"><h3>'+nr+++'. '+esc(g.title)+'<span>'+g.points+' Punkte</span></h3><p>'+r.intro+'</p><div class="given">'+r.given+'</div>';r.subs.forEach(function(sb,j){h+='<div class="sub"><span class="pt">'+sb.pt+' P</span>'+sb.t+'</div>'});h+='<textarea data-in="'+k+'_weg" placeholder="Lösungsweg / Notizen">'+esc(inputVal(k+"_weg"))+'</textarea>';s.ans.forEach(function(a,j){var key=k+"_a"+j;h+='<div class="ans'+(a.txt||(a.sel&&a.sel.some(function(o){return o.length>22}))?" wide":"")+'"><label for="in_'+key+'">'+esc(a.l)+'</label>';if(a.sel){h+='<select id="in_'+key+'" data-in="'+key+'"><option value="">wählen</option>'+a.sel.map(function(o){return'<option'+(inputVal(key)===o?" selected":"")+'>'+esc(o)+'</option>'}).join("")+'</select>'}else{h+='<input id="in_'+key+'" data-in="'+key+'" '+(a.txt?'spellcheck="false" autocapitalize="off"':'inputmode="decimal"')+' autocomplete="off" value="'+esc(inputVal(key))+'">'}h+='<span class="u">'+esc(a.u)+'</span></div>'});h+='<div class="row" style="margin-top:8px"><button class="btn" data-check="'+k+'">Ergebnisse prüfen</button><button class="btn sec" data-new="'+k+'">Neue Variante</button></div><div data-res="'+k+'"></div><details data-det="'+k+'"'+(pOpen[k]?" open":"")+'><summary>Musterlösung mit Lösungsweg</summary><ol class="steps">'+s.steps.map(function(x){return"<li>"+x+"</li>"}).join("")+'</ol><p><b>Ergebnisse:</b> '+s.ans.map(function(a){return esc(a.l)+": <b>"+(a.sel||a.txt?esc(a.v):a.u==="€"?fmtF(a.v,2):fmt(a.v,2))+" "+esc(a.u)+"</b>"}).join(" · ")+'</p><p class="stat">'+esc(s.note)+'</p></details>'+selfSel(k,g.points)+'</div>'});TXT.forEach(function(t){h+='<div class="task" id="task_'+t.id+'"><h3>'+nr+++'. '+esc(t.title)+'<span>'+t.points+' Punkte</span></h3><p>'+t.intro+'</p>';t.subs.forEach(function(sb,j){var key=t.id+"_"+j;h+='<div class="sub"><span class="pt">'+sb.pt+' P</span>'+esc(sb.t)+'</div><textarea data-in="'+key+'" placeholder="Ihre Antwort">'+esc(inputVal(key))+'</textarea>'});h+='<details data-det="'+t.id+'"'+(pOpen[t.id]?" open":"")+'><summary>Musterlösung und Bewertung</summary><p>'+t.sol+'</p></details>'+selfSel(t.id,t.points)+'</div>'});L.innerHTML=h;pSave();pSum()}
+function pCheck(k){var s=GEN[k].solve(pData[k]),ok=0;s.ans.forEach(function(a,j){var el=$("in_"+k+"_a"+j),val=el.value,good;if(a.chk){good=a.chk(val)}else if(a.sel){good=val===a.v}else{var n=parseNum(val);good=!isNaN(n)&&Math.abs(n-a.v)<=a.tol+1e-9}el.classList.remove("r","w");el.classList.add(good?"r":"w");if(good)ok++});document.querySelector('[data-res="'+k+'"]').innerHTML='<div class="fb '+(ok===s.ans.length?"r":"w")+'">'+ok+" von "+s.ans.length+" Ergebnissen richtig."+(ok===s.ans.length?" Prüfe noch deinen Lösungsweg in der Musterlösung.":" Vergleiche deinen Lösungsweg mit der Musterlösung.")+'</div>'}
+function pSum(){var max=0,got=0,rated=0,mr=0;GORDER.forEach(function(k){max+=GEN[k].points;if(pSelf[k]!==undefined&&pSelf[k]!==""){got+=+pSelf[k];rated++;mr+=GEN[k].points}});TXT.forEach(function(t){max+=t.points;if(pSelf[t.id]!==undefined&&pSelf[t.id]!==""){got+=+pSelf[t.id];rated++;mr+=t.points}});var tot=GORDER.length+TXT.length;$("pSum").innerHTML="Selbstbewertung: <b>"+fmt(got,1)+" von "+mr+" P</b> ("+rated+" von "+tot+" Aufgaben bewertet, gesamt "+max+" P)";if(!mr){$("pNote").textContent="";return}var pc=got/mr*100,n=pc>=92?1:pc>=81?2:pc>=67?3:pc>=50?4:pc>=30?5:6;$("pNote").innerHTML=fmt(pc,1)+" % → IHK-Note <b>"+n+"</b>"}
+$("pList").addEventListener("input",function(e){var k=e.target.dataset.in;if(k){pIn[k]=e.target.value;pSave()}});
+$("pList").addEventListener("change",function(e){var s=e.target.dataset.self;if(s!==undefined){pSelf[s]=e.target.value;pSave();pSum()}var k=e.target.dataset.in;if(k){pIn[k]=e.target.value;pSave()}});
+$("pList").addEventListener("toggle",function(e){var d=e.target.dataset&&e.target.dataset.det;if(d){pOpen[d]=e.target.open;pSave()}},true);
+$("pList").addEventListener("click",function(e){var c=e.target.dataset.check,n=e.target.dataset["new"];if(c)pCheck(c);if(n){pData[n]=GEN[n].make();Object.keys(pIn).forEach(function(x){if(x.indexOf(n+"_")===0)delete pIn[x]});delete pSelf[n];pOpen[n]=false;pSave();pRender();var el=$("task_"+n);if(el)el.scrollIntoView({block:"start"})}});
+$("pAllNew").addEventListener("click",function(){GORDER.forEach(function(k){pData[k]=GEN[k].make();Object.keys(pIn).forEach(function(x){if(x.indexOf(k+"_")===0)delete pIn[x]});delete pSelf[k];pOpen[k]=false});pSave();pRender()});
+$("pReset").addEventListener("click",function(){pIn={};pSelf={};pOpen={};pSave();pRender()});
+
+kRender();qRender();pRender();
+showTab(store.get("tab","zettel"));
+
+})();
+</script>
+</body>
+</html>

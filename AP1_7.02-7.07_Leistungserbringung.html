@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AP1 · FK07 Leistungserbringung und Auftragsabschluss (7.02–7.07)</title>
+<style>
+:root{--bg:#f4f6f9;--card:#fff;--ink:#1d2430;--mut:#5b6575;--line:#dde2ea;--acc:#1f5fbf;--acc2:#e8f0fc;--ok:#1d8a4e;--okb:#e5f5ec;--bad:#c0392b;--badb:#fbeaea;--warn:#a86400;--warnb:#fff4e0}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;font-size:16px}
+header{background:#14213d;color:#fff;padding:14px 16px 0}
+header h1{margin:0;font-size:1.15rem;font-weight:650}
+header p{margin:2px 0 10px;color:#c8d1e0;font-size:.85rem}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav button{flex:1 1 0;white-space:nowrap;background:transparent;border:0;color:#c8d1e0;padding:10px 14px;font-size:.95rem;border-bottom:3px solid transparent;cursor:pointer;font-weight:600}
+nav button.on{color:#fff;border-bottom-color:#7fb0ff}
+main{max-width:920px;margin:0 auto;padding:16px}
+section.tab{display:none}
+section.tab.on{display:block}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+h2{font-size:1.15rem;margin:0 0 10px}
+h3{font-size:1rem;margin:16px 0 6px}
+table{border-collapse:collapse;width:100%;font-size:.9rem;margin:8px 0}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#eef2f7}
+.tw{overflow-x:auto}
+.merk{background:var(--acc2);border-left:4px solid var(--acc);padding:8px 12px;border-radius:6px;margin:8px 0}
+.err{background:var(--badb);border-left:4px solid var(--bad);padding:8px 12px;border-radius:6px;margin:8px 0}
+.bsp{background:#f7f9fc;border:1px dashed #b9c4d6;padding:8px 12px;border-radius:6px;margin:8px 0;font-size:.93rem}
+code,.mono{font-family:ui-monospace,Consolas,monospace;font-size:.9em}
+.toc{display:flex;flex-wrap:wrap;gap:6px}
+.toc a{background:var(--acc2);color:var(--acc);text-decoration:none;padding:4px 10px;border-radius:14px;font-size:.85rem}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:9px 14px;font-size:.92rem;cursor:pointer;font-weight:600}
+.btn.sec{background:#e4e9f1;color:var(--ink)}
+.btn.ok{background:var(--ok)}
+.btn.bad{background:var(--bad)}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.stat{font-size:.88rem;color:var(--mut)}
+.bar{height:8px;background:#e4e9f1;border-radius:4px;overflow:hidden;margin:8px 0}
+.bar>i{display:block;height:100%;background:var(--ok);width:0}
+.flip{perspective:1200px;margin:12px 0;cursor:pointer;user-select:none}
+.flip .in{position:relative;min-height:210px;transition:transform .45s;transform-style:preserve-3d}
+.flip.turn .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px;padding:20px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:1.05rem;border:1px solid var(--line)}
+.flip .f{background:#fff;font-weight:650}
+.flip .b{background:#fffdf3;transform:rotateY(180deg)}
+.hint{font-size:.8rem;color:var(--mut);text-align:center}
+.q{font-weight:650;margin-bottom:10px}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:6px 0;font-size:.95rem;cursor:pointer;color:var(--ink)}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt.r{background:var(--okb);border-color:var(--ok)}
+.opt.w{background:var(--badb);border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.fb{margin-top:10px;padding:10px 12px;border-radius:8px;font-size:.93rem}
+.fb.r{background:var(--okb)}
+.fb.w{background:var(--badb)}
+.task{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+.task h3{margin-top:0;display:flex;justify-content:space-between;gap:10px}
+.task h3 span{white-space:nowrap;color:var(--mut);font-weight:600}
+.given{background:#f7f9fc;border-radius:8px;padding:8px 12px;margin:8px 0;font-size:.93rem}
+.sub{margin:10px 0}
+.sub .pt{float:right;color:var(--mut);font-size:.85rem;margin-left:8px}
+textarea{width:100%;min-height:80px;border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit;font-size:.93rem;resize:vertical}
+.ans{display:grid;grid-template-columns:1fr 190px 40px;gap:6px;align-items:center;margin:4px 0;font-size:.92rem}
+.ans input,.ans select{padding:7px 8px;border:1px solid var(--line);border-radius:6px;font:inherit;width:100%}
+.ans input.r,.ans select.r{border-color:var(--ok);background:var(--okb)}
+.ans input.w,.ans select.w{border-color:var(--bad);background:var(--badb)}
+.ans .u{color:var(--mut);font-size:.85rem}
+.ans.wide{grid-template-columns:1fr 2fr 40px}
+.con{background:#0f172a;color:#e2e8f0;font-family:ui-monospace,Consolas,monospace;font-size:.72rem;white-space:pre-wrap;overflow-wrap:anywhere;padding:10px;border-radius:6px;margin:4px 0;line-height:1.4}
+.mono{font-family:ui-monospace,Consolas,monospace;word-break:break-all}
+details{margin-top:10px;border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:#fcfcfd}
+details summary{cursor:pointer;font-weight:650;color:var(--acc)}
+.steps{margin:8px 0;padding-left:20px;overflow-wrap:anywhere}
+.task details p{overflow-wrap:anywhere}
+.steps li{margin:4px 0}
+.self{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:.9rem}
+.self select{padding:6px;border-radius:6px;border:1px solid var(--line);font:inherit}
+.sumbox{position:sticky;bottom:0;background:#14213d;color:#fff;border-radius:10px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:10px}
+.pill{display:inline-block;padding:2px 8px;border-radius:10px;font-size:.78rem;font-weight:650;background:var(--warnb);color:var(--warn)}
+@media (max-width:560px){nav button{padding:10px 6px;font-size:.86rem}.sumbox{padding:8px 12px;font-size:.85rem}main{padding:10px}.box,.task{padding:12px}.ans{grid-template-columns:1fr 1fr;}.ans .u{grid-column:2}.ans.wide{grid-template-columns:1fr}.ans.wide .u{display:none}th,td{padding:5px}}
+</style>
+</head>
+<body>
+<header>
+<h1>AP1 · Kategorien 7.02 bis 7.07 – Ziele, Leistungserbringung, Organisation, Veränderung, Übergabe, Bewertung</h1>
+<p>Fragenkomplex 07 · in 3 von 7 Prüfungen · 21 Punkte gesamt · Remote/Vor Ort, Homeoffice, Change, Schulungsformen, Organisation, Vollmachten, Abnahme, Soll-Ist</p>
+<nav id="nav">
+<button data-t="zettel" class="on">Lernzettel</button>
+<button data-t="karten">Lernkarten</button>
+<button data-t="quiz">Quiz</button>
+<button data-t="pruef">Prüfungsaufgaben</button>
+</nav>
+</header>
+<main>
+
+<section class="tab on" id="zettel">
+<div class="box">
+<h2>Worum geht es?</h2>
+<p><b>Katalog 7.02 bis 7.07</b> (Verträge 7.01 haben eine eigene Seite):</p>
+<ul><li><b>7.02</b> Zielsetzungen des Unternehmens dem Leitbild entnehmen: ökonomisch, ökologisch, sozial</li><li><b>7.03</b> Umsetzungsvarianten der Leistungserbringung: vor Ort gegen Remote, Ticketsystem, Kundenvorgaben (Termin, Erfüllungsort, technische Voraussetzungen, Hersteller, Budget)</li><li><b>7.04</b> Aufbauorganisation: Einlinien-, Mehrliniensystem, Matrixorganisation, Handlungs- und Entscheidungsspielräume, Vollmachten</li><li><b>7.05</b> Veränderungsprozesse begleiten: Chancen betonen, Veränderungsschritte, Mitarbeitende einbeziehen (Blended Learning, Multiplikatoren), Promotoren, Bremser, Skeptiker, Widerständler, Ursachen von Widerständen</li><li><b>7.06</b> Leistungsübergabe und Einweisungen: Abnahmeprotokoll, Mängelarten (Schlechtleistung, Falschlieferung, Minderlieferung)</li><li><b>7.07</b> Leistungserbringung bewerten: Soll-Ist-Vergleich, Abweichungsanalyse, Nachkalkulation, Lessons Learned, Nachfolgeaufträge</li></ul>
+<div class="tw"><table>
+<tr><th>Prüfung</th><th>Was gefragt wurde</th><th>Punkte</th></tr>
+<tr><td>Herbst 2021</td><td>Remote- gegen Vor-Ort-Wartung (7.03), Schulungsformen für eine neue Software-Suite (7.05)</td><td>10</td></tr>
+<tr><td>Herbst 2023</td><td>Vor- und Nachteile von Homeoffice für die Beschäftigten (7.03)</td><td>4</td></tr>
+<tr><td>Frühjahr 2026</td><td>Wirtschaftliche Vorteile eines besseren Ablaufs (7.02), englischer Text zu Change Management, Sofortumstellung gegen Parallelbetrieb (7.05)</td><td>7</td></tr>
+</table></div>
+<div class="merk">7.04, 7.06 und 7.07 wurden bisher nie gefragt, stehen aber im Katalog. Hier reicht solides Grundwissen.</div>
+<div class="toc">
+<a href="#z-ziel">Leitbild und Ziele</a><a href="#z-remote">Vor Ort oder Remote</a><a href="#z-vorg">Kundenvorgaben</a><a href="#z-orga">Aufbauorganisation</a><a href="#z-voll">Vollmachten</a><a href="#z-change">Veränderungsprozesse</a><a href="#z-schul">Qualifizierung</a><a href="#z-rollen">Rollen und Widerstände</a><a href="#z-uebergabe">Abnahme und Mängel</a><a href="#z-bew">Bewertung</a><a href="#z-fehler">Typische Fehler</a>
+</div>
+</div>
+
+<div class="box" id="z-ziel">
+<h2>1. Leitbild und Unternehmensziele (7.02)</h2>
+<p>Das <b>Leitbild</b> beschreibt Selbstverständnis, Werte und Grundsätze eines Unternehmens. Aus ihm lassen sich Ziele ableiten.</p>
+<div class="tw"><table>
+<tr><th>Dimension</th><th>Beispiele</th></tr>
+<tr><td>ökonomisch</td><td>Umsatz, Gewinn, Marktanteil, Kostensenkung, Liquidität</td></tr>
+<tr><td>ökologisch</td><td>Ressourcenschonung, Energie sparen, Recycling, CO₂ senken, Nachhaltigkeit</td></tr>
+<tr><td>sozial</td><td>gute Arbeitsbedingungen, faire Bezahlung, Weiterbildung, Gesundheit, Vereinbarkeit von Familie und Beruf</td></tr>
+</table></div>
+<p><b>Zielharmonie:</b> ein Ziel fördert das andere (Strom sparen senkt Kosten). <b>Zielkonflikt:</b> ein Ziel behindert das andere (teurere, recycelbare Geräte schmälern kurzfristig den Gewinn).</p>
+<div class="bsp"><b>F 2026 3bb (2 P):</b> Wirtschaftliche Vorteile eines besseren Ablaufs der An- und Ablieferungen, z. B. kürzere Wartezeiten der LKW und damit geringere Kosten, weniger Personalaufwand an der Rampe, mehr Lieferungen pro Tag, pünktlichere Kunden und weniger Vertragsstrafen. (Kein offizieller Lösungshinweis.)</div>
+</div>
+
+<div class="box" id="z-remote">
+<h2>2. Leistungserbringung vor Ort oder Remote (7.03)</h2>
+<div class="tw"><table>
+<tr><th></th><th>Remote (Fernwartung)</th><th>Vor Ort</th></tr>
+<tr><td>Vorteile</td><td>schnelle Reaktion, keine Anfahrt, geringere Kosten, auch außerhalb der Öffnungszeiten, mehrere Kunden nacheinander</td><td>Hardware tauschen und Kabel prüfen möglich, persönlicher Kontakt, Einweisung direkt am Gerät, keine Internetverbindung nötig</td></tr>
+<tr><td>Nachteile</td><td>Hardwaredefekte nicht behebbar, braucht funktionierende Netzverbindung, Sicherheits- und Datenschutzrisiken beim Zugriff, Kunde muss Zugriff freigeben</td><td>Fahrtzeit und Fahrtkosten, längere Reaktionszeit, Terminabstimmung nötig</td></tr>
+</table></div>
+<div class="bsp"><b>H 2021 3c (4 P):</b> zwei Vor- und zwei Nachteile der Remote- gegenüber der Vor-Ort-Wartung, z. B. Vorteile: keine Anfahrtskosten, schnellere Hilfe; Nachteile: Hardwarefehler nicht lösbar, Risiko beim Fernzugriff auf Patientendaten.</div>
+<div class="tw"><table>
+<tr><th>Homeoffice für Beschäftigte (H 2023 2d, 4 P)</th></tr>
+<tr><td><b>Vorteile:</b> kein Arbeitsweg, Zeit- und Kostenersparnis; flexiblere Zeiteinteilung, bessere Vereinbarkeit von Familie und Beruf; ruhigeres, konzentriertes Arbeiten.<br><b>Nachteile:</b> weniger Kontakt zu Kollegen, Gefühl der Isolation; Arbeit und Freizeit verschwimmen, ständige Erreichbarkeit; ergonomischer Arbeitsplatz und Technik zu Hause nötig, ggf. eigene Kosten (Strom, Raum).</td></tr>
+</table></div>
+</div>
+
+<div class="box" id="z-vorg">
+<h2>3. Kundenvorgaben und Ticketsystem (7.03)</h2>
+<div class="tw"><table>
+<tr><th>Vorgabe</th><th>Bedeutung für die Umsetzung</th></tr>
+<tr><td>Termin und Erfüllungsort</td><td>wann und wo die Leistung erbracht wird, z. B. nur außerhalb der Öffnungszeiten, an mehreren Standorten</td></tr>
+<tr><td>technische Voraussetzungen</td><td>vorhandenes Betriebssystem, Netzwerk, Schnittstellen müssen passen</td></tr>
+<tr><td>Hersteller</td><td>Kunde wünscht bestimmte Marken, z. B. wegen Rahmenvertrag oder einheitlicher Wartung</td></tr>
+<tr><td>Budget</td><td>Lösung muss im vorgegebenen Kostenrahmen bleiben</td></tr>
+</table></div>
+<p>Das <b>Ticketsystem</b> dokumentiert Aufträge und Störungen und zeigt den Bearbeitungsstatus (Details auf der Seite 1.02/1.03).</p>
+</div>
+
+<div class="box" id="z-orga">
+<h2>4. Aufbauorganisation (7.04)</h2>
+<div class="tw"><table>
+<tr><th>System</th><th>Merkmal</th><th>Vorteile</th><th>Nachteile</th></tr>
+<tr><td>Einliniensystem</td><td>jede Stelle hat genau einen Vorgesetzten, Dienstweg</td><td>klare Zuständigkeiten und Weisungen</td><td>lange Wege, Überlastung der Leitung, unflexibel</td></tr>
+<tr><td>Mehrliniensystem</td><td>mehrere fachlich spezialisierte Vorgesetzte für eine Stelle</td><td>kurze Wege, Fachwissen der Spezialisten</td><td>widersprüchliche Anweisungen, Kompetenzkonflikte</td></tr>
+<tr><td>Matrixorganisation</td><td>zwei Leitungsebenen überlagern sich, z. B. Abteilung und Projekt bzw. Produkt</td><td>Spezialisierung und Teamarbeit, flexibel für Projekte</td><td>hoher Abstimmungsbedarf, Konflikte zwischen den Leitungen</td></tr>
+</table></div>
+<p><b>Handlungs- und Entscheidungsspielraum:</b> legt fest, was eine Stelle selbst entscheiden darf, z. B. Bestellungen bis 1.000 €. Darüber muss die nächste Ebene zustimmen.</p>
+</div>
+
+<div class="box" id="z-voll">
+<h2>5. Vollmachten (7.04)</h2>
+<div class="tw"><table>
+<tr><th>Vollmacht</th><th>Umfang</th><th>Zeichnung</th></tr>
+<tr><td>Einzelvollmacht</td><td>ein einzelnes Geschäft</td><td>i. A.</td></tr>
+<tr><td>Artvollmacht</td><td>eine bestimmte Art von Geschäften regelmäßig, z. B. Einkauf bis 5.000 €</td><td>i. A. bzw. i. V.</td></tr>
+<tr><td>Allgemeine Handlungsvollmacht</td><td>alle gewöhnlichen Geschäfte des Betriebs; für Grundstücke, Darlehen, Wechsel und Prozesse ist eine besondere Befugnis nötig</td><td>i. V.</td></tr>
+<tr><td>Prokura</td><td>alle gewöhnlichen und außergewöhnlichen Geschäfte eines Handelsgewerbes; wird ins Handelsregister eingetragen; nicht z. B. Bilanz unterschreiben, Prokura erteilen, Grundstücke verkaufen ohne besondere Befugnis</td><td>ppa.</td></tr>
+</table></div>
+</div>
+
+<div class="box" id="z-change">
+<h2>6. Veränderungsprozesse begleiten (7.05)</h2>
+<ul><li><b>Motiviert herangehen, Chancen betonen:</b> Nutzen für die Mitarbeitenden zeigen, z. B. weniger Routinearbeit.</li><li><b>Veränderungsschritte erkennen und darstellen:</b> Ist-Zustand, Ziel, Zwischenschritte und Zeitplan offen kommunizieren.</li><li><b>Mitarbeitende einbeziehen:</b> früh informieren, Meinungen einholen, mitgestalten lassen, qualifizieren.</li></ul>
+<div class="tw"><table>
+<tr><th>Umstellung</th><th>Vorteil</th><th>Nachteil</th></tr>
+<tr><td>Sofortumstellung (Stichtag)</td><td>schnell, keine Doppelarbeit</td><td>bei Fehlern kein Rückgriff auf das alte System, hohes Ausfallrisiko</td></tr>
+<tr><td>Parallelbetrieb</td><td>altes System als Rückfallebene, Ergebnisse vergleichbar</td><td>Doppelarbeit, höhere Kosten</td></tr>
+<tr><td>Stufenweise bzw. Pilotbetrieb</td><td>Fehler früh in kleinem Rahmen erkennen</td><td>dauert länger, Schnittstellen zwischen alt und neu</td></tr>
+</table></div>
+<div class="bsp"><b>F 2026 3ea (3 P):</b> Laut englischem Text ist Change Management nützlich bei Umstrukturierungen, beim Umverteilen oder Neudefinieren von Ressourcen, beim Aktualisieren oder Verbessern von Geschäftsprozessen und Systemen und beim Einführen oder Aktualisieren digitaler Technik.<br><b>3eb (2 P):</b> Nachteil der Sofortumstellung gegenüber dem Parallelbetrieb: Treten Fehler im neuen System auf, gibt es kein funktionierendes altes System mehr, die Warenerfassung kann ausfallen. (Kein offizieller Lösungshinweis.)</div>
+</div>
+
+<div class="box" id="z-schul">
+<h2>7. Mitarbeiterqualifizierung (7.05)</h2>
+<div class="tw"><table>
+<tr><th>Form</th><th>Beschreibung</th><th>Vorteil</th><th>Nachteil</th></tr>
+<tr><td>Schulung am Arbeitsplatz</td><td>Trainer zeigt die Funktionen direkt am eigenen PC</td><td>praxisnah, individuell</td><td>zeitaufwendig, teuer</td></tr>
+<tr><td>Webinar</td><td>Live-Online-Seminar mit vielen Teilnehmenden</td><td>keine Reise, Rückfragen im Chat</td><td>feste Zeit, wenig individuelle Betreuung</td></tr>
+<tr><td>Video-Tutorial</td><td>aufgezeichnete Anleitungen</td><td>jederzeit und beliebig oft</td><td>keine Rückfragen möglich</td></tr>
+<tr><td>Multiplikatoren-Schulung</td><td>einige werden intensiv geschult und geben ihr Wissen weiter</td><td>günstig, Ansprechpartner im Team (Key-User)</td><td>Qualität hängt vom Multiplikator ab</td></tr>
+<tr><td>Blended Learning</td><td>Mischung aus Online-Lernen und Präsenzschulung</td><td>flexibel und trotzdem persönlich</td><td>Planungsaufwand, Selbstdisziplin nötig</td></tr>
+</table></div>
+<div class="bsp"><b>H 2021 3d (6 P):</b> Drei der vier Möglichkeiten (Schulung am Arbeitsplatz, Webinare, Video-Tutorien, Multiplikatoren-Schulung) beschreiben, je 2 P für Beschreibung und Merkmal, wie in der Tabelle.</div>
+</div>
+
+<div class="box" id="z-rollen">
+<h2>8. Rollen und Widerstände im Wandel (7.05)</h2>
+<div class="tw"><table>
+<tr><th>Rolle</th><th>Verhalten</th><th>Umgang</th></tr>
+<tr><td>Promotor</td><td>unterstützt aktiv, begeistert andere</td><td>als Multiplikator einsetzen</td></tr>
+<tr><td>Skeptiker</td><td>äußert offen Zweifel, will Argumente</td><td>informieren, Nutzen belegen, Fragen ernst nehmen</td></tr>
+<tr><td>Bremser</td><td>stimmt scheinbar zu, verzögert aber verdeckt</td><td>Bedenken aktiv erfragen, verbindliche Absprachen</td></tr>
+<tr><td>Widerständler</td><td>lehnt offen ab, bringt andere dagegen auf</td><td>Gespräch über Ursachen, einbeziehen, notfalls Führung</td></tr>
+</table></div>
+<div class="tw"><table>
+<tr><th>Ursache für Widerstand</th><th>Beispiel</th><th>Gegenmaßnahme</th></tr>
+<tr><td>Angst vor Kompetenzverlust</td><td>Experte für das alte System fürchtet, nicht mehr gebraucht zu werden</td><td>neue Rolle anbieten, als Key-User einbinden</td></tr>
+<tr><td>Wissenslücken</td><td>weiß nicht, wie das neue System funktioniert oder warum es kommt</td><td>informieren, schulen</td></tr>
+<tr><td>Persönliche Historie</td><td>schlechte Erfahrungen mit früheren Umstellungen</td><td>ernst nehmen, Unterschiede zeigen, schrittweise vorgehen</td></tr>
+</table></div>
+</div>
+
+<div class="box" id="z-uebergabe">
+<h2>9. Leistungsübergabe, Abnahme und Mängel (7.06)</h2>
+<p><b>Inhalt des Abnahmeprotokolls:</b> Datum, Ort, Teilnehmende; Auftrag bzw. Vertragsbezug; abgenommene Leistungen und Geräte (mit Seriennummern); durchgeführte Tests und Ergebnisse; festgestellte Mängel mit Frist zur Beseitigung; Vorbehalte; erfolgte Einweisung; Erklärung der Abnahme; Unterschriften beider Seiten.</p>
+<p><b>Einweisung planen:</b> Zielgruppe, Inhalte, Zeit, Ort, Unterlagen (Kurzanleitung), Teilnahme dokumentieren.</p>
+<div class="tw"><table>
+<tr><th>Mängelart</th><th>Bedeutung</th><th>Beispiel</th></tr>
+<tr><td>Schlechtleistung</td><td>Ware bzw. Leistung hat Fehler in der Beschaffenheit</td><td>Monitor mit Pixelfehlern, Software stürzt ab</td></tr>
+<tr><td>Falschlieferung</td><td>andere Ware als bestellt</td><td>8-Port- statt 24-Port-Switch</td></tr>
+<tr><td>Minderlieferung</td><td>zu geringe Menge</td><td>18 statt 20 Notebooks</td></tr>
+</table></div>
+</div>
+
+<div class="box" id="z-bew">
+<h2>10. Leistungserbringung bewerten (7.07)</h2>
+<div class="tw"><table>
+<tr><th>Instrument</th><th>Inhalt</th></tr>
+<tr><td>Soll-Ist-Vergleich</td><td>geplante und tatsächliche Kosten, Zeiten und Ergebnisse gegenüberstellen</td></tr>
+<tr><td>Abweichungsanalyse</td><td>Ursachen der Abweichungen suchen, z. B. Mehrstunden durch unklare Anforderungen, Preissteigerung</td></tr>
+<tr><td>Nachkalkulation</td><td>tatsächliche Kosten des Auftrags ermitteln, Gewinn bzw. Verlust erkennen</td></tr>
+<tr><td>Lessons Learned</td><td>was lief gut, was schlecht, was machen wir künftig anders; dokumentieren und weitergeben</td></tr>
+<tr><td>Nachfolgeaufträge</td><td>Wartungsvertrag, Schulungen, Erweiterungen, Austausch nach Nutzungsdauer anbieten</td></tr>
+</table></div>
+<div class="merk">Abweichung = Ist − Soll; Abweichung in % = (Ist − Soll) / Soll · 100. Positiv heißt teurer bzw. länger als geplant.</div>
+</div>
+
+<div class="box" id="z-fehler">
+<h2>11. Typische Fehler und Prüfungstipps</h2>
+<div class="err">Bei Remote-Wartung nur Vorteile nennen: Gefragt sind meist Vor- und Nachteile, jeweils mit Bezug zur Situation.</div>
+<div class="err">Bei Homeoffice die Sicht des Unternehmens statt der Beschäftigten nennen.</div>
+<div class="err">Matrixorganisation mit Mehrliniensystem verwechseln: In der Matrix überlagern sich zwei Dimensionen (Funktion und Projekt).</div>
+<div class="err">Skeptiker und Widerständler gleichsetzen: Der Skeptiker ist gesprächsbereit.</div>
+<div class="err">Minderlieferung als Falschlieferung bezeichnen.</div>
+<div class="merk">Bei Schulungsformen immer Beschreibung plus Vor- oder Nachteil nennen, das bringt die vollen 2 Punkte je Form.</div>
+</div>
+</section>
+
+
+<section class="tab" id="karten">
+<div class="box">
+<div class="row" style="justify-content:space-between">
+<div class="stat" id="kStat"></div>
+<div class="row">
+<button class="btn sec" id="kMix">Mischen</button>
+<button class="btn sec" id="kWrong">Nur „nicht gewusst“</button>
+<button class="btn sec" id="kAll">Alle Karten</button>
+<button class="btn sec" id="kReset">Zurücksetzen</button>
+</div>
+</div>
+<div class="bar"><i id="kBar"></i></div>
+<div class="flip" id="kCard"><div class="in"><div class="f" id="kF"></div><div class="b" id="kB"></div></div></div>
+<p class="hint">Karte antippen zum Umdrehen</p>
+<div class="row" style="justify-content:center">
+<button class="btn sec" id="kPrev">◀</button>
+<button class="btn bad" id="kNo">Nicht gewusst</button>
+<button class="btn ok" id="kYes">Gewusst</button>
+<button class="btn sec" id="kNext">▶</button>
+</div>
+</div>
+</section>
+
+<section class="tab" id="quiz">
+<div class="box">
+<div class="row" style="justify-content:space-between">
+<div class="stat" id="qStat"></div>
+<div class="row">
+<button class="btn sec" id="qWrong">Falsche wiederholen</button>
+<button class="btn sec" id="qNew">Neu starten (gemischt)</button>
+</div>
+</div>
+<div class="bar"><i id="qBar"></i></div>
+<div id="qBox"></div>
+<div class="row" style="justify-content:flex-end;margin-top:10px"><button class="btn" id="qNext">Weiter</button></div>
+</div>
+</section>
+
+<section class="tab" id="pruef">
+<div class="box">
+<h2>Prüfungsaufgaben im IHK-Stil</h2>
+<p class="stat">Die Aufgaben 1 bis 10 bekommen bei jedem Klick auf „Neue Variante“ andere Daten und Fälle. Trage deine Ergebnisse ein, prüfe sie, klappe dann die Musterlösung auf und bewerte dich selbst. Alles wird im Browser gespeichert.</p>
+<div class="row"><button class="btn sec" id="pAllNew">Alle Aufgaben 1 bis 10 neu</button><button class="btn sec" id="pReset">Eingaben und Bewertung löschen</button></div>
+</div>
+<div id="pList"></div>
+<div class="sumbox"><div id="pSum"></div><div id="pNote"></div></div>
+</section>
+</main>
+
+<script>
+(function(){
+var store={get:function(k,d){try{var v=localStorage.getItem("ap1_702_"+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set:function(k,v){try{localStorage.setItem("ap1_702_"+k,JSON.stringify(v))}catch(e){}},del:function(k){try{localStorage.removeItem("ap1_702_"+k)}catch(e){}}};
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function rnd(x,d){var f=Math.pow(10,d);return Math.round((x+(x>=0?1:-1)*1e-9)*f)/f}
+function fmt(x,d){if(d===undefined)d=2;return Number(x).toLocaleString("de-DE",{minimumFractionDigits:0,maximumFractionDigits:d})}
+function fmtF(x,d){return Number(x).toLocaleString("de-DE",{minimumFractionDigits:d,maximumFractionDigits:d})}
+function parseNum(s){s=String(s).trim().replace(/\s/g,"").replace(/[^\d,.\-]/g,"");if(!s)return NaN;if(s.indexOf(",")>=0){s=s.replace(/\./g,"").replace(",",".")}else if(/^-?\d{1,3}(\.\d{3})+$/.test(s)){s=s.replace(/\./g,"")}return parseFloat(s)}
+
+var tabs=document.querySelectorAll("#nav button");
+function showTab(t){tabs.forEach(function(b){b.classList.toggle("on",b.dataset.t===t)});document.querySelectorAll("section.tab").forEach(function(s){s.classList.toggle("on",s.id===t)});store.set("tab",t);window.scrollTo(0,0)}
+tabs.forEach(function(b){b.addEventListener("click",function(){showTab(b.dataset.t)})});
+
+var CARDS=[
+["Leitbild","Beschreibt Selbstverständnis, Werte und Grundsätze eines Unternehmens, aus ihm werden Ziele abgeleitet"],
+["Ökonomische Ziele","Umsatz, Gewinn, Marktanteil, Kostensenkung"],
+["Ökologische Ziele","Ressourcenschonung, Energie sparen, Recycling, CO₂ senken"],
+["Soziale Ziele","Gute Arbeitsbedingungen, faire Bezahlung, Weiterbildung, Gesundheit"],
+["Zielharmonie","Ein Ziel fördert das andere, z. B. Strom sparen senkt Kosten"],
+["Zielkonflikt","Ein Ziel behindert das andere, z. B. teure recycelbare Geräte senken den Gewinn"],
+["F 2026 3bb: Wirtschaftliche Vorteile eines besseren Lieferablaufs","Kürzere Standzeiten, weniger Kosten und Personal, mehr Lieferungen, weniger Vertragsstrafen"],
+["Vorteile Remote-Wartung","Keine Anfahrt, schnell, günstiger, auch außerhalb der Öffnungszeiten"],
+["Nachteile Remote-Wartung","Keine Hardwarereparatur, braucht Netzverbindung, Sicherheits- und Datenschutzrisiko"],
+["Vorteile Vor-Ort-Service","Hardware tauschen, Kabel prüfen, persönlicher Kontakt, Einweisung am Gerät"],
+["Nachteile Vor-Ort-Service","Fahrtzeit und -kosten, längere Reaktionszeit, Terminabstimmung"],
+["H 2023 2d: Vorteile Homeoffice für Beschäftigte","Kein Arbeitsweg, flexible Zeiteinteilung, Familie und Beruf vereinbar"],
+["H 2023 2d: Nachteile Homeoffice für Beschäftigte","Isolation, Arbeit und Freizeit verschwimmen, eigene Kosten und Ausstattung"],
+["Kundenvorgaben bei der Leistungserbringung","Termin und Erfüllungsort, technische Voraussetzungen, Hersteller, Budget"],
+["Einliniensystem","Jede Stelle hat genau einen Vorgesetzten, Dienstweg"],
+["Vorteil Einliniensystem","Klare Zuständigkeiten und Weisungen"],
+["Nachteil Einliniensystem","Lange Wege, Überlastung der Leitung, unflexibel"],
+["Mehrliniensystem","Mehrere fachlich spezialisierte Vorgesetzte für eine Stelle"],
+["Nachteil Mehrliniensystem","Widersprüchliche Anweisungen, Kompetenzkonflikte"],
+["Matrixorganisation","Zwei Leitungsdimensionen überlagern sich, z. B. Abteilung und Projekt"],
+["Vorteil Matrixorganisation","Spezialisierung und Teamarbeit, flexibel für Projekte"],
+["Nachteil Matrixorganisation","Hoher Abstimmungsbedarf, Konflikte zwischen zwei Vorgesetzten"],
+["Handlungs- und Entscheidungsspielraum","Was eine Stelle selbst entscheiden darf, z. B. Bestellungen bis 1.000 €"],
+["Einzelvollmacht","Berechtigt zu einem einzelnen Geschäft"],
+["Artvollmacht","Berechtigt regelmäßig zu einer bestimmten Art von Geschäften"],
+["Allgemeine Handlungsvollmacht","Alle gewöhnlichen Geschäfte des Betriebs, Zeichnung i. V."],
+["Prokura","Alle gewöhnlichen und außergewöhnlichen Geschäfte, Eintrag ins Handelsregister, Zeichnung ppa."],
+["Was darf ein Prokurist nicht?","Z. B. Bilanz unterschreiben, Prokura erteilen, Grundstücke ohne besondere Befugnis verkaufen"],
+["Veränderungen begleiten: drei Grundsätze","Chancen betonen, Veränderungsschritte darstellen, Mitarbeitende einbeziehen"],
+["Sofortumstellung","Stichtag, schnell, aber keine Rückfallebene bei Fehlern"],
+["Parallelbetrieb","Alt und neu laufen gleichzeitig, sicher, aber Doppelarbeit und Kosten"],
+["F 2026 3eb: Nachteil Sofortumstellung","Bei Fehlern im neuen System kein altes System als Rückfallebene"],
+["F 2026 3ea: Wann ist Change Management nützlich?","Umstrukturierung, Ressourcen umverteilen, Prozesse und Systeme verbessern, digitale Technik einführen"],
+["Schulung am Arbeitsplatz","Trainer am eigenen PC, praxisnah, aber zeitaufwendig"],
+["Webinar","Live-Online-Seminar, keine Reise, Fragen im Chat, feste Zeit"],
+["Video-Tutorial","Aufgezeichnet, jederzeit wiederholbar, keine Rückfragen"],
+["Multiplikatoren-Schulung","Einige werden geschult und geben ihr Wissen weiter, Key-User als Ansprechpartner"],
+["Blended Learning","Mischung aus Online-Lernen und Präsenzschulung"],
+["Promotor","Unterstützt die Veränderung aktiv und begeistert andere"],
+["Skeptiker","Zweifelt offen, will Argumente, ist gesprächsbereit"],
+["Bremser","Stimmt scheinbar zu, verzögert aber verdeckt"],
+["Widerständler","Lehnt die Veränderung offen ab"],
+["Ursachen von Widerständen laut Katalog","Angst vor Kompetenzverlust, Wissenslücken, persönliche Historie"],
+["Gegenmittel bei Wissenslücken","Informieren und schulen"],
+["Gegenmittel bei Angst vor Kompetenzverlust","Einbinden, neue Rolle anbieten, z. B. als Key-User"],
+["Inhalte eines Abnahmeprotokolls","Datum, Teilnehmende, Leistungen, Tests, Mängel mit Frist, Einweisung, Abnahmeerklärung, Unterschriften"],
+["Schlechtleistung","Ware oder Leistung mit Fehlern in der Beschaffenheit"],
+["Falschlieferung","Andere Ware als bestellt"],
+["Minderlieferung","Zu geringe Menge geliefert"],
+["Soll-Ist-Vergleich","Geplante und tatsächliche Werte gegenüberstellen"],
+["Abweichungsanalyse","Ursachen der Abweichungen ermitteln"],
+["Lessons Learned","Was lief gut, was schlecht, was machen wir künftig anders – dokumentiert"],
+["Nachfolgeaufträge","Wartungsvertrag, Schulungen, Erweiterungen, Austausch nach Nutzungsdauer"],
+["Formel Abweichung in Prozent","(Ist − Soll) / Soll · 100"]
+];
+var kDone=store.get("kDone",{});
+var kOrder=store.get("kOrder",null);
+var kPos=store.get("kPos",0);
+var kMode=store.get("kMode","all");
+function kInit(){var ids=CARDS.map(function(c,i){return i});if(kMode==="wrong"){ids=ids.filter(function(i){return kDone[i]==="n"})}if(!kOrder||kOrder.length!==ids.length||kOrder.some(function(i){return ids.indexOf(i)<0})){kOrder=ids}if(kPos>=kOrder.length)kPos=0}
+function kSave(){store.set("kDone",kDone);store.set("kOrder",kOrder);store.set("kPos",kPos);store.set("kMode",kMode)}
+function kRender(){kInit();var y=0,n=0;CARDS.forEach(function(c,i){if(kDone[i]==="y")y++;else if(kDone[i]==="n")n++});$("kStat").innerHTML=(kMode==="wrong"?"Modus: nur nicht gewusste · ":"")+"Karte "+(kOrder.length?kPos+1:0)+" von "+kOrder.length+" · gewusst "+y+" · nicht gewusst "+n+" · offen "+(CARDS.length-y-n);$("kBar").style.width=(y/CARDS.length*100)+"%";$("kCard").classList.remove("turn");if(!kOrder.length){$("kF").innerHTML="Keine Karten in diesem Modus. Super!";$("kB").innerHTML="Wechsle zu „Alle Karten“.";return}var c=CARDS[kOrder[kPos]];var st=kDone[kOrder[kPos]];setTimeout(function(){$("kF").innerHTML="<div>"+c[0]+(st?'<br><span class="pill" style="margin-top:8px">'+(st==="y"?"gewusst":"nicht gewusst")+"</span>":"")+"</div>";$("kB").innerHTML="<div>"+c[1]+"</div>"},kAnimating?200:0);kAnimating=false;kSave()}
+var kAnimating=false;
+$("kCard").addEventListener("click",function(){$("kCard").classList.toggle("turn")});
+function kMark(v){if(!kOrder.length)return;kDone[kOrder[kPos]]=v;if(kMode==="wrong"&&v==="y"){kOrder.splice(kPos,1);if(kPos>=kOrder.length)kPos=0}else{kPos=(kPos+1)%kOrder.length}kAnimating=$("kCard").classList.contains("turn");kRender()}
+$("kYes").addEventListener("click",function(){kMark("y")});
+$("kNo").addEventListener("click",function(){kMark("n")});
+$("kNext").addEventListener("click",function(){if(kOrder.length){kPos=(kPos+1)%kOrder.length;kAnimating=$("kCard").classList.contains("turn");kRender()}});
+$("kPrev").addEventListener("click",function(){if(kOrder.length){kPos=(kPos-1+kOrder.length)%kOrder.length;kAnimating=$("kCard").classList.contains("turn");kRender()}});
+$("kMix").addEventListener("click",function(){kInit();kOrder=shuffle(kOrder);kPos=0;kRender()});
+$("kWrong").addEventListener("click",function(){kMode="wrong";kOrder=null;kPos=0;kInit();kOrder=shuffle(kOrder);kRender()});
+$("kAll").addEventListener("click",function(){kMode="all";kOrder=null;kPos=0;kRender()});
+$("kReset").addEventListener("click",function(){kDone={};kMode="all";kOrder=null;kPos=0;kRender()});
+
+var QZ=[
+["Was beschreibt ein Leitbild?",["Werte und Grundsätze des Unternehmens","die Bilanz","den Organigramm-Aufbau","die Preisliste"],0,"Aus ihm werden Ziele abgeleitet."],
+["„Umsatz um 10 % steigern“ ist welches Ziel?",["ökonomisch","ökologisch","sozial","technisch"],0,"Es geht um Geld."],
+["„Altgeräte wiederaufbereiten“ ist welches Ziel?",["ökologisch","ökonomisch","sozial","rechtlich"],0,"Ressourcenschonung."],
+["„Ergonomische Arbeitsplätze“ ist welches Ziel?",["sozial","ökologisch","ökonomisch","technisch"],0,"Arbeitsbedingungen."],
+["Strom sparen senkt auch die Kosten. Das ist …",["Zielharmonie","Zielkonflikt","Zielneutralität","Zielverzicht"],0,"Ein Ziel fördert das andere."],
+["Teure recycelbare Geräte senken kurzfristig den Gewinn. Das ist …",["Zielkonflikt","Zielharmonie","Zielneutralität","Leitbild"],0,"Ökologie gegen Ökonomie."],
+["Welcher ist ein Vorteil der Remote-Wartung?",["keine Anfahrtskosten","Hardware kann getauscht werden","keine Netzverbindung nötig","persönlicher Kontakt"],0,"Schnell und günstig."],
+["Welcher ist ein Nachteil der Remote-Wartung?",["Hardwaredefekte nicht behebbar","keine Fahrtzeit","schnelle Reaktion","auch nachts möglich"],0,"Dafür muss jemand vor Ort sein."],
+["Ein defektes Netzteil muss getauscht werden. Wie?",["vor Ort","remote","per E-Mail","per Video-Tutorial"],0,"Hardware braucht Anwesenheit."],
+["Ein Benutzerkonto soll entsperrt werden. Wie am besten?",["remote","vor Ort","per Post","gar nicht"],0,"Reine Software- bzw. Verwaltungsaufgabe."],
+["H 2023: Welcher ist ein Nachteil von Homeoffice für Beschäftigte?",["weniger Kontakt zu Kollegen","kein Arbeitsweg","flexible Zeiteinteilung","Zeitersparnis"],0,"Die anderen sind Vorteile."],
+["Welche ist keine Kundenvorgabe laut Katalog 7.03?",["Gehalt der Techniker","Termin und Erfüllungsort","Hersteller","Budget"],0,"Dazu technische Voraussetzungen."],
+["Jede Stelle hat genau einen Vorgesetzten. Welches System?",["Einliniensystem","Mehrliniensystem","Matrixorganisation","Projektorganisation"],0,"Dienstweg."],
+["Mehrere Fachvorgesetzte für eine Stelle. Welches System?",["Mehrliniensystem","Einliniensystem","Matrixorganisation","Spartenorganisation"],0,"Gefahr widersprüchlicher Anweisungen."],
+["Abteilung und Projekt überlagern sich. Welches System?",["Matrixorganisation","Einliniensystem","Mehrliniensystem","Stabliniensystem"],0,"Zwei Dimensionen."],
+["Nachteil des Einliniensystems?",["lange Kommunikationswege","widersprüchliche Anweisungen","zwei Vorgesetzte","keine klaren Zuständigkeiten"],0,"Alles über den Dienstweg."],
+["Nachteil der Matrixorganisation?",["hoher Abstimmungsbedarf","keine Teamarbeit","nur ein Vorgesetzter","starre Abteilungen ohne Projekte"],0,"Zwei Leitungen müssen sich einigen."],
+["Wer wird ins Handelsregister eingetragen?",["Prokurist","Handlungsbevollmächtigter","Einzelbevollmächtigter","Auszubildender"],0,"Prokura ist eintragungspflichtig."],
+["Wie zeichnet ein Prokurist?",["ppa.","i. V.","i. A.","gez."],0,"per procura."],
+["Wie zeichnet ein allgemeiner Handlungsbevollmächtigter?",["i. V.","ppa.","i. A.","p. p."],0,"In Vertretung."],
+["Die Einkäuferin darf regelmäßig Hardware bestellen. Welche Vollmacht?",["Artvollmacht","Einzelvollmacht","Prokura","keine"],0,"Eine bestimmte Art von Geschäften."],
+["Ein Azubi darf einmalig ein Paket abholen. Welche Vollmacht?",["Einzelvollmacht","Artvollmacht","Prokura","Allgemeine Handlungsvollmacht"],0,"Ein einzelnes Geschäft."],
+["Was darf ein Prokurist nicht?",["die Bilanz unterschreiben","ein Darlehen aufnehmen","Mitarbeiter einstellen","Verträge schließen"],0,"Das ist dem Inhaber vorbehalten."],
+["Wofür braucht ein allgemeiner Handlungsbevollmächtigter eine besondere Befugnis?",["Darlehen aufnehmen","Büromaterial kaufen","Kundenaufträge annehmen","Rechnungen schreiben"],0,"Auch Grundstücke, Wechsel, Prozesse."],
+["Was gehört zur Begleitung von Veränderungen laut Katalog?",["Chancen betonen","Veränderungen geheim halten","Mitarbeitende ausschließen","nur Risiken nennen"],0,"Dazu Schritte darstellen und einbeziehen."],
+["Nachteil der Sofortumstellung?",["keine Rückfallebene bei Fehlern","Doppelarbeit","hohe Kosten durch zwei Systeme","dauert sehr lange"],0,"F 2026 3eb."],
+["Vorteil des Parallelbetriebs?",["altes System als Sicherheit","keine Doppelarbeit","am günstigsten","am schnellsten"],0,"Ergebnisse lassen sich vergleichen."],
+["F 2026 3ea: Wann ist Change Management laut Text nützlich?",["beim Einführen digitaler Technik","bei jeder E-Mail","nur bei Personalabbau","nur bei Firmengründung"],0,"Auch Umstrukturierung, Ressourcen, Prozesse."],
+["Was ist eine Multiplikatoren-Schulung?",["einige werden geschult und geben Wissen weiter","alle werden einzeln geschult","Videoaufzeichnung","Online-Live-Seminar"],0,"Key-User als Ansprechpartner."],
+["Was ist Blended Learning?",["Mischung aus Online- und Präsenzlernen","reines Selbststudium","nur Präsenzschulung","Lernen durch Ausprobieren"],0,"Katalog 7.05."],
+["Vorteil eines Video-Tutorials?",["jederzeit und beliebig oft abrufbar","Rückfragen möglich","individuelle Betreuung","feste Termine"],0,"Rückfragen gehen nicht."],
+["Vorteil der Schulung am Arbeitsplatz?",["praxisnah am eigenen PC","sehr günstig","viele gleichzeitig","keine Anwesenheit nötig"],0,"Aber zeitaufwendig."],
+["Welche Schulungsform erlaubt Live-Fragen ohne Anreise?",["Webinar","Video-Tutorial","Handbuch","Schulung am Arbeitsplatz"],0,"Fragen im Chat."],
+["Wer unterstützt eine Veränderung aktiv?",["Promotor","Bremser","Skeptiker","Widerständler"],0,"Ideal als Multiplikator."],
+["Wer äußert offen Zweifel, ist aber gesprächsbereit?",["Skeptiker","Bremser","Widerständler","Promotor"],0,"Braucht Argumente."],
+["Wer stimmt zu, verzögert aber verdeckt?",["Bremser","Skeptiker","Promotor","Widerständler"],0,"Verdeckter Widerstand."],
+["Wer lehnt die Veränderung offen ab?",["Widerständler","Skeptiker","Bremser","Promotor"],0,"Oft mit Einfluss auf Kollegen."],
+["Ein Experte fürchtet, nicht mehr gebraucht zu werden. Ursache?",["Angst vor Kompetenzverlust","Wissenslücken","persönliche Historie","Promotor"],0,"Gegenmittel: neue Rolle."],
+["Mitarbeitende wissen nicht, warum umgestellt wird. Ursache?",["Wissenslücken","persönliche Historie","Angst vor Kompetenzverlust","Zielharmonie"],0,"Gegenmittel: informieren."],
+["Schlechte Erfahrungen bei der letzten Umstellung. Ursache?",["persönliche Historie","Wissenslücken","Angst vor Kompetenzverlust","Matrixorganisation"],0,"Ernst nehmen und schrittweise vorgehen."],
+["Was gehört ins Abnahmeprotokoll?",["festgestellte Mängel mit Frist","Gewinnkalkulation","Passwörter im Klartext","Werbung"],0,"Dazu Tests, Teilnehmende, Unterschriften."],
+["Warum unterschreiben beide Seiten das Abnahmeprotokoll?",["als Beweis für die Übergabe","aus Höflichkeit","für die Steuer","damit es länger wird"],0,"Die Abnahme hat rechtliche Folgen."],
+["18 statt 20 Notebooks geliefert. Mängelart?",["Minderlieferung","Falschlieferung","Schlechtleistung","Lieferverzug"],0,"Zu geringe Menge."],
+["8-Port- statt 24-Port-Switches geliefert. Mängelart?",["Falschlieferung","Minderlieferung","Schlechtleistung","Annahmeverzug"],0,"Andere Ware."],
+["Monitore mit Pixelfehlern. Mängelart?",["Schlechtleistung","Falschlieferung","Minderlieferung","Zahlungsverzug"],0,"Fehler in der Beschaffenheit."],
+["Was gehört zur Planung einer Einweisung?",["Zielgruppe, Inhalte, Zeit und Unterlagen","Gehaltsverhandlung","Lieferantenauswahl","Bilanz"],0,"Teilnahme dokumentieren."],
+["Was ist ein Soll-Ist-Vergleich?",["geplante und tatsächliche Werte gegenüberstellen","zwei Angebote vergleichen","Budget beantragen","Lieferanten bewerten"],0,"Basis der Abweichungsanalyse."],
+["Soll 20.000 €, Ist 22.000 €. Abweichung in %?",["+10 %","−10 %","+9,09 %","+2 %"],0,"2.000 / 20.000."],
+["Was ist Lessons Learned?",["Erfahrungen aus dem Projekt auswerten und festhalten","Schulung für Neue","Lernplattform","Prüfungsvorbereitung"],0,"Was lief gut, was schlecht?"],
+["Welcher ist ein typischer Nachfolgeauftrag?",["Wartungsvertrag","Abnahmeprotokoll","Lastenheft","Mängelrüge"],0,"Auch Schulungen und Erweiterungen."],
+["Was ist eine Abweichungsanalyse?",["Ursachen der Soll-Ist-Abweichungen ermitteln","Angebote vergleichen","Risiken bewerten","Mängel rügen"],0,"Z. B. Mehrstunden durch unklare Anforderungen."]
+];
+var qState=store.get("qState",null);
+function qFresh(ids){return{order:shuffle(ids),pos:0,ans:{},opt:{}}}
+if(!qState||!qState.order||qState.order.some(function(i){return i>=QZ.length}))qState=qFresh(QZ.map(function(q,i){return i}));
+function qSave(){store.set("qState",qState)}
+function qRender(){var tot=qState.order.length,done=0,right=0;qState.order.forEach(function(i){if(qState.ans[i]!==undefined){done++;if(qState.ans[i]===QZ[i][2])right++}});$("qStat").textContent="Frage "+Math.min(qState.pos+1,tot)+" von "+tot+" · beantwortet "+done+" · richtig "+right+(done?" ("+Math.round(right/done*100)+" %)":"");$("qBar").style.width=(done/tot*100)+"%";var box=$("qBox");if(qState.pos>=tot){var wrong=qState.order.filter(function(i){return qState.ans[i]!==QZ[i][2]}).length;box.innerHTML='<h2>Auswertung</h2><p>Du hast <b>'+right+' von '+tot+'</b> Fragen richtig beantwortet ('+Math.round(right/tot*100)+' %).</p><p>'+(wrong?'Mit „Falsche wiederholen“ übst du die '+wrong+' falsch beantworteten Fragen noch einmal.':'Alles richtig. Sehr gut!')+'</p>';$("qNext").style.display="none";var best=store.get("qBest",0);if(tot===QZ.length&&right>best)store.set("qBest",right);qSave();return}$("qNext").style.display="";var i=qState.order[qState.pos],q=QZ[i];if(!qState.opt[i])qState.opt[i]=shuffle([0,1,2,3]);var h='<div class="q">'+esc(q[0])+'</div>';qState.opt[i].forEach(function(o){h+='<button class="opt" data-o="'+o+'">'+esc(q[1][o])+'</button>'});h+='<div id="qFb"></div>';box.innerHTML=h;box.querySelectorAll(".opt").forEach(function(b){b.addEventListener("click",function(){qAnswer(i,+b.dataset.o)})});if(qState.ans[i]!==undefined)qShow(i);$("qNext").disabled=qState.ans[i]===undefined;qSave()}
+function qShow(i){var a=qState.ans[i],q=QZ[i];$("qBox").querySelectorAll(".opt").forEach(function(b){var o=+b.dataset.o;b.disabled=true;if(o===q[2])b.classList.add("r");else if(o===a)b.classList.add("w")});var ok=a===q[2];$("qFb").innerHTML='<div class="fb '+(ok?"r":"w")+'"><b>'+(ok?"Richtig.":"Leider falsch. Richtig ist: "+esc(q[1][q[2]]))+'</b><br>'+esc(q[3])+'</div>'}
+function qAnswer(i,o){if(qState.ans[i]!==undefined)return;qState.ans[i]=o;qShow(i);$("qNext").disabled=false;qSave();var tot=qState.order.length,done=0,right=0;qState.order.forEach(function(k){if(qState.ans[k]!==undefined){done++;if(qState.ans[k]===QZ[k][2])right++}});$("qStat").textContent="Frage "+(qState.pos+1)+" von "+tot+" · beantwortet "+done+" · richtig "+right+" ("+Math.round(right/done*100)+" %)";$("qBar").style.width=(done/tot*100)+"%"}
+$("qNext").addEventListener("click",function(){qState.pos++;qRender()});
+$("qNew").addEventListener("click",function(){qState=qFresh(QZ.map(function(q,i){return i}));qRender()});
+$("qWrong").addEventListener("click",function(){var w=qState.order.filter(function(i){return qState.ans[i]!==undefined&&qState.ans[i]!==QZ[i][2]});if(!w.length){$("qBox").insertAdjacentHTML("afterbegin",'<div class="fb r" style="margin-bottom:10px">Keine falsch beantworteten Fragen vorhanden.</div>');return}qState=qFresh(w);qRender()});
+
+function tbl(head,rows){return'<div class="tw"><table><tr>'+head.map(function(h){return"<th>"+h+"</th>"}).join("")+"</tr>"+rows.map(function(r){return"<tr>"+r.map(function(c){return"<td>"+c+"</td>"}).join("")+"</tr>"}).join("")+"</table></div>"}
+function ri(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function zuord(o){return{title:o.title,points:o.n,make:function(){return{i:shuffle(o.pool.map(function(x,k){return k})).slice(0,o.n)}},render:function(p){return{intro:o.intro,given:o.head+"<br>"+p.i.map(function(k,j){return(j+1)+". "+esc(o.pool[k][0])}).join("<br>"),subs:[{t:o.task,pt:o.n}]}},solve:function(p){return{ans:p.i.map(function(k,j){return{l:(j+1)+". "+o.pool[k][0],u:"",sel:o.opts,v:o.pool[k][1]}}),steps:p.i.map(function(k){return esc(o.pool[k][0])+" → <b>"+esc(o.pool[k][1])+"</b>"+(o.pool[k][2]?": "+esc(o.pool[k][2]):"")}),note:o.note}}}}
+function eur(x){return fmtF(x,2)+" €"}
+var POS=["Hardware","Softwarelizenzen","Arbeitsstunden","Fahrtkosten"];
+var ZIE=[["Den Umsatz in den nächsten zwei Jahren um 10 % steigern.","ökonomisch"],["Wir sichern unseren Gewinn durch effiziente Abläufe.","ökonomisch"],["Wir bauen unseren Marktanteil im Mittelstand aus.","ökonomisch"],["Die Kosten pro Arbeitsplatz sollen um 5 % sinken.","ökonomisch"],["Ausgemusterte Geräte geben wir zur Wiederaufbereitung statt zum Schrott.","ökologisch"],["Unser Rechenzentrum soll 20 % weniger Strom verbrauchen.","ökologisch"],["Wir stellen bis Jahresende auf papierlose Rechnungen um.","ökologisch"],["Unsere Servicefahrzeuge fahren künftig elektrisch.","ökologisch"],["Wir bieten flexible Arbeitszeiten und Homeoffice an.","sozial"],["Jeder Arbeitsplatz wird ergonomisch ausgestattet.","sozial"],["Alle Mitarbeitenden erhalten jährlich drei Weiterbildungstage.","sozial"],["Wir bezahlen fair nach Tarif.","sozial"]];
+var ORG=[["Jede Stelle hat genau einen Vorgesetzten, Anweisungen laufen über den Dienstweg.","Einliniensystem"],["Klare Zuständigkeiten, aber lange Kommunikationswege und eine überlastete Leitung.","Einliniensystem"],["Ein Mitarbeiter erhält Anweisungen von mehreren fachlich spezialisierten Vorgesetzten.","Mehrliniensystem"],["Kurze Wege zum jeweiligen Fachvorgesetzten, aber Gefahr widersprüchlicher Anweisungen.","Mehrliniensystem"],["Eine Projektleitung und eine Abteilungsleitung sind gleichzeitig für dieselben Mitarbeitenden zuständig.","Matrixorganisation"],["Funktionsbereiche wie Einkauf und IT werden von Projekt- oder Produktbereichen überlagert.","Matrixorganisation"],["Fördert Teamarbeit über Abteilungsgrenzen, erfordert aber viel Abstimmung zwischen zwei Leitungen.","Matrixorganisation"]];
+var VOL=[["Ein Auszubildender darf ausnahmsweise ein Paket bei der Post abholen und quittieren.","Einzelvollmacht"],["Ein Mitarbeiter darf einmalig einen bestimmten Wartungsvertrag unterschreiben.","Einzelvollmacht"],["Die Einkäuferin darf laufend Hardware bis 5.000 € bestellen.","Artvollmacht"],["Ein Kassierer darf regelmäßig Zahlungen entgegennehmen.","Artvollmacht"],["Die Niederlassungsleiterin darf alle gewöhnlichen Geschäfte ihres Betriebs erledigen.","Allgemeine Handlungsvollmacht"],["Ein Abteilungsleiter unterschreibt mit „i. V.“ und darf alle üblichen Geschäfte führen, aber ohne besondere Befugnis keine Darlehen aufnehmen.","Allgemeine Handlungsvollmacht"],["Die Vollmacht wird ins Handelsregister eingetragen und deckt auch außergewöhnliche Geschäfte wie ein Darlehen.","Prokura"],["Der Mitarbeiter unterschreibt mit „ppa.“.","Prokura"]];
+var ROL=[["Unterstützt die Einführung des Ticketsystems aktiv und begeistert die Kollegen.","Promotor"],["Testet freiwillig die neue Software und gibt Tipps an andere weiter.","Promotor"],["Äußert offen Zweifel, ob das neue System wirklich schneller ist, und möchte Belege sehen.","Skeptiker"],["Fragt kritisch nach Datenschutz und Aufwand, ist aber gesprächsbereit.","Skeptiker"],["Stimmt im Meeting zu, nutzt danach aber heimlich weiter die alte Tabelle.","Bremser"],["Verzögert die Umstellung mit immer neuen Nebensächlichkeiten.","Bremser"],["Lehnt die Veränderung offen ab und versucht, Kollegen dagegen aufzubringen.","Widerständler"],["Verweigert die Schulung und erklärt, das neue System niemals zu benutzen.","Widerständler"]];
+var WID=[["Ein langjähriger Experte für das alte System fürchtet, mit dem neuen nicht mehr der Fachmann zu sein.","Angst vor Kompetenzverlust"],["Eine Teamleiterin befürchtet, Entscheidungen künftig nicht mehr selbst treffen zu dürfen.","Angst vor Kompetenzverlust"],["Ein Mitarbeiter weiß nicht, wie das neue Programm funktioniert, und hatte keine Schulung.","Wissenslücken"],["Die Belegschaft wurde nicht informiert, warum die Umstellung nötig ist.","Wissenslücken"],["Bei der letzten Systemumstellung gab es wochenlang Chaos und Überstunden.","Persönliche Historie"],["Eine Kollegin hat früher erlebt, dass nach einer Umstrukturierung Stellen abgebaut wurden.","Persönliche Historie"]];
+var SCH=[["Ein Trainer zeigt jeder Person direkt an ihrem eigenen PC die Funktionen.","Schulung am Arbeitsplatz"],["Sehr praxisnah, aber zeitaufwendig, weil jede Person einzeln geschult wird.","Schulung am Arbeitsplatz"],["Live-Online-Seminar, an dem viele gleichzeitig teilnehmen und Fragen im Chat stellen.","Webinar"],["Kurze aufgezeichnete Anleitungen, die man jederzeit und beliebig oft ansehen kann.","Video-Tutorial"],["Einige Mitarbeitende werden intensiv geschult und geben ihr Wissen an die Kollegen weiter.","Multiplikatoren-Schulung"],["Ein Key-User pro Abteilung ist Ansprechpartner für Fragen der Kollegen.","Multiplikatoren-Schulung"],["Kombination aus Online-Lernmodulen und einem Präsenztag.","Blended Learning"]];
+var REM=[["Ein defektes Netzteil im PC muss getauscht werden.","Vor Ort"],["Im Serverraum wird ein zusätzlicher Switch eingebaut.","Vor Ort"],["Netzwerkkabel werden in einem neuen Büro verlegt.","Vor Ort"],["Ein Kunde ohne funktionierende Internetverbindung braucht Hilfe.","Vor Ort"],["Ein Sicherheitsupdate soll nachts auf allen Rechnern installiert werden.","Remote"],["Die Druckerkonfiguration eines Anwenders muss angepasst werden.","Remote"],["Ein gesperrtes Benutzerkonto soll entsperrt werden.","Remote"],["Eine Fehlermeldung in einem Programm soll sofort angesehen werden.","Remote"]];
+var MNG=[["Der Server läuft, aber das RAID meldet ständig Fehler.","Schlechtleistung"],["Drei der gelieferten Monitore haben Pixelfehler.","Schlechtleistung"],["Die installierte Software stürzt bei der Abnahme mehrfach ab.","Schlechtleistung"],["Statt 24-Port-Switches wurden 8-Port-Switches geliefert.","Falschlieferung"],["Geliefert wurden englische statt der bestellten deutschen Tastaturen.","Falschlieferung"],["Statt 20 Notebooks wurden nur 18 geliefert.","Minderlieferung"],["Von 50 bestellten Lizenzen wurden nur 40 freigeschaltet.","Minderlieferung"]];
+var ABN=[["Datum, Ort und Teilnehmende der Abnahme","gehört hinein"],["Liste der übergebenen Geräte mit Seriennummern","gehört hinein"],["Ergebnisse der Funktionstests","gehört hinein"],["Festgestellte Mängel mit Frist zur Beseitigung","gehört hinein"],["Bestätigung der durchgeführten Einweisung","gehört hinein"],["Unterschriften von Auftraggeber und Auftragnehmer","gehört hinein"],["Kalkulierter Gewinn des Auftragnehmers","gehört nicht hinein"],["Administrator-Passwörter im Klartext","gehört nicht hinein"],["Private Handynummern der Techniker","gehört nicht hinein"],["Werbung für weitere Produkte","gehört nicht hinein"]];
+var GEN={
+sollist:{title:"Soll-Ist-Vergleich eines Auftrags",points:6,make:function(){var o,d;do{o={s:pick([60,70,75,85]),p:[ri(50,200)*100,ri(10,60)*100,ri(40,160),ri(5,30)*20]};o.q=[o.p[0]+ri(-10,15)*100,o.p[1]+ri(-5,10)*50,o.p[2]+ri(-10,40),o.p[3]+ri(-5,10)*20];var P=[o.p[0],o.p[1],o.p[2]*o.s,o.p[3]],Q=[o.q[0],o.q[1],o.q[2]*o.s,o.q[3]];d=Q.map(function(x,i){return x-P[i]});var m=Math.max.apply(null,d.map(Math.abs))}while(d.map(Math.abs).filter(function(x){return x===m}).length>1||d.reduce(function(a,b){return a+b},0)===0||o.q[3]<=0);return o},
+render:function(p){return{intro:"Nach Abschluss eines Auftrags zur Einrichtung neuer Arbeitsplätze werden die geplanten (Soll) und tatsächlichen (Ist) Werte verglichen. Der Stundensatz beträgt <b>"+eur(p.s)+"</b>.",given:tbl(["Position","Soll","Ist"],[["Hardware",eur(p.p[0]),eur(p.q[0])],["Softwarelizenzen",eur(p.p[1]),eur(p.q[1])],["Arbeitsstunden",p.p[2]+" h",p.q[2]+" h"],["Fahrtkosten",eur(p.p[3]),eur(p.q[3])]]),subs:[{t:"a) Berechnen Sie die Abweichung (Ist − Soll) in Euro für jede Position.",pt:3},{t:"b) Berechnen Sie die Gesamtabweichung in Euro und in Prozent der Sollkosten (2 Nachkommastellen).",pt:2},{t:"c) Bei welcher Position sollte die Abweichungsanalyse zuerst ansetzen (größte absolute Abweichung)?",pt:1}]}},
+solve:function(p){var P=[p.p[0],p.p[1],p.p[2]*p.s,p.p[3]],Q=[p.q[0],p.q[1],p.q[2]*p.s,p.q[3]],d=Q.map(function(x,i){return x-P[i]}),sp=P.reduce(function(a,b){return a+b},0),sq=Q.reduce(function(a,b){return a+b},0),D=sq-sp,R=D/sp*100,ab=d.map(Math.abs),m=ab.indexOf(Math.max.apply(null,ab));return{ans:POS.map(function(n,i){return{l:"a) "+n,u:"€",v:d[i],tol:0.01}}).concat([{l:"b) Gesamtabweichung",u:"€",v:D,tol:0.01},{l:"b) Gesamtabweichung",u:"%",v:R,tol:0.006},{l:"c) zuerst untersuchen",u:"",sel:POS,v:POS[m]}]),steps:["Arbeitsstunden in Euro: Soll "+p.p[2]+" h · "+eur(p.s)+" = "+eur(P[2])+", Ist "+p.q[2]+" h · "+eur(p.s)+" = "+eur(Q[2])].concat(POS.map(function(n,i){return n+": "+eur(Q[i])+" − "+eur(P[i])+" = <b>"+eur(d[i])+"</b>"})).concat(["Soll gesamt "+eur(sp)+", Ist gesamt "+eur(sq)+" → Abweichung <b>"+eur(D)+"</b>","In Prozent: "+fmtF(D,2)+" / "+fmtF(sp,2)+" · 100 = <b>"+fmtF(R,2)+" %</b>","Größte absolute Abweichung: <b>"+POS[m]+"</b> ("+eur(d[m])+")"]),note:"Danach Ursachen suchen (Abweichungsanalyse) und als Lessons Learned für künftige Vorkalkulationen festhalten."}}},
+ziele:zuord({title:"Unternehmensziele aus dem Leitbild",n:5,pool:ZIE,opts:["ökonomisch","ökologisch","sozial"],intro:"Aus dem Leitbild eines IT-Systemhauses wurden Ziele abgeleitet (Katalog 7.02).",head:"Ziele:",task:"Ordnen Sie jedes Ziel der Zieldimension zu.",note:"Ökonomisch = Geld, ökologisch = Umwelt, sozial = Menschen."}),
+orga:zuord({title:"Aufbauorganisation erkennen",n:5,pool:ORG,opts:["Einliniensystem","Mehrliniensystem","Matrixorganisation"],intro:"Ein Systemhaus überprüft seine Aufbauorganisation (Katalog 7.04).",head:"Beschreibungen:",task:"Ordnen Sie jede Beschreibung dem Organisationssystem zu.",note:"Matrix: zwei Dimensionen überlagern sich, z. B. Abteilung und Projekt."}),
+voll:zuord({title:"Vollmachten unterscheiden",n:5,pool:VOL,opts:["Einzelvollmacht","Artvollmacht","Allgemeine Handlungsvollmacht","Prokura"],intro:"In einem Unternehmen haben Mitarbeitende unterschiedliche Befugnisse (Katalog 7.04).",head:"Situationen:",task:"Ordnen Sie jeder Situation die Vollmacht zu.",note:"Prokura: Handelsregister, ppa. Allgemeine Handlungsvollmacht: gewöhnliche Geschäfte, i. V."}),
+rollen:zuord({title:"Rollen im Veränderungsprozess",n:5,pool:ROL,opts:["Promotor","Skeptiker","Bremser","Widerständler"],intro:"Bei der Einführung eines Ticketsystems reagieren die Mitarbeitenden unterschiedlich (Katalog 7.05).",head:"Verhalten:",task:"Ordnen Sie jedem Verhalten die Rolle zu.",note:"Skeptiker zweifeln offen, Bremser verzögern verdeckt, Widerständler lehnen offen ab."}),
+widerstand:zuord({title:"Ursachen von Widerständen",n:5,pool:WID,opts:["Angst vor Kompetenzverlust","Wissenslücken","Persönliche Historie"],intro:"Gegen eine geplante Umstellung regt sich Widerstand (Katalog 7.05).",head:"Situationen:",task:"Ordnen Sie jeder Situation die Ursache des Widerstands zu.",note:"Gegenmittel: einbinden und neue Rolle anbieten, informieren und schulen, Erfahrungen ernst nehmen."}),
+schulung:zuord({title:"Schulungsformen unterscheiden",n:5,pool:SCH,opts:["Schulung am Arbeitsplatz","Webinar","Video-Tutorial","Multiplikatoren-Schulung","Blended Learning"],intro:"Die Mitarbeitenden sollen in eine neue Software-Suite eingewiesen werden (vgl. IHK H 2021 3d).",head:"Beschreibungen:",task:"Ordnen Sie jede Beschreibung der Schulungsform zu.",note:"In der Prüfung: Form beschreiben und Vor- oder Nachteil nennen."}),
+remote:zuord({title:"Vor Ort oder Remote?",n:5,pool:REM,opts:["Vor Ort","Remote"],intro:"Ein IT-Dienstleister entscheidet, wie er Aufträge erledigt (vgl. IHK H 2021 3c).",head:"Aufträge:",task:"Entscheiden Sie, ob der Auftrag sinnvoller vor Ort oder remote erledigt wird.",note:"Hardware und Verkabelung nur vor Ort, Software und Konfiguration meist remote."}),
+mangel:zuord({title:"Mängelarten bei der Übergabe",n:5,pool:MNG,opts:["Schlechtleistung","Falschlieferung","Minderlieferung"],intro:"Bei der Leistungsübergabe werden Mängel festgestellt (Katalog 7.06).",head:"Feststellungen:",task:"Ordnen Sie jede Feststellung der Mängelart zu.",note:"Mängel werden mit Frist zur Beseitigung im Abnahmeprotokoll festgehalten."}),
+abnahme:zuord({title:"Inhalt des Abnahmeprotokolls",n:6,pool:ABN,opts:["gehört hinein","gehört nicht hinein"],intro:"Für die Übergabe neuer Arbeitsplätze wird ein Abnahmeprotokoll erstellt (Katalog 7.06).",head:"Angaben:",task:"Entscheiden Sie, ob die Angabe ins Abnahmeprotokoll gehört.",note:"Das Protokoll ist ein Beweisdokument: Leistung, Tests, Mängel, Einweisung, Unterschriften."})
+};
+var TXT=[
+{id:"t_remote",title:"Remote- oder Vor-Ort-Wartung",points:4,intro:"Mit einer Arztpraxis wird diskutiert, ob gewisse Arbeiten des IT-Dienstleisters remote durchgeführt werden sollen.",subs:[{t:"Nennen Sie zwei Vorteile sowie zwei Nachteile von Remote- gegenüber einer Vor-Ort-Wartung.",pt:4}],sol:"je 1 P: <b>Vorteile:</b> keine Anfahrt, dadurch schnellere Reaktion und geringere Kosten; auch außerhalb der Öffnungszeiten möglich, ohne dass jemand vor Ort sein muss; Techniker kann mehrere Kunden nacheinander betreuen.<br><b>Nachteile:</b> Hardwaredefekte und Verkabelung lassen sich nicht beheben; eine funktionierende Netzverbindung ist Voraussetzung; Sicherheits- und Datenschutzrisiko beim Fernzugriff auf Patientendaten; kein persönlicher Kontakt (vgl. IHK H 2021 3c, ohne offiziellen Lösungshinweis)."},
+{id:"t_schul",title:"Schulungsformen beschreiben",points:6,intro:"Auf allen Arbeitsplätzen einer Arztpraxis wird eine neue Software-Suite installiert. Die Mitarbeitenden sollen eingewiesen werden. Vorgegeben sind: (1) Schulung am Arbeitsplatz, (2) Webinare, (3) Video-Tutorien, (4) Multiplikatoren-Schulung.",subs:[{t:"Beschreiben Sie drei der vier Möglichkeiten, wie die Inhalte vermittelt werden können.",pt:6}],sol:"je 2 P: <b>Schulung am Arbeitsplatz:</b> Ein Trainer zeigt die Programme direkt am eigenen Rechner, praxisnah und individuell, aber zeitaufwendig. <b>Webinare:</b> Online-Live-Seminar, viele nehmen gleichzeitig ohne Anreise teil und können Fragen im Chat stellen; feste Termine. <b>Video-Tutorien:</b> Aufgezeichnete Anleitungen, jederzeit und beliebig oft abrufbar, aber keine Rückfragen möglich. <b>Multiplikatoren-Schulung:</b> Einige Mitarbeitende werden intensiv geschult und geben ihr Wissen an die Kollegen weiter; günstig, Ansprechpartner im Haus (vgl. IHK H 2021 3d)."},
+{id:"t_home",title:"Homeoffice für die Beschäftigten",points:4,intro:"Als Vorbereitung für das Gespräch mit dem Betriebsrat sollen Vor- und Nachteile von Homeoffice für die Beschäftigten zusammengetragen werden.",subs:[{t:"Nennen Sie jeweils zwei mögliche Vorteile und zwei Nachteile.",pt:4}],sol:"je 1 P: <b>Vorteile:</b> kein Arbeitsweg, Zeit- und Kostenersparnis; flexible Zeiteinteilung, Familie und Beruf besser vereinbar; ruhigeres, konzentriertes Arbeiten.<br><b>Nachteile:</b> weniger Kontakt zu Kollegen, Isolation; Trennung von Arbeit und Freizeit fällt schwer, ständige Erreichbarkeit; eigener Platz und eigene Kosten (Strom, Raum), ergonomische Ausstattung zu Hause nötig (vgl. IHK H 2023 2d)."},
+{id:"t_wirt",title:"Wirtschaftliche Vorteile eines besseren Ablaufs",points:2,intro:"Durch die Video-Erfassung der LKW sollen die An- und Ablieferungen der Pulling AG besser ablaufen.",subs:[{t:"Nennen Sie zwei wirtschaftliche Vorteile, die sich dadurch für die Pulling AG ergeben könnten.",pt:2}],sol:"je 1 P: kürzere Warte- und Standzeiten der LKW, dadurch geringere Kosten; weniger Personalaufwand an der Rampe; mehr Lieferungen pro Tag, höherer Umsatz; pünktlichere Lieferungen an Kunden, weniger Vertragsstrafen und zufriedenere Kunden (vgl. IHK F 2026 3bb)."},
+{id:"t_cm",title:"Englischer Text: Change Management",points:3,intro:"„Change management is useful when organizations are considering major changes such as restructure, redirecting or redefining resources, updating or refining business process and systems, or introducing or updating digital technology.“ (aus IHK F 2026 3ea)",subs:[{t:"Benennen Sie drei Beispiele aus dem Text, in denen Change Management für Unternehmen nützlich sein kann.",pt:3}],sol:"je 1 P: Umstrukturierung; Umverteilung oder Neudefinition von Ressourcen; Aktualisierung bzw. Verbesserung von Geschäftsprozessen und Systemen; Einführung oder Aktualisierung digitaler Technik."},
+{id:"t_sofort",title:"Sofortumstellung oder Parallelbetrieb",points:2,intro:"Die Pulling AG will auf ein leistungsfähigeres Warenerfassungssystem umsteigen. Als Alternative zur Sofortumstellung wird ein befristeter Parallelbetrieb diskutiert.",subs:[{t:"Beschreiben Sie einen generellen Nachteil der Sofortumstellung gegenüber dem Parallelbetrieb.",pt:2}],sol:"Bei einer Sofortumstellung gibt es ab dem Stichtag kein altes System mehr als Rückfallebene. Treten Fehler im neuen System auf, kann die Warenerfassung ausfallen, und Ergebnisse lassen sich nicht mit dem alten System vergleichen (2 P) (vgl. IHK F 2026 3eb, ohne offiziellen Lösungshinweis)."},
+{id:"t_leit",title:"Ziele aus dem Leitbild",points:4,intro:"Ein IT-Systemhaus schreibt in seinem Leitbild: „Wir bieten unseren Kunden nachhaltige IT-Lösungen und unseren Mitarbeitenden ein gutes Arbeitsumfeld, um langfristig erfolgreich zu sein.“",subs:[{t:"a) Leiten Sie je ein ökonomisches, ökologisches und soziales Ziel ab.",pt:3},{t:"b) Nennen Sie ein Beispiel für einen Zielkonflikt.",pt:1}],sol:"<b>a)</b> je 1 P: ökonomisch: Umsatz und Gewinn langfristig steigern, Kundenzahl ausbauen; ökologisch: energieeffiziente Geräte anbieten, Altgeräte wiederaufbereiten; sozial: ergonomische Arbeitsplätze, Weiterbildung, flexible Arbeitszeiten.<br><b>b)</b> z. B. teurere, energieeffiziente und recycelbare Hardware senkt kurzfristig den Gewinn; Weiterbildungstage kosten Arbeitszeit und Geld (1 P)."},
+{id:"t_matrix",title:"Matrixorganisation beurteilen",points:4,intro:"Ein Systemhaus mit Abteilungen für Vertrieb, Technik und Support wickelt immer mehr Kundenprojekte ab und überlegt, eine Matrixorganisation einzuführen.",subs:[{t:"Beschreiben Sie das Prinzip der Matrixorganisation und nennen Sie je einen Vor- und einen Nachteil.",pt:4}],sol:"<b>Prinzip</b> (2 P): Zwei Leitungsdimensionen überlagern sich. Die Mitarbeitenden gehören fachlich zu ihrer Abteilung und arbeiten zugleich unter einer Projektleitung.<br><b>Vorteil</b> (1 P): Fachwissen aus mehreren Abteilungen wird im Projekt gebündelt, flexibel, kurze Wege.<br><b>Nachteil</b> (1 P): zwei Vorgesetzte, hoher Abstimmungsbedarf und Konflikte über Ressourcen und Prioritäten."},
+{id:"t_prok",title:"Prokura und Handlungsvollmacht",points:4,intro:"Die Leiterin der IT-Abteilung soll mehr Befugnisse erhalten. Diskutiert werden eine allgemeine Handlungsvollmacht und die Prokura.",subs:[{t:"Erläutern Sie zwei Unterschiede zwischen Prokura und allgemeiner Handlungsvollmacht.",pt:4}],sol:"je 2 P: <b>Umfang:</b> Die Handlungsvollmacht deckt nur gewöhnliche Geschäfte des Betriebs, Prokura alle gewöhnlichen und außergewöhnlichen Geschäfte eines Handelsgewerbes (z. B. Darlehen aufnehmen). <b>Eintragung:</b> Prokura wird ins Handelsregister eingetragen, die Handlungsvollmacht nicht. <b>Zeichnung:</b> ppa. gegenüber i. V. Grenzen der Prokura: z. B. keine Bilanz unterschreiben, keine Prokura erteilen, Grundstücke nur mit besonderer Befugnis verkaufen."},
+{id:"t_rollen",title:"Mit Skeptikern und Widerständlern umgehen",points:4,intro:"Bei der Einführung eines Ticketsystems gibt es Skeptiker und offene Widerständler im Team.",subs:[{t:"Beschreiben Sie je eine geeignete Maßnahme für den Umgang mit Skeptikern und mit Widerständlern.",pt:4}],sol:"<b>Skeptiker</b> (2 P): Fragen ernst nehmen, Nutzen mit Zahlen und Beispielen belegen, Testzugang geben, an der Einführung beteiligen.<br><b>Widerständler</b> (2 P): Einzelgespräch über die Ursachen (Angst vor Kompetenzverlust, schlechte Erfahrungen), Sorgen ernst nehmen, neue Rolle anbieten, schulen, verbindliche Ziele vereinbaren, notfalls die Führungskraft einbeziehen."},
+{id:"t_abn",title:"Abnahmeprotokoll",points:4,intro:"Nach der Einrichtung von 15 Arbeitsplätzen wird die Leistung an den Kunden übergeben.",subs:[{t:"Nennen Sie vier Inhalte eines Abnahmeprotokolls.",pt:4}],sol:"je 1 P: Datum, Ort und Teilnehmende; Vertrags- bzw. Auftragsbezug; übergebene Leistungen und Geräte mit Seriennummern; durchgeführte Tests und Ergebnisse; festgestellte Mängel mit Frist zur Beseitigung; Vorbehalte; Nachweis der Einweisung; Erklärung der Abnahme; Unterschriften beider Seiten."},
+{id:"t_lessons",title:"Lessons Learned und Nachfolgeaufträge",points:4,intro:"Ein Projekt zur Erneuerung der Arbeitsplätze eines Kunden ist abgeschlossen.",subs:[{t:"a) Erläutern Sie den Begriff Lessons Learned.",pt:2},{t:"b) Nennen Sie zwei mögliche Nachfolgeaufträge.",pt:2}],sol:"<b>a)</b> Systematische Auswertung des Projekts: Was lief gut, was lief schlecht, was wird künftig anders gemacht? Die Erkenntnisse werden dokumentiert und für künftige Projekte genutzt (2 P).<br><b>b)</b> je 1 P: Wartungs- bzw. Servicevertrag; weitere Schulungen; Erweiterung auf andere Standorte; Austausch weiterer Geräte; Backup- oder Sicherheitslösung."},
+{id:"t_vorg",title:"Kundenvorgaben berücksichtigen",points:3,intro:"Ein Kunde beauftragt die Erneuerung seiner Arbeitsplätze in drei Filialen.",subs:[{t:"Nennen Sie drei Kundenvorgaben, die bei der Leistungserbringung zu beachten sind, mit je einem Beispiel.",pt:3}],sol:"je 1 P: <b>Termin und Erfüllungsort:</b> Umbau nur samstags, in allen drei Filialen. <b>Technische Voraussetzungen:</b> vorhandenes Betriebssystem und Netzwerk, Kompatibilität mit der Kassensoftware. <b>Hersteller:</b> nur Geräte des Rahmenvertragspartners. <b>Budget:</b> höchstens 30.000 € einhalten."}
+];
+var GORDER=["sollist","ziele","orga","voll","rollen","widerstand","schulung","remote","mangel","abnahme"];
+var pData=store.get("pData",{});
+var pIn=store.get("pIn",{});
+var pSelf=store.get("pSelf",{});
+var pOpen=store.get("pOpen",{});
+function pSave(){store.set("pData",pData);store.set("pIn",pIn);store.set("pSelf",pSelf);store.set("pOpen",pOpen)}
+function ensure(k){if(!pData[k])pData[k]=GEN[k].make()}
+function inputVal(key){return pIn[key]===undefined?"":pIn[key]}
+function selfSel(id,max){var v=pSelf[id];var h='<div class="self"><b>Selbstbewertung:</b><select data-self="'+id+'"><option value="">– Punkte –</option>';for(var i=0;i<=max;i+=0.5){h+='<option value="'+i+'"'+(v!==undefined&&+v===i?" selected":"")+'>'+fmt(i,1)+' von '+max+'</option>'}return h+'</select></div>'}
+function pRender(){var L=$("pList"),h="",nr=1;GORDER.forEach(function(k){ensure(k);var g=GEN[k],p=pData[k],r=g.render(p),s=g.solve(p);h+='<div class="task" id="task_'+k+'"><h3>'+nr+++'. '+esc(g.title)+'<span>'+g.points+' Punkte</span></h3><p>'+r.intro+'</p><div class="given">'+r.given+'</div>';r.subs.forEach(function(sb,j){h+='<div class="sub"><span class="pt">'+sb.pt+' P</span>'+sb.t+'</div>'});h+='<textarea data-in="'+k+'_weg" placeholder="Lösungsweg / Notizen">'+esc(inputVal(k+"_weg"))+'</textarea>';s.ans.forEach(function(a,j){var key=k+"_a"+j;h+='<div class="ans'+(a.txt||(a.sel&&a.sel.some(function(o){return o.length>22}))?" wide":"")+'"><label for="in_'+key+'">'+esc(a.l)+'</label>';if(a.sel){h+='<select id="in_'+key+'" data-in="'+key+'"><option value="">wählen</option>'+a.sel.map(function(o){return'<option'+(inputVal(key)===o?" selected":"")+'>'+esc(o)+'</option>'}).join("")+'</select>'}else{h+='<input id="in_'+key+'" data-in="'+key+'" '+(a.txt?'spellcheck="false" autocapitalize="off"':'inputmode="decimal"')+' autocomplete="off" value="'+esc(inputVal(key))+'">'}h+='<span class="u">'+esc(a.u)+'</span></div>'});h+='<div class="row" style="margin-top:8px"><button class="btn" data-check="'+k+'">Ergebnisse prüfen</button><button class="btn sec" data-new="'+k+'">Neue Variante</button></div><div data-res="'+k+'"></div><details data-det="'+k+'"'+(pOpen[k]?" open":"")+'><summary>Musterlösung mit Lösungsweg</summary><ol class="steps">'+s.steps.map(function(x){return"<li>"+x+"</li>"}).join("")+'</ol><p><b>Ergebnisse:</b> '+s.ans.map(function(a){return esc(a.l)+": <b>"+(a.sel||a.txt?esc(a.v):a.u==="€"?fmtF(a.v,2):fmt(a.v,2))+" "+esc(a.u)+"</b>"}).join(" · ")+'</p><p class="stat">'+esc(s.note)+'</p></details>'+selfSel(k,g.points)+'</div>'});TXT.forEach(function(t){h+='<div class="task" id="task_'+t.id+'"><h3>'+nr+++'. '+esc(t.title)+'<span>'+t.points+' Punkte</span></h3><p>'+t.intro+'</p>';t.subs.forEach(function(sb,j){var key=t.id+"_"+j;h+='<div class="sub"><span class="pt">'+sb.pt+' P</span>'+esc(sb.t)+'</div><textarea data-in="'+key+'" placeholder="Ihre Antwort">'+esc(inputVal(key))+'</textarea>'});h+='<details data-det="'+t.id+'"'+(pOpen[t.id]?" open":"")+'><summary>Musterlösung und Bewertung</summary><p>'+t.sol+'</p></details>'+selfSel(t.id,t.points)+'</div>'});L.innerHTML=h;pSave();pSum()}
+function pCheck(k){var s=GEN[k].solve(pData[k]),ok=0;s.ans.forEach(function(a,j){var el=$("in_"+k+"_a"+j),val=el.value,good;if(a.chk){good=a.chk(val)}else if(a.sel){good=val===a.v}else{var n=parseNum(val);good=!isNaN(n)&&Math.abs(n-a.v)<=a.tol+1e-9}el.classList.remove("r","w");el.classList.add(good?"r":"w");if(good)ok++});document.querySelector('[data-res="'+k+'"]').innerHTML='<div class="fb '+(ok===s.ans.length?"r":"w")+'">'+ok+" von "+s.ans.length+" Ergebnissen richtig."+(ok===s.ans.length?" Prüfe noch deinen Lösungsweg in der Musterlösung.":" Vergleiche deinen Lösungsweg mit der Musterlösung.")+'</div>'}
+function pSum(){var max=0,got=0,rated=0,mr=0;GORDER.forEach(function(k){max+=GEN[k].points;if(pSelf[k]!==undefined&&pSelf[k]!==""){got+=+pSelf[k];rated++;mr+=GEN[k].points}});TXT.forEach(function(t){max+=t.points;if(pSelf[t.id]!==undefined&&pSelf[t.id]!==""){got+=+pSelf[t.id];rated++;mr+=t.points}});var tot=GORDER.length+TXT.length;$("pSum").innerHTML="Selbstbewertung: <b>"+fmt(got,1)+" von "+mr+" P</b> ("+rated+" von "+tot+" Aufgaben bewertet, gesamt "+max+" P)";if(!mr){$("pNote").textContent="";return}var pc=got/mr*100,n=pc>=92?1:pc>=81?2:pc>=67?3:pc>=50?4:pc>=30?5:6;$("pNote").innerHTML=fmt(pc,1)+" % → IHK-Note <b>"+n+"</b>"}
+$("pList").addEventListener("input",function(e){var k=e.target.dataset.in;if(k){pIn[k]=e.target.value;pSave()}});
+$("pList").addEventListener("change",function(e){var s=e.target.dataset.self;if(s!==undefined){pSelf[s]=e.target.value;pSave();pSum()}var k=e.target.dataset.in;if(k){pIn[k]=e.target.value;pSave()}});
+$("pList").addEventListener("toggle",function(e){var d=e.target.dataset&&e.target.dataset.det;if(d){pOpen[d]=e.target.open;pSave()}},true);
+$("pList").addEventListener("click",function(e){var c=e.target.dataset.check,n=e.target.dataset["new"];if(c)pCheck(c);if(n){pData[n]=GEN[n].make();Object.keys(pIn).forEach(function(x){if(x.indexOf(n+"_")===0)delete pIn[x]});delete pSelf[n];pOpen[n]=false;pSave();pRender();var el=$("task_"+n);if(el)el.scrollIntoView({block:"start"})}});
+$("pAllNew").addEventListener("click",function(){GORDER.forEach(function(k){pData[k]=GEN[k].make();Object.keys(pIn).forEach(function(x){if(x.indexOf(k+"_")===0)delete pIn[x]});delete pSelf[k];pOpen[k]=false});pSave();pRender()});
+$("pReset").addEventListener("click",function(){pIn={};pSelf={};pOpen={};pSave();pRender()});
+
+kRender();qRender();pRender();
+showTab(store.get("tab","zettel"));
+
+})();
+</script>
+</body>
+</html>
