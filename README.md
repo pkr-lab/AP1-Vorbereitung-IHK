@@ -44,7 +44,7 @@ Jede Seite hat vier Reiter: Lernzettel, Lernkarten, Quiz und Prüfungsaufgaben. 
 
 Hier steht der Stoff der Kategorie kompakt zusammengefasst, mit Inhaltsverzeichnis, Tabellen, Merksätzen (blau) und typischen Fehlern (rot). In der Kopfzeile steht, in wie vielen der alten Prüfungen die Kategorie vorkam und mit wie vielen Punkten.
 
-![Lernzettel](readme/01_lernzettel.png)
+![Lernzettel](lernseiten/readme/01_lernzettel.png)
 
 ### 2. Lernkarten
 
@@ -55,7 +55,7 @@ Hier steht der Stoff der Kategorie kompakt zusammengefasst, mit Inhaltsverzeichn
 
 | Vorderseite | Rückseite |
 |---|---|
-| ![Lernkarte vorne](readme/02_lernkarte_vorne.png) | ![Lernkarte hinten](readme/03_lernkarte_hinten.png) |
+| ![Lernkarte vorne](lernseiten/readme/02_lernkarte_vorne.png) | ![Lernkarte hinten](lernseiten/readme/03_lernkarte_hinten.png) |
 
 ### 3. Quiz
 
@@ -65,9 +65,9 @@ Hier steht der Stoff der Kategorie kompakt zusammengefasst, mit Inhaltsverzeichn
 
 **Neu: Prüfungsstelle lesen.** 107 Quizfragen beziehen sich auf eine konkrete Aufgabe aus einer alten Prüfung. Bei diesen Fragen gibt es unter der Frage den aufklappbaren Kasten „Prüfungsstelle lesen“. Er zeigt die Ausgangssituation und den Aufgabentext der Prüfung mit allen nötigen Tabellen, Konsolenausgaben, Pseudocode und englischen Texten. So kannst du die Stelle nachlesen und die Frage dann beantworten. Die Lösung der Prüfung steht bewusst nicht im Kasten.
 
-![Quiz mit aufgeklappter Prüfungsstelle](readme/04_quiz_pruefungsstelle.png)
+![Quiz mit aufgeklappter Prüfungsstelle](lernseiten/readme/04_quiz_pruefungsstelle.png)
 
-![Quiz nach der Antwort](readme/05_quiz_feedback.png)
+![Quiz nach der Antwort](lernseiten/readme/05_quiz_feedback.png)
 
 Verteilung der Prüfungsstellen: 1.01 (7), 1.02/1.03 (15), 2.01 (3), 2.03/2.04 (16), 3.01 (10), 3.02 (4), 3.04 (5), 4.01 (5), 4.03 (1), 4.05 (4), 4.07 (10), 4.08 (10), 6.01 (4), 6.04 (6), 7.01 (4), 7.02 bis 7.07 (3). Die Seiten 3.03, 5.01/5.02 und 6.03 haben keine Quizfragen mit Bezug auf eine bestimmte Prüfungsaufgabe.
 
@@ -83,11 +83,11 @@ Einschränkungen:
 - **Textaufgaben** haben eine Musterlösung mit den erwarteten Punkten.
 - Unter jeder Musterlösung bewertest du dich selbst. Die Leiste unten auf der Seite zählt deine Punkte über alle Aufgaben zusammen.
 
-![Prüfungsaufgabe mit Eingabefeldern](readme/06_pruefungsaufgabe.png)
+![Prüfungsaufgabe mit Eingabefeldern](lernseiten/readme/06_pruefungsaufgabe.png)
 
-![Musterlösung mit Rechenweg](readme/07_musterloesung.png)
+![Musterlösung mit Rechenweg](lernseiten/readme/07_musterloesung.png)
 
-![Selbstbewertung](readme/08_selbstbewertung.png)
+![Selbstbewertung](lernseiten/readme/08_selbstbewertung.png)
 
 ### Handy
 
@@ -95,7 +95,7 @@ Alle Seiten sind für eine Breite von 390 Pixeln getestet. Nichts läuft seitlic
 
 | Lernzettel | Quiz mit Prüfungsstelle |
 |---|---|
-| ![Mobil Lernzettel](readme/09_mobil_lernzettel.png) | ![Mobil Quiz](readme/10_mobil_quiz_pruefungsstelle.png) |
+| ![Mobil Lernzettel](lernseiten/readme/09_mobil_lernzettel.png) | ![Mobil Quiz](lernseiten/readme/10_mobil_quiz_pruefungsstelle.png) |
 
 ## Speicherung
 
