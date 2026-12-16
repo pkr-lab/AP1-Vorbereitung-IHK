@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AP1 · 4.05 Installationen und Konfigurationen</title>
+<style>
+:root{--bg:#f4f6f9;--card:#fff;--ink:#1d2430;--mut:#5b6575;--line:#dde2ea;--acc:#1f5fbf;--acc2:#e8f0fc;--ok:#1d8a4e;--okb:#e5f5ec;--bad:#c0392b;--badb:#fbeaea;--warn:#a86400;--warnb:#fff4e0}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;font-size:16px}
+header{background:#14213d;color:#fff;padding:14px 16px 0}
+header h1{margin:0;font-size:1.15rem;font-weight:650}
+header p{margin:2px 0 10px;color:#c8d1e0;font-size:.85rem}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav button{flex:1 1 0;white-space:nowrap;background:transparent;border:0;color:#c8d1e0;padding:10px 14px;font-size:.95rem;border-bottom:3px solid transparent;cursor:pointer;font-weight:600}
+nav button.on{color:#fff;border-bottom-color:#7fb0ff}
+main{max-width:920px;margin:0 auto;padding:16px}
+section.tab{display:none}
+section.tab.on{display:block}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+h2{font-size:1.15rem;margin:0 0 10px}
+h3{font-size:1rem;margin:16px 0 6px}
+table{border-collapse:collapse;width:100%;font-size:.9rem;margin:8px 0}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#eef2f7}
+.tw{overflow-x:auto}
+.merk{background:var(--acc2);border-left:4px solid var(--acc);padding:8px 12px;border-radius:6px;margin:8px 0}
+.err{background:var(--badb);border-left:4px solid var(--bad);padding:8px 12px;border-radius:6px;margin:8px 0}
+.bsp{background:#f7f9fc;border:1px dashed #b9c4d6;padding:8px 12px;border-radius:6px;margin:8px 0;font-size:.93rem}
+code,.mono{font-family:ui-monospace,Consolas,monospace;font-size:.9em}
+.toc{display:flex;flex-wrap:wrap;gap:6px}
+.toc a{background:var(--acc2);color:var(--acc);text-decoration:none;padding:4px 10px;border-radius:14px;font-size:.85rem}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:9px 14px;font-size:.92rem;cursor:pointer;font-weight:600}
+.btn.sec{background:#e4e9f1;color:var(--ink)}
+.btn.ok{background:var(--ok)}
+.btn.bad{background:var(--bad)}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.stat{font-size:.88rem;color:var(--mut)}
+.bar{height:8px;background:#e4e9f1;border-radius:4px;overflow:hidden;margin:8px 0}
+.bar>i{display:block;height:100%;background:var(--ok);width:0}
+.flip{perspective:1200px;margin:12px 0;cursor:pointer;user-select:none}
+.flip .in{position:relative;min-height:210px;transition:transform .45s;transform-style:preserve-3d}
+.flip.turn .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px;padding:20px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:1.05rem;border:1px solid var(--line)}
+.flip .f{background:#fff;font-weight:650}
+.flip .b{background:#fffdf3;transform:rotateY(180deg)}
+.hint{font-size:.8rem;color:var(--mut);text-align:center}
+.q{font-weight:650;margin-bottom:10px}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:6px 0;font-size:.95rem;cursor:pointer;color:var(--ink)}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt.r{background:var(--okb);border-color:var(--ok)}
+.opt.w{background:var(--badb);border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.fb{margin-top:10px;padding:10px 12px;border-radius:8px;font-size:.93rem}
+.fb.r{background:var(--okb)}
+.fb.w{background:var(--badb)}
+.task{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+.task h3{margin-top:0;display:flex;justify-content:space-between;gap:10px}
+.task h3 span{white-space:nowrap;color:var(--mut);font-weight:600}
+.given{background:#f7f9fc;border-radius:8px;padding:8px 12px;margin:8px 0;font-size:.93rem}
+.sub{margin:10px 0}
+.sub .pt{float:right;color:var(--mut);font-size:.85rem;margin-left:8px}
+textarea{width:100%;min-height:80px;border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit;font-size:.93rem;resize:vertical}
+.ans{display:grid;grid-template-columns:1fr 190px 40px;gap:6px;align-items:center;margin:4px 0;font-size:.92rem}
+.ans input,.ans select{padding:7px 8px;border:1px solid var(--line);border-radius:6px;font:inherit;width:100%}
+.ans input.r,.ans select.r{border-color:var(--ok);background:var(--okb)}
+.ans input.w,.ans select.w{border-color:var(--bad);background:var(--badb)}
+.ans .u{color:var(--mut);font-size:.85rem}
+.ans.wide{grid-template-columns:1fr 2fr 40px}
+.con{background:#0f172a;color:#e2e8f0;font-family:ui-monospace,Consolas,monospace;font-size:.72rem;white-space:pre-wrap;overflow-wrap:anywhere;padding:10px;border-radius:6px;margin:4px 0;line-height:1.4}
+.mono{font-family:ui-monospace,Consolas,monospace;word-break:break-all}
+details{margin-top:10px;border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:#fcfcfd}
+details summary{cursor:pointer;font-weight:650;color:var(--acc)}
+.steps{margin:8px 0;padding-left:20px;overflow-wrap:anywhere}
+.task details p{overflow-wrap:anywhere}
+.steps li{margin:4px 0}
+.self{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:.9rem}
+.self select{padding:6px;border-radius:6px;border:1px solid var(--line);font:inherit}
+.sumbox{position:sticky;bottom:0;background:#14213d;color:#fff;border-radius:10px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:10px}
+.pill{display:inline-block;padding:2px 8px;border-radius:10px;font-size:.78rem;font-weight:650;background:var(--warnb);color:var(--warn)}
+@media (max-width:560px){nav button{padding:10px 6px;font-size:.86rem}.sumbox{padding:8px 12px;font-size:.85rem}main{padding:10px}.box,.task{padding:12px}.ans{grid-template-columns:1fr 1fr;}.ans .u{grid-column:2}.ans.wide{grid-template-columns:1fr}.ans.wide .u{display:none}th,td{padding:5px}}
+.src{margin:0 0 10px;border:1px solid var(--line);border-radius:8px;background:#f7f9fc;font-size:.9rem}.src summary{cursor:pointer;padding:8px 12px;color:var(--acc);font-weight:600}.srcb{padding:4px 12px 10px;border-top:1px solid var(--line);max-height:60vh;overflow:auto}.srcb p{margin:6px 0}.srcb .sit{color:var(--mut)}.srcb .en{font-style:italic;background:#fff;border-left:3px solid var(--acc);padding:6px 10px}.srcb pre{background:#0f172a;color:#e2e8f0;font-family:ui-monospace,Consolas,monospace;font-size:.75rem;white-space:pre-wrap;overflow-wrap:anywhere;padding:10px;border-radius:6px;margin:6px 0}.srcb table{font-size:.82rem}
+</style>
+</head>
+<body>
+<header>
+<h1>AP1 · Kategorie 4.05 – Aktivitäten bei Installationen und Konfigurationen</h1>
+<p>Fragenkomplex 04 · in 4 von 7 Prüfungen · 47 Punkte gesamt · Hardware, Konsolenbefehle, DHCP, WLAN, VPN, Troubleshooting</p>
+<nav id="nav">
+<button data-t="zettel" class="on">Lernzettel</button>
+<button data-t="karten">Lernkarten</button>
+<button data-t="quiz">Quiz</button>
+<button data-t="pruef">Prüfungsaufgaben</button>
+</nav>
+</header>
+<main>
+
+<section class="tab on" id="zettel">
+<div class="box">
+<h2>Worum geht es?</h2>
+<p>Katalog 4.05: Aktivitäten bei Installationen und Konfigurationen kennen und beurteilen: Installation und Konfiguration der Hardware und des Betriebssystems, Arbeiten mit der Kommandozeile (Befehlssyntax, Parameter), Anpassung von Software, Konfiguration, Test, Troubleshooting und Dokumentation von Netzwerkverbindungen (IP-Adressen, DHCP, WLAN-Zugang Pre-shared Key/Enterprise, VPN), Konsolenbefehle für Dateioperationen und Netzwerktroubleshooting (dir, ls, mkdir, ipconfig, ifconfig/ip, alias, iproute2, arp, del, cp, copy, chmod, ping, traceroute, nslookup).</p>
+<div class="tw"><table>
+<tr><th>Prüfung</th><th>Was gefragt wurde</th><th>Punkte</th></tr>
+<tr><td>Frühjahr 2022</td><td>CPU nach englischer Anleitung einbauen, Wärmeleitpaste, RAM im Dual-Channel-Modus, WLAN mit WPA-PSK einrichten, PSK und Enterprise/RADIUS vergleichen, Schicht-1-Wert im WLAN-Status deuten, Herkunft von MAC- und Link-Local-Adresse, DHCP-Server benennen, Fehler benennen</td><td>26</td></tr>
+<tr><td>Herbst 2022</td><td>Befehle zum Prüfen von Loopback und Standardgateway (IPv6)</td><td>2</td></tr>
+<tr><td>Frühjahr 2024</td><td>LED an der Netzwerkbuchse deuten, Informationen vom DHCP-Server nennen, Befehl zum Prüfen der Erreichbarkeit</td><td>8</td></tr>
+<tr><td>Frühjahr 2026</td><td>Fehlertabelle (Überprüfung und Behebung) für Patchkabel, falsche Adresse, Dose nicht gepatcht, Namensauflösung; kritischen Wert in ping-Ausgaben finden</td><td>11</td></tr>
+</table></div>
+<div class="toc">
+<a href="#z-hw">Hardware einbauen</a><a href="#z-os">Betriebssystem</a><a href="#z-sw">Software anpassen</a><a href="#z-syn">Befehlssyntax</a><a href="#z-datei">Dateibefehle</a><a href="#z-chmod">chmod</a><a href="#z-netz">Netzwerkbefehle</a><a href="#z-ping">ping lesen</a><a href="#z-dhcp">DHCP</a><a href="#z-wlan">WLAN</a><a href="#z-vpn">VPN</a><a href="#z-trouble">Troubleshooting</a><a href="#z-ftab">Fehler und Behebung</a><a href="#z-doku">Dokumentation</a><a href="#z-fehler">Typische Fehler</a>
+</div>
+</div>
+
+<div class="box" id="z-hw">
+<h2>1. Hardware einbauen und konfigurieren</h2>
+<ol>
+<li><b>Vorbereitung:</b> Netzstecker ziehen, ESD-Schutz (Erdungsarmband, ESD-Matte, Gehäuse berühren), Handbuch des Mainboards bereitlegen.</li>
+<li><b>CPU:</b> Hebel des Sockels anheben, CPU so ausrichten, dass die Markierung (Pfeil/Dreieck) auf der CPU zur Markierung am Sockel passt, CPU ohne Kraft einsetzen, Hebel schließen.</li>
+<li><b>Kühler:</b> Wärmeleitpaste dünn auftragen, Kühler montieren, Lüfterkabel an CPU_FAN anschließen.</li>
+<li><b>RAM:</b> Halteklammern öffnen, Kerbe am Modul auf die Nase im Slot ausrichten, senkrecht eindrücken, bis die Klammern einrasten.</li>
+<li><b>Datenträger:</b> M.2-SSD schräg einstecken und festschrauben, SATA-SSD mit Daten- und Stromkabel anschließen.</li>
+<li><b>Erster Start:</b> POST, im UEFI prüfen, ob CPU, RAM und Datenträger erkannt werden, Bootreihenfolge, Treiber installieren, Funktionstest.</li>
+</ol>
+<div class="bsp"><b>F 2022 (englische Anleitung):</b> „first lift the lever … Make sure the arrow on top of the processor is aligned with the arrow on the processor socket. Do not force the CPU into the socket … Push the lever down“ → Schritte: 1. Hebel anheben, 2. CPU ausgerichtet und ohne Druck einsetzen, 3. Hebel herunterdrücken. Bei Schritt 2 beachten: Pfeile ausrichten und keine Gewalt anwenden, sonst verbiegen die Kontakte und die CPU wird beschädigt.</div>
+<div class="tw"><table>
+<tr><th>Begriff</th><th>Erklärung</th></tr>
+<tr><td>Wärmeleitpaste</td><td>füllt die mikroskopischen Unebenheiten und Luftspalte zwischen CPU und Kühler. Luft leitet Wärme schlecht, die Paste verbessert die Wärmeübertragung zum Kühler.</td></tr>
+<tr><td>Dual Channel</td><td>zwei Speicherkanäle (A und B) arbeiten parallel → höhere Speicherbandbreite. Dafür je einen Riegel in einen Slot von Kanal A und Kanal B stecken, meist die gleichfarbigen Slots (z. B. A2 und B2 laut Handbuch). Am besten zwei baugleiche Riegel (Größe, Takt).</td></tr>
+<tr><td>ESD</td><td>elektrostatische Entladung, kann Bauteile unbemerkt zerstören</td></tr>
+<tr><td>POST</td><td>Power-On Self-Test der Firmware beim Einschalten</td></tr>
+</table></div>
+<div class="merk"><b>Merksatz:</b> Strom aus, Erden, Handbuch lesen, nie mit Gewalt.</div>
+</div>
+
+<div class="box" id="z-os">
+<h2>2. Betriebssystem installieren und konfigurieren</h2>
+<div class="tw"><table>
+<tr><th>Installationsart</th><th>Beschreibung</th><th>Einsatz</th></tr>
+<tr><td>Neuinstallation (clean install)</td><td>Datenträger wird neu partitioniert und formatiert</td><td>neuer PC, sauberer Neustart</td></tr>
+<tr><td>Upgrade (In-Place)</td><td>neue Version über die alte, Programme und Daten bleiben</td><td>Versionswechsel</td></tr>
+<tr><td>Unbeaufsichtigt (unattended)</td><td>Antwortdatei beantwortet alle Fragen der Installation</td><td>viele gleiche Rechner</td></tr>
+<tr><td>Image (Klonen)</td><td>fertig eingerichtetes Systemabbild wird auf viele Rechner verteilt</td><td>Rollout gleicher Arbeitsplätze</td></tr>
+<tr><td>Netzwerkinstallation (PXE)</td><td>Rechner bootet über die Netzwerkkarte und lädt die Installation vom Server</td><td>ohne USB-Stick, zentral gesteuert</td></tr>
+</table></div>
+<p><b>Konfiguration nach der Installation:</b> Lizenz aktivieren, Treiber, Updates, Computername, Netzwerk (IP, DNS, Domäne oder Arbeitsgruppe), Benutzerkonten und Rechte, Virenschutz und Firewall, Energieoptionen, Datenschutzeinstellungen, Drucker, Freigaben, Anwendungen, Datensicherung. Danach testen und dokumentieren.</p>
+<div class="merk">Gerätetreiber verbinden Betriebssystem und Hardware. Fehlende Treiber erkennst du unter Windows im Geräte-Manager (gelbes Warnsymbol).</div>
+</div>
+
+<div class="box" id="z-sw">
+<h2>3. Anpassung von Software</h2>
+<ul>
+<li><b>Einstellungen/Optionen:</b> Sprache, Standardspeicherort, Autospeichern, Oberfläche, Symbolleisten</li>
+<li><b>Customizing (Parametrisierung):</b> Standardsoftware über Einstellungen an die Abläufe des Unternehmens anpassen, ohne den Quellcode zu ändern (z. B. Felder, Formulare, Workflows)</li>
+<li><b>Vorlagen:</b> Dokument- und E-Mail-Vorlagen im Corporate Design</li>
+<li><b>Makros und Skripte:</b> wiederkehrende Abläufe automatisieren</li>
+<li><b>Erweiterungen:</b> Add-ins, Plug-ins, Sprachpakete, Schnittstellen zu anderen Programmen</li>
+<li><b>Zentral:</b> Gruppenrichtlinien oder Softwareverteilung für viele Rechner, stille Installation mit Parametern (z. B. <code>msiexec /i paket.msi /qn</code>)</li>
+</ul>
+<div class="merk">Anpassung = Konfiguration vorhandener Software. Individualprogrammierung = neue Software wird entwickelt. Anpassungen dokumentieren, damit sie bei Updates erhalten bleiben.</div>
+</div>
+
+<div class="box" id="z-syn">
+<h2>4. Kommandozeile: Befehlssyntax und Parameter</h2>
+<div class="tw"><table>
+<tr><th></th><th>Windows (cmd)</th><th>Linux (Bash)</th></tr>
+<tr><td>Aufbau</td><td><code>befehl /schalter argument</code></td><td><code>befehl -o --option argument</code></td></tr>
+<tr><td>Beispiel</td><td><code>ipconfig /all</code></td><td><code>ls -l /home</code></td></tr>
+<tr><td>Hilfe</td><td><code>befehl /?</code>, <code>help</code></td><td><code>man befehl</code>, <code>befehl --help</code></td></tr>
+<tr><td>Groß-/Kleinschreibung</td><td>egal</td><td>wird unterschieden</td></tr>
+<tr><td>Pfade</td><td><code>C:\Users\max\Dokumente</code></td><td><code>/home/max/dokumente</code></td></tr>
+<tr><td>Admin-Rechte</td><td>„Als Administrator ausführen“</td><td><code>sudo befehl</code></td></tr>
+</table></div>
+<ul>
+<li><b>Parameter</b> (Schalter, Optionen) verändern, was der Befehl tut. <b>Argumente</b> sagen, womit er es tut (Datei, Adresse).</li>
+<li>Relativer Pfad: ausgehend vom aktuellen Verzeichnis, <code>.</code> = aktuelles, <code>..</code> = übergeordnetes Verzeichnis. Absoluter Pfad: vom Laufwerk bzw. von <code>/</code> aus.</li>
+<li>Platzhalter: <code>*</code> beliebig viele Zeichen, <code>?</code> genau ein Zeichen (z. B. <code>del *.tmp</code>).</li>
+<li>Umleitung: <code>&gt;</code> Ausgabe in Datei (überschreibt), <code>&gt;&gt;</code> anhängen, <code>|</code> (Pipe) Ausgabe an nächsten Befehl.</li>
+</ul>
+<div class="bsp"><code>ipconfig /all &gt; netz.txt</code> speichert die Netzwerkkonfiguration für die Dokumentation.<br><code>ls -l | grep conf</code> zeigt nur die Zeilen, die „conf“ enthalten.</div>
+</div>
+
+<div class="box" id="z-datei">
+<h2>5. Befehle für Dateioperationen</h2>
+<div class="tw"><table>
+<tr><th>Aufgabe</th><th>Windows</th><th>Linux</th></tr>
+<tr><td>Verzeichnisinhalt anzeigen</td><td><code>dir</code></td><td><code>ls</code> (<code>ls -l</code> ausführlich mit Rechten, <code>ls -a</code> mit versteckten Dateien)</td></tr>
+<tr><td>Verzeichnis wechseln</td><td><code>cd</code></td><td><code>cd</code> (aktuelles Verzeichnis: <code>pwd</code>)</td></tr>
+<tr><td>Verzeichnis anlegen</td><td><code>mkdir</code> (<code>md</code>)</td><td><code>mkdir</code> (<code>mkdir -p a/b/c</code> mit Unterordnern)</td></tr>
+<tr><td>Datei kopieren</td><td><code>copy</code> (Ordner: <code>xcopy</code>, <code>robocopy</code>)</td><td><code>cp</code> (Ordner: <code>cp -r</code>)</td></tr>
+<tr><td>Verschieben/umbenennen</td><td><code>move</code>, <code>ren</code></td><td><code>mv</code></td></tr>
+<tr><td>Datei löschen</td><td><code>del</code></td><td><code>rm</code> (Ordner mit Inhalt: <code>rm -r</code>)</td></tr>
+<tr><td>Leeres Verzeichnis löschen</td><td><code>rmdir</code> (<code>rd</code>)</td><td><code>rmdir</code></td></tr>
+<tr><td>Dateiinhalt anzeigen</td><td><code>type</code></td><td><code>cat</code></td></tr>
+<tr><td>Text in Dateien suchen</td><td><code>findstr</code></td><td><code>grep</code></td></tr>
+<tr><td>Bildschirm leeren</td><td><code>cls</code></td><td><code>clear</code></td></tr>
+<tr><td>Rechte ändern</td><td>(Eigenschaften → Sicherheit, <code>icacls</code>)</td><td><code>chmod</code></td></tr>
+</table></div>
+<h3>alias</h3>
+<p>Ein <b>alias</b> ist ein Kurzname für einen (langen) Befehl in der Linux-Shell: <code>alias ll='ls -la'</code>. Danach führt <code>ll</code> den langen Befehl aus. <code>alias</code> ohne Argument listet alle Aliase, <code>unalias ll</code> löscht ihn. Dauerhaft wird er durch einen Eintrag in <code>~/.bashrc</code>. In der Windows-PowerShell gibt es ebenfalls Aliase, z. B. ist <code>ls</code> dort ein Alias für <code>Get-ChildItem</code>.</p>
+<div class="err">Linux kennt kein „Papierkorb“ bei <code>rm</code>: gelöscht ist gelöscht. <code>rm -r</code> mit Platzhaltern vorher mit <code>ls</code> prüfen.</div>
+</div>
+
+<div class="box" id="z-chmod">
+<h2>6. chmod: Dateirechte unter Linux</h2>
+<p><code>ls -l</code> zeigt z. B. <code>-rwxr-x---</code>. Das erste Zeichen ist der Typ (<code>-</code> Datei, <code>d</code> Verzeichnis, <code>l</code> Link). Dann folgen drei Dreiergruppen: <b>u</b>ser (Besitzer), <b>g</b>roup (Gruppe), <b>o</b>thers (alle anderen).</p>
+<div class="tw"><table>
+<tr><th>Recht</th><th>Wert</th><th>Datei</th><th>Verzeichnis</th></tr>
+<tr><td>r (read)</td><td>4</td><td>lesen</td><td>Inhalt auflisten</td></tr>
+<tr><td>w (write)</td><td>2</td><td>ändern</td><td>Dateien anlegen/löschen</td></tr>
+<tr><td>x (execute)</td><td>1</td><td>ausführen</td><td>betreten (cd)</td></tr>
+</table></div>
+<div class="bsp"><b>Oktal → symbolisch:</b> <code>chmod 754 skript.sh</code><br>7 = 4+2+1 = rwx (Besitzer) · 5 = 4+0+1 = r-x (Gruppe) · 4 = 4+0+0 = r-- (Andere) → <b>rwxr-xr--</b><br><b>Symbolisch → oktal:</b> rw-r----- → 4+2+0 = 6 · 4+0+0 = 4 · 0 → <b>640</b></div>
+<ul>
+<li>Symbolische Schreibweise: <code>chmod u+x datei</code> (Besitzer darf ausführen), <code>chmod g-w datei</code>, <code>chmod o=r datei</code>, <code>chmod a+r datei</code> (alle).</li>
+<li><code>chmod -R 750 ordner</code> setzt die Rechte rekursiv für alle Unterordner und Dateien.</li>
+<li>Häufig: 755 (Programme, Ordner), 644 (normale Dateien), 600 (private Dateien, z. B. Schlüssel), 777 = alle dürfen alles (unsicher).</li>
+</ul>
+<div class="merk"><b>Merksatz:</b> „<b>R</b>ead <b>4</b>, <b>W</b>rite <b>2</b>, e<b>X</b>ecute <b>1</b> – je Gruppe zusammenzählen.“</div>
+</div>
+
+<div class="box" id="z-netz">
+<h2>7. Befehle für Netzwerk-Troubleshooting</h2>
+<div class="tw"><table>
+<tr><th>Befehl</th><th>System</th><th>Wofür</th></tr>
+<tr><td><code>ipconfig</code></td><td>Windows</td><td>IP-Konfiguration anzeigen. <code>/all</code>: mit MAC, DHCP, DNS, Lease. <code>/release</code>, <code>/renew</code>: Adresse freigeben bzw. neu vom DHCP-Server holen. <code>/flushdns</code>: DNS-Cache leeren</td></tr>
+<tr><td><code>ifconfig</code></td><td>Linux (alt)</td><td>Schnittstellen anzeigen und konfigurieren, aus dem veralteten Paket net-tools</td></tr>
+<tr><td><code>ip</code> (iproute2)</td><td>Linux</td><td>Nachfolger von ifconfig: <code>ip addr</code> (Adressen), <code>ip link</code> (Schnittstellen), <code>ip route</code> (Routing, Standardgateway), <code>ip neigh</code> (Nachbartabelle wie ARP). Beispiel: <code>ip addr add 192.168.1.10/24 dev eth0</code></td></tr>
+<tr><td><code>ping</code></td><td>beide</td><td>Erreichbarkeit und Antwortzeit per ICMP Echo Request/Reply. Windows: 4 Pakete (<code>-n</code> Anzahl, <code>-t</code> dauerhaft). Linux: läuft bis Strg+C (<code>-c 4</code> begrenzt)</td></tr>
+<tr><td><code>tracert</code> / <code>traceroute</code></td><td>Windows / Linux</td><td>Weg der Pakete über die Router (Hops) anzeigen, zeigt, wo die Verbindung abbricht</td></tr>
+<tr><td><code>nslookup</code></td><td>beide</td><td>DNS-Server abfragen: Name → IP-Adresse (und umgekehrt)</td></tr>
+<tr><td><code>arp -a</code></td><td>beide</td><td>ARP-Cache: Zuordnung IP-Adresse → MAC-Adresse im lokalen Netz</td></tr>
+</table></div>
+<div class="bsp"><b>H 2022:</b> Loopback und Standardgateway eines IoT-Geräts prüfen → <code>ping ::1</code> und <code>ping 2001:da8:5f2d:29::1</code> (IPv4-Loopback: <code>ping 127.0.0.1</code>).</div>
+<div class="merk"><b>Prüfreihenfolge mit ping:</b> 1. Loopback (127.0.0.1 bzw. ::1) → TCP/IP-Stack. 2. eigene IP → Netzwerkkarte. 3. Standardgateway → lokales Netz. 4. externe IP-Adresse → Internetzugang. 5. Name (z. B. ping www.beispiel.de) → DNS.</div>
+</div>
+
+<div class="box" id="z-ping">
+<h2>8. ping-Ausgaben lesen</h2>
+<div class="bsp"><code>Antwort von 192.168.178.107: Bytes=32 Zeit=857ms TTL=64</code><br><b>Bytes</b> = Größe der Testdaten · <b>Zeit</b> = Antwortzeit (Round Trip Time) · <b>TTL</b> = Time to Live: Zähler, den jeder Router um 1 senkt, verhindert endlos kreisende Pakete.</div>
+<div class="tw"><table>
+<tr><th>Ausgabe</th><th>Bedeutung</th></tr>
+<tr><td>Antworten mit wenigen ms, 0 % Verlust</td><td>Verbindung in Ordnung (im LAN üblich: wenige Millisekunden)</td></tr>
+<tr><td>Zeitüberschreitung der Anforderung</td><td>keine Antwort: Gerät aus, Kabel/Funk gestört, Firewall blockiert ICMP</td></tr>
+<tr><td>Zielhost nicht erreichbar</td><td>kein Weg zum Ziel, z. B. falsches Gateway oder falsches Netz</td></tr>
+<tr><td>Sehr hohe oder stark schwankende Zeiten</td><td>Überlastung, schwaches WLAN-Signal, Störungen, defektes Kabel, überlastetes Gerät</td></tr>
+<tr><td>Paketverlust (z. B. 25 %)</td><td>instabile Verbindung</td></tr>
+</table></div>
+<div class="bsp"><b>F 2026:</b> Drei Kameras werden angepingt. Kamera 1: 4–9 ms, Kamera 2: 18–26 ms, Kamera 3: <b>857 ms, 107 ms, 863 ms, 39 ms</b> → Maximum 863 ms, Mittelwert 466 ms. Kritischer Wert: die hohe und stark schwankende Antwortzeit von Kamera 3. Mögliches Problem: Videobild kommt verzögert oder ruckelt, Aufnahmen brechen ab.<br>Rechnung: (857 + 107 + 863 + 39) / 4 = 1866 / 4 = 466,5 → Windows zeigt ganze ms an: 466 ms.</div>
+<div class="merk">Statistik selbst ausrechnen: Verlust = verlorene / gesendete Pakete · 100 %. Minimum, Maximum und Mittelwert nur aus den empfangenen Antworten.</div>
+</div>
+
+<div class="box" id="z-dhcp">
+<h2>9. DHCP</h2>
+<p>Das <b>Dynamic Host Configuration Protocol</b> verteilt die Netzwerkkonfiguration automatisch. Server: UDP-Port 67, Client: UDP-Port 68.</p>
+<div class="tw"><table>
+<tr><th>Schritt</th><th>Nachricht</th><th>Bedeutung</th></tr>
+<tr><td>1</td><td>DHCP <b>D</b>iscover</td><td>Client sucht per Broadcast einen DHCP-Server</td></tr>
+<tr><td>2</td><td>DHCP <b>O</b>ffer</td><td>Server bietet eine IP-Adresse an</td></tr>
+<tr><td>3</td><td>DHCP <b>R</b>equest</td><td>Client fordert die angebotene Adresse an</td></tr>
+<tr><td>4</td><td>DHCP <b>A</b>cknowledge</td><td>Server bestätigt, die Lease beginnt</td></tr>
+</table></div>
+<ul>
+<li><b>Was DHCP liefert:</b> IP-Adresse, Subnetzmaske, Standardgateway, DNS-Server, Leasedauer (optional weitere Optionen wie NTP-Server, Domänenname).</li>
+<li><b>Lease:</b> Adresse ist nur für eine bestimmte Zeit vergeben und wird verlängert.</li>
+<li><b>Reservierung:</b> Ein Gerät bekommt anhand seiner MAC-Adresse immer dieselbe IP (z. B. Drucker).</li>
+<li><b>Bereich (Scope/Pool):</b> Adressbereich, aus dem der Server vergibt. Statische Adressen außerhalb des Pools halten.</li>
+<li><b>APIPA:</b> Antwortet kein DHCP-Server, gibt sich Windows selbst eine Adresse aus <b>169.254.0.0/16</b> (Autokonfiguration). Damit gibt es keinen Zugang zu anderen Netzen.</li>
+<li><code>ipconfig /renew</code> kontaktiert den <b>DHCP-Server</b> (F 2022: genau das wurde gefragt).</li>
+</ul>
+<div class="merk"><b>Merkwort DORA:</b> Discover, Offer, Request, Acknowledge.</div>
+</div>
+
+<div class="box" id="z-wlan">
+<h2>10. WLAN-Zugang: Pre-shared Key und Enterprise</h2>
+<div class="tw"><table>
+<tr><th></th><th>WPA2/WPA3-Personal (PSK)</th><th>WPA2/WPA3-Enterprise (802.1X)</th></tr>
+<tr><td>Anmeldung</td><td>ein gemeinsamer Schlüssel (Passphrase) für alle</td><td>jeder Nutzer mit eigenen Zugangsdaten oder Zertifikat, Prüfung über EAP (z. B. EAP-TLS, PEAP)</td></tr>
+<tr><td>Infrastruktur</td><td>nur Access Point/Router</td><td>zusätzlich RADIUS-Server (oft mit Verzeichnisdienst verbunden)</td></tr>
+<tr><td>Vorteil</td><td>einfach und schnell einzurichten, günstig</td><td>sicher, einzelne Konten sperrbar, Anmeldungen nachvollziehbar</td></tr>
+<tr><td>Nachteil</td><td>Schlüssel wird mit vielen Nutzern schnell bekannt, bei Wechsel auf allen Geräten ändern</td><td>aufwendiger, teurer, Fachwissen nötig</td></tr>
+<tr><td>Einsatz</td><td>Privat, kleine Unternehmen</td><td>mittlere und große Unternehmen</td></tr>
+</table></div>
+<div class="bsp"><b>F 2022:</b> Notebook ins WLAN mit WPA-PSK bringen. Vom Administrator brauchst du: <b>SSID</b> (Netzwerkname) und den <b>Pre-shared Key</b> (WLAN-Passwort), ggf. das Sicherheitsverfahren (WPA2/WPA3).</div>
+<ul>
+<li>WPA3-Personal ersetzt den PSK-Handshake durch SAE und ist besser gegen das Durchprobieren von Passwörtern geschützt.</li>
+<li>WEP und WPA (TKIP) gelten als unsicher und sollen nicht mehr verwendet werden.</li>
+<li>Gäste in ein eigenes Gast-WLAN, getrennt vom Firmennetz.</li>
+</ul>
+</div>
+
+<div class="box" id="z-vpn">
+<h2>11. VPN</h2>
+<p>Ein <b>Virtual Private Network</b> baut über ein unsicheres Netz (Internet) einen verschlüsselten Tunnel auf. Daten sind vertraulich, die Gegenstelle ist authentifiziert, und das entfernte Gerät arbeitet so, als wäre es im Firmennetz.</p>
+<div class="tw"><table>
+<tr><th>Art</th><th>Verbindet</th><th>Beispiel</th></tr>
+<tr><td>Client-to-Site (Remote Access)</td><td>einzelnes Gerät mit dem Firmennetz</td><td>Homeoffice, Außendienst</td></tr>
+<tr><td>Site-to-Site</td><td>zwei Netze über ihre Router/Firewalls</td><td>Filiale mit Zentrale</td></tr>
+<tr><td>End-to-End (Client-to-Client)</td><td>zwei einzelne Geräte direkt</td><td>Fernwartung eines Servers</td></tr>
+</table></div>
+<ul>
+<li><b>Protokolle:</b> IPsec, OpenVPN, WireGuard, SSL/TLS-VPN.</li>
+<li><b>Einrichten:</b> VPN-Client installieren, Serveradresse (VPN-Gateway), Authentifizierung (Benutzername/Passwort, Zertifikat, Pre-shared Key, möglichst Zwei-Faktor), Verschlüsselungsverfahren, Firewall-Freigabe, Verbindung testen und dokumentieren.</li>
+<li><b>Split Tunneling:</b> nur Firmenverkehr läuft durch den Tunnel, Internetverkehr direkt. Entlastet das VPN, ist aber weniger kontrolliert.</li>
+</ul>
+</div>
+
+<div class="box" id="z-trouble">
+<h2>12. Troubleshooting nach OSI-Modell</h2>
+<p><b>Bottom-up:</b> von Schicht 1 nach oben prüfen. Zuerst das Einfache (Kabel, LED), dann Adressen, dann Dienste.</p>
+<div class="tw"><table>
+<tr><th>Schicht</th><th>Prüfen</th><th>Mögliche Fehler</th></tr>
+<tr><td>1 Bitübertragung</td><td>Link-LED, Kabel (Kabeltester), Dose gepatcht?, WLAN-Signalqualität, Medienstatus</td><td>Kabel defekt, Medium getrennt, schwaches Signal</td></tr>
+<tr><td>2 Sicherung</td><td>MAC-Adresse, Switch-Port aktiv, VLAN, mit richtiger SSID verbunden?</td><td>Port deaktiviert, falsches VLAN, WLAN-Anmeldung fehlgeschlagen</td></tr>
+<tr><td>3 Vermittlung</td><td><code>ipconfig</code>, <code>ping</code>, <code>tracert</code></td><td>falsche IP/Maske/Gateway, kein DHCP (169.254.x.x)</td></tr>
+<tr><td>4 Transport</td><td>Ports, Firewall-Regeln</td><td>Port blockiert</td></tr>
+<tr><td>5–7 Anwendung</td><td><code>nslookup</code>, Browser, Anwendung</td><td>DNS-Fehler, Dienst läuft nicht, Proxy falsch</td></tr>
+</table></div>
+<h3>LED an der Netzwerkbuchse (F 2024)</h3>
+<ul>
+<li><b>LED leuchtet durchgehend:</b> Link besteht, physische Verbindung zur Gegenstelle (Switch) ist hergestellt (Schicht 1 in Ordnung).</li>
+<li><b>LED blinkt unregelmäßig:</b> Activity, es werden gerade Daten gesendet oder empfangen.</li>
+<li><b>LED aus:</b> keine Verbindung: Kabel, Dose, Switch-Port oder Netzwerkkarte prüfen. Farben für die Geschwindigkeit sind herstellerabhängig.</li>
+</ul>
+<h3>WLAN-Statusfenster (F 2022)</h3>
+<p>Werte der Schicht 1: <b>Signalqualität</b> (Balken voll = guter Empfang), <b>Übertragungsrate</b> 144 Mbit/s (Verbindung zum Access Point steht), <b>Medienstatus</b> „Aktiviert“. Trotzdem „Kein Netzwerkzugriff“ → Fehler liegt weiter oben. In der ipconfig-Ausgabe fehlte die IPv4-Adresse, es gab nur MAC- und Link-Local-Adresse. Nach <code>ipconfig /renew</code> kam eine Adresse vom DHCP-Server und das Gateway antwortete: Der Client hatte zuvor keine IPv4-Konfiguration vom DHCP-Server bezogen.</p>
+<div class="merk"><b>Herkunft der Adressen:</b> MAC-Adresse = vom Hersteller fest in die Netzwerkkarte eingetragen (Schicht 2). Link-Local-Adresse fe80::… = erzeugt das Betriebssystem selbst automatisch, auch ohne Netzwerkzugriff und ohne DHCP (Schicht 3).</div>
+</div>
+
+<div class="box" id="z-ftab">
+<h2>13. Typische Fehler: Überprüfung und Behebung (F 2026)</h2>
+<div class="tw"><table>
+<tr><th>Möglicher Fehler</th><th>Überprüfung</th><th>Behebung</th></tr>
+<tr><td>Gateway-Adresse falsch</td><td><code>ipconfig /all</code></td><td>richtige Gateway-Adresse eintragen bzw. per DHCP zuweisen lassen</td></tr>
+<tr><td>Patchkabel defekt</td><td>Link-LED aus, Kabeltester, Kabel testweise tauschen</td><td>Patchkabel ersetzen</td></tr>
+<tr><td>Adresse passt nicht zum Netz</td><td><code>ipconfig</code>: IP und Maske mit der Netzdokumentation vergleichen</td><td>passende IP-Adresse und Maske eintragen oder DHCP aktivieren</td></tr>
+<tr><td>Netzwerkdose nicht gepatcht</td><td>Link-LED aus trotz intaktem Kabel, Patchfeld/Switch im Verteilerschrank prüfen</td><td>Dose im Patchfeld mit dem Switch verbinden</td></tr>
+<tr><td>Namensauflösung funktioniert nicht</td><td><code>ping</code> auf IP klappt, auf Namen nicht, <code>nslookup</code> schlägt fehl</td><td>DNS-Server-Eintrag korrigieren, <code>ipconfig /flushdns</code></td></tr>
+<tr><td>kein DHCP-Server erreichbar</td><td><code>ipconfig</code> zeigt 169.254.x.x</td><td>Verbindung und DHCP-Server prüfen, <code>ipconfig /renew</code></td></tr>
+<tr><td>WLAN-Schlüssel falsch</td><td>Verbindung wird abgelehnt, Statusmeldung</td><td>richtigen Pre-shared Key eingeben</td></tr>
+</table></div>
+</div>
+
+<div class="box" id="z-doku">
+<h2>14. Dokumentation</h2>
+<ul>
+<li><b>Installation:</b> Hardware mit Seriennummern, Betriebssystem und Version, Lizenzen, installierte Software, Treiberstände, besondere Einstellungen.</li>
+<li><b>Netzwerk:</b> Gerätename, IP-Adresse, Maske, Gateway, DNS, MAC-Adresse, DHCP oder statisch, Switch-Port, Dosen-Nummer, VLAN, WLAN-SSID und Verfahren (ohne Passwort im Klartext).</li>
+<li><b>Tests und Fehler:</b> was getestet wurde, Ergebnis, Fehler, Ursache, Lösung, Datum, Bearbeiter (z. B. im Ticketsystem).</li>
+</ul>
+<div class="merk">Zweck: Nachvollziehbarkeit, schnellere Fehlersuche, Vertretung durch Kollegen, Nachweis gegenüber dem Kunden (Abnahme).</div>
+</div>
+
+<div class="box" id="z-fehler">
+<h2>15. Typische Fehler und Prüfungstipps</h2>
+<div class="err">„tracert“ und „traceroute“ verwechselt: tracert = Windows, traceroute = Linux.</div>
+<div class="err">ifconfig als aktuellen Linux-Standard nennen: aktueller Befehl ist <code>ip</code> aus iproute2.</div>
+<div class="err">chmod falsch addiert: r = 4, w = 2, x = 1. Die Reihenfolge ist immer Besitzer, Gruppe, Andere.</div>
+<div class="err">Beim ping-Mittelwert auch die verlorenen Pakete mitzählen: es zählen nur die Antworten.</div>
+<div class="err">Beim Troubleshooting nur „Netzwerk prüfen“ schreiben: immer konkret nennen, was womit geprüft wird (z. B. „Link-LED kontrollieren“, „ipconfig /all“).</div>
+<div class="merk">Bei Befehlsfragen den vollständigen Befehl mit Parameter und Ziel hinschreiben, z. B. <code>ping 192.168.0.1</code>, nicht nur „ping“.</div>
+</div>
+</section>
+
+
+<section class="tab" id="karten">
+<div class="box">
+<div class="row" style="justify-content:space-between">
+<div class="stat" id="kStat"></div>
+<div class="row">
+<button class="btn sec" id="kMix">Mischen</button>
+<button class="btn sec" id="kWrong">Nur „nicht gewusst“</button>
+<button class="btn sec" id="kAll">Alle Karten</button>
+<button class="btn sec" id="kReset">Zurücksetzen</button>
+</div>
+</div>
+<div class="bar"><i id="kBar"></i></div>
+<div class="flip" id="kCard"><div class="in"><div class="f" id="kF"></div><div class="b" id="kB"></div></div></div>
+<p class="hint">Karte antippen zum Umdrehen</p>
+<div class="row" style="justify-content:center">
+<button class="btn sec" id="kPrev">◀</button>
+<button class="btn bad" id="kNo">Nicht gewusst</button>
+<button class="btn ok" id="kYes">Gewusst</button>
+<button class="btn sec" id="kNext">▶</button>
+</div>
+</div>
+</section>
+
+<section class="tab" id="quiz">
+<div class="box">
+<div class="row" style="justify-content:space-between">
+<div class="stat" id="qStat"></div>
+<div class="row">
+<button class="btn sec" id="qWrong">Falsche wiederholen</button>
+<button class="btn sec" id="qNew">Neu starten (gemischt)</button>
+</div>
+</div>
+<div class="bar"><i id="qBar"></i></div>
+<div id="qBox"></div>
+<div class="row" style="justify-content:flex-end;margin-top:10px"><button class="btn" id="qNext">Weiter</button></div>
+</div>
+</section>
+
+<section class="tab" id="pruef">
+<div class="box">
+<h2>Prüfungsaufgaben im IHK-Stil</h2>
+<p class="stat">Die Aufgaben 1 bis 8 bekommen bei jedem Klick auf „Neue Variante“ andere Werte, Befehle und Fehlerbilder. Trage deine Ergebnisse ein, prüfe sie, klappe dann die Musterlösung auf und bewerte dich selbst. Alles wird im Browser gespeichert.</p>
+<div class="row"><button class="btn sec" id="pAllNew">Alle Aufgaben 1 bis 8 neu</button><button class="btn sec" id="pReset">Eingaben und Bewertung löschen</button></div>
+</div>
+<div id="pList"></div>
+<div class="sumbox"><div id="pSum"></div><div id="pNote"></div></div>
+</section>
+</main>
+
+<script>
+(function(){
+var store={get:function(k,d){try{var v=localStorage.getItem("ap1_405_"+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set:function(k,v){try{localStorage.setItem("ap1_405_"+k,JSON.stringify(v))}catch(e){}},del:function(k){try{localStorage.removeItem("ap1_405_"+k)}catch(e){}}};
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function rnd(x,d){var f=Math.pow(10,d);return Math.round((x+(x>=0?1:-1)*1e-9)*f)/f}
+function fmt(x,d){if(d===undefined)d=2;return Number(x).toLocaleString("de-DE",{minimumFractionDigits:0,maximumFractionDigits:d})}
+function fmtF(x,d){return Number(x).toLocaleString("de-DE",{minimumFractionDigits:d,maximumFractionDigits:d})}
+function parseNum(s){s=String(s).trim().replace(/\s/g,"").replace(/[^\d,.\-]/g,"");if(!s)return NaN;if(s.indexOf(",")>=0){s=s.replace(/\./g,"").replace(",",".")}else if(/^-?\d{1,3}(\.\d{3})+$/.test(s)){s=s.replace(/\./g,"")}return parseFloat(s)}
+
+var tabs=document.querySelectorAll("#nav button");
+function showTab(t){tabs.forEach(function(b){b.classList.toggle("on",b.dataset.t===t)});document.querySelectorAll("section.tab").forEach(function(s){s.classList.toggle("on",s.id===t)});store.set("tab",t);window.scrollTo(0,0)}
+tabs.forEach(function(b){b.addEventListener("click",function(){showTab(b.dataset.t)})});
+
+var CARDS=[
+["Erste Schritte vor dem Einbau von Hardware","Netzstecker ziehen, ESD-Schutz (Erdungsarmband, Gehäuse berühren), Handbuch bereitlegen"],
+["Was ist ESD?","Elektrostatische Entladung. Sie kann elektronische Bauteile unbemerkt beschädigen."],
+["Drei Schritte beim Einbau einer CPU","1. Hebel am Sockel anheben 2. CPU nach Markierung (Pfeil) ausrichten und ohne Kraft einsetzen 3. Hebel herunterdrücken"],
+["Worauf achtest du beim Einsetzen der CPU?","Markierung von CPU und Sockel ausrichten, keine Gewalt, sonst verbiegen die Kontakte und die CPU wird beschädigt"],
+["Aufgabe der Wärmeleitpaste","Füllt Unebenheiten und Luftspalte zwischen CPU und Kühler und verbessert so die Wärmeübertragung"],
+["Dual Channel: wie werden zwei RAM-Riegel eingesetzt?","Je ein Riegel in Kanal A und Kanal B, meist die gleichfarbigen Slots laut Handbuch (z. B. A2 und B2), möglichst baugleiche Riegel"],
+["Vorteil von Dual Channel","Zwei Speicherkanäle arbeiten parallel, dadurch höhere Speicherbandbreite"],
+["RAM richtig einsetzen","Klammern öffnen, Kerbe auf Nase im Slot ausrichten, senkrecht eindrücken, bis die Klammern einrasten"],
+["Was ist der POST?","Power-On Self-Test: Selbsttest der Firmware beim Einschalten"],
+["Was prüfst du nach dem Zusammenbau im UEFI?","Werden CPU, RAM und Datenträger erkannt, Bootreihenfolge, ggf. Secure Boot, TPM, Virtualisierung"],
+["Unbeaufsichtigte Installation","Installation mit Antwortdatei, die alle Fragen automatisch beantwortet. Für viele gleiche Rechner."],
+["Image-Installation (Klonen)","Ein fertig eingerichtetes Systemabbild wird auf viele Rechner verteilt"],
+["PXE","Preboot Execution Environment: Rechner bootet über die Netzwerkkarte und lädt die Installation von einem Server"],
+["In-Place-Upgrade","Neue Betriebssystemversion wird über die alte installiert, Programme und Daten bleiben erhalten"],
+["Aufgaben nach der Betriebssysteminstallation","Aktivieren, Treiber, Updates, Computername, Netzwerk/Domäne, Benutzerkonten, Virenschutz/Firewall, Anwendungen, testen, dokumentieren"],
+["Customizing","Anpassung von Standardsoftware über Einstellungen und Parameter an die Abläufe des Unternehmens, ohne den Quellcode zu ändern"],
+["Möglichkeiten, Software anzupassen","Einstellungen, Vorlagen, Makros/Skripte, Add-ins/Plug-ins, Sprachpakete, Gruppenrichtlinien"],
+["Aufbau eines Befehls in der Kommandozeile","Befehl + Parameter (Schalter/Optionen) + Argumente, z. B. ipconfig /all oder ls -l /home"],
+["Parameter unter Windows und Linux","Windows: Schrägstrich, z. B. /all. Linux: Bindestrich -l, lange Form --help"],
+["Hilfe zu einem Befehl aufrufen","Windows: befehl /? oder help. Linux: man befehl oder befehl --help"],
+["Absoluter und relativer Pfad","Absolut: vom Laufwerk bzw. von / aus. Relativ: vom aktuellen Verzeichnis aus (. aktuelles, .. übergeordnetes)"],
+["Was bewirken > und >> ?","> leitet die Ausgabe in eine Datei um und überschreibt sie, >> hängt an"],
+["Was macht die Pipe | ?","Gibt die Ausgabe eines Befehls als Eingabe an den nächsten weiter, z. B. ls -l | grep conf"],
+["dir / ls","Verzeichnisinhalt anzeigen (Windows / Linux). ls -l zeigt Rechte, ls -a versteckte Dateien"],
+["copy / cp","Datei kopieren (Windows / Linux). Ordner unter Linux mit cp -r"],
+["del / rm","Datei löschen (Windows / Linux). Ordner mit Inhalt unter Linux: rm -r"],
+["mkdir","Verzeichnis anlegen (Windows und Linux). Linux mkdir -p legt auch Zwischenordner an"],
+["type / cat","Dateiinhalt anzeigen (Windows / Linux)"],
+["move / mv","Datei verschieben oder umbenennen (Windows / Linux)"],
+["Was ist ein alias?","Kurzname für einen Befehl in der Linux-Shell, z. B. alias ll='ls -la'. Dauerhaft in ~/.bashrc"],
+["chmod: Werte der Rechte","r = 4 (lesen), w = 2 (schreiben), x = 1 (ausführen)"],
+["chmod: Reihenfolge der drei Ziffern","Besitzer (user), Gruppe (group), Andere (others)"],
+["chmod 754 bedeutet","rwxr-xr--: Besitzer alles, Gruppe lesen und ausführen, Andere nur lesen"],
+["rw-r----- als Oktalzahl","640"],
+["Bedeutung von x bei einem Verzeichnis","Das Verzeichnis darf betreten werden (cd)"],
+["chmod u+x datei","Der Besitzer bekommt das Recht, die Datei auszuführen"],
+["ipconfig /all","Zeigt die vollständige IP-Konfiguration: IP, Maske, Gateway, DNS, MAC-Adresse, DHCP, Lease"],
+["ipconfig /release und /renew","IP-Adresse freigeben bzw. neu vom DHCP-Server anfordern"],
+["ipconfig /flushdns","Leert den DNS-Cache des Clients"],
+["ifconfig und ip","Linux-Befehle für Netzwerkschnittstellen. ifconfig ist veraltet (net-tools), ip aus iproute2 ist der Nachfolger"],
+["ip addr / ip route / ip link","Adressen anzeigen / Routingtabelle mit Standardgateway / Schnittstellen anzeigen und schalten"],
+["ping","Prüft per ICMP Echo Request und Reply, ob ein Host erreichbar ist, und misst die Antwortzeit"],
+["tracert / traceroute","Zeigt den Weg der Pakete über alle Router (Hops) und wo die Verbindung abbricht. Windows / Linux"],
+["nslookup","Fragt den DNS-Server ab: Name zu IP-Adresse und umgekehrt"],
+["arp -a","Zeigt den ARP-Cache: welche IP-Adresse im lokalen Netz zu welcher MAC-Adresse gehört"],
+["Prüfreihenfolge mit ping","Loopback (127.0.0.1 / ::1), eigene IP, Standardgateway, externe IP, Name (DNS)"],
+["Loopback-Adressen","IPv4 127.0.0.1, IPv6 ::1. Test des eigenen TCP/IP-Stacks"],
+["TTL bei ping","Time to Live: Jeder Router zieht 1 ab, bei 0 wird das Paket verworfen. Verhindert endlos kreisende Pakete."],
+["ping-Mittelwert berechnen","Summe der Antwortzeiten der empfangenen Pakete / Anzahl der Antworten. Windows zeigt ganze ms."],
+["Kritische Werte in einer ping-Ausgabe","Paketverlust, Zeitüberschreitungen, sehr hohe oder stark schwankende Antwortzeiten"],
+["DHCP-Ablauf (DORA)","Discover, Offer, Request, Acknowledge"],
+["Welche Informationen liefert ein DHCP-Server?","IP-Adresse, Subnetzmaske, Standardgateway, DNS-Server, Leasedauer"],
+["DHCP-Ports","Server UDP 67, Client UDP 68"],
+["APIPA","Windows vergibt sich ohne DHCP-Antwort selbst eine Adresse aus 169.254.0.0/16"],
+["DHCP-Reservierung","Ein Gerät bekommt anhand seiner MAC-Adresse immer dieselbe IP-Adresse"],
+["Was brauchst du für ein WLAN mit WPA-PSK?","SSID (Netzwerkname) und Pre-shared Key (WLAN-Passwort), ggf. das Verfahren WPA2/WPA3"],
+["WPA-Enterprise: Funktionsweise","Jeder Nutzer meldet sich mit eigenen Zugangsdaten oder Zertifikat an (802.1X/EAP), Prüfung über einen RADIUS-Server"],
+["PSK vs. Enterprise: Vor- und Nachteil","PSK: einfach, aber ein gemeinsamer Schlüssel. Enterprise: sicher, einzeln sperrbar, aber aufwendig mit RADIUS-Server"],
+["Für welche Unternehmensgröße eignet sich WPA-Enterprise?","Mittlere und große Unternehmen mit vielen Nutzern"],
+["VPN","Verschlüsselter Tunnel über ein unsicheres Netz. Vertraulichkeit, Authentifizierung, Zugriff wie im Firmennetz."],
+["Client-to-Site und Site-to-Site","Client-to-Site: einzelnes Gerät mit Firmennetz (Homeoffice). Site-to-Site: zwei Standorte über Router/Firewalls."],
+["VPN-Protokolle","IPsec, OpenVPN, WireGuard, SSL/TLS-VPN"],
+["Split Tunneling","Nur der Firmenverkehr läuft durch den VPN-Tunnel, Internetverkehr geht direkt"],
+["Bottom-up-Troubleshooting","Fehlersuche im OSI-Modell von Schicht 1 aufwärts: Kabel/LED, MAC/Switch, IP, Ports, Anwendung"],
+["LED an der Netzwerkbuchse leuchtet durchgehend","Link: physische Verbindung zur Gegenstelle besteht"],
+["LED an der Netzwerkbuchse blinkt","Activity: Daten werden gesendet oder empfangen"],
+["Schicht-1-Werte im WLAN-Status","Signalqualität, Übertragungsrate, Medienstatus"],
+["Herkunft der MAC-Adresse","Vom Hersteller fest in die Netzwerkkarte eingetragen"],
+["Herkunft einer fe80::-Adresse","Vom Betriebssystem automatisch selbst erzeugt (Link-Local), auch ohne DHCP und ohne Netzwerkzugriff"],
+["Überprüfung bei Verdacht auf defektes Patchkabel","Link-LED prüfen, Kabeltester, Kabel testweise tauschen"],
+["Überprüfung bei Verdacht auf DNS-Fehler","ping auf IP klappt, auf Namen nicht; nslookup schlägt fehl"],
+["Was gehört in die Netzwerkdokumentation eines Geräts?","Name, IP, Maske, Gateway, DNS, MAC, DHCP/statisch, Switch-Port, Dose, VLAN"]
+];
+var kDone=store.get("kDone",{});
+var kOrder=store.get("kOrder",null);
+var kPos=store.get("kPos",0);
+var kMode=store.get("kMode","all");
+function kInit(){var ids=CARDS.map(function(c,i){return i});if(kMode==="wrong"){ids=ids.filter(function(i){return kDone[i]==="n"})}if(!kOrder||kOrder.length!==ids.length||kOrder.some(function(i){return ids.indexOf(i)<0})){kOrder=ids}if(kPos>=kOrder.length)kPos=0}
+function kSave(){store.set("kDone",kDone);store.set("kOrder",kOrder);store.set("kPos",kPos);store.set("kMode",kMode)}
+function kRender(){kInit();var y=0,n=0;CARDS.forEach(function(c,i){if(kDone[i]==="y")y++;else if(kDone[i]==="n")n++});$("kStat").innerHTML=(kMode==="wrong"?"Modus: nur nicht gewusste · ":"")+"Karte "+(kOrder.length?kPos+1:0)+" von "+kOrder.length+" · gewusst "+y+" · nicht gewusst "+n+" · offen "+(CARDS.length-y-n);$("kBar").style.width=(y/CARDS.length*100)+"%";$("kCard").classList.remove("turn");if(!kOrder.length){$("kF").innerHTML="Keine Karten in diesem Modus. Super!";$("kB").innerHTML="Wechsle zu „Alle Karten“.";return}var c=CARDS[kOrder[kPos]];var st=kDone[kOrder[kPos]];setTimeout(function(){$("kF").innerHTML="<div>"+c[0]+(st?'<br><span class="pill" style="margin-top:8px">'+(st==="y"?"gewusst":"nicht gewusst")+"</span>":"")+"</div>";$("kB").innerHTML="<div>"+c[1]+"</div>"},kAnimating?200:0);kAnimating=false;kSave()}
+var kAnimating=false;
+$("kCard").addEventListener("click",function(){$("kCard").classList.toggle("turn")});
+function kMark(v){if(!kOrder.length)return;kDone[kOrder[kPos]]=v;if(kMode==="wrong"&&v==="y"){kOrder.splice(kPos,1);if(kPos>=kOrder.length)kPos=0}else{kPos=(kPos+1)%kOrder.length}kAnimating=$("kCard").classList.contains("turn");kRender()}
+$("kYes").addEventListener("click",function(){kMark("y")});
+$("kNo").addEventListener("click",function(){kMark("n")});
+$("kNext").addEventListener("click",function(){if(kOrder.length){kPos=(kPos+1)%kOrder.length;kAnimating=$("kCard").classList.contains("turn");kRender()}});
+$("kPrev").addEventListener("click",function(){if(kOrder.length){kPos=(kPos-1+kOrder.length)%kOrder.length;kAnimating=$("kCard").classList.contains("turn");kRender()}});
+$("kMix").addEventListener("click",function(){kInit();kOrder=shuffle(kOrder);kPos=0;kRender()});
+$("kWrong").addEventListener("click",function(){kMode="wrong";kOrder=null;kPos=0;kInit();kOrder=shuffle(kOrder);kRender()});
+$("kAll").addEventListener("click",function(){kMode="all";kOrder=null;kPos=0;kRender()});
+$("kReset").addEventListener("click",function(){kDone={};kMode="all";kOrder=null;kPos=0;kRender()});
+
+var QZ=[
+["Was tust du vor dem Öffnen eines PCs zuerst?", ["Netzstecker ziehen und ESD-Schutz herstellen", "BIOS-Update starten", "Arbeitsspeicher ausbauen", "Wärmeleitpaste auftragen"], 0, "Erst stromlos machen und erden, dann arbeiten."],
+["Welche Aussage zum CPU-Einbau ist richtig?", ["Die CPU passt nur in einer Ausrichtung und wird ohne Kraft eingesetzt", "Die CPU wird fest in den Sockel gedrückt", "Der Hebel bleibt beim Einsetzen geschlossen", "Die Ausrichtung ist egal"], 0, "Markierungen ausrichten, ohne Druck einsetzen, dann den Hebel schließen."],
+["Wozu dient Wärmeleitpaste?", ["Sie füllt Luftspalte zwischen CPU und Kühler und verbessert die Wärmeübertragung", "Sie klebt den Kühler fest", "Sie isoliert die CPU elektrisch", "Sie kühlt durch Verdunstung"], 0, "Luft leitet Wärme schlecht, die Paste ersetzt sie."],
+["Zwei RAM-Riegel sollen im Dual-Channel-Modus laufen. Wie steckst du sie?", ["Je einen in Kanal A und Kanal B, meist die gleichfarbigen Slots laut Handbuch", "Beide in Kanal A", "In zwei direkt benachbarte Slots desselben Kanals", "Egal, das Mainboard erkennt es immer"], 0, "Für Dual Channel muss jeder Kanal einen Riegel haben."],
+["Was bewirkt Dual Channel?", ["höhere Speicherbandbreite", "mehr Speicherkapazität", "geringerer Stromverbrauch der CPU", "Fehlerkorrektur"], 0, "Zwei Kanäle übertragen parallel."],
+["Was ist der POST?", ["Selbsttest der Firmware beim Einschalten", "ein Netzwerkprotokoll", "ein Installationsmedium", "ein Treiberpaket"], 0, "Power-On Self-Test."],
+["Viele gleiche Rechner sollen schnell eingerichtet werden. Was eignet sich?", ["Image verteilen oder unbeaufsichtigte Installation", "jeden PC einzeln von Hand installieren", "In-Place-Upgrade", "Wiederherstellungspunkt"], 0, "Image oder Antwortdatei sparen Zeit und sorgen für gleiche Konfiguration."],
+["Was ist PXE?", ["Booten und Installieren über die Netzwerkkarte", "ein Dateisystem", "ein WLAN-Verfahren", "ein Windows-Befehl"], 0, "Preboot Execution Environment."],
+["Was bedeutet Customizing?", ["Standardsoftware über Einstellungen an das Unternehmen anpassen", "Software neu programmieren", "Software deinstallieren", "Hardware austauschen"], 0, "Anpassung ohne Änderung des Quellcodes."],
+["Wie rufst du unter Linux die Hilfe zu ls auf?", ["man ls", "ls /?", "help ls.exe", "ls -hilfe"], 0, "man zeigt die Handbuchseite, ls --help eine Kurzhilfe."],
+["Wie werden Parameter unter Windows-cmd meist angegeben?", ["mit Schrägstrich, z. B. /all", "mit Doppelpunkt", "in Klammern", "mit Ausrufezeichen"], 0, "Linux nutzt - und --."],
+["Was macht ipconfig /all > netz.txt?", ["speichert die Ausgabe in der Datei netz.txt", "druckt netz.txt", "löscht netz.txt", "öffnet netz.txt im Editor"], 0, "> leitet die Ausgabe in eine Datei um."],
+["Was bedeutet .. in einem Pfad?", ["das übergeordnete Verzeichnis", "das aktuelle Verzeichnis", "das Stammverzeichnis", "das Benutzerverzeichnis"], 0, ". ist das aktuelle Verzeichnis."],
+["Welcher Linux-Befehl entspricht dem Windows-Befehl dir?", ["ls", "cd", "pwd", "cat"], 0, "dir und ls listen Verzeichnisinhalte."],
+["Welcher Linux-Befehl entspricht copy?", ["cp", "mv", "rm", "cat"], 0, "cp kopiert, mv verschiebt."],
+["Welcher Linux-Befehl entspricht del?", ["rm", "rmdir", "del", "mv"], 0, "rm löscht Dateien."],
+["Welcher Linux-Befehl entspricht type?", ["cat", "ls", "more -r", "echo"], 0, "cat gibt den Dateiinhalt aus."],
+["Welcher Befehl legt ein Verzeichnis an?", ["mkdir", "rmdir", "cd", "touch"], 0, "mkdir gibt es unter Windows und Linux."],
+["Was macht alias ll='ls -la'?", ["ll führt künftig ls -la aus", "benennt die Datei ll um", "löscht ls", "zeigt alle Dateien mit l"], 0, "Ein Alias ist ein Kurzname für einen Befehl."],
+["Wie machst du einen Alias unter Linux dauerhaft?", ["Eintrag in ~/.bashrc", "alias -save", "ipconfig /alias", "Neustart"], 0, "Die .bashrc wird bei jeder Shell geladen."],
+["Welche Rechte bedeutet chmod 754?", ["rwxr-xr--", "rwxrwxr--", "rw-r-xr--", "rwxr--r-x"], 0, "7=rwx, 5=r-x, 4=r--."],
+["Welche Oktalzahl entspricht rw-r-----?", ["640", "644", "750", "620"], 0, "rw-=6, r--=4, ---=0."],
+["Welcher Wert steht für w (write)?", ["2", "1", "4", "3"], 0, "r=4, w=2, x=1."],
+["Was bedeutet x bei einem Verzeichnis?", ["Das Verzeichnis darf betreten werden", "Das Verzeichnis darf gelöscht werden", "Der Inhalt ist versteckt", "Das Verzeichnis ist komprimiert"], 0, "Ohne x kein cd in das Verzeichnis."],
+["Wer ist die dritte Gruppe bei chmod 640?", ["alle anderen (others)", "der Besitzer", "die Gruppe", "root"], 0, "Reihenfolge: Besitzer, Gruppe, Andere."],
+["Was zeigt das erste Zeichen d in drwxr-xr-x?", ["Es handelt sich um ein Verzeichnis", "Die Datei ist gelöscht", "Es ist ein Gerät", "Es ist eine Datenbank"], 0, "- Datei, d Verzeichnis, l Link."],
+["Welcher Befehl holt unter Windows eine neue Adresse vom DHCP-Server?", ["ipconfig /renew", "ipconfig /flushdns", "ping /renew", "arp -d"], 0, "/release gibt die Adresse frei, /renew fordert eine neue an."],
+["Welcher Server wird durch ipconfig /renew kontaktiert?", ["DHCP-Server", "DNS-Server", "Webserver", "Mailserver"], 0, "So war es in F 2022 gefragt.", ["Prüfungsstelle lesen: Frühjahr 2022, 3. Aufgabe f", "<p>f) Nach Eingabe des Befehls zur Erneuerung der IP-Adresse wird folgende Information angezeigt:</p><pre class=\"con\">Verbindungslokale IPv6-Adresse . : fe80::85e1:1ec1:c9e2:3cbb%5\nIPv4-Adresse  . . . . . . . . . : 192.168.0.52\nSubnetzmaske  . . . . . . . . . : 255.255.255.0\nStandardgateway . . . . . . . . : 192.168.0.1</pre><p>fa) Nennen Sie die Bezeichnung des Servers, der hier durch den Befehl zur Erneuerung der IP-Adresse kontaktiert wurde. (1 Punkt)</p><p>fb) Geben Sie Netzadresse, Hostadresse und Broadcastadresse des Hosts an. (3 Punkte)</p>"]],
+["Was zeigt ipconfig /all zusätzlich zu ipconfig?", ["MAC-Adresse, DHCP-Status, DNS-Server, Lease", "nur die IPv6-Adresse", "die Routingtabelle aller Router", "offene Ports"], 0, "/all zeigt die vollständige Konfiguration."],
+["Welcher Linux-Befehl ist der Nachfolger von ifconfig?", ["ip", "ipconfig", "netsh", "route.exe"], 0, "ip aus dem Paket iproute2."],
+["Womit zeigst du unter Linux das Standardgateway an?", ["ip route", "ip link", "ls -l", "cat gateway"], 0, "Die Default-Route enthält das Gateway."],
+["Welcher Befehl verfolgt unter Windows den Weg zu einem Ziel?", ["tracert", "traceroute", "nslookup", "arp"], 0, "Unter Linux heißt er traceroute."],
+["Welcher Befehl fragt einen DNS-Server ab?", ["nslookup", "arp -a", "tracert", "ipconfig /renew"], 0, "nslookup löst Namen in Adressen auf."],
+["Was zeigt arp -a?", ["IP-Adressen und zugehörige MAC-Adressen im lokalen Netz", "alle offenen Ports", "die DNS-Einträge", "den Weg ins Internet"], 0, "ARP-Cache."],
+["Mit welchem Befehl prüfst du die IPv6-Loopback-Adresse?", ["ping ::1", "ping 127.0.0.1", "ping fe80::", "ping ff02::1"], 0, "::1 ist die IPv6-Loopback-Adresse."],
+["Was bedeutet TTL in einer ping-Antwort?", ["Zähler, den jeder Router um 1 verringert", "Antwortzeit in ms", "Paketgröße", "Anzahl verlorener Pakete"], 0, "Time to Live verhindert endlos kreisende Pakete."],
+["Antwortzeiten: 857 ms, 107 ms, 863 ms, 39 ms. Wie groß ist der Mittelwert ungefähr?", ["466 ms", "863 ms", "39 ms", "1866 ms"], 0, "1866 / 4 = 466,5 ms."],
+["Was ist an den Zeiten 857 ms, 107 ms, 863 ms, 39 ms im LAN kritisch?", ["sehr hohe und stark schwankende Antwortzeiten", "kein Paket kam an", "die TTL ist zu hoch", "alles in Ordnung"], 0, "Im LAN sind wenige ms üblich (F 2026).", ["Prüfungsstelle lesen: Frühjahr 2026, 3. Aufgabe d", "<p class=\"sit\"><b>Ausgangssituation:</b> Sie sind Auszubildender im Systemhaus Novo-Sys-Tech OHG. Ein Stammkunde, die Pulling AG (Zulieferer der Pharmaindustrie), hat für den Vertrieb ein Logistikzentrum gebaut. Die Novo-Sys-Tech OHG plant und richtet die IT-Infrastruktur ein. Sie sind im Team für die Arbeitsplätze, die sich um das richtige Verladen der Waren kümmern.</p><p>d) Wegen technischer Probleme mussten drei Kameras ausgetauscht werden:</p><div class=\"tw\"><table><tr><th></th><th>Kamera 1</th><th>Kamera 2</th><th>Kamera 3</th></tr><tr><td>IP-Adresse (statisch)</td><td>192.168.178.100/24</td><td>192.168.178.104/24</td><td>192.168.178.107/24</td></tr><tr><td>Bezeichnung</td><td>Süd</td><td>Nord</td><td>West</td></tr></table></div><p>da) Beschreiben Sie, wie sich diese IP-Adressen in Bezug auf ihre öffentliche Erreichbarkeit im Internet verhalten. (2 Punkte)</p><p>db) Der folgende Ausschnitt deutet auf Probleme mit einer Kamera hin. Nennen Sie einen kritischen Wert und beschreiben Sie ein mögliches Problem. (3 Punkte)</p><pre class=\"con\">ping 192.168.178.100: Zeit=7ms, 9ms, 4ms, 6ms   (0% Verlust)\nping 192.168.178.104: Zeit=26ms, 28ms, 18ms, 25ms (0% Verlust)\nping 192.168.178.107: Zeit=857ms, 107ms, 863ms, 39ms (0% Verlust)</pre>"]],
+["Von 4 gesendeten Paketen kommen 3 an. Wie hoch ist der Verlust?", ["25 %", "75 %", "3 %", "33 %"], 0, "1 / 4 = 25 %."],
+["Was bedeutet „Zeitüberschreitung der Anforderung“?", ["Es kam keine Antwort innerhalb der Wartezeit", "Der DNS-Name ist falsch", "Das Paket war zu groß", "Die TTL ist abgelaufen"], 0, "Gerät aus, Verbindung gestört oder ICMP blockiert."],
+["In welcher Reihenfolge laufen die DHCP-Nachrichten?", ["Discover, Offer, Request, Acknowledge", "Request, Offer, Discover, Acknowledge", "Offer, Discover, Acknowledge, Request", "Discover, Request, Offer, Acknowledge"], 0, "DORA."],
+["Welche Information liefert DHCP normalerweise nicht?", ["das WLAN-Passwort", "IP-Adresse", "Standardgateway", "DNS-Server"], 0, "DHCP setzt eine bestehende Verbindung voraus."],
+["Ein PC hat die Adresse 169.254.23.7. Was ist die wahrscheinlichste Ursache?", ["Kein DHCP-Server hat geantwortet", "IP-Adresskonflikt", "DNS-Fehler", "zu viele Router"], 0, "APIPA: Windows hat sich selbst eine Adresse gegeben."],
+["Wozu dient eine DHCP-Reservierung?", ["Ein Gerät erhält anhand seiner MAC immer dieselbe IP", "Der Server reserviert Bandbreite", "Ein Gerät wird gesperrt", "Die Lease läuft nie ab"], 0, "Praktisch für Drucker und Server."],
+["Welche zwei Angaben brauchst du vom Administrator für ein WPA-PSK-WLAN?", ["SSID und Pre-shared Key", "MAC-Adresse und DNS-Server", "IP-Adresse und Gateway", "RADIUS-Server und Zertifikat"], 0, "F 2022: Netzwerkname und Schlüssel.", ["Prüfungsstelle lesen: Frühjahr 2022, 3. Aufgabe a", "<p>a) Ihre Aufgabe besteht darin, für ein Notebook einen Netzwerkzugriff ins Firmen-WLAN einzurichten. Hierbei handelt es sich um ein WLAN mit WPA-PSK oder auch WPA Personal.</p><p>Nennen Sie zwei wesentliche Informationen, die Sie vom Administrator erfragen müssen, um das Notebook im WLAN anmelden zu können. (2 Punkte)</p>"]],
+["Was benötigt WPA-Enterprise zusätzlich?", ["einen RADIUS-Server", "einen DHCP-Server im Client", "einen zweiten Access Point", "einen Proxy"], 0, "802.1X prüft die Anmeldung über RADIUS."],
+["Welcher Nachteil gilt für WPA-PSK?", ["Der gemeinsame Schlüssel wird mit vielen Nutzern schnell bekannt", "Es braucht einen RADIUS-Server", "Es ist sehr aufwendig", "Es funktioniert nur mit Kabel"], 0, "Bei Wechsel muss der Schlüssel auf allen Geräten geändert werden."],
+["Welches Verfahren gilt für WLAN als unsicher?", ["WEP", "WPA3-Personal", "WPA2-Enterprise", "WPA3-Enterprise"], 0, "WEP ist seit Langem gebrochen."],
+["Ein Mitarbeiter im Homeoffice soll sicher auf das Firmennetz zugreifen. Welche VPN-Art?", ["Client-to-Site", "Site-to-Site", "Gast-WLAN", "DMZ"], 0, "Einzelnes Gerät mit Firmennetz."],
+["Zwei Standorte sollen dauerhaft verbunden werden. Welche VPN-Art?", ["Site-to-Site", "Client-to-Site", "Split Tunneling", "PXE"], 0, "Die Router bzw. Firewalls bauen den Tunnel auf."],
+["Was ist Split Tunneling?", ["Nur der Firmenverkehr läuft durch den VPN-Tunnel", "Zwei VPNs gleichzeitig", "Aufteilung eines Netzes in Subnetze", "Verschlüsselung mit zwei Schlüsseln"], 0, "Der restliche Verkehr geht direkt ins Internet."],
+["Was bedeutet Bottom-up-Fehlersuche?", ["von OSI-Schicht 1 aufwärts prüfen", "von der Anwendung abwärts prüfen", "zufällig prüfen", "nur Schicht 3 prüfen"], 0, "Erst Kabel und LED, dann Adressen, dann Dienste."],
+["Die LED an der Netzwerkbuchse leuchtet durchgehend. Was heißt das?", ["Eine physische Verbindung (Link) besteht", "Es werden Daten übertragen", "Die Karte ist defekt", "Kein Kabel steckt"], 0, "Blinken bedeutet Datenverkehr (Activity)."],
+["Welcher Wert im WLAN-Status gehört zu OSI-Schicht 1?", ["Signalqualität", "IPv4-Konnektivität", "SSID", "Bytes gesendet"], 0, "Funksignal = Bitübertragungsschicht."],
+["Woher stammt die MAC-Adresse einer Netzwerkkarte?", ["vom Hersteller fest eingetragen", "vom DHCP-Server", "vom DNS-Server", "vom Router zufällig"], 0, "Sie ist weltweit eindeutig."],
+["Warum hat ein PC ohne Netzwerkzugriff trotzdem eine fe80::-Adresse?", ["Das Betriebssystem erzeugt die Link-Local-Adresse selbst", "Der DHCP-Server hat sie vergeben", "Sie kommt vom Provider", "Sie ist fest in der Karte gespeichert"], 0, "Link-Local wird immer automatisch gebildet."],
+["Ping auf die IP-Adresse eines Servers klappt, auf seinen Namen nicht. Wo liegt der Fehler?", ["Namensauflösung (DNS)", "Patchkabel", "Netzwerkkarte", "Subnetzmaske"], 0, "Mit nslookup prüfen, DNS-Eintrag korrigieren."],
+["Die Link-LED bleibt trotz neuem Patchkabel aus. Was prüfst du als Nächstes?", ["ob die Dose im Verteilerschrank gepatcht ist", "den DNS-Server", "die Lease-Dauer", "die TTL"], 0, "F 2026: Netzwerkdose nicht gepatcht.", ["Prüfungsstelle lesen: Frühjahr 2026, 2. Aufgabe b", "<p class=\"sit\"><b>Ausgangssituation:</b> Sie sind Auszubildender im Systemhaus Novo-Sys-Tech OHG. Ein Stammkunde, die Pulling AG (Zulieferer der Pharmaindustrie), hat für den Vertrieb ein Logistikzentrum gebaut. Die Novo-Sys-Tech OHG plant und richtet die IT-Infrastruktur ein. Sie sind im Team für die Arbeitsplätze, die sich um das richtige Verladen der Waren kümmern.</p><p>b) Beim Versuch, eine Webseite aufzurufen, gibt es einen Fehler. Füllen Sie die Tabelle, indem Sie für die genannten Fehler eine mögliche Überprüfung und eine Fehlerbehebung angeben. (8 Punkte)</p><div class=\"tw\"><table><tr><th>Möglicher Fehler</th><th>Überprüfung</th><th>Fehlerbehebung</th></tr><tr><td>Gateway-Adresse ist falsch</td><td>Gateway-Adresse mit geeignetem Befehl prüfen, z. B. ipconfig /all</td><td>Korrekte Gateway-Adresse zuweisen bzw. zuweisen lassen</td></tr><tr><td>Patchkabel am Laptop defekt</td><td></td><td></td></tr><tr><td>Netzwerkadresse passt nicht bzw. ist nicht in der richtigen Range</td><td></td><td></td></tr><tr><td>Die Netzwerkdose ist nicht „gepatcht“</td><td></td><td></td></tr><tr><td>Namensauflösung funktioniert nicht</td><td></td><td></td></tr></table></div>"]],
+["Was gehört nicht in die Netzwerkdokumentation?", ["das WLAN-Passwort im Klartext", "die MAC-Adresse", "der Switch-Port", "die IP-Adresse"], 0, "Passwörter gehören in einen sicheren Passwortspeicher."]
+];
+var qState=store.get("qState",null);
+function qFresh(ids){return{order:shuffle(ids),pos:0,ans:{},opt:{}}}
+if(!qState||!qState.order||qState.order.some(function(i){return i>=QZ.length}))qState=qFresh(QZ.map(function(q,i){return i}));
+function qSave(){store.set("qState",qState)}
+function qRender(){var tot=qState.order.length,done=0,right=0;qState.order.forEach(function(i){if(qState.ans[i]!==undefined){done++;if(qState.ans[i]===QZ[i][2])right++}});$("qStat").textContent="Frage "+Math.min(qState.pos+1,tot)+" von "+tot+" · beantwortet "+done+" · richtig "+right+(done?" ("+Math.round(right/done*100)+" %)":"");$("qBar").style.width=(done/tot*100)+"%";var box=$("qBox");if(qState.pos>=tot){var wrong=qState.order.filter(function(i){return qState.ans[i]!==QZ[i][2]}).length;box.innerHTML='<h2>Auswertung</h2><p>Du hast <b>'+right+' von '+tot+'</b> Fragen richtig beantwortet ('+Math.round(right/tot*100)+' %).</p><p>'+(wrong?'Mit „Falsche wiederholen“ übst du die '+wrong+' falsch beantworteten Fragen noch einmal.':'Alles richtig. Sehr gut!')+'</p>';$("qNext").style.display="none";var best=store.get("qBest",0);if(tot===QZ.length&&right>best)store.set("qBest",right);qSave();return}$("qNext").style.display="";var i=qState.order[qState.pos],q=QZ[i];if(!qState.opt[i])qState.opt[i]=shuffle([0,1,2,3]);var h='<div class="q">'+esc(q[0])+'</div>'+(q[4]?'<details class="src"><summary>'+esc(q[4][0])+'</summary><div class="srcb">'+q[4][1]+'</div></details>':'');qState.opt[i].forEach(function(o){h+='<button class="opt" data-o="'+o+'">'+esc(q[1][o])+'</button>'});h+='<div id="qFb"></div>';box.innerHTML=h;box.querySelectorAll(".opt").forEach(function(b){b.addEventListener("click",function(){qAnswer(i,+b.dataset.o)})});if(qState.ans[i]!==undefined)qShow(i);$("qNext").disabled=qState.ans[i]===undefined;qSave()}
+function qShow(i){var a=qState.ans[i],q=QZ[i];$("qBox").querySelectorAll(".opt").forEach(function(b){var o=+b.dataset.o;b.disabled=true;if(o===q[2])b.classList.add("r");else if(o===a)b.classList.add("w")});var ok=a===q[2];$("qFb").innerHTML='<div class="fb '+(ok?"r":"w")+'"><b>'+(ok?"Richtig.":"Leider falsch. Richtig ist: "+esc(q[1][q[2]]))+'</b><br>'+esc(q[3])+'</div>'}
+function qAnswer(i,o){if(qState.ans[i]!==undefined)return;qState.ans[i]=o;qShow(i);$("qNext").disabled=false;qSave();var tot=qState.order.length,done=0,right=0;qState.order.forEach(function(k){if(qState.ans[k]!==undefined){done++;if(qState.ans[k]===QZ[k][2])right++}});$("qStat").textContent="Frage "+(qState.pos+1)+" von "+tot+" · beantwortet "+done+" · richtig "+right+" ("+Math.round(right/done*100)+" %)";$("qBar").style.width=(done/tot*100)+"%"}
+$("qNext").addEventListener("click",function(){qState.pos++;qRender()});
+$("qNew").addEventListener("click",function(){qState=qFresh(QZ.map(function(q,i){return i}));qRender()});
+$("qWrong").addEventListener("click",function(){var w=qState.order.filter(function(i){return qState.ans[i]!==undefined&&qState.ans[i]!==QZ[i][2]});if(!w.length){$("qBox").insertAdjacentHTML("afterbegin",'<div class="fb r" style="margin-bottom:10px">Keine falsch beantworteten Fragen vorhanden.</div>');return}qState=qFresh(w);qRender()});
+
+function tbl(head,rows){return'<div class="tw"><table><tr>'+head.map(function(h){return"<th>"+h+"</th>"}).join("")+"</tr>"+rows.map(function(r){return"<tr>"+r.map(function(c){return"<td>"+c+"</td>"}).join("")+"</tr>"}).join("")+"</table></div>"}
+function ri(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function ic(l,v){var d=l.length<17?" "+new Array(Math.ceil((17-l.length)/2)+1).join(". ").slice(0,17-l.length):"";return"  "+l+d+": "+v}
+function con(lines){return'<div class="con">'+lines.map(esc).join("\n")+"</div>"}
+function zuord(o){return{title:o.title,points:o.n,make:function(){return{i:shuffle(o.pool.map(function(x,k){return k})).slice(0,o.n)}},render:function(p){return{intro:o.intro,given:o.head+"<br>"+p.i.map(function(k,j){return(j+1)+". "+esc(o.pool[k][0])}).join("<br>"),subs:[{t:o.task,pt:o.n}]}},solve:function(p){return{ans:p.i.map(function(k,j){return{l:(j+1)+". "+o.pool[k][0],u:"",sel:o.opts,v:o.pool[k][1]}}),steps:p.i.map(function(k){return esc(o.pool[k][0])+" → <b>"+esc(o.pool[k][1])+"</b>"+(o.pool[k][2]?": "+esc(o.pool[k][2]):"")}),note:o.note}}}}
+function rsym(d){return(d&4?"r":"-")+(d&2?"w":"-")+(d&1?"x":"-")}
+function rsym9(a){return a.map(rsym).join("")}
+var BEF=[
+["Alle IP-Einstellungen mit MAC-Adresse, DHCP-Status und DNS-Server unter Windows anzeigen","ipconfig /all"],
+["Unter Windows eine neue IP-Adresse vom DHCP-Server anfordern","ipconfig /renew"],
+["Den DNS-Cache eines Windows-Clients leeren","ipconfig /flushdns"],
+["Die IP-Adressen aller Schnittstellen unter Linux anzeigen (iproute2)","ip addr"],
+["Die Routingtabelle mit dem Standardgateway unter Linux anzeigen","ip route"],
+["Prüfen, ob ein Host erreichbar ist, und die Antwortzeit messen","ping"],
+["Unter Windows den Weg der Pakete über alle Router verfolgen","tracert"],
+["Unter Linux den Weg der Pakete über alle Router verfolgen","traceroute"],
+["Beim DNS-Server die IP-Adresse zu einem Domainnamen abfragen","nslookup"],
+["Die Zuordnung von IP- zu MAC-Adressen im lokalen Netz anzeigen","arp -a"],
+["Unter Linux den Verzeichnisinhalt ausführlich mit Dateirechten anzeigen","ls -l"],
+["Unter Windows den Inhalt eines Verzeichnisses anzeigen","dir"],
+["Ein neues Verzeichnis anlegen","mkdir"],
+["Unter Linux die Zugriffsrechte einer Datei ändern","chmod"],
+["Unter Linux einen Kurznamen für einen langen Befehl festlegen","alias"],
+["Unter Windows eine Datei löschen","del"],
+["Unter Linux eine Datei kopieren","cp"],
+["Unter Windows eine Datei kopieren","copy"]];
+var BEFOPT=BEF.map(function(b){return b[1]}).sort();
+var WL=[
+["dir","ls","Verzeichnisinhalt anzeigen"],
+["copy","cp","Datei kopieren"],
+["del","rm","Datei löschen"],
+["move","mv","Datei verschieben oder umbenennen"],
+["type","cat","Dateiinhalt anzeigen"],
+["ipconfig","ip addr","IP-Konfiguration anzeigen (veraltet: ifconfig)"],
+["tracert","traceroute","Weg der Pakete verfolgen"],
+["cls","clear","Bildschirm leeren"],
+["findstr","grep","Text in Dateien suchen"],
+["route print","ip route","Routingtabelle anzeigen"]];
+var PSK="WPA-Personal (PSK)",ENT="WPA-Enterprise (802.1X)";
+var WLAN=[
+["Alle Nutzer verwenden denselben Schlüssel.",PSK],
+["Jeder Nutzer meldet sich mit eigenen Zugangsdaten oder einem Zertifikat an.",ENT],
+["Benötigt einen RADIUS-Server.",ENT],
+["Schnell eingerichtet, kein zusätzlicher Server nötig.",PSK],
+["Verlässt ein Mitarbeiter das Unternehmen, muss der Schlüssel auf allen Geräten geändert werden.",PSK],
+["Das Konto eines einzelnen Nutzers kann gesperrt werden.",ENT],
+["Typisch für Privathaushalte und sehr kleine Unternehmen.",PSK],
+["Typisch für mittlere und große Unternehmen.",ENT],
+["Die Anmeldung läuft über EAP, z. B. EAP-TLS oder PEAP.",ENT],
+["Zum Verbinden genügen SSID und Passphrase.",PSK]];
+var TRB=[
+["Link-LED an der Netzwerkbuchse kontrollieren","Schicht 1","Leuchtet sie, besteht eine physische Verbindung"],
+["Patchkabel mit einem Kabeltester prüfen","Schicht 1","Kabel = Übertragungsmedium"],
+["Signalqualität im WLAN-Statusfenster prüfen","Schicht 1","Funksignal = Bitübertragung"],
+["Am Switch prüfen, ob die MAC-Adresse des PCs am Port gelernt wurde","Schicht 2","Switch arbeitet mit MAC-Adressen"],
+["Prüfen, ob der Switch-Port dem richtigen VLAN zugeordnet ist","Schicht 2","VLANs trennen Netze auf der Sicherungsschicht"],
+["IP-Adresse, Subnetzmaske und Gateway mit ipconfig prüfen","Schicht 3","logische Adressierung"],
+["Das Standardgateway mit ping testen","Schicht 3","ICMP gehört zur Vermittlungsschicht"],
+["Mit tracert prüfen, an welchem Router die Verbindung abbricht","Schicht 3","Routing"],
+["Prüfen, ob die Firewall TCP-Port 443 blockiert","Schicht 4","Ports gehören zur Transportschicht"],
+["Die Namensauflösung mit nslookup testen","Schicht 7","DNS ist ein Anwendungsprotokoll"],
+["Die Webseite im Browser aufrufen","Schicht 7","HTTP(S) ist ein Anwendungsprotokoll"]];
+var URS=["Kein DHCP-Server erreichbar (APIPA-Adresse)","Standardgateway liegt nicht im eigenen Netz","IP-Adresse passt nicht zum Netz","DNS-Server falsch eingetragen","Keine physische Verbindung (Medium getrennt)"];
+var BEH=["Verbindung und DHCP-Server prüfen, dann ipconfig /renew","Richtige Gateway-Adresse eintragen","Passende IP-Adresse eintragen oder DHCP aktivieren","Richtige DNS-Server-Adresse eintragen, DNS-Cache leeren","Kabel, Netzwerkdose und Switch-Port prüfen bzw. patchen"];
+var DORA=[["Discover",["Der Client sucht per Broadcast nach einem DHCP-Server.","Der Client fragt im ganzen Netz, ob ein DHCP-Server vorhanden ist."]],["Offer",["Der Server bietet dem Client eine freie IP-Adresse an.","Ein DHCP-Server antwortet mit einem Adressangebot."]],["Request",["Der Client fordert die angebotene Adresse verbindlich an.","Der Client teilt mit, welches Angebot er annehmen möchte."]],["Acknowledge",["Der Server bestätigt die Vergabe, die Lease beginnt.","Der Server bestätigt die Konfiguration endgültig."]]];
+var GEN={
+chmod:{title:"Dateirechte mit chmod",points:5,make:function(){function d(){return[pick([7,7,6,5]),pick([7,6,5,4,0]),pick([5,4,1,0])]}var a=d(),b;do{b=d()}while(b.join()===a.join());return{a:a,b:b,fa:pick(["backup.sh","start.sh","bericht.sh","deploy.sh"]),fb:pick(["kunden.csv","notizen.txt","config.ini","preise.xlsx"]),who:pick([1,2]),r:pick([2,1,4])}},
+render:function(p){var wn=p.who===1?"die Gruppe":"alle anderen Benutzer",rn={4:"lesen",2:"ändern (schreiben)",1:"ausführen"}[p.r];return{intro:"Auf dem Linux-Server einer Kundin sollen Dateirechte gesetzt und kontrolliert werden.",given:'<div class="con">'+esc("$ chmod "+p.a.join("")+" "+p.fa+"\n$ ls -l "+p.fb+"\n-"+rsym9(p.b)+" 1 admin verwaltung 2048 Dez 11 09:30 "+p.fb)+"</div>",subs:[{t:"a) Geben Sie die Rechte von "+p.fa+" nach dem chmod-Befehl in symbolischer Schreibweise an (9 Zeichen).",pt:2},{t:"b) Geben Sie die Rechte von "+p.fb+" als dreistellige Oktalzahl an.",pt:2},{t:"c) Darf "+wn+" die Datei "+p.fb+" "+rn+"?",pt:1}]}},
+solve:function(p){var s=rsym9(p.a),o=p.b.join(""),ok=(p.b[p.who]&p.r)?"Ja":"Nein",wn=p.who===1?"Gruppe":"Andere";return{ans:[{l:"a) symbolisch",u:"",txt:1,v:s,chk:function(x){x=String(x).replace(/\s/g,"").toLowerCase();if(x.length===10&&x[0]==="-")x=x.slice(1);return x===s}},{l:"b) oktal",u:"",v:+o,tol:0},{l:"c) erlaubt?",u:"",sel:["Ja","Nein"],v:ok}],steps:["Werte: r = 4, w = 2, x = 1. Reihenfolge: Besitzer, Gruppe, Andere.","a) "+p.a.map(function(d){return d+" = "+[d&4?4:0,d&2?2:0,d&1?1:0].join("+")+" → "+rsym(d)}).join(" · ")+" → <b>"+s+"</b>","b) "+p.b.map(function(d){return rsym(d)+" → "+[d&4?4:0,d&2?2:0,d&1?1:0].join("+")+" = "+d}).join(" · ")+" → <b>"+o+"</b>","c) "+wn+": "+rsym(p.b[p.who])+" → das Recht „"+{4:"r",2:"w",1:"x"}[p.r]+"“ ist "+(ok==="Ja"?"gesetzt":"nicht gesetzt")+" → <b>"+ok+"</b>"],note:"Typischer Fehler: Gruppe und Andere vertauschen oder w mit 1 statt 2 bewerten."}}},
+ping:{title:"ping-Ausgaben auswerten",points:6,make:function(){var n=ri(0,255),h=[];while(h.length<3){var x=ri(2,250);if(h.indexOf(x)<0)h.push(x)}h.sort(function(a,b){return a-b});var c=ri(0,2),m=pick(["hoch","verlust"]),t=[];for(var i=0;i<3;i++){var r;if(i!==c){var mx=pick([9,15,30]);r=[ri(1,mx),ri(1,mx),ri(1,mx),ri(1,mx)]}else if(m==="hoch"){r=shuffle([ri(300,950),ri(250,900),ri(60,250),ri(15,80)])}else{r=[ri(2,25),ri(2,25),ri(2,25),ri(2,25)];var l=ri(1,2),pos=shuffle([0,1,2,3]).slice(0,l);pos.forEach(function(q){r[q]=null})}t.push(r)}return{n:n,h:h,c:c,m:m,t:t}},
+render:function(p){var L=[];p.h.forEach(function(x,i){var ip="192.168."+p.n+"."+x;L.push("C:\\>ping "+ip,"","Ping wird ausgeführt für "+ip+" mit 32 Bytes Daten:");p.t[i].forEach(function(z){L.push(z===null?"Zeitüberschreitung der Anforderung.":"Antwort von "+ip+": Bytes=32 Zeit="+z+"ms TTL=64")});L.push("")});return{intro:"Drei neu installierte Netzwerkkameras (Kamera 1 bis 3, in dieser Reihenfolge) werden mit ping getestet. Die Statistikzeilen der Ausgabe fehlen (vgl. IHK Frühjahr 2026).",given:con(L),subs:[{t:"a) Nennen Sie die Kamera mit dem kritischen Ergebnis und den kritischen Wert.",pt:2},{t:"b) Ermitteln Sie für diese Kamera Paketverlust in %, Minimum, Maximum und Mittelwert der Antwortzeiten.",pt:4}]}},
+solve:function(p){var r=p.t[p.c],rec=r.filter(function(z){return z!==null}),lost=r.length-rec.length,loss=lost/r.length*100,mn=Math.min.apply(null,rec),mx=Math.max.apply(null,rec),sum=rec.reduce(function(a,b){return a+b},0),avg=sum/rec.length,kw=p.m==="hoch"?"hohe und schwankende Antwortzeiten":"Paketverlust";return{ans:[{l:"Kritische Kamera",u:"",sel:["Kamera 1","Kamera 2","Kamera 3"],v:"Kamera "+(p.c+1)},{l:"Kritischer Wert",u:"",sel:["hohe und schwankende Antwortzeiten","Paketverlust","TTL zu niedrig","Paketgröße 32 Bytes"],v:kw},{l:"Verlust",u:"%",v:loss,tol:0},{l:"Minimum",u:"ms",v:mn,tol:0},{l:"Maximum",u:"ms",v:mx,tol:0},{l:"Mittelwert",u:"ms",v:avg,tol:0.5,chk:function(x){var z=parseNum(x);return!isNaN(z)&&(Math.abs(z-avg)<0.01||z===Math.floor(avg)||Math.abs(z-avg)<=0.5)}}],steps:["Kamera "+(p.c+1)+": "+(p.m==="hoch"?"Antwortzeiten von "+r.join(" ms, ")+" ms sind für ein LAN viel zu hoch und schwanken stark.":lost+" von 4 Anfragen mit „Zeitüberschreitung der Anforderung“."),"Verlust = "+lost+" / 4 · 100 % = <b>"+fmt(loss)+" %</b>","Nur empfangene Antworten auswerten: "+rec.join(", ")+" ms","Minimum <b>"+mn+" ms</b>, Maximum <b>"+mx+" ms</b>","Mittelwert = "+sum+" / "+rec.length+" = <b>"+fmt(avg,2)+" ms</b>"+(avg!==Math.floor(avg)?" (Windows zeigt "+Math.floor(avg)+" ms an)":""),p.m==="hoch"?"Mögliches Problem: Videobild kommt verzögert oder ruckelt, Aufnahmen brechen ab. Ursachen: Überlastung, Störung, schwaches Signal, defektes Kabel.":"Mögliches Problem: Bildaussetzer und Verbindungsabbrüche. Ursachen: Wackelkontakt, defektes Kabel, schwaches WLAN-Signal, überlastetes Netz."],note:"IHK F 2026 db): 3 Punkte für kritischen Wert und mögliches Problem. Beim Mittelwert werden ganze ms (wie Windows) und der exakte Wert akzeptiert."}}},
+fehler:{title:"Netzwerkfehler aus der ipconfig-Ausgabe erkennen",points:4,make:function(){var n=ri(0,200),m;do{m=ri(0,200)}while(m===n);var mac=[];for(var i=0;i<6;i++){var b=ri(0,255).toString(16).toUpperCase();mac.push(b.length<2?"0"+b:b)}return{s:ri(0,4),n:n,m:m,h:ri(20,199),a:ri(1,254),b:ri(1,254),mac:mac.join("-")}},
+render:function(p){var N="192.168."+p.n+".",H="   ",L=["Ethernet-Adapter Ethernet:",""],sym;
+if(p.s===4){L.push(ic("Medienstatus","Medium getrennt"),ic("Verbindungsspezifisches DNS-Suffix",""),ic("Beschreibung","Intel Ethernet"),ic("Physische Adresse",p.mac),ic("DHCP aktiviert","Ja"),ic("Autokonfiguration aktiviert","Ja"));sym="Der Benutzer meldet: „Ich komme weder auf den Drucker noch ins Internet.“"}
+else{var dh=p.s===0?"Ja":"Nein",ip=p.s===2?"192.168."+p.m+"."+p.h:N+p.h,gw=p.s===1?"192.168."+p.m+".1":N+"1",dns=p.s===3?N+"250":N+"1";L.push(ic("Verbindungsspezifisches DNS-Suffix",""),ic("Beschreibung","Intel Ethernet"),ic("Physische Adresse",p.mac),ic("DHCP aktiviert",dh),ic("Autokonfiguration aktiviert","Ja"));if(p.s===0){L.push(ic("Autokonfiguration IPv4-Adresse","169.254."+p.a+"."+p.b+"(Bevorzugt)"),ic("Subnetzmaske","255.255.0.0"),ic("Standardgateway",""))}else{L.push(ic("IPv4-Adresse",ip+"(Bevorzugt)"),ic("Subnetzmaske","255.255.255.0"),ic("Standardgateway",gw),ic("DNS-Server",dns))}
+sym={0:"Der Benutzer meldet: „Ich komme weder auf den Drucker noch ins Internet.“ Die Link-LED leuchtet.",1:"Der Netzwerkdrucker "+N+"10 ist erreichbar, das Internet nicht.",2:"Weder der Netzwerkdrucker "+N+"10 noch das Internet sind erreichbar. Die Link-LED leuchtet.",3:"ping "+N+"1 und ping auf die IP-Adresse eines Webservers funktionieren. Webseiten lassen sich über ihren Namen nicht aufrufen."}[p.s]}
+return{intro:"Ein Benutzer meldet ein Netzwerkproblem. Laut Netzdokumentation: Netz <b>"+N+"0/24</b>, Standardgateway und DNS-Server <b>"+N+"1</b>, Clients erhalten ihre Adresse per DHCP, einzelne Rechner sind statisch konfiguriert. "+esc(sym),given:con(L),subs:[{t:"a) Benennen Sie die Fehlerursache.",pt:2},{t:"b) Geben Sie eine passende Fehlerbehebung an.",pt:2}]}},
+solve:function(p){var N="192.168."+p.n+".",why={0:"DHCP ist aktiviert, aber statt einer Adresse aus "+N+"0/24 steht eine Autokonfigurationsadresse 169.254."+p.a+"."+p.b+" ohne Gateway da. Windows hat keine Antwort vom DHCP-Server bekommen (APIPA).",1:"IP "+N+p.h+" ist richtig, aber das Gateway 192.168."+p.m+".1 liegt nicht im Netz "+N+"0/24. Lokale Geräte gehen, andere Netze nicht.",2:"Die statische IP 192.168."+p.m+"."+p.h+" liegt nicht im Netz "+N+"0/24. Gateway und Drucker sind dadurch nicht erreichbar.",3:"IP, Maske und Gateway stimmen, ping auf IP-Adressen funktioniert. Der DNS-Server "+N+"250 entspricht nicht der Dokumentation ("+N+"1), deshalb scheitert die Namensauflösung.",4:"„Medium getrennt“: Es besteht keine physische Verbindung, deshalb gibt es auch keine IP-Adresse. Fehler auf Schicht 1."}[p.s];return{ans:[{l:"a) Ursache",u:"",sel:URS,v:URS[p.s]},{l:"b) Behebung",u:"",sel:BEH,v:BEH[p.s]}],steps:["Ausgabe mit der Dokumentation vergleichen, Bottom-up vorgehen.",why,"Ursache: <b>"+URS[p.s]+"</b>","Behebung: <b>"+BEH[p.s]+"</b>"],note:"Vgl. IHK F 2026 b): je Fehler Überprüfung und Behebung, insgesamt 8 Punkte für vier Fehler."}}},
+dhcp:{title:"DHCP-Ablauf (DORA)",points:5,make:function(){return{o:shuffle([0,1,2,3]),v:[ri(0,1),ri(0,1),ri(0,1),ri(0,1)]}},
+render:function(p){return{intro:"Ein neuer Laptop wird an das Firmennetz angeschlossen und bezieht seine IP-Konfiguration per DHCP. Ein Mitschnitt zeigt vier Nachrichten, hier in vertauschter Reihenfolge beschrieben.",given:p.o.map(function(k,j){return(j+1)+". "+esc(DORA[k][1][p.v[k]])}).join("<br>"),subs:[{t:"a) Ordnen Sie jeder Beschreibung den Namen der DHCP-Nachricht zu.",pt:4},{t:"b) Geben Sie den UDP-Port an, auf dem der DHCP-Server lauscht.",pt:1}]}},
+solve:function(p){var a=p.o.map(function(k,j){return{l:(j+1)+". "+DORA[k][1][p.v[k]],u:"",sel:["Discover","Offer","Request","Acknowledge"],v:DORA[k][0]}});a.push({l:"b) Port des Servers",u:"",v:67,tol:0});return{ans:a,steps:["Reihenfolge DORA: <b>D</b>iscover → <b>O</b>ffer → <b>R</b>equest → <b>A</b>cknowledge"].concat(p.o.map(function(k,j){return(j+1)+". → <b>"+DORA[k][0]+"</b>"})).concat(["DHCP-Server: <b>UDP 67</b>, Client: UDP 68","Der Server liefert IP-Adresse, Subnetzmaske, Standardgateway, DNS-Server und Leasedauer (F 2024 d)."]),note:"Merkwort DORA."}}},
+befehl:zuord({title:"Passenden Konsolenbefehl wählen",n:6,pool:BEF,opts:BEFOPT,intro:"Sie richten Arbeitsplätze ein und suchen Netzwerkfehler. Für jede Tätigkeit brauchen Sie den passenden Befehl.",head:"Tätigkeiten:",task:"Ordnen Sie jeder Tätigkeit den passenden Befehl zu.",note:"Vgl. IHK H 2022 e), F 2024 f): Befehle vollständig angeben."}),
+winlinux:{title:"Windows-Befehle nach Linux übertragen",points:5,make:function(){return{i:shuffle(WL.map(function(x,k){return k})).slice(0,5)}},render:function(p){return{intro:"Ein Kollege kennt nur die Windows-Kommandozeile und soll jetzt einen Linux-Server betreuen.",given:"Windows-Befehle: "+p.i.map(function(k){return"<b>"+esc(WL[k][0])+"</b>"}).join(" · "),subs:[{t:"Geben Sie jeweils den entsprechenden Linux-Befehl an.",pt:5}]}},solve:function(p){return{ans:p.i.map(function(k){return{l:WL[k][0],u:"",sel:WL.map(function(w){return w[1]}).sort(),v:WL[k][1]}}),steps:p.i.map(function(k){return esc(WL[k][0])+" → <b>"+esc(WL[k][1])+"</b> ("+esc(WL[k][2])+")"}),note:"Linux unterscheidet Groß- und Kleinschreibung."}}},
+wlan:zuord({title:"WLAN-Zugang: PSK oder Enterprise",n:5,pool:WLAN,opts:[PSK,ENT],intro:"Ein Unternehmen überlegt, wie sich Mitarbeiter am WLAN anmelden sollen (vgl. IHK Frühjahr 2022).",head:"Aussagen:",task:"Ordnen Sie jede Aussage dem passenden Verfahren zu.",note:"IHK F 2022 b): je Verfahren Vorteil, Nachteil und Unternehmensgröße."}),
+schicht:zuord({title:"Bottom-up-Fehlersuche: Prüfschritte den OSI-Schichten zuordnen",n:5,pool:TRB,opts:["Schicht 1","Schicht 2","Schicht 3","Schicht 4","Schicht 7"],intro:"Ein Notebook hat keinen Netzwerkzugriff. Sie planen eine Fehlersuche nach dem OSI-Modell von unten nach oben (vgl. IHK Frühjahr 2022).",head:"Prüfschritte:",task:"Ordnen Sie jedem Prüfschritt die OSI-Schicht zu.",note:"Bottom-up: erst Schicht 1, dann aufwärts."})
+};
+var TXT=[
+{id:"t_ram",title:"Arbeitsspeicher nach englischer Anleitung einbauen",points:5,intro:"Sie sollen in einen PC zwei RAM-Module einbauen. Dem Mainboard liegt folgende Anleitung bei:<br><i>Memory installation: Unlock the slot by pressing the retaining clips outward. Align the notch on the module with the key in the slot. Press the module straight down until the clips snap back into place. Do not touch the gold contacts. For dual channel mode, install the modules in A2 and B2.</i>",subs:[{t:"a) Nennen Sie die drei Schritte für den Einbau eines Moduls.",pt:3},{t:"b) Beschreiben Sie, was Sie für den Dual-Channel-Betrieb beachten müssen.",pt:2}],sol:"<b>a)</b> je 1 P: 1. Halteklammern am Slot nach außen drücken. 2. Kerbe am Modul auf die Nase im Slot ausrichten. 3. Modul senkrecht eindrücken, bis die Klammern einrasten. (Goldkontakte nicht berühren.)<br><b>b)</b> 2 P: die beiden Module in die Slots A2 und B2 stecken, also je eines in Kanal A und Kanal B. Möglichst baugleiche Module verwenden."},
+{id:"t_wlp",title:"CPU-Kühler montieren",points:4,intro:"Nach dem Einsetzen der CPU montieren Sie den Kühler. Dem Kühler liegt eine Tube Wärmeleitpaste bei.",subs:[{t:"a) Erläutern Sie die Aufgabe der Wärmeleitpaste.",pt:2},{t:"b) Nennen Sie zwei Schutzmaßnahmen, die Sie beim Arbeiten im offenen PC beachten.",pt:2}],sol:"<b>a)</b> Die Oberflächen von CPU und Kühler sind nicht völlig glatt, es bleiben Luftspalte. Luft leitet Wärme schlecht. Die Paste füllt die Spalte und verbessert die Wärmeübertragung von der CPU zum Kühler (2 P).<br><b>b)</b> je 1 P: Netzstecker ziehen, ESD-Schutz (Erdungsarmband, ESD-Matte, Gehäuse berühren), Bauteile an den Rändern anfassen, keine Gewalt anwenden, Handbuch beachten."},
+{id:"t_wlan",title:"Notebook ins Firmen-WLAN bringen",points:5,intro:"Ein Notebook soll in das Firmen-WLAN, das mit WPA2-Personal (PSK) betrieben wird.",subs:[{t:"a) Nennen Sie zwei Informationen, die Sie vom Administrator erfragen müssen.",pt:2},{t:"b) Nennen Sie für WPA-Enterprise mit RADIUS einen Vorteil, einen Nachteil und die Unternehmensgröße, für die es sich eignet.",pt:3}],sol:"<b>a)</b> je 1 P: SSID (Netzwerkname), Pre-shared Key (WLAN-Passwort), ggf. Sicherheitsverfahren (WPA2/WPA3).<br><b>b)</b> je 1 P: Vorteil: jeder Nutzer mit eigenen Zugangsdaten, einzelne Konten sperrbar, höhere Sicherheit, Anmeldungen nachvollziehbar. Nachteil: aufwendige Einrichtung, zusätzlicher RADIUS-Server, höhere Kosten. Größe: mittlere und große Unternehmen (vgl. IHK F 2022)."},
+{id:"t_status",title:"WLAN-Status deuten",points:4,intro:"Das Statusfenster einer WLAN-Verbindung zeigt: IPv4-Konnektivität: Kein Netzwerkzugriff · Medienstatus: Aktiviert · SSID: Firma-Office · Übertragungsrate: 144,0 Mbit/s · Signalqualität: 5 von 5 Balken. Sie suchen den Fehler Bottom-up.",subs:[{t:"Benennen Sie einen Wert, der OSI-Schicht 1 zuzuordnen ist, und interpretieren Sie ihn bezüglich der Funktionalität.",pt:4}],sol:"2 P für den Wert, 2 P für die Deutung, z. B.: Signalqualität 5 von 5 Balken → sehr guter Funkempfang, die Funkverbindung zum Access Point funktioniert. Oder: Übertragungsrate 144 Mbit/s → eine Verbindung mit dieser Bruttodatenrate wurde ausgehandelt, Schicht 1 arbeitet. Oder: Medienstatus aktiviert. Folgerung: Schicht 1 ist in Ordnung, der Fehler liegt in einer höheren Schicht (vgl. IHK F 2022 d)."},
+{id:"t_herkunft",title:"Adressen ohne Netzwerkzugriff",points:4,intro:"Obwohl kein Netzwerkzugriff besteht, zeigt ipconfig /all: Physische Adresse 3C-52-82-1A-7F-04 und Verbindungslokale IPv6-Adresse fe80::85e1:1ec1:c9e2:3cbb%5.",subs:[{t:"a) Beschreiben Sie die Herkunft der Adresse 3C-52-82-1A-7F-04.",pt:2},{t:"b) Beschreiben Sie die Herkunft der Adresse fe80::85e1:1ec1:c9e2:3cbb.",pt:2}],sol:"<b>a)</b> Es ist die MAC-Adresse. Sie wird vom Hersteller fest in die Netzwerkkarte eingetragen (Herstellerkennung + Seriennummer) und braucht kein Netzwerk.<br><b>b)</b> Es ist eine Link-Local-Adresse. Das Betriebssystem erzeugt sie automatisch selbst (Präfix fe80::/64 + Interface-ID), auch ohne DHCP und Router. Sie gilt nur im lokalen Netzsegment (vgl. IHK F 2022 e)."},
+{id:"t_led",title:"LED an der Netzwerkbuchse",points:4,intro:"An der Buchse der Netzwerkkarte Ihres PCs befindet sich eine grüne LED.",subs:[{t:"Interpretieren Sie die Informationen „LED leuchtet durchgehend“ und „LED blinkt unregelmäßig“.",pt:4}],sol:"je 2 P: <b>Leuchtet durchgehend:</b> Link, die physische Verbindung zur Gegenstelle (Switch) besteht, Kabel und Ports funktionieren (Schicht 1). <b>Blinkt unregelmäßig:</b> Activity, es werden gerade Daten gesendet oder empfangen (vgl. IHK F 2024 a)."},
+{id:"t_dhcp",title:"Informationen vom DHCP-Server",points:3,intro:"Nach ipconfig /renew zeigt ipconfig /all: DHCP aktiviert: Ja, IPv4-Adresse 192.168.0.52, Subnetzmaske 255.255.255.0, Standardgateway 192.168.0.1, DNS-Server 192.168.0.1, Lease erhalten/Lease läuft ab.",subs:[{t:"a) Nennen Sie die Bezeichnung des Servers, der durch ipconfig /renew kontaktiert wurde.",pt:1},{t:"b) Nennen Sie die Informationen, die dieser Server dem Client zur Verfügung stellt.",pt:2}],sol:"<b>a)</b> DHCP-Server (1 P).<br><b>b)</b> IPv4-Adresse, Subnetzmaske, Standardgateway, DNS-Server, Leasedauer (2 P für mindestens die Adresse mit Maske und eine weitere Angabe; vgl. IHK F 2022 fa und F 2024 d)."},
+{id:"t_befehle",title:"Erreichbarkeit mit Befehlen prüfen",points:4,intro:"Auf einem Linux-Rechner mit der IPv6-Adresse 2001:db8:a:5::20/64 und dem Gateway 2001:db8:a:5::1 soll die Netzwerkfunktion geprüft werden.",subs:[{t:"a) Geben Sie die Befehle an, um das Loopback-Interface und das Standardgateway zu prüfen.",pt:2},{t:"b) Geben Sie einen Befehl an, um zu prüfen, ob der Name www.beispiel.de aufgelöst wird, und einen Befehl, um den Weg zu diesem Server zu verfolgen.",pt:2}],sol:"<b>a)</b> je 1 P: <code>ping ::1</code> (bzw. ping -6 ::1) und <code>ping 2001:db8:a:5::1</code> (vgl. IHK H 2022 e).<br><b>b)</b> je 1 P: <code>nslookup www.beispiel.de</code> und <code>traceroute www.beispiel.de</code> (unter Windows: tracert)."},
+{id:"t_tab",title:"Fehlertabelle: Überprüfung und Behebung",points:8,intro:"Ein Laptop im Büro kann keine Webseite aufrufen. Bevor Sie das Problem genauer untersuchen, sollen folgende Ursachen ausgeschlossen werden (vgl. IHK Frühjahr 2026).",subs:[{t:"a) WLAN-Schlüssel falsch eingegeben: Überprüfung und Behebung",pt:2},{t:"b) Kein DHCP-Server erreichbar: Überprüfung und Behebung",pt:2},{t:"c) Netzwerkkarte im Betriebssystem deaktiviert: Überprüfung und Behebung",pt:2},{t:"d) DNS-Server falsch eingetragen: Überprüfung und Behebung",pt:2}],sol:"je 1 P Überprüfung, 1 P Behebung:<br><b>a)</b> Statusmeldung der WLAN-Verbindung (Anmeldung fehlgeschlagen) → richtigen Pre-shared Key eingeben, Profil neu anlegen.<br><b>b)</b> ipconfig zeigt eine Adresse 169.254.x.x → Verbindung und DHCP-Server prüfen, ipconfig /renew.<br><b>c)</b> Netzwerkverbindungen bzw. Geräte-Manager: Adapter deaktiviert, ipconfig zeigt den Adapter nicht oder getrennt → Adapter aktivieren, ggf. Treiber installieren.<br><b>d)</b> ping auf IP-Adresse klappt, auf Namen nicht, nslookup schlägt fehl, ipconfig /all zeigt falschen DNS-Server → richtigen DNS-Server eintragen, ipconfig /flushdns."},
+{id:"t_ping",title:"Kritischen Wert finden",points:3,intro:"Eine Netzwerkkamera liefert ruckelnde Bilder. ping zeigt: Zeit=12ms, Zeit=640ms, Zeitüberschreitung der Anforderung, Zeit=710ms. Statistik: Gesendet = 4, Empfangen = 3, Verloren = 1 (25 % Verlust).",subs:[{t:"Nennen Sie einen kritischen Wert und beschreiben Sie ein mögliches Problem, das dadurch auftreten kann.",pt:3}],sol:"1 P Wert, 2 P Problem: z. B. 25 % Paketverlust oder Antwortzeiten bis 710 ms mit starker Schwankung (Minimum 12 ms). Problem: Videobild ruckelt, kommt verzögert oder bricht ab, Aufzeichnungen haben Lücken. Mögliche Ursachen: Überlastung des Netzes, schwaches Funksignal, defektes Kabel, überlastete Kamera (vgl. IHK F 2026 db)."},
+{id:"t_vpn",title:"VPN für das Homeoffice",points:5,intro:"Eine Mitarbeiterin soll aus dem Homeoffice sicher auf Dateien im Firmennetz zugreifen.",subs:[{t:"a) Nennen Sie die passende VPN-Art und begründen Sie kurz.",pt:2},{t:"b) Nennen Sie drei Angaben bzw. Schritte, die Sie für die Einrichtung auf dem Notebook benötigen.",pt:3}],sol:"<b>a)</b> Client-to-Site (Remote-Access-VPN), weil ein einzelnes Gerät mit dem Firmennetz verbunden wird (2 P).<br><b>b)</b> je 1 P: VPN-Client installieren, Adresse des VPN-Gateways, Benutzerkonto/Passwort oder Zertifikat, Zwei-Faktor-Authentifizierung, VPN-Protokoll (z. B. IPsec, OpenVPN, WireGuard), Pre-shared Key, Verbindung testen und dokumentieren."},
+{id:"t_rollout",title:"Betriebssystem auf 25 Arbeitsplätzen",points:4,intro:"In einer Abteilung sollen 25 baugleiche PCs mit Betriebssystem und Standardsoftware eingerichtet werden.",subs:[{t:"a) Nennen Sie zwei Verfahren, um die Installation effizient durchzuführen.",pt:2},{t:"b) Nennen Sie zwei Tätigkeiten nach der Installation, bevor die PCs übergeben werden.",pt:2}],sol:"<b>a)</b> je 1 P: Image-Verteilung (Klonen), unbeaufsichtigte Installation mit Antwortdatei, Netzwerkinstallation per PXE, Softwareverteilung mit stiller Installation.<br><b>b)</b> je 1 P: Treiber und Updates installieren, Lizenz aktivieren, in die Domäne aufnehmen, Benutzerkonten und Rechte, Virenschutz/Firewall prüfen, Funktionstest, Installation dokumentieren."},
+{id:"t_anpassen",title:"Standardsoftware anpassen",points:4,intro:"Ein Kunde nutzt ein Office-Paket und eine Warenwirtschaftssoftware. Die Programme sollen an seine Abläufe angepasst werden.",subs:[{t:"a) Erläutern Sie den Unterschied zwischen Anpassung (Customizing) und Individualprogrammierung.",pt:2},{t:"b) Nennen Sie zwei konkrete Anpassungsmöglichkeiten.",pt:2}],sol:"<b>a)</b> Customizing stellt vorhandene Standardsoftware über Einstellungen und Parameter auf das Unternehmen ein, der Quellcode bleibt unverändert. Bei Individualprogrammierung wird neue Software bzw. neuer Code entwickelt (2 P).<br><b>b)</b> je 1 P: Vorlagen im Corporate Design, Standardspeicherort, Makros, Formulare und Felder anpassen, Workflows, Benutzerrechte, Add-ins, Sprachpakete, Schnittstellen."}
+];
+var GORDER=["chmod","ping","fehler","dhcp","befehl","winlinux","wlan","schicht"];
+var pData=store.get("pData",{});
+var pIn=store.get("pIn",{});
+var pSelf=store.get("pSelf",{});
+var pOpen=store.get("pOpen",{});
+function pSave(){store.set("pData",pData);store.set("pIn",pIn);store.set("pSelf",pSelf);store.set("pOpen",pOpen)}
+function ensure(k){if(!pData[k])pData[k]=GEN[k].make()}
+function inputVal(key){return pIn[key]===undefined?"":pIn[key]}
+function selfSel(id,max){var v=pSelf[id];var h='<div class="self"><b>Selbstbewertung:</b><select data-self="'+id+'"><option value="">– Punkte –</option>';for(var i=0;i<=max;i+=0.5){h+='<option value="'+i+'"'+(v!==undefined&&+v===i?" selected":"")+'>'+fmt(i,1)+' von '+max+'</option>'}return h+'</select></div>'}
+function pRender(){var L=$("pList"),h="",nr=1;GORDER.forEach(function(k){ensure(k);var g=GEN[k],p=pData[k],r=g.render(p),s=g.solve(p);h+='<div class="task" id="task_'+k+'"><h3>'+nr+++'. '+esc(g.title)+'<span>'+g.points+' Punkte</span></h3><p>'+r.intro+'</p><div class="given">'+r.given+'</div>';r.subs.forEach(function(sb,j){h+='<div class="sub"><span class="pt">'+sb.pt+' P</span>'+sb.t+'</div>'});h+='<textarea data-in="'+k+'_weg" placeholder="Lösungsweg / Notizen">'+esc(inputVal(k+"_weg"))+'</textarea>';s.ans.forEach(function(a,j){var key=k+"_a"+j;h+='<div class="ans'+(a.txt||(a.sel&&a.sel.some(function(o){return o.length>22}))?" wide":"")+'"><label for="in_'+key+'">'+esc(a.l)+'</label>';if(a.sel){h+='<select id="in_'+key+'" data-in="'+key+'"><option value="">wählen</option>'+a.sel.map(function(o){return'<option'+(inputVal(key)===o?" selected":"")+'>'+esc(o)+'</option>'}).join("")+'</select>'}else{h+='<input id="in_'+key+'" data-in="'+key+'" '+(a.txt?'spellcheck="false" autocapitalize="off"':'inputmode="decimal"')+' autocomplete="off" value="'+esc(inputVal(key))+'">'}h+='<span class="u">'+esc(a.u)+'</span></div>'});h+='<div class="row" style="margin-top:8px"><button class="btn" data-check="'+k+'">Ergebnisse prüfen</button><button class="btn sec" data-new="'+k+'">Neue Variante</button></div><div data-res="'+k+'"></div><details data-det="'+k+'"'+(pOpen[k]?" open":"")+'><summary>Musterlösung mit Lösungsweg</summary><ol class="steps">'+s.steps.map(function(x){return"<li>"+x+"</li>"}).join("")+'</ol><p><b>Ergebnisse:</b> '+s.ans.map(function(a){return esc(a.l)+": <b>"+(a.sel||a.txt?esc(a.v):fmt(a.v,2))+" "+esc(a.u)+"</b>"}).join(" · ")+'</p><p class="stat">'+esc(s.note)+'</p></details>'+selfSel(k,g.points)+'</div>'});TXT.forEach(function(t){h+='<div class="task" id="task_'+t.id+'"><h3>'+nr+++'. '+esc(t.title)+'<span>'+t.points+' Punkte</span></h3><p>'+t.intro+'</p>';t.subs.forEach(function(sb,j){var key=t.id+"_"+j;h+='<div class="sub"><span class="pt">'+sb.pt+' P</span>'+esc(sb.t)+'</div><textarea data-in="'+key+'" placeholder="Ihre Antwort">'+esc(inputVal(key))+'</textarea>'});h+='<details data-det="'+t.id+'"'+(pOpen[t.id]?" open":"")+'><summary>Musterlösung und Bewertung</summary><p>'+t.sol+'</p></details>'+selfSel(t.id,t.points)+'</div>'});L.innerHTML=h;pSave();pSum()}
+function pCheck(k){var s=GEN[k].solve(pData[k]),ok=0;s.ans.forEach(function(a,j){var el=$("in_"+k+"_a"+j),val=el.value,good;if(a.chk){good=a.chk(val)}else if(a.sel){good=val===a.v}else{var n=parseNum(val);good=!isNaN(n)&&Math.abs(n-a.v)<=a.tol+1e-9}el.classList.remove("r","w");el.classList.add(good?"r":"w");if(good)ok++});document.querySelector('[data-res="'+k+'"]').innerHTML='<div class="fb '+(ok===s.ans.length?"r":"w")+'">'+ok+" von "+s.ans.length+" Ergebnissen richtig."+(ok===s.ans.length?" Prüfe noch deinen Lösungsweg in der Musterlösung.":" Vergleiche deinen Lösungsweg mit der Musterlösung.")+'</div>'}
+function pSum(){var max=0,got=0,rated=0,mr=0;GORDER.forEach(function(k){max+=GEN[k].points;if(pSelf[k]!==undefined&&pSelf[k]!==""){got+=+pSelf[k];rated++;mr+=GEN[k].points}});TXT.forEach(function(t){max+=t.points;if(pSelf[t.id]!==undefined&&pSelf[t.id]!==""){got+=+pSelf[t.id];rated++;mr+=t.points}});var tot=GORDER.length+TXT.length;$("pSum").innerHTML="Selbstbewertung: <b>"+fmt(got,1)+" von "+mr+" P</b> ("+rated+" von "+tot+" Aufgaben bewertet, gesamt "+max+" P)";if(!mr){$("pNote").textContent="";return}var pc=got/mr*100,n=pc>=92?1:pc>=81?2:pc>=67?3:pc>=50?4:pc>=30?5:6;$("pNote").innerHTML=fmt(pc,1)+" % → IHK-Note <b>"+n+"</b>"}
+$("pList").addEventListener("input",function(e){var k=e.target.dataset.in;if(k){pIn[k]=e.target.value;pSave()}});
+$("pList").addEventListener("change",function(e){var s=e.target.dataset.self;if(s!==undefined){pSelf[s]=e.target.value;pSave();pSum()}var k=e.target.dataset.in;if(k){pIn[k]=e.target.value;pSave()}});
+$("pList").addEventListener("toggle",function(e){var d=e.target.dataset&&e.target.dataset.det;if(d){pOpen[d]=e.target.open;pSave()}},true);
+$("pList").addEventListener("click",function(e){var c=e.target.dataset.check,n=e.target.dataset["new"];if(c)pCheck(c);if(n){pData[n]=GEN[n].make();Object.keys(pIn).forEach(function(x){if(x.indexOf(n+"_")===0)delete pIn[x]});delete pSelf[n];pOpen[n]=false;pSave();pRender();var el=$("task_"+n);if(el)el.scrollIntoView({block:"start"})}});
+$("pAllNew").addEventListener("click",function(){GORDER.forEach(function(k){pData[k]=GEN[k].make();Object.keys(pIn).forEach(function(x){if(x.indexOf(k+"_")===0)delete pIn[x]});delete pSelf[k];pOpen[k]=false});pSave();pRender()});
+$("pReset").addEventListener("click",function(){pIn={};pSelf={};pOpen={};pSave();pRender()});
+
+kRender();qRender();pRender();
+showTab(store.get("tab","zettel"));
+
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AP1 · 1.01 Projektmanagement</title>
+<style>
+:root{--bg:#f4f6f9;--card:#fff;--ink:#1d2430;--mut:#5b6575;--line:#dde2ea;--acc:#1f5fbf;--acc2:#e8f0fc;--ok:#1d8a4e;--okb:#e5f5ec;--bad:#c0392b;--badb:#fbeaea;--warn:#a86400;--warnb:#fff4e0}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;font-size:16px}
+header{background:#14213d;color:#fff;padding:14px 16px 0}
+header h1{margin:0;font-size:1.15rem;font-weight:650}
+header p{margin:2px 0 10px;color:#c8d1e0;font-size:.85rem}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav button{flex:1 1 0;white-space:nowrap;background:transparent;border:0;color:#c8d1e0;padding:10px 14px;font-size:.95rem;border-bottom:3px solid transparent;cursor:pointer;font-weight:600}
+nav button.on{color:#fff;border-bottom-color:#7fb0ff}
+main{max-width:920px;margin:0 auto;padding:16px}
+section.tab{display:none}
+section.tab.on{display:block}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+h2{font-size:1.15rem;margin:0 0 10px}
+h3{font-size:1rem;margin:16px 0 6px}
+table{border-collapse:collapse;width:100%;font-size:.9rem;margin:8px 0}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#eef2f7}
+.tw{overflow-x:auto}
+.merk{background:var(--acc2);border-left:4px solid var(--acc);padding:8px 12px;border-radius:6px;margin:8px 0}
+.err{background:var(--badb);border-left:4px solid var(--bad);padding:8px 12px;border-radius:6px;margin:8px 0}
+.bsp{background:#f7f9fc;border:1px dashed #b9c4d6;padding:8px 12px;border-radius:6px;margin:8px 0;font-size:.93rem}
+code,.mono{font-family:ui-monospace,Consolas,monospace;font-size:.9em}
+.toc{display:flex;flex-wrap:wrap;gap:6px}
+.toc a{background:var(--acc2);color:var(--acc);text-decoration:none;padding:4px 10px;border-radius:14px;font-size:.85rem}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:9px 14px;font-size:.92rem;cursor:pointer;font-weight:600}
+.btn.sec{background:#e4e9f1;color:var(--ink)}
+.btn.ok{background:var(--ok)}
+.btn.bad{background:var(--bad)}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.stat{font-size:.88rem;color:var(--mut)}
+.bar{height:8px;background:#e4e9f1;border-radius:4px;overflow:hidden;margin:8px 0}
+.bar>i{display:block;height:100%;background:var(--ok);width:0}
+.flip{perspective:1200px;margin:12px 0;cursor:pointer;user-select:none}
+.flip .in{position:relative;min-height:210px;transition:transform .45s;transform-style:preserve-3d}
+.flip.turn .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px;padding:20px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:1.05rem;border:1px solid var(--line)}
+.flip .f{background:#fff;font-weight:650}
+.flip .b{background:#fffdf3;transform:rotateY(180deg)}
+.hint{font-size:.8rem;color:var(--mut);text-align:center}
+.q{font-weight:650;margin-bottom:10px}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:6px 0;font-size:.95rem;cursor:pointer;color:var(--ink)}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt.r{background:var(--okb);border-color:var(--ok)}
+.opt.w{background:var(--badb);border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.fb{margin-top:10px;padding:10px 12px;border-radius:8px;font-size:.93rem}
+.fb.r{background:var(--okb)}
+.fb.w{background:var(--badb)}
+.task{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+.task h3{margin-top:0;display:flex;justify-content:space-between;gap:10px}
+.task h3 span{white-space:nowrap;color:var(--mut);font-weight:600}
+.given{background:#f7f9fc;border-radius:8px;padding:8px 12px;margin:8px 0;font-size:.93rem}
+.sub{margin:10px 0}
+.sub .pt{float:right;color:var(--mut);font-size:.85rem;margin-left:8px}
+textarea{width:100%;min-height:80px;border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit;font-size:.93rem;resize:vertical}
+.ans{display:grid;grid-template-columns:1fr 190px 40px;gap:6px;align-items:center;margin:4px 0;font-size:.92rem}
+.ans input,.ans select{padding:7px 8px;border:1px solid var(--line);border-radius:6px;font:inherit;width:100%}
+.ans input.r,.ans select.r{border-color:var(--ok);background:var(--okb)}
+.ans input.w,.ans select.w{border-color:var(--bad);background:var(--badb)}
+.ans .u{color:var(--mut);font-size:.85rem}
+.ans.wide{grid-template-columns:1fr 2fr 40px}
+.con{background:#0f172a;color:#e2e8f0;font-family:ui-monospace,Consolas,monospace;font-size:.72rem;white-space:pre-wrap;overflow-wrap:anywhere;padding:10px;border-radius:6px;margin:4px 0;line-height:1.4}
+.mono{font-family:ui-monospace,Consolas,monospace;word-break:break-all}
+details{margin-top:10px;border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:#fcfcfd}
+details summary{cursor:pointer;font-weight:650;color:var(--acc)}
+.steps{margin:8px 0;padding-left:20px;overflow-wrap:anywhere}
+.task details p{overflow-wrap:anywhere}
+.steps li{margin:4px 0}
+.self{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:.9rem}
+.self select{padding:6px;border-radius:6px;border:1px solid var(--line);font:inherit}
+.sumbox{position:sticky;bottom:0;background:#14213d;color:#fff;border-radius:10px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:10px}
+.pill{display:inline-block;padding:2px 8px;border-radius:10px;font-size:.78rem;font-weight:650;background:var(--warnb);color:var(--warn)}
+@media (max-width:560px){nav button{padding:10px 6px;font-size:.86rem}.sumbox{padding:8px 12px;font-size:.85rem}main{padding:10px}.box,.task{padding:12px}.ans{grid-template-columns:1fr 1fr;}.ans .u{grid-column:2}.ans.wide{grid-template-columns:1fr}.ans.wide .u{display:none}th,td{padding:5px}}
+.src{margin:0 0 10px;border:1px solid var(--line);border-radius:8px;background:#f7f9fc;font-size:.9rem}.src summary{cursor:pointer;padding:8px 12px;color:var(--acc);font-weight:600}.srcb{padding:4px 12px 10px;border-top:1px solid var(--line);max-height:60vh;overflow:auto}.srcb p{margin:6px 0}.srcb .sit{color:var(--mut)}.srcb .en{font-style:italic;background:#fff;border-left:3px solid var(--acc);padding:6px 10px}.srcb pre{background:#0f172a;color:#e2e8f0;font-family:ui-monospace,Consolas,monospace;font-size:.75rem;white-space:pre-wrap;overflow-wrap:anywhere;padding:10px;border-radius:6px;margin:6px 0}.srcb table{font-size:.82rem}
+</style>
+</head>
+<body>
+<header>
+<h1>AP1 · Kategorie 1.01 – Projektmanagement</h1>
+<p>Fragenkomplex 01 · in 4 von 7 Prüfungen · 51 Punkte gesamt · Netzplan, Gantt, SMART, Wasserfall, Scrum, Teamphasen</p>
+<nav id="nav">
+<button data-t="zettel" class="on">Lernzettel</button>
+<button data-t="karten">Lernkarten</button>
+<button data-t="quiz">Quiz</button>
+<button data-t="pruef">Prüfungsaufgaben</button>
+</nav>
+</header>
+<main>
+
+<section class="tab on" id="zettel">
+<div class="box">
+<h2>Worum geht es?</h2>
+<p><b>Katalog 1.01:</b> Merkmale und Methoden des Projektmanagements kennen, beurteilen, anwenden: Merkmale eines Projekts, Projektplanung mit Strukturplan, Netzplan und Gantt-Diagramm (kritischer Weg, Pufferzeiten, fristgerechte Terminierung, Lösungen bei Terminproblemen), SMART-Prinzip, Meilensteine, Projektphasen am Beispiel Wasserfallmodell bzw. Scrum, Phasen der Teambildung, Reflexionsmethoden (Feedback-Kultur, Lessons Learned).</p>
+<div class="tw"><table>
+<tr><th>Prüfung</th><th>Was gefragt wurde</th><th>Punkte</th></tr>
+<tr><td>Herbst 2021</td><td>Vier Projektmerkmale, SMART, Netzplan vervollständigen (14 P), kritischer Pfad, Verzögerung von H, Arbeitstage für eine Migration</td><td>27</td></tr>
+<tr><td>Herbst 2022</td><td>Projektschritte mit je einem inhaltlichen Aspekt beschreiben</td><td>6</td></tr>
+<tr><td>Herbst 2023</td><td>Merkmale Gantt-Diagramm und Netzplan, Gantt-Diagramm zeichnen, Projektende, größter Puffer</td><td>12</td></tr>
+<tr><td>Frühjahr 2026</td><td>Drei Fehler in einem fertigen Netzplan finden und korrigieren</td><td>6</td></tr>
+</table></div>
+<div class="merk">Der Netzplan kam in 2 von 4 Prüfungen mit großen Punktzahlen. Wer ihn sicher vorwärts und rückwärts rechnet, holt hier die meisten Punkte.</div>
+<div class="toc">
+<a href="#z-proj">Projektmerkmale</a><a href="#z-smart">SMART</a><a href="#z-psp">Strukturplan</a><a href="#z-np">Netzplan</a><a href="#z-h21">H 2021 Lösung</a><a href="#z-f26">F 2026 Fehler</a><a href="#z-gantt">Gantt-Diagramm</a><a href="#z-ms">Meilensteine</a><a href="#z-termin">Terminprobleme</a><a href="#z-wf">Wasserfall</a><a href="#z-scrum">Scrum</a><a href="#z-team">Teambildung</a><a href="#z-refl">Reflexion</a><a href="#z-fehler">Typische Fehler</a>
+</div>
+</div>
+
+<div class="box" id="z-proj">
+<h2>1. Merkmale eines Projekts</h2>
+<ul>
+<li><b>Einmaligkeit</b> der Aufgabe (kein Routinevorgang)</li>
+<li><b>Zeitliche Begrenzung</b>: fester Anfang und festes Ende</li>
+<li><b>Klares Ziel</b>, vorgegebene Ergebnisse</li>
+<li><b>Begrenzte Ressourcen</b>: Budget, Personal, Sachmittel</li>
+<li><b>Komplexität</b> und Risiko, oft neuartig</li>
+<li><b>Eigene Projektorganisation</b>, Zusammenarbeit mehrerer Fachbereiche</li>
+</ul>
+<div class="bsp"><b>H 2021 a (4 P):</b> Der Umzug einer Arztpraxis ist ein Projekt: einmalig, fester Termin, festes Budget, Ziel „Praxis-IT am neuen Standort betriebsbereit“, mehrere Beteiligte.</div>
+<div class="merk">Kein Projekt: die tägliche Datensicherung, monatliche Lohnabrechnung, das Zurücksetzen eines Passworts. Das sind wiederkehrende Routineaufgaben.</div>
+</div>
+
+<div class="box" id="z-smart">
+<h2>2. SMART-Ziele</h2>
+<div class="tw"><table>
+<tr><th>Buchstabe</th><th>Bedeutung</th><th>Frage</th></tr>
+<tr><td>S</td><td>spezifisch (specific)</td><td>Ist das Ziel eindeutig und konkret beschrieben?</td></tr>
+<tr><td>M</td><td>messbar (measurable)</td><td>Kann man prüfen, ob es erreicht ist (Zahl, Kennwert)?</td></tr>
+<tr><td>A</td><td>akzeptiert, attraktiv (achievable, accepted)</td><td>Tragen die Beteiligten das Ziel mit?</td></tr>
+<tr><td>R</td><td>realistisch (realistic)</td><td>Ist es mit den Mitteln erreichbar?</td></tr>
+<tr><td>T</td><td>terminiert (time-bound)</td><td>Bis wann soll es erreicht sein?</td></tr>
+</table></div>
+<div class="bsp"><b>Beispiel:</b> „Bis zum 31.03. sind alle 25 Arbeitsplätze der Praxis am neuen Standort eingerichtet und getestet, das Budget von 40.000 € wird eingehalten.“</div>
+<div class="merk">H 2021 b (4 P): S war vorgegeben, gefragt waren die übrigen vier: messbar, akzeptiert, realistisch, terminiert.</div>
+</div>
+
+<div class="box" id="z-psp">
+<h2>3. Projektstrukturplan (PSP)</h2>
+<p>Der PSP zerlegt das Projekt in <b>Teilprojekte</b> und <b>Arbeitspakete</b>. Er beantwortet die Frage <b>„Was ist zu tun?“</b>, ohne zeitliche Reihenfolge. Er ist die Grundlage für Netzplan, Gantt-Diagramm, Kosten- und Personalplanung.</p>
+<ul>
+<li><b>Objektorientiert:</b> gegliedert nach Bestandteilen (Server, Netzwerk, Clients).</li>
+<li><b>Funktionsorientiert:</b> gegliedert nach Tätigkeiten (Planen, Beschaffen, Installieren, Testen).</li>
+<li><b>Phasenorientiert:</b> gegliedert nach Projektphasen.</li>
+</ul>
+<p>Arbeitspakete sind die kleinste Einheit, mit Verantwortlichem, Dauer und Kosten.</p>
+</div>
+
+<div class="box" id="z-np">
+<h2>4. Netzplan berechnen</h2>
+<p>Jeder Vorgang ist ein Kasten (IHK-Legende):</p>
+<div class="tw"><table>
+<tr><td>FAZ</td><td></td><td>FEZ</td></tr>
+<tr><td colspan="3" style="text-align:center"><b>Vorgang</b></td></tr>
+<tr><td>Dauer</td><td>GP</td><td>FP</td></tr>
+<tr><td>SAZ</td><td></td><td>SEZ</td></tr>
+</table></div>
+<ol>
+<li><b>Vorwärts (FAZ, FEZ):</b> Erster Vorgang FAZ = 0. FEZ = FAZ + Dauer. FAZ eines Vorgangs = <b>größter</b> FEZ aller Vorgänger.</li>
+<li><b>Rückwärts (SEZ, SAZ):</b> Letzter Vorgang SEZ = FEZ. SAZ = SEZ − Dauer. SEZ eines Vorgangs = <b>kleinster</b> SAZ aller Nachfolger.</li>
+<li><b>Gesamtpuffer:</b> GP = SAZ − FAZ (= SEZ − FEZ). So weit kann sich der Vorgang verschieben, ohne das Projektende zu gefährden.</li>
+<li><b>Freier Puffer:</b> FP = kleinster FAZ der Nachfolger − FEZ. So weit kann er sich verschieben, ohne einen Nachfolger zu verzögern.</li>
+<li><b>Kritischer Weg:</b> alle Vorgänge mit GP = 0, vom Start bis zum Ende. Jede Verzögerung dort verschiebt das Projektende.</li>
+</ol>
+<div class="merk">Vorwärts: Maximum der Vorgänger. Rückwärts: Minimum der Nachfolger. Prüfe am Ende: FP ≤ GP, und der kritische Weg ist durchgehend.</div>
+</div>
+
+<div class="box" id="z-h21">
+<h2>5. Herbst 2021: Netzplan Praxisumzug (14 + 1 + 2 P)</h2>
+<p>Vorgänge in Stunden: A 2, B 4 (A), C 3 (B), D 8 (B), E 2 (B), F 5 (B), G 4 (C, D), H 1 (E), I 3 (G, H), J 1 (I), K 2 (F, J).</p>
+<div class="tw"><table>
+<tr><th>Vorgang</th><th>D</th><th>FAZ</th><th>FEZ</th><th>SAZ</th><th>SEZ</th><th>GP</th><th>FP</th></tr>
+<tr><td>A</td><td>2</td><td>0</td><td>2</td><td>0</td><td>2</td><td>0</td><td>0</td></tr>
+<tr><td>B</td><td>4</td><td>2</td><td>6</td><td>2</td><td>6</td><td>0</td><td>0</td></tr>
+<tr><td>C</td><td>3</td><td>6</td><td>9</td><td>11</td><td>14</td><td>5</td><td>5</td></tr>
+<tr><td>D</td><td>8</td><td>6</td><td>14</td><td>6</td><td>14</td><td>0</td><td>0</td></tr>
+<tr><td>E</td><td>2</td><td>6</td><td>8</td><td>15</td><td>17</td><td>9</td><td>0</td></tr>
+<tr><td>F</td><td>5</td><td>6</td><td>11</td><td>17</td><td>22</td><td>11</td><td>11</td></tr>
+<tr><td>G</td><td>4</td><td>14</td><td>18</td><td>14</td><td>18</td><td>0</td><td>0</td></tr>
+<tr><td>H</td><td>1</td><td>8</td><td>9</td><td>17</td><td>18</td><td>9</td><td>9</td></tr>
+<tr><td>I</td><td>3</td><td>18</td><td>21</td><td>18</td><td>21</td><td>0</td><td>0</td></tr>
+<tr><td>J</td><td>1</td><td>21</td><td>22</td><td>21</td><td>22</td><td>0</td><td>0</td></tr>
+<tr><td>K</td><td>2</td><td>22</td><td>24</td><td>22</td><td>24</td><td>0</td><td>0</td></tr>
+</table></div>
+<div class="bsp"><b>d) Kritischer Pfad:</b> A – B – D – G – I – J – K, Projektdauer 24 h.<br><b>e) H verzögert sich um 4 h:</b> H hat einen Gesamtpuffer von 9 h. Die Verzögerung wird vom Puffer aufgefangen, das Projektende bleibt bei 24 h. (Der freie Puffer von 9 h reicht auch, I startet trotzdem pünktlich.)</div>
+<div class="merk">Achtung bei E: GP = 9, aber FP = 0, weil H direkt nach E bei 8 beginnt.</div>
+</div>
+
+<div class="box" id="z-f26">
+<h2>6. Frühjahr 2026: Fehler im Netzplan finden (6 P)</h2>
+<p>Vorgänge: A 7, B 2 (A), C 6 (B), D 1 (B), E 5 (C, D), F 3 (D), G 1 (E, F). Ein Fehler war schon korrigiert (B: FAZ 8 → 7).</p>
+<div class="tw"><table>
+<tr><th>Vorgang</th><th>Fehler bei</th><th>im Plan</th><th>Korrektur</th><th>Begründung</th></tr>
+<tr><td>D</td><td>GP</td><td>6</td><td><b>5</b></td><td>SAZ − FAZ = 14 − 9</td></tr>
+<tr><td>F</td><td>SAZ</td><td>15</td><td><b>17</b></td><td>SEZ − Dauer = 20 − 3</td></tr>
+<tr><td>F</td><td>SEZ</td><td>18</td><td><b>20</b></td><td>SAZ des Nachfolgers G = 20</td></tr>
+</table></div>
+<p>Kontrolle: F hat GP = 17 − 10 = 7 und FP = 20 − 13 = 7. Diese Werte standen richtig im Plan. Kritischer Weg A – B – C – E – G, Dauer 21.</p>
+<div class="merk">Vorgehen: Jede Zeile mit den drei Formeln prüfen (FEZ = FAZ + D, SEZ = SAZ + D, GP = SAZ − FAZ). Passt eine Formel nicht, ist eine der beteiligten Zahlen falsch. Mit den Nachbarn klären, welche.</div>
+</div>
+
+<div class="box" id="z-gantt">
+<h2>7. Gantt-Diagramm (Balkendiagramm)</h2>
+<div class="tw"><table>
+<tr><th></th><th>Gantt-Diagramm</th><th>Netzplan</th></tr>
+<tr><td>Darstellung</td><td>Balken auf einer Zeitachse</td><td>Knoten (Kästen) und Pfeile</td></tr>
+<tr><td>Stärken</td><td>Dauer, Lage und Überschneidungen auf einen Blick, gut für Besprechungen und Fortschrittskontrolle</td><td>Abhängigkeiten, kritischer Weg und Puffer werden genau berechnet</td></tr>
+<tr><td>Schwächen</td><td>Abhängigkeiten und Puffer bei vielen Vorgängen unübersichtlich</td><td>keine direkte Zeitachse, aufwendiger zu erstellen</td></tr>
+</table></div>
+<div class="bsp"><b>H 2023 b:</b> A 3 Tage. Danach parallel B 6, D 8, E 5. Nach B folgt C 4. F 3 folgt auf C, D und E. Danach G 2.<br>
+A 0–3, B 3–9, C 9–13, D 3–11, E 3–8, F 13–16, G 16–18.<br>
+<b>bb)</b> Frühestes Ende nach <b>18 Tagen</b>. <b>bc)</b> Puffer: D 13 − 11 = 2, E 13 − 8 = <b>5 Tage</b> → E hat den größten Puffer.</div>
+<div class="merk">Im Gantt-Diagramm zeichnest du jeden Balken ab seinem FAZ. Den Puffer kannst du als gestrichelte Verlängerung bis zum Start des Nachfolgers einzeichnen.</div>
+</div>
+
+<div class="box" id="z-ms">
+<h2>8. Meilensteine</h2>
+<p>Ein Meilenstein ist ein <b>Ereignis mit Dauer 0</b>, an dem ein wichtiges Zwischenergebnis überprüft wird, z. B. „Soll-Konzept abgenommen“, „Hardware geliefert“, „Abnahme durch den Kunden“. Im Gantt-Diagramm wird er als Raute gezeichnet.</p>
+<p><b>Nutzen:</b> Fortschrittskontrolle, Entscheidungspunkte (weiter, ändern, abbrechen), Motivation, Information der Auftraggeber.</p>
+</div>
+
+<div class="box" id="z-termin">
+<h2>9. Fristgerechte Terminierung und Terminprobleme</h2>
+<div class="bsp"><b>H 2021 bb (2 P):</b> 20 Postfächer · 2 h = 40 h Arbeit. 2 Angestellte · 8 h/Tag = 16 h pro Tag. 40 h / 16 h = 2,5 → frühestens nach <b>3 Arbeitstagen</b> (bzw. Nächten) abgeschlossen. Kosten: 40 h · 130 €/h = 5.200 €.</div>
+<p><b>Lösungen bei Terminproblemen:</b></p>
+<ul>
+<li>Puffer nicht kritischer Vorgänge nutzen, Personal von dort auf den kritischen Weg verlagern</li>
+<li>Mehr Ressourcen: zusätzliches Personal, Überstunden, externe Dienstleister</li>
+<li>Vorgänge parallelisieren, Abhängigkeiten prüfen</li>
+<li>Umfang reduzieren, Anforderungen priorisieren, Teillieferung vereinbaren</li>
+<li>Termin mit dem Auftraggeber neu verhandeln</li>
+</ul>
+<div class="merk">Eine Verzögerung auf dem kritischen Weg verschiebt das Projektende um dieselbe Zeit. Außerhalb des kritischen Wegs zählt der Gesamtpuffer.</div>
+</div>
+
+<div class="box" id="z-wf">
+<h2>10. Wasserfallmodell</h2>
+<p>Phasen laufen <b>nacheinander</b>. Eine Phase beginnt erst, wenn die vorige abgeschlossen ist. Jede Phase endet mit einem Ergebnis (Dokument, Meilenstein).</p>
+<ol><li>Analyse (Anforderungen, Lastenheft)</li><li>Entwurf (Konzept, Pflichtenheft)</li><li>Implementierung (Umsetzung)</li><li>Test</li><li>Einführung, Betrieb und Wartung</li></ol>
+<p><b>Vorteile:</b> klare Struktur, gut planbar, gute Dokumentation, feste Kosten und Termine. <b>Nachteile:</b> Änderungen spät teuer, Kunde sieht das Ergebnis erst am Ende, Fehler aus der Analyse fallen spät auf.</p>
+<div class="bsp"><b>H 2022 b (6 P), Projektschritte laut Lösungshinweis:</b> 1. Projektinitiierung → Problembereich erkennen. 2. Istzustand → Nachteile des aktuellen Ablaufs. 3. Sollkonzept → Ziele der verbesserten Abläufe. 4. Planung → Phasen modellieren. 5. Umsetzung → geänderte Abläufe einführen. 6. Überprüfung der Zielerreichung → Wirkung prüfen. 7. Ausblick → weitere Verbesserungen festhalten.</div>
+</div>
+
+<div class="box" id="z-scrum">
+<h2>11. Scrum (agil)</h2>
+<div class="tw"><table>
+<tr><th>Begriff</th><th>Bedeutung</th></tr>
+<tr><td>Product Owner</td><td>verantwortet das Produkt, pflegt und priorisiert das Product Backlog, vertritt den Kunden</td></tr>
+<tr><td>Scrum Master</td><td>sorgt dafür, dass Scrum eingehalten wird, beseitigt Hindernisse, schützt das Team</td></tr>
+<tr><td>Entwicklungsteam (Developers)</td><td>setzt die Aufgaben selbstorganisiert um</td></tr>
+<tr><td>Product Backlog</td><td>priorisierte Liste aller Anforderungen</td></tr>
+<tr><td>Sprint</td><td>feste Iteration von meist 1 bis 4 Wochen, am Ende ein nutzbares Inkrement</td></tr>
+<tr><td>Sprint Planning</td><td>Festlegen, was im Sprint umgesetzt wird (Sprint Backlog)</td></tr>
+<tr><td>Daily Scrum</td><td>tägliches Treffen von 15 Minuten: Stand, Plan, Hindernisse</td></tr>
+<tr><td>Sprint Review</td><td>Ergebnis dem Kunden und den Stakeholdern zeigen, Feedback einholen</td></tr>
+<tr><td>Sprint Retrospektive</td><td>Team reflektiert die Zusammenarbeit und verbessert den Prozess</td></tr>
+<tr><td>Inkrement</td><td>fertiges, nutzbares Teilergebnis am Ende eines Sprints</td></tr>
+</table></div>
+<p><b>Vorteile:</b> schnell nutzbare Ergebnisse, Änderungen jederzeit möglich, Kunde eng eingebunden. <b>Nachteile:</b> Gesamtkosten und Endtermin schwer planbar, Kunde muss viel Zeit einbringen, setzt erfahrenes Team voraus.</p>
+</div>
+
+<div class="box" id="z-team">
+<h2>12. Phasen der Teambildung (nach Tuckman)</h2>
+<div class="tw"><table>
+<tr><th>Phase</th><th>Kennzeichen</th></tr>
+<tr><td>Forming (Orientierung)</td><td>Kennenlernen, Unsicherheit, Höflichkeit, Rollen noch unklar</td></tr>
+<tr><td>Storming (Konflikt)</td><td>Machtkämpfe, Meinungsverschiedenheiten über Ziele und Rollen</td></tr>
+<tr><td>Norming (Regeln)</td><td>Regeln und Rollen werden vereinbart, Zusammenhalt wächst</td></tr>
+<tr><td>Performing (Arbeit)</td><td>Team arbeitet effizient und selbstständig am Ziel</td></tr>
+<tr><td>Adjourning (Auflösung)</td><td>Projektende, Abschluss, Würdigung, Team löst sich auf</td></tr>
+</table></div>
+</div>
+
+<div class="box" id="z-refl">
+<h2>13. Reflexionsmethoden</h2>
+<ul>
+<li><b>Feedback-Kultur:</b> Rückmeldungen regelmäßig, konkret, wertschätzend und als Ich-Botschaft geben. Feedback annehmen, ohne sich zu rechtfertigen.</li>
+<li><b>Lessons Learned:</b> Am Projektende (oder nach Meilensteinen) festhalten, was gut lief und was schlecht, und daraus Maßnahmen für künftige Projekte ableiten. Ergebnisse dokumentieren und zugänglich machen.</li>
+<li><b>Retrospektive</b> (Scrum): regelmäßige Reflexion des Teams nach jedem Sprint.</li>
+</ul>
+</div>
+
+<div class="box" id="z-fehler">
+<h2>14. Typische Fehler und Prüfungstipps</h2>
+<div class="err">Vorwärts den kleinsten statt den größten FEZ der Vorgänger nehmen.</div>
+<div class="err">Rückwärts den größten statt den kleinsten SAZ der Nachfolger nehmen.</div>
+<div class="err">Freien Puffer mit dem Gesamtpuffer verwechseln.</div>
+<div class="err">Den kritischen Weg nicht vollständig vom ersten bis zum letzten Vorgang markieren.</div>
+<div class="err">Bei Arbeitstagen nicht aufrunden: 2,5 Tage heißt, die Arbeit ist erst am 3. Tag fertig.</div>
+<div class="err">SMART-Kriterien nur als Buchstaben nennen statt mit Bedeutung.</div>
+<div class="merk">Netzplan-Werte immer in die Kästen der Vorlage eintragen. Rechenwege für Teilpunkte in Stichpunkten neben den Plan schreiben.</div>
+</div>
+</section>
+
+
+<section class="tab" id="karten">
+<div class="box">
+<div class="row" style="justify-content:space-between">
+<div class="stat" id="kStat"></div>
+<div class="row">
+<button class="btn sec" id="kMix">Mischen</button>
+<button class="btn sec" id="kWrong">Nur „nicht gewusst“</button>
+<button class="btn sec" id="kAll">Alle Karten</button>
+<button class="btn sec" id="kReset">Zurücksetzen</button>
+</div>
+</div>
+<div class="bar"><i id="kBar"></i></div>
+<div class="flip" id="kCard"><div class="in"><div class="f" id="kF"></div><div class="b" id="kB"></div></div></div>
+<p class="hint">Karte antippen zum Umdrehen</p>
+<div class="row" style="justify-content:center">
+<button class="btn sec" id="kPrev">◀</button>
+<button class="btn bad" id="kNo">Nicht gewusst</button>
+<button class="btn ok" id="kYes">Gewusst</button>
+<button class="btn sec" id="kNext">▶</button>
+</div>
+</div>
+</section>
+
+<section class="tab" id="quiz">
+<div class="box">
+<div class="row" style="justify-content:space-between">
+<div class="stat" id="qStat"></div>
+<div class="row">
+<button class="btn sec" id="qWrong">Falsche wiederholen</button>
+<button class="btn sec" id="qNew">Neu starten (gemischt)</button>
+</div>
+</div>
+<div class="bar"><i id="qBar"></i></div>
+<div id="qBox"></div>
+<div class="row" style="justify-content:flex-end;margin-top:10px"><button class="btn" id="qNext">Weiter</button></div>
+</div>
+</section>
+
+<section class="tab" id="pruef">
+<div class="box">
+<h2>Prüfungsaufgaben im IHK-Stil</h2>
+<p class="stat">Die Aufgaben 1 bis 9 bekommen bei jedem Klick auf „Neue Variante“ andere Daten und Fälle. Trage deine Ergebnisse ein, prüfe sie, klappe dann die Musterlösung auf und bewerte dich selbst. Alles wird im Browser gespeichert.</p>
+<div class="row"><button class="btn sec" id="pAllNew">Alle Aufgaben 1 bis 9 neu</button><button class="btn sec" id="pReset">Eingaben und Bewertung löschen</button></div>
+</div>
+<div id="pList"></div>
+<div class="sumbox"><div id="pSum"></div><div id="pNote"></div></div>
+</section>
+</main>
+
+<script>
+(function(){
+var store={get:function(k,d){try{var v=localStorage.getItem("ap1_101_"+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set:function(k,v){try{localStorage.setItem("ap1_101_"+k,JSON.stringify(v))}catch(e){}},del:function(k){try{localStorage.removeItem("ap1_101_"+k)}catch(e){}}};
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function rnd(x,d){var f=Math.pow(10,d);return Math.round((x+(x>=0?1:-1)*1e-9)*f)/f}
+function fmt(x,d){if(d===undefined)d=2;return Number(x).toLocaleString("de-DE",{minimumFractionDigits:0,maximumFractionDigits:d})}
+function fmtF(x,d){return Number(x).toLocaleString("de-DE",{minimumFractionDigits:d,maximumFractionDigits:d})}
+function parseNum(s){s=String(s).trim().replace(/\s/g,"").replace(/[^\d,.\-]/g,"");if(!s)return NaN;if(s.indexOf(",")>=0){s=s.replace(/\./g,"").replace(",",".")}else if(/^-?\d{1,3}(\.\d{3})+$/.test(s)){s=s.replace(/\./g,"")}return parseFloat(s)}
+
+var tabs=document.querySelectorAll("#nav button");
+function showTab(t){tabs.forEach(function(b){b.classList.toggle("on",b.dataset.t===t)});document.querySelectorAll("section.tab").forEach(function(s){s.classList.toggle("on",s.id===t)});store.set("tab",t);window.scrollTo(0,0)}
+tabs.forEach(function(b){b.addEventListener("click",function(){showTab(b.dataset.t)})});
+
+var CARDS=[
+["Projekt","Einmaliges, zeitlich begrenztes Vorhaben mit klarem Ziel, begrenzten Ressourcen und eigener Organisation"],
+["Vier Merkmale eines Projekts","Einmaligkeit, zeitliche Begrenzung, klares Ziel, begrenzte Ressourcen (auch: Komplexität, Risiko, eigene Projektorganisation)"],
+["Ist die tägliche Datensicherung ein Projekt?","Nein, sie ist eine wiederkehrende Routineaufgabe"],
+["SMART: S","Spezifisch: Ziel eindeutig und konkret beschrieben"],
+["SMART: M","Messbar: Zielerreichung ist mit einer Zahl oder Kennzahl prüfbar"],
+["SMART: A","Akzeptiert bzw. attraktiv: Beteiligte tragen das Ziel mit"],
+["SMART: R","Realistisch: mit den vorhandenen Mitteln erreichbar"],
+["SMART: T","Terminiert: Es gibt ein festes Datum"],
+["Projektstrukturplan (PSP)","Zerlegt das Projekt in Teilprojekte und Arbeitspakete: Was ist zu tun? Ohne zeitliche Reihenfolge"],
+["Arbeitspaket","Kleinste Einheit im PSP, mit Verantwortlichem, Dauer und Kosten"],
+["Objektorientierter PSP","Gliederung nach Bestandteilen, z. B. Server, Netzwerk, Clients"],
+["Funktionsorientierter PSP","Gliederung nach Tätigkeiten, z. B. Planen, Beschaffen, Installieren, Testen"],
+["FAZ","Frühester Anfangszeitpunkt = größter FEZ aller Vorgänger"],
+["FEZ","Frühester Endzeitpunkt = FAZ + Dauer"],
+["SEZ","Spätester Endzeitpunkt = kleinster SAZ aller Nachfolger, beim letzten Vorgang = FEZ"],
+["SAZ","Spätester Anfangszeitpunkt = SEZ − Dauer"],
+["Gesamtpuffer (GP)","SAZ − FAZ bzw. SEZ − FEZ: Verschiebung ohne Auswirkung auf das Projektende"],
+["Freier Puffer (FP)","Kleinster FAZ der Nachfolger − FEZ: Verschiebung ohne Auswirkung auf einen Nachfolger"],
+["Kritischer Weg","Folge aller Vorgänge mit Gesamtpuffer 0 vom Start bis zum Ende"],
+["Was passiert bei Verzögerung auf dem kritischen Weg?","Das Projektende verschiebt sich um dieselbe Zeit"],
+["Vorgang mit GP 9 verzögert sich um 4","Kein Einfluss auf das Projektende, der Puffer fängt es auf (H 2021 e)"],
+["Vorwärtsrechnung","FAZ und FEZ vom ersten Vorgang aus, bei mehreren Vorgängern das Maximum nehmen"],
+["Rückwärtsrechnung","SEZ und SAZ vom letzten Vorgang aus, bei mehreren Nachfolgern das Minimum nehmen"],
+["Kann der freie Puffer größer als der Gesamtpuffer sein?","Nein, FP ≤ GP"],
+["H 2021: kritischer Pfad","A – B – D – G – I – J – K, Projektdauer 24 Stunden"],
+["F 2026: drei Fehler im Netzplan","D: GP 6 → 5, F: SAZ 15 → 17, F: SEZ 18 → 20"],
+["Netzplan-Fehler finden","Jede Zeile prüfen: FEZ = FAZ + D, SEZ = SAZ + D, GP = SAZ − FAZ"],
+["Gantt-Diagramm","Balkendiagramm auf einer Zeitachse: Dauer, Lage und Überschneidung der Vorgänge"],
+["Vorteil Gantt-Diagramm","Übersichtlich, zeitliche Lage auf einen Blick, gut für Fortschrittskontrolle"],
+["Vorteil Netzplan","Abhängigkeiten, kritischer Weg und Puffer werden genau berechnet"],
+["Nachteil Gantt-Diagramm","Bei vielen Vorgängen werden Abhängigkeiten und Puffer unübersichtlich"],
+["H 2023: Projektende Gantt","18 Tage, größter Puffer bei Vorgang E mit 5 Tagen"],
+["Meilenstein","Ereignis mit Dauer 0, an dem ein wichtiges Zwischenergebnis geprüft wird"],
+["Nutzen von Meilensteinen","Fortschrittskontrolle, Entscheidungspunkte, Motivation, Information des Auftraggebers"],
+["Darstellung Meilenstein im Gantt","Raute"],
+["Arbeitstage berechnen","Gesamtaufwand / (Personen · Stunden pro Tag), auf ganze Tage aufrunden"],
+["H 2021: 20 Postfächer à 2 h, 2 Personen à 8 h","40 h / 16 h = 2,5 → 3 Arbeitstage"],
+["Lösungen bei Terminproblemen","Puffer nutzen, Ressourcen erhöhen, parallelisieren, Umfang reduzieren, Termin neu verhandeln"],
+["Wasserfallmodell","Phasen laufen streng nacheinander, jede Phase endet mit einem Ergebnis"],
+["Phasen Wasserfall","Analyse, Entwurf, Implementierung, Test, Einführung und Wartung"],
+["Vorteil Wasserfall","Klar planbar, feste Kosten und Termine, gute Dokumentation"],
+["Nachteil Wasserfall","Änderungen spät und teuer, Kunde sieht das Ergebnis erst am Ende"],
+["Scrum","Agiles Vorgehen in festen Iterationen (Sprints) mit nutzbarem Teilergebnis am Ende"],
+["Product Owner","Verantwortet das Produkt, pflegt und priorisiert das Product Backlog"],
+["Scrum Master","Achtet auf die Einhaltung von Scrum, beseitigt Hindernisse"],
+["Entwicklungsteam","Setzt die Anforderungen selbstorganisiert um"],
+["Product Backlog","Priorisierte Liste aller Anforderungen an das Produkt"],
+["Sprint Backlog","Aufgaben, die im aktuellen Sprint umgesetzt werden"],
+["Sprint","Feste Iteration von meist 1 bis 4 Wochen"],
+["Daily Scrum","Tägliches 15-Minuten-Treffen: Stand, Plan, Hindernisse"],
+["Sprint Review","Ergebnis wird Kunden und Stakeholdern gezeigt, Feedback wird eingeholt"],
+["Sprint Retrospektive","Team reflektiert die Zusammenarbeit und verbessert den Ablauf"],
+["Inkrement","Nutzbares Teilergebnis am Ende eines Sprints"],
+["Vorteil Scrum","Änderungen jederzeit möglich, frühe nutzbare Ergebnisse, Kunde eingebunden"],
+["Nachteil Scrum","Endtermin und Gesamtkosten schwer planbar, Kunde muss viel Zeit einbringen"],
+["Forming","Kennenlernen, Unsicherheit, Rollen noch unklar"],
+["Storming","Konflikte, Machtkämpfe um Rollen und Ziele"],
+["Norming","Regeln und Rollen werden vereinbart, Zusammenhalt wächst"],
+["Performing","Team arbeitet effizient und selbstständig"],
+["Adjourning","Projektabschluss und Auflösung des Teams"],
+["Lessons Learned","Am Projektende festhalten, was gut und schlecht lief, und Maßnahmen für künftige Projekte ableiten"],
+["Feedback-Regeln","Konkret, zeitnah, wertschätzend, Ich-Botschaften, Verhalten statt Person beschreiben"],
+["H 2022: Projektschritte","Initiierung, Istzustand, Sollkonzept, Planung, Umsetzung, Überprüfung der Zielerreichung, Ausblick"]
+];
+var kDone=store.get("kDone",{});
+var kOrder=store.get("kOrder",null);
+var kPos=store.get("kPos",0);
+var kMode=store.get("kMode","all");
+function kInit(){var ids=CARDS.map(function(c,i){return i});if(kMode==="wrong"){ids=ids.filter(function(i){return kDone[i]==="n"})}if(!kOrder||kOrder.length!==ids.length||kOrder.some(function(i){return ids.indexOf(i)<0})){kOrder=ids}if(kPos>=kOrder.length)kPos=0}
+function kSave(){store.set("kDone",kDone);store.set("kOrder",kOrder);store.set("kPos",kPos);store.set("kMode",kMode)}
+function kRender(){kInit();var y=0,n=0;CARDS.forEach(function(c,i){if(kDone[i]==="y")y++;else if(kDone[i]==="n")n++});$("kStat").innerHTML=(kMode==="wrong"?"Modus: nur nicht gewusste · ":"")+"Karte "+(kOrder.length?kPos+1:0)+" von "+kOrder.length+" · gewusst "+y+" · nicht gewusst "+n+" · offen "+(CARDS.length-y-n);$("kBar").style.width=(y/CARDS.length*100)+"%";$("kCard").classList.remove("turn");if(!kOrder.length){$("kF").innerHTML="Keine Karten in diesem Modus. Super!";$("kB").innerHTML="Wechsle zu „Alle Karten“.";return}var c=CARDS[kOrder[kPos]];var st=kDone[kOrder[kPos]];setTimeout(function(){$("kF").innerHTML="<div>"+c[0]+(st?'<br><span class="pill" style="margin-top:8px">'+(st==="y"?"gewusst":"nicht gewusst")+"</span>":"")+"</div>";$("kB").innerHTML="<div>"+c[1]+"</div>"},kAnimating?200:0);kAnimating=false;kSave()}
+var kAnimating=false;
+$("kCard").addEventListener("click",function(){$("kCard").classList.toggle("turn")});
+function kMark(v){if(!kOrder.length)return;kDone[kOrder[kPos]]=v;if(kMode==="wrong"&&v==="y"){kOrder.splice(kPos,1);if(kPos>=kOrder.length)kPos=0}else{kPos=(kPos+1)%kOrder.length}kAnimating=$("kCard").classList.contains("turn");kRender()}
+$("kYes").addEventListener("click",function(){kMark("y")});
+$("kNo").addEventListener("click",function(){kMark("n")});
+$("kNext").addEventListener("click",function(){if(kOrder.length){kPos=(kPos+1)%kOrder.length;kAnimating=$("kCard").classList.contains("turn");kRender()}});
+$("kPrev").addEventListener("click",function(){if(kOrder.length){kPos=(kPos-1+kOrder.length)%kOrder.length;kAnimating=$("kCard").classList.contains("turn");kRender()}});
+$("kMix").addEventListener("click",function(){kInit();kOrder=shuffle(kOrder);kPos=0;kRender()});
+$("kWrong").addEventListener("click",function(){kMode="wrong";kOrder=null;kPos=0;kInit();kOrder=shuffle(kOrder);kRender()});
+$("kAll").addEventListener("click",function(){kMode="all";kOrder=null;kPos=0;kRender()});
+$("kReset").addEventListener("click",function(){kDone={};kMode="all";kOrder=null;kPos=0;kRender()});
+
+var QZ=[
+["Welches Merkmal gehört zu einem Projekt?", ["Einmaligkeit", "tägliche Wiederholung", "unbegrenztes Budget", "kein festes Ende"], 0, "Weitere: zeitliche Begrenzung, klares Ziel, begrenzte Ressourcen."],
+["Welche Aufgabe ist ein Projekt?", ["Umzug der Praxis-IT an einen neuen Standort", "tägliche Datensicherung", "monatliche Lohnabrechnung", "Passwort zurücksetzen"], 0, "Einmalig, befristet, mit eigenem Ziel."],
+["Wofür steht das M in SMART?", ["messbar", "modern", "machbar ohne Budget", "maximal"], 0, "Zielerreichung muss prüfbar sein."],
+["Wofür steht das T in SMART?", ["terminiert", "teamfähig", "technisch", "transparent"], 0, "Ein festes Datum."],
+["Welches Ziel ist SMART?", ["Bis 31.03. sind alle 25 Arbeitsplätze eingerichtet und getestet.", "Die IT soll besser werden.", "Wir wollen bald schneller sein.", "Alles soll sofort perfekt laufen."], 0, "Konkret, messbar, terminiert."],
+["„Die Ausfallzeiten sollen deutlich sinken.“ Welches Kriterium fehlt vor allem?", ["messbar und terminiert", "spezifisch", "akzeptiert", "realistisch"], 0, "Keine Zahl, kein Termin."],
+["Was beschreibt der Projektstrukturplan?", ["Teilprojekte und Arbeitspakete", "die zeitliche Reihenfolge", "den kritischen Weg", "die Pufferzeiten"], 0, "Was ist zu tun, ohne Zeitachse."],
+["Was ist ein Arbeitspaket?", ["kleinste Einheit im Projektstrukturplan", "ein Paket mit Hardware", "ein Meilenstein", "ein Sprint"], 0, "Mit Verantwortlichem, Dauer und Kosten."],
+["Wie berechnet man den FEZ?", ["FAZ + Dauer", "SAZ − Dauer", "SEZ − FEZ", "FAZ − Dauer"], 0, "Frühester Endzeitpunkt."],
+["Ein Vorgang hat die Vorgänger mit FEZ 9 und FEZ 14. Wie groß ist sein FAZ?", ["14", "9", "23", "5"], 0, "Vorwärts immer das Maximum."],
+["Ein Vorgang hat die Nachfolger mit SAZ 15 und SAZ 17. Wie groß ist sein SEZ?", ["15", "17", "32", "2"], 0, "Rückwärts immer das Minimum."],
+["Wie berechnet man den Gesamtpuffer?", ["SAZ − FAZ", "FAZ − SAZ", "FEZ − FAZ", "SEZ + FEZ"], 0, "Oder SEZ − FEZ."],
+["Wie berechnet man den freien Puffer?", ["kleinster FAZ der Nachfolger − eigener FEZ", "SAZ − FAZ", "SEZ − SAZ", "FEZ − FAZ"], 0, "Verschiebung ohne Nachfolger zu stören."],
+["Was kennzeichnet den kritischen Weg?", ["alle Vorgänge haben Gesamtpuffer 0", "die Vorgänge sind am teuersten", "die Vorgänge sind am kürzesten", "alle Vorgänge laufen parallel"], 0, "Jede Verzögerung verschiebt das Projektende."],
+["FAZ 6, FEZ 9, SAZ 11, SEZ 14. Gesamtpuffer?", ["5", "3", "6", "0"], 0, "11 − 6 = 5."],
+["Ein Vorgang mit GP 9 h verzögert sich um 4 h. Auswirkung auf das Projektende?", ["keine", "+4 h", "+9 h", "−5 h"], 0, "Der Puffer fängt die Verzögerung auf."],
+["Ein Vorgang auf dem kritischen Weg verzögert sich um 2 Tage. Folge?", ["Projektende verschiebt sich um 2 Tage", "keine Folge", "Projekt wird abgebrochen", "Puffer steigt"], 0, "GP = 0."],
+["Welche Aussage über Puffer stimmt?", ["Freier Puffer ist nie größer als der Gesamtpuffer", "Freier Puffer ist immer größer", "Beide sind immer gleich", "Gesamtpuffer ist immer 0"], 0, "FP ≤ GP."],
+["Wie groß ist der SEZ des letzten Vorgangs?", ["gleich seinem FEZ", "immer 0", "gleich seinem FAZ", "Projektdauer + 1"], 0, "Dort beginnt die Rückwärtsrechnung."],
+["Was war im Netzplan H 2021 der kritische Pfad?", ["A – B – D – G – I – J – K", "A – B – C – G – I – J – K", "A – B – E – H – I – J – K", "A – B – F – K"], 0, "Dauer 24 h.", ["Prüfungsstelle lesen: Herbst 2021, 1. Aufgabe c bis e", "<p class=\"sit\"><b>Ausgangssituation:</b> Sie sind Mitarbeiter/-in der IT.SYS GmbH, einem Systemhaus. Ein Kunde ist die Arztpraxis Care, die an einen neuen Standort zieht. Dabei soll die IT-Technik zum Teil erneuert werden. Die IT.SYS GmbH plant und setzt den Umzug um.</p><p>c) In Vorbereitung des Projektes wird ein Netzplan erstellt. Tragen Sie die fehlenden FAZ, FEZ, SAZ, SEZ, GP und FP in den Plan ein. (14 Punkte)</p><p>FAZ = frühester Anfangszeitpunkt, FEZ = frühester Endzeitpunkt, SAZ = spätester Anfangszeitpunkt, SEZ = spätester Endzeitpunkt, GP = Gesamtpuffer (= SAZ − FAZ oder = SEZ − FEZ), FP = freier Puffer (= FAZ des Nachfolgers − FEZ des aktuellen Vorgangs).</p><div class=\"tw\"><table><tr><th>Vorgang</th><th>Beschreibung</th><th>Dauer in h</th><th>Vorgänger</th></tr><tr><td>A</td><td>Ist-Analyse</td><td>2</td><td>–</td></tr><tr><td>B</td><td>Soll-Konzept</td><td>4</td><td>A</td></tr><tr><td>C</td><td>Beschaffung neuer Server</td><td>3</td><td>B</td></tr><tr><td>D</td><td>Installation strukturierter Netzwerk-Verkabelung</td><td>8</td><td>B</td></tr><tr><td>E</td><td>Datensicherung</td><td>2</td><td>B</td></tr><tr><td>F</td><td>Dokumentation des neuen Netzwerkes</td><td>5</td><td>B</td></tr><tr><td>G</td><td>Installation neuer Server</td><td>4</td><td>C, D</td></tr><tr><td>H</td><td>Abbau alter Infrastruktur</td><td>1</td><td>E</td></tr><tr><td>I</td><td>Einrichtung Clients</td><td>3</td><td>G, H</td></tr><tr><td>J</td><td>Funktionstest</td><td>1</td><td>I</td></tr><tr><td>K</td><td>Übergabe und Einweisung der Mitarbeiter</td><td>2</td><td>F, J</td></tr></table></div><p>d) Markieren Sie den kritischen Pfad im Netzplan. (1 Punkt)</p><p>e) Der Vorgang H, der Abbau der alten Infrastruktur, verzögert sich um vier Stunden. Beschreiben Sie die Auswirkung auf das Projektende. (2 Punkte)</p>"]],
+["Welcher Fehler steckte in F 2026 bei Vorgang D?", ["GP 6 statt 5", "FAZ 10 statt 9", "Dauer 2 statt 1", "SEZ 16 statt 15"], 0, "SAZ 14 − FAZ 9 = 5.", ["Prüfungsstelle lesen: Frühjahr 2026, 2. Aufgabe e", "<p class=\"sit\"><b>Ausgangssituation:</b> Sie sind Auszubildender im Systemhaus Novo-Sys-Tech OHG. Ein Stammkunde, die Pulling AG (Zulieferer der Pharmaindustrie), hat für den Vertrieb ein Logistikzentrum gebaut. Die Novo-Sys-Tech OHG plant und richtet die IT-Infrastruktur ein. Sie sind im Team für die Arbeitsplätze, die sich um das richtige Verladen der Waren kümmern.</p><p>e) Sie bekommen von einem anderen Auszubildenden einen fertigen Netzplan. Er wurde nach folgender Tabelle angefertigt:</p><div class=\"tw\"><table><tr><th>Prozessschritt</th><th>Dauer</th><th>Vorgänger</th></tr><tr><td>A</td><td>7</td><td>–</td></tr><tr><td>B</td><td>2</td><td>A</td></tr><tr><td>C</td><td>6</td><td>B</td></tr><tr><td>D</td><td>1</td><td>B</td></tr><tr><td>E</td><td>5</td><td>C, D</td></tr><tr><td>F</td><td>3</td><td>D</td></tr><tr><td>G</td><td>1</td><td>E, F</td></tr></table></div><p>Werte im Netzplan des Auszubildenden:</p><div class=\"tw\"><table><tr><th>Vorgang</th><th>FAZ</th><th>FEZ</th><th>SAZ</th><th>SEZ</th><th>GP</th><th>FP</th></tr><tr><td>A</td><td>0</td><td>7</td><td>0</td><td>7</td><td>0</td><td>0</td></tr><tr><td>B</td><td>7 (korrigiert, vorher 8)</td><td>9</td><td>7</td><td>9</td><td>0</td><td>0</td></tr><tr><td>C</td><td>9</td><td>15</td><td>9</td><td>15</td><td>0</td><td>0</td></tr><tr><td>D</td><td>9</td><td>10</td><td>14</td><td>15</td><td>6</td><td>0</td></tr><tr><td>E</td><td>15</td><td>20</td><td>15</td><td>20</td><td>0</td><td>0</td></tr><tr><td>F</td><td>10</td><td>13</td><td>15</td><td>18</td><td>7</td><td>7</td></tr><tr><td>G</td><td>20</td><td>21</td><td>20</td><td>21</td><td>0</td><td>0</td></tr></table></div><p>FAZ = frühester Anfangszeitpunkt, FEZ = frühester Endzeitpunkt, SAZ = spätester Anfangszeitpunkt, SEZ = spätester Endzeitpunkt, GP = Gesamtpuffer (= SAZ − FAZ oder = SEZ − FEZ), FP = freier Puffer (= FAZ des Nachfolgers − FEZ des aktuellen Vorgangs).</p><p>Ein Fehler wurde bereits von einem Kollegen gefunden und ausgebessert (B: FAZ 7). Korrigieren Sie die drei weiteren fehlerhaften Zahlen nach dem gleichen Vorgehen. (6 Punkte)</p>"]],
+["F 2026: Welche SEZ hat Vorgang F richtig?", ["20", "18", "13", "21"], 0, "Nachfolger G beginnt spätestens bei 20.", ["Prüfungsstelle lesen: Frühjahr 2026, 2. Aufgabe e", "<p class=\"sit\"><b>Ausgangssituation:</b> Sie sind Auszubildender im Systemhaus Novo-Sys-Tech OHG. Ein Stammkunde, die Pulling AG (Zulieferer der Pharmaindustrie), hat für den Vertrieb ein Logistikzentrum gebaut. Die Novo-Sys-Tech OHG plant und richtet die IT-Infrastruktur ein. Sie sind im Team für die Arbeitsplätze, die sich um das richtige Verladen der Waren kümmern.</p><p>e) Sie bekommen von einem anderen Auszubildenden einen fertigen Netzplan. Er wurde nach folgender Tabelle angefertigt:</p><div class=\"tw\"><table><tr><th>Prozessschritt</th><th>Dauer</th><th>Vorgänger</th></tr><tr><td>A</td><td>7</td><td>–</td></tr><tr><td>B</td><td>2</td><td>A</td></tr><tr><td>C</td><td>6</td><td>B</td></tr><tr><td>D</td><td>1</td><td>B</td></tr><tr><td>E</td><td>5</td><td>C, D</td></tr><tr><td>F</td><td>3</td><td>D</td></tr><tr><td>G</td><td>1</td><td>E, F</td></tr></table></div><p>Werte im Netzplan des Auszubildenden:</p><div class=\"tw\"><table><tr><th>Vorgang</th><th>FAZ</th><th>FEZ</th><th>SAZ</th><th>SEZ</th><th>GP</th><th>FP</th></tr><tr><td>A</td><td>0</td><td>7</td><td>0</td><td>7</td><td>0</td><td>0</td></tr><tr><td>B</td><td>7 (korrigiert, vorher 8)</td><td>9</td><td>7</td><td>9</td><td>0</td><td>0</td></tr><tr><td>C</td><td>9</td><td>15</td><td>9</td><td>15</td><td>0</td><td>0</td></tr><tr><td>D</td><td>9</td><td>10</td><td>14</td><td>15</td><td>6</td><td>0</td></tr><tr><td>E</td><td>15</td><td>20</td><td>15</td><td>20</td><td>0</td><td>0</td></tr><tr><td>F</td><td>10</td><td>13</td><td>15</td><td>18</td><td>7</td><td>7</td></tr><tr><td>G</td><td>20</td><td>21</td><td>20</td><td>21</td><td>0</td><td>0</td></tr></table></div><p>FAZ = frühester Anfangszeitpunkt, FEZ = frühester Endzeitpunkt, SAZ = spätester Anfangszeitpunkt, SEZ = spätester Endzeitpunkt, GP = Gesamtpuffer (= SAZ − FAZ oder = SEZ − FEZ), FP = freier Puffer (= FAZ des Nachfolgers − FEZ des aktuellen Vorgangs).</p><p>Ein Fehler wurde bereits von einem Kollegen gefunden und ausgebessert (B: FAZ 7). Korrigieren Sie die drei weiteren fehlerhaften Zahlen nach dem gleichen Vorgehen. (6 Punkte)</p>"]],
+["Was zeigt ein Gantt-Diagramm?", ["Vorgänge als Balken auf einer Zeitachse", "Vorgänge als Kästen mit Puffern", "Klassen und Attribute", "Entitäten und Beziehungen"], 0, "Auch Balkendiagramm."],
+["Welcher Vorteil gehört zum Netzplan?", ["Abhängigkeiten, kritischer Weg und Puffer sind genau berechnet", "zeigt Balken auf einer Zeitachse", "ist besonders schnell gezeichnet", "braucht keine Dauer"], 0, "Gantt ist dafür übersichtlicher bei der Zeitachse."],
+["Welcher Nachteil gehört zum Gantt-Diagramm?", ["Abhängigkeiten bei vielen Vorgängen unübersichtlich", "keine Zeitachse", "nicht für Projekte geeignet", "zeigt keine Dauer"], 0, "Für Abhängigkeiten eignet sich der Netzplan."],
+["H 2023: Nach wie vielen Tagen endet das Projekt frühestens?", ["18", "16", "21", "13"], 0, "A 3 + B 6 + C 4 + F 3 + G 2.", ["Prüfungsstelle lesen: Herbst 2023, 4. Aufgabe b", "<p class=\"sit\"><b>Ausgangssituation:</b> Sie absolvieren Ihre Ausbildung bei der OptiSoft-XXL GmbH, einem Systemhaus für Software für Handwerksbetriebe. Bisher war die Kundenbetreuung auf die üblichen Öffnungszeiten beschränkt. Zur Verbesserung der Konkurrenzfähigkeit soll ein 24/7-Service als eigene Abteilung mit passenden PC-Arbeitsplätzen eingerichtet werden.</p><p>b) Für eine Projektplanung erhalten Sie folgende Informationen: Ein Projekt beginnt mit dem Vorgang A. Nachdem dieser Vorgang nach drei Tagen abgeschlossen ist, folgen drei parallele Vorgänge: B hat sechs Tage, D dauert acht Tage, E hat fünf Tage Dauer. B hat den Nachfolger C mit vier Tagen, an den sich der Vorgang F mit drei Tagen anschließt. C und D haben zusammen mit E den gemeinsamen Nachfolger F mit drei Tagen. Auf F folgt noch der Vorgang G mit zwei Tagen. Danach ist das Projekt beendet.</p><p>ba) Erstellen Sie ein Gantt-Diagramm mit den Abhängigkeiten. (6 Punkte)</p><p>bb) Ermitteln Sie, nach wie vielen Tagen das Projekt frühestens beendet werden kann. (1 Punkt)</p><p>bc) Ermitteln Sie, welcher Vorgang den größten Puffer in Tagen hat. (1 Punkt)</p>"]],
+["H 2023: Welcher Vorgang hat den größten Puffer?", ["E mit 5 Tagen", "D mit 2 Tagen", "B mit 4 Tagen", "G mit 1 Tag"], 0, "E endet bei 8, F startet bei 13.", ["Prüfungsstelle lesen: Herbst 2023, 4. Aufgabe b", "<p class=\"sit\"><b>Ausgangssituation:</b> Sie absolvieren Ihre Ausbildung bei der OptiSoft-XXL GmbH, einem Systemhaus für Software für Handwerksbetriebe. Bisher war die Kundenbetreuung auf die üblichen Öffnungszeiten beschränkt. Zur Verbesserung der Konkurrenzfähigkeit soll ein 24/7-Service als eigene Abteilung mit passenden PC-Arbeitsplätzen eingerichtet werden.</p><p>b) Für eine Projektplanung erhalten Sie folgende Informationen: Ein Projekt beginnt mit dem Vorgang A. Nachdem dieser Vorgang nach drei Tagen abgeschlossen ist, folgen drei parallele Vorgänge: B hat sechs Tage, D dauert acht Tage, E hat fünf Tage Dauer. B hat den Nachfolger C mit vier Tagen, an den sich der Vorgang F mit drei Tagen anschließt. C und D haben zusammen mit E den gemeinsamen Nachfolger F mit drei Tagen. Auf F folgt noch der Vorgang G mit zwei Tagen. Danach ist das Projekt beendet.</p><p>ba) Erstellen Sie ein Gantt-Diagramm mit den Abhängigkeiten. (6 Punkte)</p><p>bb) Ermitteln Sie, nach wie vielen Tagen das Projekt frühestens beendet werden kann. (1 Punkt)</p><p>bc) Ermitteln Sie, welcher Vorgang den größten Puffer in Tagen hat. (1 Punkt)</p>"]],
+["Was ist ein Meilenstein?", ["Ereignis mit Dauer 0 zur Prüfung eines Zwischenergebnisses", "der längste Vorgang", "ein Arbeitspaket mit hohen Kosten", "eine Sprintplanung"], 0, "Im Gantt als Raute."],
+["Wie wird ein Meilenstein im Gantt-Diagramm dargestellt?", ["Raute", "langer Balken", "Kreis mit Kreuz", "gestrichelte Linie"], 0, "Dauer 0."],
+["40 h Arbeit, 2 Personen à 8 h pro Tag. Wie viele Arbeitstage?", ["3", "2", "2,5 genau, also 2", "5"], 0, "40 / 16 = 2,5 → aufrunden."],
+["20 Postfächer à 2 h zu 130 €/h. Kosten?", ["5.200 €", "2.600 €", "260 €", "10.400 €"], 0, "40 h · 130 €."],
+["Welche Maßnahme hilft bei Terminproblemen auf dem kritischen Weg?", ["zusätzliches Personal auf kritische Vorgänge setzen", "Puffer kritischer Vorgänge nutzen", "Meilensteine streichen", "das Gantt-Diagramm neu färben"], 0, "Kritische Vorgänge haben keinen Puffer."],
+["Was kennzeichnet das Wasserfallmodell?", ["Phasen laufen streng nacheinander", "Arbeit in Sprints", "tägliche Planungsrunden", "Anforderungen ändern sich laufend"], 0, "Jede Phase endet mit einem Ergebnis."],
+["Welche Phase folgt im Wasserfallmodell auf den Entwurf?", ["Implementierung", "Analyse", "Test", "Wartung"], 0, "Analyse, Entwurf, Implementierung, Test, Einführung."],
+["Nachteil des Wasserfallmodells?", ["Änderungen sind spät und teuer", "keine Dokumentation", "Kosten nicht planbar", "Kunde ständig im Projekt"], 0, "Kunde sieht das Ergebnis erst am Ende."],
+["Wer pflegt und priorisiert das Product Backlog?", ["Product Owner", "Scrum Master", "Entwicklungsteam", "Geschäftsführung"], 0, "Er vertritt den Kunden."],
+["Welche Aufgabe hat der Scrum Master?", ["Hindernisse beseitigen und auf Scrum achten", "Anforderungen priorisieren", "Code abnehmen", "Gehälter festlegen"], 0, "Er ist kein Projektleiter im klassischen Sinn."],
+["Wie lange dauert ein Sprint meist?", ["1 bis 4 Wochen", "1 Tag", "6 Monate", "2 Jahre"], 0, "Feste Iteration."],
+["Was passiert im Daily Scrum?", ["kurzer täglicher Abgleich von Stand, Plan und Hindernissen", "Abnahme durch den Kunden", "Planung des ganzen Projekts", "Gehaltsgespräch"], 0, "Etwa 15 Minuten."],
+["Was passiert im Sprint Review?", ["Ergebnis wird Stakeholdern gezeigt, Feedback eingeholt", "Team bespricht die Zusammenarbeit", "Backlog wird gelöscht", "Tests werden geschrieben"], 0, "Retrospektive = Zusammenarbeit."],
+["Was passiert in der Sprint Retrospektive?", ["Team reflektiert und verbessert den Ablauf", "Kunde nimmt Produkt ab", "Product Owner schreibt Anforderungen", "Budget wird festgelegt"], 0, "Reflexionsmethode."],
+["Was ist ein Inkrement?", ["nutzbares Teilergebnis am Sprintende", "eine Erhöhung des Budgets", "ein Fehlerbericht", "ein Meilenstein ohne Ergebnis"], 0, "Fertig und nutzbar."],
+["Wann eignet sich Scrum besonders?", ["wenn sich Anforderungen häufig ändern", "wenn alles vorher genau feststeht", "bei Routineaufgaben", "ohne Kundenbeteiligung"], 0, "Agil heißt flexibel."],
+["In welcher Teamphase kommt es zu Machtkämpfen?", ["Storming", "Forming", "Norming", "Performing"], 0, "Konfliktphase."],
+["In welcher Teamphase werden Regeln vereinbart?", ["Norming", "Storming", "Forming", "Adjourning"], 0, "Zusammenhalt wächst."],
+["In welcher Phase arbeitet das Team effizient und selbstständig?", ["Performing", "Forming", "Storming", "Norming"], 0, "Arbeitsphase."],
+["Kennenlernen und Unsicherheit: welche Phase?", ["Forming", "Performing", "Norming", "Adjourning"], 0, "Orientierung."],
+["Was ist Adjourning?", ["Auflösung des Teams am Projektende", "Konfliktphase", "Regelphase", "Kennenlernphase"], 0, "Abschluss und Würdigung."],
+["Was sind Lessons Learned?", ["dokumentierte Erfahrungen für künftige Projekte", "Schulungsunterlagen für Kunden", "Fehler im Netzplan", "Prüfungsfragen"], 0, "Was lief gut, was schlecht, was ändern wir."],
+["Welche Feedback-Regel ist richtig?", ["Verhalten konkret beschreiben, Ich-Botschaft", "allgemein über die Person urteilen", "erst nach Monaten rückmelden", "vor allen Kollegen kritisieren"], 0, "Wertschätzend und zeitnah."],
+["Was ist die Grundlage für Netzplan und Gantt-Diagramm?", ["Projektstrukturplan mit Arbeitspaketen", "Lessons Learned", "Daily Scrum", "Lastenheft des Lieferanten"], 0, "Erst Arbeitspakete, dann Ablauf."],
+["Welche Aussage zum PSP stimmt?", ["Er zeigt keine zeitliche Reihenfolge", "Er zeigt den kritischen Weg", "Er enthält Pufferzeiten", "Er ist ein Balkendiagramm"], 0, "Was, nicht wann."],
+["Ein Vorgang hat FEZ 8, sein Nachfolger FAZ 8, GP ist 9. Wie groß ist der FP?", ["0", "9", "8", "1"], 0, "FP = 8 − 8 (H 2021, Vorgang E).", ["Prüfungsstelle lesen: Herbst 2021, 1. Aufgabe c bis e", "<p class=\"sit\"><b>Ausgangssituation:</b> Sie sind Mitarbeiter/-in der IT.SYS GmbH, einem Systemhaus. Ein Kunde ist die Arztpraxis Care, die an einen neuen Standort zieht. Dabei soll die IT-Technik zum Teil erneuert werden. Die IT.SYS GmbH plant und setzt den Umzug um.</p><p>c) In Vorbereitung des Projektes wird ein Netzplan erstellt. Tragen Sie die fehlenden FAZ, FEZ, SAZ, SEZ, GP und FP in den Plan ein. (14 Punkte)</p><p>FAZ = frühester Anfangszeitpunkt, FEZ = frühester Endzeitpunkt, SAZ = spätester Anfangszeitpunkt, SEZ = spätester Endzeitpunkt, GP = Gesamtpuffer (= SAZ − FAZ oder = SEZ − FEZ), FP = freier Puffer (= FAZ des Nachfolgers − FEZ des aktuellen Vorgangs).</p><div class=\"tw\"><table><tr><th>Vorgang</th><th>Beschreibung</th><th>Dauer in h</th><th>Vorgänger</th></tr><tr><td>A</td><td>Ist-Analyse</td><td>2</td><td>–</td></tr><tr><td>B</td><td>Soll-Konzept</td><td>4</td><td>A</td></tr><tr><td>C</td><td>Beschaffung neuer Server</td><td>3</td><td>B</td></tr><tr><td>D</td><td>Installation strukturierter Netzwerk-Verkabelung</td><td>8</td><td>B</td></tr><tr><td>E</td><td>Datensicherung</td><td>2</td><td>B</td></tr><tr><td>F</td><td>Dokumentation des neuen Netzwerkes</td><td>5</td><td>B</td></tr><tr><td>G</td><td>Installation neuer Server</td><td>4</td><td>C, D</td></tr><tr><td>H</td><td>Abbau alter Infrastruktur</td><td>1</td><td>E</td></tr><tr><td>I</td><td>Einrichtung Clients</td><td>3</td><td>G, H</td></tr><tr><td>J</td><td>Funktionstest</td><td>1</td><td>I</td></tr><tr><td>K</td><td>Übergabe und Einweisung der Mitarbeiter</td><td>2</td><td>F, J</td></tr></table></div><p>d) Markieren Sie den kritischen Pfad im Netzplan. (1 Punkt)</p><p>e) Der Vorgang H, der Abbau der alten Infrastruktur, verzögert sich um vier Stunden. Beschreiben Sie die Auswirkung auf das Projektende. (2 Punkte)</p>"]],
+["Welcher Projektschritt kam in H 2022 nach dem Sollkonzept?", ["Planung", "Umsetzung", "Projektinitiierung", "Ausblick"], 0, "Initiierung, Ist, Soll, Planung, Umsetzung, Überprüfung, Ausblick.", ["Prüfungsstelle lesen: Herbst 2022, 1. Aufgabe b", "<p class=\"sit\"><b>Ausgangssituation:</b> Ihr Ausbildungsbetrieb, die Package AG, produziert und handelt mit Verpackungsmaterial. Wegen stark gestiegener Nachfrage sollen die Produktionskapazitäten vor allem durch mehr Automatisierung gesteigert werden. Sie arbeiten in der dafür gebildeten Arbeitsgruppe mit.</p><p>b) Um bei dem komplexen Vorhaben den Überblick zu behalten, legt die Arbeitsgruppe Projektschritte fest. Beschreiben Sie in Stichpunkten zu jedem Projektschritt einen inhaltlichen Aspekt. (6 Punkte)</p><div class=\"tw\"><table><tr><th>Projektschritt</th><th>Inhaltlicher Aspekt</th></tr><tr><td>1. Projektinitiierung</td><td>Identifikation eines Problembereiches</td></tr><tr><td>2. Beschreibung des Istzustands</td><td></td></tr><tr><td>3. Definition des Sollkonzepts</td><td></td></tr><tr><td>4. Planung</td><td></td></tr><tr><td>5. Umsetzung</td><td></td></tr><tr><td>6. Überprüfung der Zielerreichung</td><td></td></tr><tr><td>7. Ausblick</td><td></td></tr></table></div>"]],
+["Wofür steht das A in SMART meist?", ["akzeptiert bzw. attraktiv", "automatisch", "analysiert", "aktuell"], 0, "Englisch auch achievable."],
+["Was bedeutet realistisch in SMART?", ["mit den Mitteln erreichbar", "in Euro angegeben", "von der IHK geprüft", "schriftlich festgehalten"], 0, "Weder über- noch unterfordernd."],
+["Welche Angabe gehört nicht in einen Netzplan-Kasten?", ["Kosten des Vorgangs", "FAZ", "GP", "SEZ"], 0, "Legende: FAZ, FEZ, Vorgang, Dauer, GP, FP, SAZ, SEZ."],
+["Was tun, wenn ein nicht kritischer Vorgang Personal frei hat?", ["Personal auf den kritischen Weg verlagern", "Projekt abbrechen", "Puffer löschen", "Meilenstein verschieben"], 0, "Kann den kritischen Weg verkürzen."]
+];
+var qState=store.get("qState",null);
+function qFresh(ids){return{order:shuffle(ids),pos:0,ans:{},opt:{}}}
+if(!qState||!qState.order||qState.order.some(function(i){return i>=QZ.length}))qState=qFresh(QZ.map(function(q,i){return i}));
+function qSave(){store.set("qState",qState)}
+function qRender(){var tot=qState.order.length,done=0,right=0;qState.order.forEach(function(i){if(qState.ans[i]!==undefined){done++;if(qState.ans[i]===QZ[i][2])right++}});$("qStat").textContent="Frage "+Math.min(qState.pos+1,tot)+" von "+tot+" · beantwortet "+done+" · richtig "+right+(done?" ("+Math.round(right/done*100)+" %)":"");$("qBar").style.width=(done/tot*100)+"%";var box=$("qBox");if(qState.pos>=tot){var wrong=qState.order.filter(function(i){return qState.ans[i]!==QZ[i][2]}).length;box.innerHTML='<h2>Auswertung</h2><p>Du hast <b>'+right+' von '+tot+'</b> Fragen richtig beantwortet ('+Math.round(right/tot*100)+' %).</p><p>'+(wrong?'Mit „Falsche wiederholen“ übst du die '+wrong+' falsch beantworteten Fragen noch einmal.':'Alles richtig. Sehr gut!')+'</p>';$("qNext").style.display="none";var best=store.get("qBest",0);if(tot===QZ.length&&right>best)store.set("qBest",right);qSave();return}$("qNext").style.display="";var i=qState.order[qState.pos],q=QZ[i];if(!qState.opt[i])qState.opt[i]=shuffle([0,1,2,3]);var h='<div class="q">'+esc(q[0])+'</div>'+(q[4]?'<details class="src"><summary>'+esc(q[4][0])+'</summary><div class="srcb">'+q[4][1]+'</div></details>':'');qState.opt[i].forEach(function(o){h+='<button class="opt" data-o="'+o+'">'+esc(q[1][o])+'</button>'});h+='<div id="qFb"></div>';box.innerHTML=h;box.querySelectorAll(".opt").forEach(function(b){b.addEventListener("click",function(){qAnswer(i,+b.dataset.o)})});if(qState.ans[i]!==undefined)qShow(i);$("qNext").disabled=qState.ans[i]===undefined;qSave()}
+function qShow(i){var a=qState.ans[i],q=QZ[i];$("qBox").querySelectorAll(".opt").forEach(function(b){var o=+b.dataset.o;b.disabled=true;if(o===q[2])b.classList.add("r");else if(o===a)b.classList.add("w")});var ok=a===q[2];$("qFb").innerHTML='<div class="fb '+(ok?"r":"w")+'"><b>'+(ok?"Richtig.":"Leider falsch. Richtig ist: "+esc(q[1][q[2]]))+'</b><br>'+esc(q[3])+'</div>'}
+function qAnswer(i,o){if(qState.ans[i]!==undefined)return;qState.ans[i]=o;qShow(i);$("qNext").disabled=false;qSave();var tot=qState.order.length,done=0,right=0;qState.order.forEach(function(k){if(qState.ans[k]!==undefined){done++;if(qState.ans[k]===QZ[k][2])right++}});$("qStat").textContent="Frage "+(qState.pos+1)+" von "+tot+" · beantwortet "+done+" · richtig "+right+" ("+Math.round(right/done*100)+" %)";$("qBar").style.width=(done/tot*100)+"%"}
+$("qNext").addEventListener("click",function(){qState.pos++;qRender()});
+$("qNew").addEventListener("click",function(){qState=qFresh(QZ.map(function(q,i){return i}));qRender()});
+$("qWrong").addEventListener("click",function(){var w=qState.order.filter(function(i){return qState.ans[i]!==undefined&&qState.ans[i]!==QZ[i][2]});if(!w.length){$("qBox").insertAdjacentHTML("afterbegin",'<div class="fb r" style="margin-bottom:10px">Keine falsch beantworteten Fragen vorhanden.</div>');return}qState=qFresh(w);qRender()});
+
+function tbl(head,rows){return'<div class="tw"><table><tr>'+head.map(function(h){return"<th>"+h+"</th>"}).join("")+"</tr>"+rows.map(function(r){return"<tr>"+r.map(function(c){return"<td>"+c+"</td>"}).join("")+"</tr>"}).join("")+"</table></div>"}
+function ri(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function zuord(o){return{title:o.title,points:o.n,make:function(){return{i:shuffle(o.pool.map(function(x,k){return k})).slice(0,o.n)}},render:function(p){return{intro:o.intro,given:o.head+"<br>"+p.i.map(function(k,j){return(j+1)+". "+esc(o.pool[k][0])}).join("<br>"),subs:[{t:o.task,pt:o.n}]}},solve:function(p){return{ans:p.i.map(function(k,j){return{l:(j+1)+". "+o.pool[k][0],u:"",sel:o.opts,v:o.pool[k][1]}}),steps:p.i.map(function(k){return esc(o.pool[k][0])+" → <b>"+esc(o.pool[k][1])+"</b>"+(o.pool[k][2]?": "+esc(o.pool[k][2]):"")}),note:o.note}}}}
+var NN="ABCDEFGHIJK";
+function npCalc(d,pr){var n=d.length,su=d.map(function(){return[]}),fa=[],fe=[],sa=[],se=[],gp=[],fp=[],i;pr.forEach(function(ps,k){ps.forEach(function(q){su[q].push(k)})});for(i=0;i<n;i++){fa[i]=pr[i].length?Math.max.apply(null,pr[i].map(function(q){return fe[q]})):0;fe[i]=fa[i]+d[i]}var end=fe[n-1];for(i=n-1;i>=0;i--){se[i]=su[i].length?Math.min.apply(null,su[i].map(function(q){return sa[q]})):end;sa[i]=se[i]-d[i]}for(i=0;i<n;i++){gp[i]=sa[i]-fa[i];fp[i]=(su[i].length?Math.min.apply(null,su[i].map(function(q){return fa[q]})):end)-fe[i]}var paths=[];(function walk(k,acc){acc=acc.concat([k]);if(!su[k].length){paths.push(acc);return}su[k].forEach(function(q){walk(q,acc)})})(0,[]);var len=paths.map(function(pa){return pa.reduce(function(s,k){return s+d[k]},0)});return{n:n,su:su,fa:fa,fe:fe,sa:sa,se:se,gp:gp,fp:fp,end:end,paths:paths,len:len}}
+function mkNet(lo,hi,dmax){var d,pr,c;for(;;){var n=ri(lo,hi);d=[];pr=[];for(var i=0;i<n;i++)d.push(ri(1,dmax));pr.push([]);pr.push([0]);for(i=2;i<n-1;i++){var cand=[];for(var j=Math.max(0,i-4);j<i;j++)cand.push(j);pr.push(shuffle(cand).slice(0,Math.random()<0.35&&cand.length>1?2:1).sort())}var has=d.map(function(){return 0});pr.forEach(function(ps){ps.forEach(function(q){has[q]=1})});var sinks=[];for(i=0;i<n-1;i++)if(!has[i])sinks.push(i);if(!sinks.length)continue;pr.push(sinks);c=npCalc(d,pr);var mx=c.end,crit=c.len.filter(function(x){return x===mx}).length,nc=c.gp.filter(function(x){return x>0}).length;if(c.paths.length>=3&&c.paths.length<=12&&crit===1&&nc>=2)return{d:d,pr:pr}}}
+function pstr(pa){return pa.map(function(k){return NN[k]}).join(" – ")}
+function nptab(c,d){var r=[];for(var i=0;i<c.n;i++)r.push([NN[i],d[i],c.fa[i],c.fe[i],c.sa[i],c.se[i],c.gp[i],c.fp[i]]);return tbl(["V","D","FAZ","FEZ","SAZ","SEZ","GP","FP"],r)}
+function npSteps(c,p){var s=[];for(var i=0;i<c.n;i++)s.push(NN[i]+": FAZ = "+(p.pr[i].length?(p.pr[i].length>1?"max("+p.pr[i].map(function(q){return"FEZ "+NN[q]+" = "+c.fe[q]}).join("; ")+")":"FEZ "+NN[p.pr[i][0]])+" = "+c.fa[i]:"0")+", FEZ = "+c.fa[i]+" + "+p.d[i]+" = "+c.fe[i]);var r=[];for(i=c.n-1;i>=0;i--)r.push(NN[i]+": SEZ = "+(c.su[i].length?(c.su[i].length>1?"min("+c.su[i].map(function(q){return"SAZ "+NN[q]+" = "+c.sa[q]}).join("; ")+")":"SAZ "+NN[c.su[i][0]])+" = "+c.se[i]:"Projektende "+c.se[i])+", SAZ = "+c.se[i]+" − "+p.d[i]+" = "+c.sa[i]);return["<b>Vorwärtsrechnung</b> (Maximum der Vorgänger):<br>"+s.join("<br>"),"<b>Rückwärtsrechnung</b> (Minimum der Nachfolger):<br>"+r.join("<br>")]}
+var UNIT=["Stunden","Tage"];
+var GFX=function(c){var w=c.end;return c.fa.map(function(f,i){var cr=c.gp[i]===0;return'<div style="display:flex;align-items:center;gap:6px;margin:3px 0"><span style="width:16px;font-weight:600">'+NN[i]+'</span><div style="position:relative;flex:1;height:14px;background:#eef2f7;border-radius:3px"><div style="position:absolute;top:0;bottom:0;left:'+(f/w*100)+'%;width:'+((c.fe[i]-f)/w*100)+'%;background:'+(cr?"#dc2626":"#2563eb")+';border-radius:3px"></div>'+(c.gp[i]?'<div style="position:absolute;top:3px;bottom:3px;left:'+(c.fe[i]/w*100)+'%;width:'+(c.gp[i]/w*100)+'%;border:1px dashed #64748b;border-left:0"></div>':"")+'</div><span style="width:44px;font-size:.75rem;text-align:right">'+f+"–"+c.fe[i]+"</span></div>"}).join("")+'<div style="font-size:.75rem;color:#64748b">rot = kritisch, gestrichelt = Gesamtpuffer, Achse 0 bis '+w+"</div>"};
+var WF=["Analyse","Entwurf","Implementierung","Test","Einführung und Wartung"];
+var WFD=["Anforderungen erheben, Lastenheft","Konzept und Pflichtenheft erstellen","System umsetzen bzw. programmieren","Prüfen, ob alle Anforderungen erfüllt sind","Übergabe an den Kunden, Betrieb und Pflege"];
+var SMP=[["Was genau soll erreicht werden?","Spezifisch"],["Das Ziel nennt genau, welche drei Server migriert werden.","Spezifisch"],["Woran erkennen wir, dass das Ziel erreicht ist?","Messbar"],["„… Ausfallzeit unter 2 Stunden pro Monat …“","Messbar"],["Tragen die Mitarbeitenden das Ziel mit?","Akzeptiert"],["Das Team hat das Ziel im Kick-off gemeinsam beschlossen.","Akzeptiert"],["Ist das Ziel mit 2 Technikern und 5.000 € machbar?","Realistisch"],["Laut Kalkulation reichen Budget und Personal aus.","Realistisch"],["Bis wann soll das Ziel erreicht sein?","Terminiert"],["„… bis Ende der Kalenderwoche 12 …“","Terminiert"]];
+var PRJ=[["Umzug der IT einer Arztpraxis an einen neuen Standort","Projekt"],["Einführung eines neuen Ticketsystems","Projekt"],["Migration von 20 Postfächern auf einen neuen Mailserver","Projekt"],["Aufbau eines WLAN in einem neuen Lagergebäude","Projekt"],["Entwicklung einer Versandsoftware","Projekt"],["Tägliche Datensicherung des Servers","kein Projekt","Routine"],["Monatliche Lohnabrechnung","kein Projekt","Routine"],["Zurücksetzen eines vergessenen Passworts","kein Projekt","Routine"],["Wöchentliches Einspielen der Windows-Updates","kein Projekt","Routine"],["Bearbeitung eines Störungstickets zu einem Drucker","kein Projekt","Routine"]];
+var SCR=[["Verantwortet das Produkt und priorisiert die Anforderungen","Product Owner"],["Sorgt für die Einhaltung von Scrum und beseitigt Hindernisse","Scrum Master"],["Setzt die Anforderungen selbstorganisiert um","Entwicklungsteam"],["Priorisierte Liste aller Anforderungen","Product Backlog"],["Feste Iteration von 1 bis 4 Wochen","Sprint"],["Tägliches 15-Minuten-Treffen","Daily Scrum"],["Ergebnis wird den Stakeholdern gezeigt","Sprint Review"],["Team verbessert seine Zusammenarbeit","Sprint Retrospektive"],["Nutzbares Teilergebnis am Ende eines Sprints","Inkrement"],["Aufgaben, die im aktuellen Sprint erledigt werden","Sprint Backlog"]];
+var TUC=[["Die neuen Teammitglieder stellen sich vor und sind noch zurückhaltend.","Forming"],["Rollen und Aufgaben sind noch unklar, alle sind höflich.","Forming"],["Zwei Kollegen streiten, wer die Serverinstallation leitet.","Storming"],["Es gibt Meinungsverschiedenheiten über die Ziele.","Storming"],["Das Team legt Regeln für Besprechungen und Ablage fest.","Norming"],["Das Wir-Gefühl wächst, Rollen sind geklärt.","Norming"],["Das Team arbeitet effizient und löst Probleme selbstständig.","Performing"],["Aufgaben werden ohne Abstimmungsprobleme erledigt.","Performing"],["Nach der Abnahme feiert das Team den Abschluss und löst sich auf.","Adjourning"],["Die Ergebnisse werden übergeben, die Mitglieder kehren in ihre Abteilungen zurück.","Adjourning"]];
+var AUF=[["Postfächer","auf einen neuen Mailserver migrieren"],["Notebooks","für neue Mitarbeitende einrichten"],["Arbeitsplätze","in das neue Gebäude umziehen"],["Benutzerkonten","in eine neue Domäne übernehmen"]];
+var GEN={
+netzplan:{title:"Netzplan berechnen",points:12,make:function(){var o=mkNet(7,9,8);o.u=ri(0,1);var c=npCalc(o.d,o.pr),nc=[];for(var i=0;i<c.n;i++)if(c.gp[i]>0)nc.push(i);var s=shuffle(nc);o.x=s[0];o.y=s[1];var cp=c.paths[c.len.indexOf(c.end)],ot=shuffle(c.paths.filter(function(pa){return pa!==cp})).slice(0,3);o.op=shuffle([cp].concat(ot)).map(pstr);return o},
+render:function(p){return{intro:"Für die Einrichtung neuer Arbeitsplätze wurde die folgende Vorgangsliste erstellt (Dauer in "+UNIT[p.u]+"). Erstellen Sie den Netzplan nach der IHK-Legende: FAZ, FEZ, SAZ, SEZ, GP = SAZ − FAZ, FP = FAZ (Nachfolger) − FEZ.",given:tbl(["Vorgang","Dauer","Vorgänger"],p.d.map(function(x,i){return[NN[i],x,p.pr[i].length?p.pr[i].map(function(q){return NN[q]}).join(", "):"–"]})),subs:[{t:"a) Berechnen Sie die Projektdauer.",pt:1},{t:"b) Geben Sie FAZ, FEZ, SAZ, SEZ, GP und FP von Vorgang "+NN[p.x]+" an.",pt:6},{t:"c) Geben Sie GP und FP von Vorgang "+NN[p.y]+" an.",pt:2},{t:"d) Bestimmen Sie den kritischen Weg.",pt:3}]}},
+solve:function(p){var c=npCalc(p.d,p.pr),x=p.x,y=p.y,cp=pstr(c.paths[c.len.indexOf(c.end)]);return{ans:[{l:"a) Projektdauer",u:UNIT[p.u],v:c.end,tol:0},{l:"b) FAZ "+NN[x],u:"",v:c.fa[x],tol:0},{l:"b) FEZ "+NN[x],u:"",v:c.fe[x],tol:0},{l:"b) SAZ "+NN[x],u:"",v:c.sa[x],tol:0},{l:"b) SEZ "+NN[x],u:"",v:c.se[x],tol:0},{l:"b) GP "+NN[x],u:"",v:c.gp[x],tol:0},{l:"b) FP "+NN[x],u:"",v:c.fp[x],tol:0},{l:"c) GP "+NN[y],u:"",v:c.gp[y],tol:0},{l:"c) FP "+NN[y],u:"",v:c.fp[y],tol:0},{l:"d) kritischer Weg",u:"",sel:p.op,v:cp}],steps:npSteps(c,p).concat(["Puffer: GP = SAZ − FAZ, FP = kleinster FAZ der Nachfolger − FEZ."+nptab(c,p.d),"Projektdauer = FEZ des letzten Vorgangs = <b>"+c.end+" "+UNIT[p.u]+"</b>",NN[x]+": GP = "+c.sa[x]+" − "+c.fa[x]+" = <b>"+c.gp[x]+"</b>, FP = <b>"+c.fp[x]+"</b>; "+NN[y]+": GP = <b>"+c.gp[y]+"</b>, FP = <b>"+c.fp[y]+"</b>","Kritischer Weg (alle GP = 0): <b>"+cp+"</b>"]),note:"Vgl. IHK H 2021 c (14 P), d (1 P). Prüfe am Ende: FP ≤ GP und der kritische Weg läuft lückenlos vom ersten bis zum letzten Vorgang."}}},
+nfehler:{title:"Fehler im Netzplan finden",points:6,make:function(){var o=mkNet(6,8,8),c=npCalc(o.d,o.pr),F=["FAZ","FEZ","SAZ","SEZ","GP","FP"],rows=shuffle(o.d.map(function(x,i){return i})).slice(0,3).sort(),err=[];rows.forEach(function(r){var f=pick(F),v={FAZ:c.fa,FEZ:c.fe,SAZ:c.sa,SEZ:c.se,GP:c.gp,FP:c.fp}[f][r],w;do{w=v+pick([-2,-1,1,2,3])}while(w<0||w===v);err.push([r,f,w])});o.e=err;return o},
+render:function(p){var c=npCalc(p.d,p.pr),m={FAZ:c.fa.slice(),FEZ:c.fe.slice(),SAZ:c.sa.slice(),SEZ:c.se.slice(),GP:c.gp.slice(),FP:c.fp.slice()};p.e.forEach(function(e){m[e[1]][e[0]]=e[2]});var r=[];for(var i=0;i<c.n;i++)r.push([NN[i],p.d[i],p.pr[i].length?p.pr[i].map(function(q){return NN[q]}).join(","):"–",m.FAZ[i],m.FEZ[i],m.SAZ[i],m.SEZ[i],m.GP[i],m.FP[i]]);return{intro:"Ein Auszubildender übergibt Ihnen einen fertigen Netzplan als Tabelle. GP = SAZ − FAZ, FP = FAZ (Nachfolger) − FEZ. In den Vorgängen "+p.e.map(function(e){return NN[e[0]]}).join(", ")+" steckt jeweils genau eine falsche Zahl.",given:tbl(["V","D","Vorg.","FAZ","FEZ","SAZ","SEZ","GP","FP"],r),subs:[{t:"Geben Sie für jeden dieser Vorgänge an, welcher Wert falsch ist, und korrigieren Sie ihn.",pt:6}]}},
+solve:function(p){var c=npCalc(p.d,p.pr),m={FAZ:c.fa,FEZ:c.fe,SAZ:c.sa,SEZ:c.se,GP:c.gp,FP:c.fp},a=[],s=[],why={FAZ:function(i){return p.pr[i].length?"größter FEZ der Vorgänger":"erster Vorgang beginnt bei 0"},FEZ:function(i){return"FAZ + D = "+c.fa[i]+" + "+p.d[i]},SAZ:function(i){return"SEZ − D = "+c.se[i]+" − "+p.d[i]},SEZ:function(i){return c.su[i].length?"kleinster SAZ der Nachfolger":"Projektende"},GP:function(i){return"SAZ − FAZ = "+c.sa[i]+" − "+c.fa[i]},FP:function(i){return c.su[i].length?"kleinster FAZ der Nachfolger − FEZ = "+Math.min.apply(null,c.su[i].map(function(q){return c.fa[q]}))+" − "+c.fe[i]:"letzter Vorgang"}};p.e.forEach(function(e){var i=e[0],f=e[1];a.push({l:NN[i]+": Fehler bei",u:"",sel:["FAZ","FEZ","SAZ","SEZ","GP","FP"],v:f});a.push({l:NN[i]+": Korrektur",u:"",v:m[f][i],tol:0});s.push(NN[i]+": "+f+" steht mit "+e[2]+" im Plan, richtig ist <b>"+m[f][i]+"</b> ("+why[f](i)+")")});return{ans:a,steps:["Jede Zeile prüfen: FEZ = FAZ + D, SEZ = SAZ + D, GP = SAZ − FAZ, danach FAZ/SEZ mit Vorgängern und Nachfolgern und FP vergleichen."].concat(s).concat(["Richtiger Netzplan:"+nptab(c,p.d)]),note:"Vgl. IHK F 2026 e (6 P): D GP 6 → 5, F SAZ 15 → 17, F SEZ 18 → 20."}}},
+gantt:{title:"Gantt-Diagramm: Projektende und Puffer",points:5,make:function(){var o,c,mx;do{o=mkNet(6,7,8);c=npCalc(o.d,o.pr);mx=Math.max.apply(null,c.gp)}while(c.gp.filter(function(g){return g===mx}).length!==1);var nc=[];c.gp.forEach(function(g,i){if(g>0)nc.push(i)});o.x=pick(nc);return o},
+render:function(p){var t="Das Projekt beginnt mit Vorgang A ("+p.d[0]+" Tag"+(p.d[0]>1?"e":"")+"). ";for(var i=1;i<p.d.length;i++)t+="Vorgang "+NN[i]+" dauert "+p.d[i]+" Tag"+(p.d[i]>1?"e":"")+" und folgt auf "+p.pr[i].map(function(q){return NN[q]}).join(" und ")+". ";t+="Danach ist das Projekt beendet.";return{intro:"Für die Projektplanung erhalten Sie die folgenden Informationen.",given:t,subs:[{t:"a) Ermitteln Sie, nach wie vielen Tagen das Projekt frühestens beendet ist.",pt:1},{t:"b) Wie viele Tage Puffer hat Vorgang "+NN[p.x]+"?",pt:2},{t:"c) Welcher Vorgang hat den größten Puffer?",pt:2}]}},
+solve:function(p){var c=npCalc(p.d,p.pr),mx=Math.max.apply(null,c.gp),b=c.gp.indexOf(mx),o=NN.slice(0,c.n).split("");return{ans:[{l:"a) Projektende",u:"Tage",v:c.end,tol:0},{l:"b) Puffer "+NN[p.x],u:"Tage",v:c.gp[p.x],tol:0},{l:"c) größter Puffer",u:"",sel:o,v:NN[b]}],steps:["Balken ab dem frühesten Start zeichnen: "+c.fa.map(function(f,i){return NN[i]+" "+f+"–"+c.fe[i]}).join(", ")+GFX(c),"a) Ende des letzten Vorgangs: <b>"+c.end+" Tage</b>","b) Puffer = spätester Start − frühester Start = "+c.sa[p.x]+" − "+c.fa[p.x]+" = <b>"+c.gp[p.x]+" Tage</b>","c) Puffer aller Vorgänge: "+c.gp.map(function(g,i){return NN[i]+" "+g}).join(", ")+" → <b>"+NN[b]+"</b> mit "+mx+" Tagen"],note:"Vgl. IHK H 2023 b: Projektende 18 Tage, größter Puffer bei E mit 5 Tagen."}}},
+aufwand:{title:"Aufwand, Kosten und Arbeitstage",points:6,make:function(){return{c:ri(0,AUF.length-1),n:ri(12,60),h:pick([0.5,0.75,1,1.5,2,2.5]),p:ri(1,4),t:pick([6,7.5,8]),r:pick([65,85,95,110,130])}},
+render:function(p){var A=AUF[p.c];return{intro:"Ein Dienstleister soll "+p.n+" "+A[0]+" "+A[1]+".",given:"Aufwand je Stück: <b>"+fmt(p.h)+" h</b> · Stundensatz: <b>"+p.r+" €/h</b> · Personal: <b>"+p.p+" Person"+(p.p>1?"en":"")+"</b> mit je <b>"+fmt(p.t)+" h</b> Arbeitszeit pro Tag",subs:[{t:"a) Berechnen Sie den Gesamtaufwand in Stunden und die Kosten.",pt:3},{t:"b) Nach wie vielen Arbeitstagen ist die Arbeit frühestens abgeschlossen? Der Rechenweg ist anzugeben.",pt:3}]}},
+solve:function(p){var H=Math.round(p.n*p.h*100)/100,K=Math.round(H*p.r*100)/100,cap=p.p*p.t,x=H/cap,D=Math.ceil(x-1e-9);return{ans:[{l:"a) Gesamtaufwand",u:"h",v:H,tol:0.01},{l:"a) Kosten",u:"€",v:K,tol:0.01},{l:"b) Arbeitstage",u:"Tage",v:D,tol:0}],steps:["Aufwand: "+p.n+" · "+fmt(p.h)+" h = <b>"+fmt(H)+" h</b>","Kosten: "+fmt(H)+" h · "+p.r+" €/h = <b>"+fmtF(K,2)+" €</b>","Leistung pro Tag: "+p.p+" · "+fmt(p.t)+" h = "+fmt(cap)+" h","Tage: "+fmt(H)+" / "+fmt(cap)+" = "+fmt(x,2)+(D!==x?" → aufrunden":"")+" → <b>"+D+" Arbeitstage</b>"],note:"Vgl. IHK H 2021 ba/bb: 20 Postfächer · 2 h = 40 h, 40 h · 130 €/h = 5.200 €, 40 / 16 = 2,5 → 3 Arbeitstage."}}},
+wasser:{title:"Phasen des Wasserfallmodells ordnen",points:5,make:function(){return{o:shuffle([0,1,2,3,4])}},
+render:function(p){return{intro:"Ein Softwareprojekt soll nach dem Wasserfallmodell durchgeführt werden.",given:"Phasen (ungeordnet):<br>"+p.o.map(function(k,j){return(j+1)+". "+WF[k]+": "+WFD[k]}).join("<br>"),subs:[{t:"Bringen Sie die Phasen in die richtige Reihenfolge.",pt:5}]}},
+solve:function(p){var o=["1.","2.","3.","4.","5."];return{ans:p.o.map(function(k){return{l:WF[k],u:"",sel:o,v:o[k]}}),steps:[WF.map(function(w,i){return(i+1)+". <b>"+w+"</b>"}).join(" → "),"Jede Phase beginnt erst, wenn die vorige abgeschlossen ist."],note:"Rücksprünge sind im klassischen Wasserfallmodell nur zur direkt vorigen Phase vorgesehen."}}},
+smart:zuord({title:"SMART-Kriterien zuordnen",n:5,pool:SMP,opts:["Spezifisch","Messbar","Akzeptiert","Realistisch","Terminiert"],intro:"Für das Projekt „Umzug der Praxis-IT“ wird das Projektziel geprüft.",head:"Fragen und Zielbestandteile:",task:"Ordnen Sie jedem Punkt das SMART-Kriterium zu.",note:"Vgl. IHK H 2021 b: S war vorgegeben, M, A, R, T waren gefragt."}),
+projekt:zuord({title:"Projekt oder Routineaufgabe?",n:6,pool:PRJ,opts:["Projekt","kein Projekt"],intro:"Ein Kollege möchte wissen, welche Aufgaben als Projekt organisiert werden sollten.",head:"Aufgaben:",task:"Entscheiden Sie jeweils.",note:"Projekte sind einmalig, zeitlich begrenzt und haben ein eigenes Ziel und Budget."}),
+scrum:zuord({title:"Scrum-Begriffe",n:6,pool:SCR,opts:["Product Owner","Scrum Master","Entwicklungsteam","Product Backlog","Sprint Backlog","Sprint","Daily Scrum","Sprint Review","Sprint Retrospektive","Inkrement"],intro:"Das Projekt soll agil mit Scrum durchgeführt werden.",head:"Beschreibungen:",task:"Ordnen Sie jeder Beschreibung den Scrum-Begriff zu.",note:"Review = Produkt zeigen, Retrospektive = Zusammenarbeit verbessern."}),
+tuckman:zuord({title:"Phasen der Teambildung",n:5,pool:TUC,opts:["Forming","Storming","Norming","Performing","Adjourning"],intro:"Ein neues Projektteam wird über mehrere Wochen beobachtet.",head:"Beobachtungen:",task:"Ordnen Sie jede Beobachtung der Teamphase zu.",note:"Reihenfolge: Forming, Storming, Norming, Performing, Adjourning."})
+};
+var TXT=[
+{id:"t_merkmal",title:"Merkmale eines Projekts",points:4,intro:"Ein Kollege sagt, beim Umzug der Arztpraxis handle es sich um ein Projekt.",subs:[{t:"Nennen Sie vier Merkmale eines Projekts.",pt:4}],sol:"je 1 P: Einmaligkeit, zeitliche Begrenzung (fester Start- und Endtermin), klare Zielvorgabe, begrenzte Ressourcen (Budget, Personal), Komplexität, Risiko, eigene Projektorganisation, interdisziplinäre Zusammenarbeit (vgl. IHK H 2021 a)."},
+{id:"t_smart",title:"SMART-Kriterien",points:4,intro:"Die Ziele im Projekt sollen den SMART-Kriterien entsprechen. S = specific, spezifisch, ist vorgegeben.",subs:[{t:"Nennen Sie die vier weiteren SMART-Kriterien auf Deutsch oder Englisch.",pt:4}],sol:"je 1 P: <b>M</b> messbar (measurable), <b>A</b> akzeptiert bzw. attraktiv (achievable, accepted), <b>R</b> realistisch (realistic), <b>T</b> terminiert (time-bound) (vgl. IHK H 2021 b)."},
+{id:"t_h21",title:"Netzplan Praxisumzug vervollständigen",points:17,intro:"Vorgänge in Stunden: A Ist-Analyse 2; B Soll-Konzept 4 (A); C Beschaffung neuer Server 3 (B); D Netzwerk-Verkabelung 8 (B); E Datensicherung 2 (B); F Dokumentation 5 (B); G Installation neuer Server 4 (C, D); H Abbau alter Infrastruktur 1 (E); I Einrichtung Clients 3 (G, H); J Funktionstest 1 (I); K Übergabe und Einweisung 2 (F, J). A und B sind vorgegeben: A 0/2/0/2, B 2/6/2/6, GP und FP jeweils 0.",subs:[{t:"c) Ergänzen Sie FAZ, FEZ, SAZ, SEZ, GP und FP für alle übrigen Vorgänge.",pt:14},{t:"d) Markieren Sie den kritischen Pfad.",pt:1},{t:"e) Vorgang H verzögert sich um vier Stunden. Beschreiben Sie die Auswirkung auf das Projektende.",pt:2}],sol:"<b>c)</b> (FAZ/FEZ/SAZ/SEZ, GP, FP) C 6/9/11/14, 5, 5 · D 6/14/6/14, 0, 0 · E 6/8/15/17, 9, 0 · F 6/11/17/22, 11, 11 · G 14/18/14/18, 0, 0 · H 8/9/17/18, 9, 9 · I 18/21/18/21, 0, 0 · J 21/22/21/22, 0, 0 · K 22/24/22/24, 0, 0.<br><b>d)</b> A – B – D – G – I – J – K, Projektdauer 24 h.<br><b>e)</b> Keine Auswirkung: H hat 9 h Gesamtpuffer, die Verzögerung von 4 h wird aufgefangen, das Projekt endet weiter nach 24 h (vgl. IHK H 2021 c–e)."},
+{id:"t_f26",title:"Fehler im fertigen Netzplan korrigieren",points:6,intro:"Vorgänge: A 7, B 2 (A), C 6 (B), D 1 (B), E 5 (C, D), F 3 (D), G 1 (E, F). Im Plan steht: A 0/7/0/7 GP 0 FP 0; B 7/9/7/9 GP 0 FP 0 (FAZ von 8 auf 7 bereits korrigiert); D FAZ 9 FEZ 10 SAZ 14 SEZ 15 GP 6 FP 0; F FAZ 10 FEZ 13 SAZ 15 SEZ 18 GP 7 FP 7; C 9/15/9/15 GP 0 FP 0; E 15/20/15/20 GP 0 FP 0; G 20/21/20/21 GP 0 FP 0.",subs:[{t:"Korrigieren Sie die drei weiteren fehlerhaften Zahlen.",pt:6}],sol:"je 2 P: <b>D, GP:</b> 6 → <b>5</b> (SAZ − FAZ = 14 − 9). <b>F, SAZ:</b> 15 → <b>17</b> (SEZ − D = 20 − 3). <b>F, SEZ:</b> 18 → <b>20</b> (SAZ des Nachfolgers G). GP von F = 17 − 10 = 7 und FP = 20 − 13 = 7 stimmten bereits (vgl. IHK F 2026 e)."},
+{id:"t_h23a",title:"Gantt-Diagramm und Netzplan vergleichen",points:4,intro:"Sie überwachen den Ablauf eines Projekts zur Einführung eines Ticketsystems.",subs:[{t:"Nennen Sie jeweils zwei wesentliche Merkmale von Gantt-Diagramm und Netzplan.",pt:4}],sol:"je 1 P. <b>Gantt-Diagramm:</b> Vorgänge als Balken auf einer Zeitachse, Dauer und zeitliche Lage auf einen Blick, Überschneidungen und Parallelität sichtbar, gut für Fortschrittskontrolle und Besprechungen, Meilensteine als Rauten. <b>Netzplan:</b> Vorgänge als Knoten mit Abhängigkeiten (Pfeile), Berechnung von FAZ, FEZ, SAZ, SEZ, Gesamt- und freiem Puffer, kritischer Weg ist bestimmbar, Auswirkungen von Verzögerungen berechenbar (vgl. IHK H 2023 aa)."},
+{id:"t_h23b",title:"Gantt-Diagramm erstellen",points:8,intro:"Ein Projekt beginnt mit Vorgang A (3 Tage). Danach folgen parallel B (6 Tage), D (8 Tage) und E (5 Tage). B hat den Nachfolger C (4 Tage). C, D und E haben den gemeinsamen Nachfolger F (3 Tage). Auf F folgt G (2 Tage), danach ist das Projekt beendet.",subs:[{t:"a) Erstellen Sie ein Gantt-Diagramm mit Abhängigkeiten.",pt:6},{t:"b) Nach wie vielen Tagen ist das Projekt frühestens beendet?",pt:1},{t:"c) Welcher Vorgang hat den größten Puffer?",pt:1}],sol:"<b>a)</b> Balken: A Tag 1–3, B 4–9, C 10–13, D 4–11, E 4–8, F 14–16, G 17–18; Pfeile A→B, A→D, A→E, B→C, C→F, D→F, E→F, F→G (6 P).<br><b>b)</b> 3 + 6 + 4 + 3 + 2 = <b>18 Tage</b> (1 P).<br><b>c)</b> D endet nach Tag 11, E nach Tag 8, F beginnt nach Tag 13 → Puffer D 2 Tage, E <b>5 Tage</b> → <b>E</b> (1 P) (vgl. IHK H 2023 b)."},
+{id:"t_h22",title:"Projektschritte beschreiben",points:6,intro:"Eine Arbeitsgruppe plant die Optimierung eines Bestellprozesses und legt Projektschritte fest. Zum ersten Schritt ist vorgegeben: 1. Projektinitiierung → Identifikation eines Problembereichs.",subs:[{t:"Beschreiben Sie zu den Schritten Istzustand, Sollkonzept, Planung, Umsetzung, Überprüfung der Zielerreichung und Ausblick je einen inhaltlichen Aspekt.",pt:6}],sol:"je 1 P (Lösungshinweis IHK H 2022 b): 2. Beschreibung des Istzustands → Nachteile beim aktuellen Ablauf erfassen. 3. Definition des Sollkonzepts → Ziel der verbesserten Abläufe festlegen. 4. Planung → Phasen modellieren. 5. Umsetzung → geänderte Abläufe einführen. 6. Überprüfung der Zielerreichung → Wirkung der Prozessänderung prüfen. 7. Ausblick → weitere Möglichkeiten der Prozessoptimierung festhalten."},
+{id:"t_meilen",title:"Meilensteine festlegen",points:3,intro:"Im Projekt „Umzug der Praxis-IT“ sollen Meilensteine eingeplant werden.",subs:[{t:"a) Erklären Sie den Begriff Meilenstein.",pt:1},{t:"b) Nennen Sie zwei sinnvolle Meilensteine für dieses Projekt.",pt:2}],sol:"<b>a)</b> Ein Meilenstein ist ein Ereignis ohne Dauer, an dem ein wichtiges Zwischenergebnis überprüft und über das weitere Vorgehen entschieden wird (1 P).<br><b>b)</b> je 1 P: Soll-Konzept vom Kunden freigegeben, neue Hardware geliefert, Verkabelung abgenommen, Server betriebsbereit, Funktionstest bestanden, Übergabe an die Praxis."},
+{id:"t_wfscrum",title:"Wasserfallmodell oder Scrum",points:4,intro:"Für die Entwicklung einer neuen Versandsoftware soll ein Vorgehensmodell gewählt werden. Die Anforderungen des Kunden sind noch nicht vollständig bekannt.",subs:[{t:"a) Vergleichen Sie Wasserfallmodell und Scrum in zwei Punkten.",pt:2},{t:"b) Empfehlen Sie ein Modell und begründen Sie.",pt:2}],sol:"<b>a)</b> je 1 P: Wasserfall arbeitet Phasen streng nacheinander ab, Scrum in kurzen Sprints mit nutzbaren Teilergebnissen. Beim Wasserfall stehen Anforderungen am Anfang fest, bei Scrum dürfen sie sich ändern. Wasserfall ist gut planbar bei Kosten und Terminen, Scrum flexibler. Bei Scrum ist der Kunde laufend eingebunden.<br><b>b)</b> 2 P: Scrum, weil die Anforderungen noch unklar sind und sich ändern werden. Der Kunde sieht nach jedem Sprint ein Ergebnis und kann nachsteuern. (Wasserfall ist mit schlüssiger Begründung ebenfalls vertretbar, z. B. bei festem Budget.)"},
+{id:"t_psp",title:"Projektstrukturplan erstellen",points:4,intro:"Für den Umzug der Praxis-IT soll ein Projektstrukturplan erstellt werden.",subs:[{t:"a) Beschreiben Sie den Zweck eines Projektstrukturplans.",pt:2},{t:"b) Nennen Sie zwei Teilprojekte mit je einem Arbeitspaket.",pt:2}],sol:"<b>a)</b> Der PSP zerlegt das Gesamtprojekt in Teilprojekte und Arbeitspakete. Er zeigt vollständig, was zu tun ist (ohne zeitliche Reihenfolge), und ist Grundlage für Termin-, Kosten- und Personalplanung (2 P).<br><b>b)</b> je 1 P, z. B. Planung → Ist-Analyse; Netzwerk → Verkabelung installieren; Server → Server beschaffen und installieren; Clients → Arbeitsplätze einrichten; Abschluss → Funktionstest, Einweisung."},
+{id:"t_lessons",title:"Lessons Learned",points:3,intro:"Nach Abschluss des Projekts soll eine Lessons-Learned-Sitzung stattfinden.",subs:[{t:"Beschreiben Sie Ziel und Ablauf einer Lessons-Learned-Sitzung.",pt:3}],sol:"Ziel: Erfahrungen aus dem Projekt sichern, damit künftige Projekte besser laufen (1 P). Ablauf: Alle Beteiligten sammeln, was gut lief und was nicht (z. B. Termine, Kommunikation, Technik), Ursachen besprechen, konkrete Verbesserungsmaßnahmen ableiten (1 P). Ergebnisse dokumentieren und für andere Projekte zugänglich machen, Feedback wertschätzend und sachlich geben (1 P)."},
+{id:"t_termin",title:"Lösungen bei Terminproblemen",points:3,intro:"Bei der Einrichtung der Clients (kritischer Weg) zeichnet sich eine Verzögerung von zwei Tagen ab. Der Übergabetermin an den Kunden ist fest vereinbart.",subs:[{t:"Nennen Sie drei Maßnahmen, um den Termin trotzdem einzuhalten.",pt:3}],sol:"je 1 P: Personal aus Vorgängen mit Puffer auf den kritischen Vorgang verlagern, zusätzliches Personal oder externe Dienstleister einsetzen, Überstunden oder Wochenendarbeit, Arbeiten parallelisieren (z. B. Images vorab erstellen), Umfang priorisieren und Restarbeiten nach der Übergabe erledigen, frühzeitig mit dem Kunden sprechen und gegebenenfalls einen neuen Termin vereinbaren."}
+];
+var GORDER=["netzplan","nfehler","gantt","aufwand","wasser","smart","projekt","scrum","tuckman"];
+var pData=store.get("pData",{});
+var pIn=store.get("pIn",{});
+var pSelf=store.get("pSelf",{});
+var pOpen=store.get("pOpen",{});
+function pSave(){store.set("pData",pData);store.set("pIn",pIn);store.set("pSelf",pSelf);store.set("pOpen",pOpen)}
+function ensure(k){if(!pData[k])pData[k]=GEN[k].make()}
+function inputVal(key){return pIn[key]===undefined?"":pIn[key]}
+function selfSel(id,max){var v=pSelf[id];var h='<div class="self"><b>Selbstbewertung:</b><select data-self="'+id+'"><option value="">– Punkte –</option>';for(var i=0;i<=max;i+=0.5){h+='<option value="'+i+'"'+(v!==undefined&&+v===i?" selected":"")+'>'+fmt(i,1)+' von '+max+'</option>'}return h+'</select></div>'}
+function pRender(){var L=$("pList"),h="",nr=1;GORDER.forEach(function(k){ensure(k);var g=GEN[k],p=pData[k],r=g.render(p),s=g.solve(p);h+='<div class="task" id="task_'+k+'"><h3>'+nr+++'. '+esc(g.title)+'<span>'+g.points+' Punkte</span></h3><p>'+r.intro+'</p><div class="given">'+r.given+'</div>';r.subs.forEach(function(sb,j){h+='<div class="sub"><span class="pt">'+sb.pt+' P</span>'+sb.t+'</div>'});h+='<textarea data-in="'+k+'_weg" placeholder="Lösungsweg / Notizen">'+esc(inputVal(k+"_weg"))+'</textarea>';s.ans.forEach(function(a,j){var key=k+"_a"+j;h+='<div class="ans'+(a.txt||(a.sel&&a.sel.some(function(o){return o.length>22}))?" wide":"")+'"><label for="in_'+key+'">'+esc(a.l)+'</label>';if(a.sel){h+='<select id="in_'+key+'" data-in="'+key+'"><option value="">wählen</option>'+a.sel.map(function(o){return'<option'+(inputVal(key)===o?" selected":"")+'>'+esc(o)+'</option>'}).join("")+'</select>'}else{h+='<input id="in_'+key+'" data-in="'+key+'" '+(a.txt?'spellcheck="false" autocapitalize="off"':'inputmode="decimal"')+' autocomplete="off" value="'+esc(inputVal(key))+'">'}h+='<span class="u">'+esc(a.u)+'</span></div>'});h+='<div class="row" style="margin-top:8px"><button class="btn" data-check="'+k+'">Ergebnisse prüfen</button><button class="btn sec" data-new="'+k+'">Neue Variante</button></div><div data-res="'+k+'"></div><details data-det="'+k+'"'+(pOpen[k]?" open":"")+'><summary>Musterlösung mit Lösungsweg</summary><ol class="steps">'+s.steps.map(function(x){return"<li>"+x+"</li>"}).join("")+'</ol><p><b>Ergebnisse:</b> '+s.ans.map(function(a){return esc(a.l)+": <b>"+(a.sel||a.txt?esc(a.v):fmt(a.v,2))+" "+esc(a.u)+"</b>"}).join(" · ")+'</p><p class="stat">'+esc(s.note)+'</p></details>'+selfSel(k,g.points)+'</div>'});TXT.forEach(function(t){h+='<div class="task" id="task_'+t.id+'"><h3>'+nr+++'. '+esc(t.title)+'<span>'+t.points+' Punkte</span></h3><p>'+t.intro+'</p>';t.subs.forEach(function(sb,j){var key=t.id+"_"+j;h+='<div class="sub"><span class="pt">'+sb.pt+' P</span>'+esc(sb.t)+'</div><textarea data-in="'+key+'" placeholder="Ihre Antwort">'+esc(inputVal(key))+'</textarea>'});h+='<details data-det="'+t.id+'"'+(pOpen[t.id]?" open":"")+'><summary>Musterlösung und Bewertung</summary><p>'+t.sol+'</p></details>'+selfSel(t.id,t.points)+'</div>'});L.innerHTML=h;pSave();pSum()}
+function pCheck(k){var s=GEN[k].solve(pData[k]),ok=0;s.ans.forEach(function(a,j){var el=$("in_"+k+"_a"+j),val=el.value,good;if(a.chk){good=a.chk(val)}else if(a.sel){good=val===a.v}else{var n=parseNum(val);good=!isNaN(n)&&Math.abs(n-a.v)<=a.tol+1e-9}el.classList.remove("r","w");el.classList.add(good?"r":"w");if(good)ok++});document.querySelector('[data-res="'+k+'"]').innerHTML='<div class="fb '+(ok===s.ans.length?"r":"w")+'">'+ok+" von "+s.ans.length+" Ergebnissen richtig."+(ok===s.ans.length?" Prüfe noch deinen Lösungsweg in der Musterlösung.":" Vergleiche deinen Lösungsweg mit der Musterlösung.")+'</div>'}
+function pSum(){var max=0,got=0,rated=0,mr=0;GORDER.forEach(function(k){max+=GEN[k].points;if(pSelf[k]!==undefined&&pSelf[k]!==""){got+=+pSelf[k];rated++;mr+=GEN[k].points}});TXT.forEach(function(t){max+=t.points;if(pSelf[t.id]!==undefined&&pSelf[t.id]!==""){got+=+pSelf[t.id];rated++;mr+=t.points}});var tot=GORDER.length+TXT.length;$("pSum").innerHTML="Selbstbewertung: <b>"+fmt(got,1)+" von "+mr+" P</b> ("+rated+" von "+tot+" Aufgaben bewertet, gesamt "+max+" P)";if(!mr){$("pNote").textContent="";return}var pc=got/mr*100,n=pc>=92?1:pc>=81?2:pc>=67?3:pc>=50?4:pc>=30?5:6;$("pNote").innerHTML=fmt(pc,1)+" % → IHK-Note <b>"+n+"</b>"}
+$("pList").addEventListener("input",function(e){var k=e.target.dataset.in;if(k){pIn[k]=e.target.value;pSave()}});
+$("pList").addEventListener("change",function(e){var s=e.target.dataset.self;if(s!==undefined){pSelf[s]=e.target.value;pSave();pSum()}var k=e.target.dataset.in;if(k){pIn[k]=e.target.value;pSave()}});
+$("pList").addEventListener("toggle",function(e){var d=e.target.dataset&&e.target.dataset.det;if(d){pOpen[d]=e.target.open;pSave()}},true);
+$("pList").addEventListener("click",function(e){var c=e.target.dataset.check,n=e.target.dataset["new"];if(c)pCheck(c);if(n){pData[n]=GEN[n].make();Object.keys(pIn).forEach(function(x){if(x.indexOf(n+"_")===0)delete pIn[x]});delete pSelf[n];pOpen[n]=false;pSave();pRender();var el=$("task_"+n);if(el)el.scrollIntoView({block:"start"})}});
+$("pAllNew").addEventListener("click",function(){GORDER.forEach(function(k){pData[k]=GEN[k].make();Object.keys(pIn).forEach(function(x){if(x.indexOf(k+"_")===0)delete pIn[x]});delete pSelf[k];pOpen[k]=false});pSave();pRender()});
+$("pReset").addEventListener("click",function(){pIn={};pSelf={};pOpen={};pSave();pRender()});
+
+kRender();qRender();pRender();
+showTab(store.get("tab","zettel"));
+
+})();
+</script>
+</body>
+</html>
