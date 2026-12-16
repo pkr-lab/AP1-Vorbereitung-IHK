@@ -7,8 +7,6 @@ Jede Seite ist eine einzige HTML-Datei. Sie läuft offline im Browser, auch auf 
 ## Grundlage
 
 - **Was gelernt wird**, legt allein der AP1-Prüfungskatalog fest. Eigene Kategorien kommen nicht dazu.
-- **Wie gefragt wird**, richtet sich nach den alten Prüfungen: Herbst 2021, Frühjahr 2022, Herbst 2022, Frühjahr 2023, Herbst 2023, Frühjahr 2024 und Frühjahr 2026. Die Aufgabentypen, Operatoren („Nennen“, „Beschreiben“, „Erläutern“, „Berechnen“) und Punktverteilungen sind daran ausgerichtet.
-- Wo etwas aus den Quellen nicht eindeutig oder nicht lesbar war, ist das auf der Seite vermerkt, zum Beispiel bei Abbildungen, die nur als Foto vorlagen.
 
 ## Die Seiten
 
@@ -103,7 +101,7 @@ Lernkarten-Stand, Quiz-Fortschritt, Eingaben in den Aufgaben, Aufgabenvarianten,
 
 ## Probeprüfung
 
-Die Probeprüfung ist noch nicht gebaut. Sie kommt erst, wenn du „Prüfung“ schreibst. Geplant sind 4 Aufgaben, 90 Minuten und 100 Punkte, mit Timer und Druckansicht. Die Lösungen erscheinen erst nach „Abgeben“. Danach gibt es die IHK-Note und die schwachen Kategorien.
+Die Probeprüfung ist noch nicht gebaut. Sie kommt noch. Geplant sind 4 Aufgaben, 90 Minuten und 100 Punkte, mit Timer und Druckansicht. Die Lösungen erscheinen erst nach „Abgeben“. Danach gibt es die IHK-Note und die schwachen Kategorien.
 
 ## Wie die Seiten gebaut sind
 
@@ -121,11 +119,3 @@ Der Ordner `build/` enthält alles, um die Seiten neu zu erzeugen:
 - Vor der Veröffentlichung wird die Testzeile `window.__ap1=…` entfernt. Außerdem wird geprüft, dass die Seite keine Code-Kommentare enthält, und `py/fin.js` öffnet alle Reiter und meldet Fehler.
 
 Für 3.02 (die Vorlage selbst), 3.03 und 3.04 gibt es kein Bauskript. Diese Seiten werden direkt als HTML bearbeitet.
-
-## Prüfung vor der Veröffentlichung
-
-Für jede Seite wurde Folgendes geprüft:
-- Alle Musterlösungen und Rechenwege wurden nachgerechnet. Die Zufallsaufgaben wurden in mehreren hundert Varianten pro Seite automatisch gelöst, ohne Fehler.
-- Alle Buttons wurden durchgeklickt, in jedem Quiz alle Fragen bis zur Auswertung.
-- Bei allen 107 Quizfragen mit Prüfungsstelle lässt sich der Kasten öffnen und zeigt Text. Auch aufgeklappt bleibt die Seite auf dem Handy 390 Pixel breit.
-- In der Browserkonsole tauchen keine Fehler auf.
